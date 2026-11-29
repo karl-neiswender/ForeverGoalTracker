@@ -83,6 +83,23 @@ def table(client, name):
 era_sparse, era_item = table("era", "ItemSparse"), table("era", "Item")
 for_sparse, for_item = table("forever", "ItemSparse"), table("forever", "Item")
 era_sets, for_sets = table("era", "ItemSet"), table("forever", "ItemSet")
+
+
+# Many Forever items name no icon in Item (IconFileDataID 0); the game then shows their
+# appearance's icon (ItemModifiedAppearance -> ItemAppearance.DefaultIconFileDataID). Karl,
+# 2026-11-29: over a thousand Forever-only items had no thumbnail in the Gear Planner.
+_appearance_icons = {}
+def appearance_icon(client, item_id):
+    if client not in _appearance_icons:
+        icons = {r["ID"]: num(r, "DefaultIconFileDataID") for r in table(client, "ItemAppearance").values()}
+        best = {}
+        for r in table(client, "ItemModifiedAppearance").values():
+            icon = icons.get(r["ItemAppearanceID"], 0)
+            rank = (num(r, "ItemAppearanceModifierID"), num(r, "OrderIndex"))
+            if icon and (r["ItemID"] not in best or rank < best[r["ItemID"]][0]):
+                best[r["ItemID"]] = (rank, icon)
+        _appearance_icons[client] = {k: v[1] for k, v in best.items()}
+    return _appearance_icons[client].get(str(item_id), 0)
 era_fac, for_fac = table("era", "Faction"), table("forever", "Faction")
 
 
@@ -354,7 +371,7 @@ def consider(item_id, sparse, item, source_flag):
     forever = sparse is for_sparse
     return dict(
         id=int(item_id), inv=inv, q=quality, ilvl=ilvl, req=req, mask=mask, sub=sub,
-        icon=num(meta, "IconFileDataID"), flag=source_flag, set=set_id, fac=faction_of(row),
+        icon=num(meta, "IconFileDataID") or appearance_icon("forever" if forever else "era", item_id), flag=source_flag, set=set_id, fac=faction_of(row),
         uniq=1 if num(row, "MaxCount") == 1 else 0, name=name, note=note_for(row, faction_names),
         stats=forever_stats(item_id, row, num(meta, "InventoryType")) if forever else stats_of(item_id, row, "era"),
         bind=min(num(row, "Bonding"), 4))

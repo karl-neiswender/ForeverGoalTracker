@@ -39,13 +39,27 @@ local REST = "(%d+)|(%d+)|(%d+)|(%d+)|(%d+)|([^|]*)|(%d+)|(%d+)|([AH]?)|(%d)|([^
 local FIELDS = "(%d+)|" .. REST
 local parsed, known = {}, {}
 
+-- An item the data gives no icon (0: the client tables had none) asks the game for it the first
+-- time it is drawn, and shows a question mark while the game has none either (an unrevealed item).
+local NO_ICON = "Interface\\Icons\\INV_Misc_QuestionMark"
+local askIcon = { __index = function(t, k)
+    if k ~= "icon" then return nil end
+    local f = (C_Item and C_Item.GetItemIconByID) or GetItemIcon
+    local ok, icon = false, nil
+    if f then ok, icon = pcall(f, rawget(t, "id")) end
+    if ok and icon and icon ~= 0 then rawset(t, "icon", icon) return icon end
+    return NO_ICON
+end }
 local function Record(inv, id, q, ilvl, req, mask, sub, icon, forever, set, fac, uniq, name, note, stats, bind)
     forever = tonumber(forever)
-    return { id = tonumber(id), q = tonumber(q), ilvl = tonumber(ilvl), req = tonumber(req),
-        mask = tonumber(mask), sub = tonumber(sub), icon = tonumber(icon) or icon, forever = forever == 4 and 1 or forever,
+    icon = tonumber(icon) or icon
+    local record = { id = tonumber(id), q = tonumber(q), ilvl = tonumber(ilvl), req = tonumber(req),
+        mask = tonumber(mask), sub = tonumber(sub), icon = icon ~= 0 and icon ~= "" and icon or nil, forever = forever == 4 and 1 or forever,
         updated = forever == 4 or nil, set = tonumber(set), fac = fac, unique = uniq == "1", name = name,
         note = note ~= "" and note or nil, stats = stats or "", bind = tonumber(bind) or 0, lname = name:lower(),
         inv = inv, twoHand = inv == 17 }
+    if record.icon == nil then setmetatable(record, askIcon) end
+    return record
 end
 
 -- Classic Era reads Classic's items; Forever reads its own version of the items it changed

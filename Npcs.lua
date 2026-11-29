@@ -239,6 +239,18 @@ FGT.DUNGEONS = {
     { id = "dungeon:ruins_lordaeron", name = "Ruins of Lordaeron", levels = "15-20", forever = true, map = 1420, zone = "Tirisfal Glades", x = 72, y = 11.5, where = "In the keep's main courtyard, up the stairs." },
     { id = "dungeon:kroldok", name = "Krol'dok Stronghold", levels = "40-45", forever = true, map = 2548, zone = "Riverglades", x = 37.5, y = 37.2, where = "In a small cave near the closed fortress gates." },
     { id = "dungeon:alcaz", name = "Alcaz Prison", levels = "48-53", forever = true, map = 1445, zone = "Dustwallow Marsh", x = 75.3, y = 14.1, where = "In the basement of the old tower on Alcaz Island." },
+    -- More Forever dungeons for Gear Planner sources, entrances from player guides (not checked in game),
+    -- 2026-11-29. Forever's Map table gives its new instances no corpse spot, so the client can't say.
+    -- Shaper's Terrace: most guides 48.1, 6.1 (one says 56, 12). Blackmaw Hold: the furbolg gate, guides
+    -- 38.4, 32.6 to 38.7, 33.4; the portal is deeper in the tunnel (35.0, 23.4). Drowned City: guides
+    -- 21.4, 27.9 to 22, 28. Hall of Thanes: the portal is under the city (27.8, 47.9, WoW Handbook), so
+    -- the pin shows where the route starts, the High Seat (43.5, 52.0, Warcraft Tavern). Excavation Site:
+    -- guides 47.8, 56.3 to 48.1, 56.5.
+    { id = "dungeon:shapers_terrace", name = "The Shaper's Terrace", alias = { "Shaper's Terrace" }, forever = true, map = 1449, zone = "Un'Goro Crater", x = 48.1, y = 6.1, where = "On the hill above Marshal's Refuge, up the wide stone stairs." },
+    { id = "dungeon:blackmaw", name = "Blackmaw Hold", forever = true, map = 1447, zone = "Azshara", x = 38.6, y = 33, where = "Through the old furbolg gate. Follow the tunnel to the instance portal." },
+    { id = "dungeon:drowned_city", name = "The Drowned City", alias = { "Drowned City" }, forever = true, map = 1434, zone = "Stranglethorn Vale", x = 21.4, y = 27.9, where = "An underwater cave past the Vile Reef, with a large tablet beside it." },
+    { id = "dungeon:hall_thanes", name = "The Hall of Thanes", alias = { "Hall of Thanes" }, forever = true, map = 1455, zone = "Ironforge", x = 43.5, y = 52, where = "Enter the High Seat and take the corridor on the left down into Old Ironforge, to the bridge over the lava." },
+    { id = "dungeon:excavation_wetlands", name = "Excavation Site: Wetlands", forever = true, map = 1437, zone = "Wetlands", x = 48.1, y = 56.5, where = "Up the winding path left of Thelgen Rock. The meeting stone is below the portal." },
     -- Reuse the existing hub positions for named location links.
     FGT.HUBS.rep_argentdawn,
     FGT.HUBS.raid_zg,
