@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.20.1
+
+- Added map pins for five Forever dungeons: The Shaper's Terrace, Blackmaw Hold, The Drowned City, The Hall of Thanes and Excavation Site: Wetlands.
+- Added dungeon and zone names to more Forever drops in the Gear Planner.
+- Fixed characters listed twice on Forever since its November 20 patch. Each character's two records, and their Gear Planner sets, are joined into one.
+- Fixed missing icons on Forever items in the Gear Planner.
+- Changed Gear Planner items and sources to Forever's latest patch.
+
 ## 2.20.0
 
 - Added View set: see a Gear Planner set on its character, with its racial backdrop and weather.
