@@ -704,6 +704,8 @@ if ok_all:
         ("Forever Library goal notices", None, open(os.path.join(here, "library-notice-tests.lua"), encoding="utf-8").read(), True),
         ("step characters", None, open(os.path.join(here, "step-who-tests.lua"), encoding="utf-8").read()),
         ("Forever step characters", None, open(os.path.join(here, "step-who-tests.lua"), encoding="utf-8").read(), True),
+        ("blank-realm records", None, open(os.path.join(here, "realm-merge-tests.lua"), encoding="utf-8").read()),
+        ("Forever blank-realm records", None, open(os.path.join(here, "realm-merge-tests.lua"), encoding="utf-8").read(), True),
         ("racial mount costs", None, open(os.path.join(here, "mount-cost-tests.lua")).read()),
         ("Forever racial mount costs", None, open(os.path.join(here, "mount-cost-tests.lua")).read(), True),
         ("typography helpers", 'ForeverGoalTrackerDB.settings = ForeverGoalTrackerDB.settings or {}; ForeverGoalTrackerDB.settings.typeStyle = "modern"', open(os.path.join(here, "type-style-tests.lua")).read()),

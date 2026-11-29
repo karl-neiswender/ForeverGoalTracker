@@ -365,8 +365,101 @@ end
 -- about every character you've logged into at least once.
 local MAX_LEVEL = 60
 
+-- "Name-Realm". Since about 2026-11-20 Forever's realm call can return an empty name, which gave
+-- every character a second "Name-" record (Karl, 2026-11-29: "Done on" listed Gordon twice). An
+-- empty realm uses the one this character was saved under (FGT.SavedRealm), kept for the session.
 local function CharKey()
-    return (UnitName("player") or "?") .. "-" .. (GetRealmName and GetRealmName() or "?")
+    local name = UnitName("player") or "?"
+    local realm = GetRealmName and GetRealmName() or "?"
+    if realm == "" then
+        local saved = FGT.savedRealm
+        if not (saved and saved.name == name) then
+            saved = { name = name, realm = FGT.SavedRealm(name) }
+            if saved.realm then FGT.savedRealm = saved end
+        end
+        realm = saved.realm or ""
+    end
+    return name .. "-" .. realm
+end
+
+-- The realm a character was saved under, for when the game gives none: its own most recent record
+-- with a realm, else the realm this account last saw, else the only realm any record names.
+-- (Character names never hold a hyphen; realm names can.)
+function FGT.SavedRealm(name)
+    local DB = ForeverGoalTrackerDB
+    local chars = type(DB) == "table" and DB.characters
+    if type(chars) ~= "table" then return nil end
+    local best, seen, only, many = nil, -1, nil, false
+    for key, c in pairs(chars) do
+        local who, realm
+        if type(key) == "string" then who, realm = key:match("^([^-]+)%-(.+)$") end
+        if realm then
+            local when = type(c) == "table" and c.lastSeen or 0
+            if who == name and when > seen then best, seen = realm, when end
+            if only == nil then only = realm elseif only ~= realm then many = true end
+        end
+    end
+    return best or (type(DB.realm) == "string" and DB.realm ~= "" and DB.realm) or (not many and only) or nil
+end
+
+-- Two records of one character, joined (FGT.MergeBlankRealms): the newer one's snapshot (level,
+-- bags, gear, skills, reputations) wins; earned progress from both stays. Flags are joined,
+-- counters added (each record counted its own days) and high-water marks kept.
+function FGT.MergeCharacter(a, b)
+    local new, old = a, b
+    if (b.lastSeen or 0) > (a.lastSeen or 0) then new, old = b, a end
+    for _, field in ipairs({ "quests", "questsTaken", "bosses", "owned" }) do
+        if type(old[field]) == "table" then
+            new[field] = type(new[field]) == "table" and new[field] or {}
+            for k, v in pairs(old[field]) do
+                if v and not new[field][k] then new[field][k] = v end
+            end
+        end
+    end
+    if type(old.counts) == "table" then
+        new.counts = type(new.counts) == "table" and new.counts or {}
+        for k, v in pairs(old.counts) do new.counts[k] = (new.counts[k] or 0) + (tonumber(v) or 0) end
+    end
+    if type(old.stats) == "table" then
+        new.stats = type(new.stats) == "table" and new.stats or {}
+        for k, v in pairs(old.stats) do new.stats[k] = math.max(new.stats[k] or 0, tonumber(v) or 0) end
+    end
+    for _, field in ipairs({ "hk", "pvpRank", "friends" }) do
+        if old[field] then new[field] = math.max(new[field] or 0, old[field]) end
+    end
+    new.guilded = new.guilded or old.guilded
+    new.surname = new.surname or old.surname
+    new.sex = new.sex or old.sex
+    return new
+end
+
+-- One record per character: each "Name-" record saved while the realm came back empty joins the
+-- character's record with a realm (or takes that realm when it has none), and its Gear Planner
+-- sets move with it. Runs at every load; once merged there is nothing left to do. A record whose
+-- realm can't be told, or whose namesake is another class, is left alone. Returns how many joined.
+function FGT.MergeBlankRealms()
+    local DB = ForeverGoalTrackerDB
+    local chars = type(DB) == "table" and DB.characters
+    if type(chars) ~= "table" then return 0 end
+    local blanks, merged = {}, 0
+    for key, c in pairs(chars) do
+        if type(key) == "string" and type(c) == "table" and key:match("^[^-]+%-$") then blanks[#blanks + 1] = key end
+    end
+    table.sort(blanks)
+    for _, blank in ipairs(blanks) do
+        local name = blank:sub(1, -2)
+        local realm = FGT.SavedRealm(name)
+        local target = realm and (name .. "-" .. realm)
+        local a, b = chars[blank], target and chars[target]
+        if target and not (type(b) == "table" and a.class and b.class and a.class ~= b.class) then
+            local c = type(b) == "table" and FGT.MergeCharacter(a, b) or a
+            c.realm = realm
+            chars[target], chars[blank] = c, nil
+            if FGT.MovePlannerSets then FGT.MovePlannerSets(blank, target) end
+            merged = merged + 1
+        end
+    end
+    return merged
 end
 
 -- ------------------------------------------------------------
@@ -648,7 +741,9 @@ local function RecordCharacter()
         local _, surname = UnitNameUnmodified("player")
         if type(surname) == "string" and surname ~= "" then c.surname = surname end
     end
-    c.realm    = GetRealmName and GetRealmName() or ""
+    c.realm    = CharKey():match("^[^-]+%-(.*)$") or ""
+    -- the realm this account last saw, for characters the game later gives no realm (CharKey)
+    if c.realm ~= "" and GetRealmName and GetRealmName() == c.realm then ForeverGoalTrackerDB.realm = c.realm end
     c.class    = classFile
     c.race     = raceFile
     c.sex      = UnitSex and UnitSex("player") or c.sex -- 2 male, 3 female (the planner's model)
@@ -14135,6 +14230,7 @@ initFrame:RegisterEvent("ADDON_LOADED")
 initFrame:SetScript("OnEvent", function(self, event, name)
     if name ~= ADDON then return end
     EnsureDB()
+    FGT.MergeBlankRealms() -- (before the planner goals: they are named after their character's record)
     if FGT.LoadPlannerGoals then FGT.LoadPlannerGoals() end
     BuildWatchList()
     -- v1.6 one-time fix: v1.5 counted any character for the epic mount

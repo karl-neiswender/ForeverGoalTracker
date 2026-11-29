@@ -76,9 +76,39 @@ local function Prefs() return Root().prefs end
 -- ------------------------------------------------------------
 -- Planner goals stay out of the Library; their stable IDs survive renames and reloads.
 -- (known before a set is tracked, so a favorite set is already a favorite goal once it is)
+-- A set keeps the ID it was first tracked under, even after moving to another record of its
+-- character (FGT.MovePlannerSets), so its progress, favorite star and dates stay with it.
 local function GoalIdFor(build, ownerKey)
+    if build.goalId then return build.goalId end
     local ownerId = ownerKey:gsub(".", function(c) return string.format("%02x", string.byte(c)) end)
     return "planner_" .. ownerId .. "_" .. build.id
+end
+-- A character's sets move to its other record when FGT.MergeBlankRealms joins the two. Each keeps
+-- its goal ID; set numbers get new ones after the record's own, so none clash.
+function FGT.MovePlannerSets(from, to)
+    local root = ForeverGoalTrackerDB and ForeverGoalTrackerDB.gearPlanner
+    local chars = root and root.characters
+    local src = chars and chars[from]
+    if type(src) ~= "table" then return end
+    chars[from] = nil
+    for _, build in ipairs(src.builds or {}) do
+        if build.id then build.goalId = GoalIdFor(build, from) end
+    end
+    local dst = chars[to]
+    if type(dst) ~= "table" then chars[to] = src return end
+    dst.builds = dst.builds or {}
+    local nextId = dst.nextId or 1
+    for _, build in ipairs(dst.builds) do nextId = math.max(nextId, (build.id or 0) + 1) end
+    local selected
+    for _, build in ipairs(src.builds or {}) do
+        if build.id then
+            if build.id == src.selected then selected = nextId end
+            build.id, nextId = nextId, nextId + 1
+        end
+        dst.builds[#dst.builds + 1] = build
+    end
+    dst.nextId = nextId
+    if not dst.selected then dst.selected = selected or (dst.builds[1] and dst.builds[1].id) end
 end
 local function SyncGoal(build, ownerKey)
     if not build.tracked or not build.id then return end
@@ -96,7 +126,7 @@ local function SyncGoal(build, ownerKey)
         FGT.goals[#FGT.goals + 1] = goal
         FGT.goalIndex = nil
     end
-    goal.name = build.name
+    goal.name, goal.plannerOwner = build.name, ownerKey
     goal.steps, goal.tips, build.goalItems = {}, {}, {}
     local nextProgress, copies, firstIcon, classic, unrevealed = {}, {}, nil, false, false
     -- Items with a Library goal link to it: a reward (Thunderfury) becomes "Complete the
