@@ -6883,59 +6883,89 @@ FGT.GEARSOURCES_FOREVER = [==[
 21348|Q|Tiara of the Oracle|Ahn'Qiraj|
 21517|Q|The Only Prescription|Tanaris|
 22689|Q||Eastern Plaguelands|
+18421|Q|The Treasure of the Shen'dralar|Dire Maul|
 13986|Q|The Lich, Ras Frostwhisper|Scholomance|
-13359|N|Grand Crusader Dathrohan||beta
-12587|N|Warchief Rend Blackhand||beta
-18718|N|Grand Crusader Dathrohan||beta
-22411|N|Baron Rivendare||beta
-22267|N|General Drakkisath||beta
-16677|N|Darkmaster Gandling||beta
-14539|N|Rattlegore||beta
-16693|N|Darkmaster Gandling||beta
+13359|B|Balnazzar|Stratholme|living side
+18526|B|King Gordok|Dire Maul North|
+280019|B|Thunderhoof|The Shaper's Terrace|
+12587|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+18718|B|Balnazzar|Stratholme|living side
+22411|B|Baron Rivendare|Stratholme|undead side
+22302|B|Lord Valthalak|Upper Blackrock Spire|
+10272|N|Jandice Barov or Scholomance Occultist||beta
+22267|B|General Drakkisath|Upper Blackrock Spire|
+16677|B|Darkmaster Gandling|Scholomance|
+14539|B|Rattlegore|Scholomance|
+16667|B|Darkmaster Gandling|Scholomance|
+16693|B|Darkmaster Gandling|Scholomance|
+16698|B|Darkmaster Gandling|Scholomance|
 18807|Q|The Darkreaver Menace||
+16731|B|Darkmaster Gandling|Scholomance|
+280076|N|Varrox Bleakhoof||beta
+16727|B|Darkmaster Gandling|Scholomance|
 279931|Q|Digestible Research|The Shaper's Terrace|
-16707|N|Darkmaster Gandling||beta
+16686|B|Darkmaster Gandling|Scholomance|
+16707|B|Darkmaster Gandling|Scholomance|
 20134|Q|The Darkreaver Menace||
 279932|Q|Essence of Seeping Slimes|The Shaper's Terrace|
-16720|N|Darkmaster Gandling||beta
+16720|B|Darkmaster Gandling|Scholomance|
 13216|Q|Houses of the Holy|Stratholme|
-22407|N|Cannon Master Willey||beta
+22407|B|Cannon Master Willey|Stratholme|living side
+18490|B|King Gordok|Dire Maul North|
+13390|B|Postmaster Malown|Stratholme|living side
 22013|Q|Saving the Best for Last||
 12185|Q|Avast Ye, Admiral!|Stranglethorn Vale|
+18479|B|Gordok Tribute|Dire Maul North|
 22097|Q|Saving the Best for Last|Orgrimmar|
 22005|Q|Saving the Best for Last||
 22074|Q|Saving the Best for Last||
-22225|N|Gyth||beta
+12953|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+22225|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 10219|N|Aspect of Shadow or Rage Talon Dragon Guard||beta
 22109|Q|Saving the Best for Last||
-12952|N|Gyth||beta
+12952|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 21999|Q|Saving the Best for Last||
+8308|N|Venom Belcher||beta
 14935|N|Eastgrotto Gorilla||beta
+15430|N|Tendris Warpwood||beta
 272491|V|Lady Palanseer|Orgrimmar|
 272725|V|Captain Dirgehammer|Stormwind City|
+18480|B|Gordok Tribute|Dire Maul North|
 22065|Q|Saving the Best for Last||
 22091|Q|Saving the Best for Last|Ironforge|
-12604|N|Jed Runewatcher||beta
-12960|N|Gyth||beta
+12604|B|Jed Runewatcher|Upper Blackrock Spire|
+12960|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 22080|Q|Saving the Best for Last||
 281539|Q|Too Bad to Bear|Winterspring|
-18727|N|Magistrate Barthilas||beta
-8292|N|Scholomance Adept||beta
-18325|N|Lethtendris||beta
+11808|B|Ambassador Flamelash|Blackrock Depths|
+18727|B|Magistrate Barthilas|Stratholme|undead side
+10235|N|Blackhand Veteran||beta
+276071|N|Marduk Blackpool||beta
+8299|N|Scholomance Necromancer or Blackhand Dreadweaver||beta
+8292|N|several creatures||beta
+18308|B|Zevrim Thornhoof|Dire Maul East|
+10279|N|Spire Scarab or Bloodaxe Worg||beta
+18325|B|Lethtendris|Dire Maul East|
+18319|B|Zevrim Thornhoof|Dire Maul East|
+18313|B|Zevrim Thornhoof|Dire Maul East|
 10097|N|Bloodaxe Warmonger||beta
+11925|B|The Seven|Blackrock Depths|
 14449|N|Hyjal Bear||beta
-13404|N|The Unforgiven||beta
-11735|N|Hurley Blackbreath||beta
+13404|B|The Unforgiven|Stratholme|living side
+11735|B|Hurley Blackbreath|Blackrock Depths|
+11729|B|Hedrum the Creeper|Blackrock Depths|
 10111|N|Bloodaxe Raider or Skeletal Berserker||beta
 260212|Q|Deadliest Catch|Azshara|
-11746|N|Magmus||beta
-10833|N|Shade of Eranikus||beta
-10168|N|Shadowforge Senator||beta
+11746|B|Magmus|Blackrock Depths|
+10833|B|Shade of Eranikus|Sunken Temple|
+15391|N|Legashi Slayer||beta
+10168|N|Crimson Guardsman or Shadowforge Senator||beta
+14293|N|Legashi Slayer||beta
 279448|Q|Blood Red Bandanas|Alcaz Prison|
-276877|N|Plugger Spazzring||beta
-11839|N|Fineous Darkvire||beta
+276877|B|Plugger Spazzring|Blackrock Depths|
+11839|B|Fineous Darkvire|Blackrock Depths|
 11913|Q|A Little Help From My Friends|Un'Goro Crater|
-22223|N|Fineous Darkvire||beta
+22223|B|Fineous Darkvire|Blackrock Depths|
 260195|Q|Vek'zol|Blasted Lands|
 11124|Q|Jammal'an the Prophet|Sunken Temple|
 21317|Q|Deadwood of the North|Timbermaw Hold|
@@ -6945,28 +6975,36 @@ FGT.GEARSOURCES_FOREVER = [==[
 8317|N|Spirestone Reaver||beta
 10749|Q|The God Hakkar|Sunken Temple|
 12018|Q|Abandoned Hope|Blackrock Depths|
-17715|N|Princess Theradras||beta
+17715|B|Princess Theradras|Maraudon|
 10751|Q|The God Hakkar|Sunken Temple|
 270117|Q|The God Hakkar|Sunken Temple|
+10241|N|Mossflayer Zombie||beta
+17734|B|Landslide|Maraudon|
 10741|Q|Rise, Obsidion!|Searing Gorge|
 14795|N|Deadwood Shaman||beta
 19984|Q|The Azure Key||
 20521|Q|Voodoo Feathers||
-17740|N|Celebras the Cursed||beta
+10073|N|Bloodhound||beta
+17740|B|Celebras the Cursed|Maraudon|
+17767|B|Meshlok the Harvester|Maraudon|
 10743|Q|Set Them Ablaze!|Searing Gorge|
-9479|N|Ruuzlu||beta
-9470|N|Shadowpriest Sezz'ziz||beta
+10061|N|Atal'ai Witch Doctor||beta
+14952|N|Deadwood Warrior||beta
+9479|B|Chief Ukorz Sandscalp|Zul'Farrak|
+9470|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 270099|Q|Divino-matic Rod|Zul'Farrak|
+10207|N|Anvilrage Warden||beta
+14263|N|Deadwood Warrior||beta
 259846|Q|Summer Frontier Fishery|Azshara|
 19039|Q|Fuel for the Zapping|Feralas|
 9534|Q|Divino-matic Rod|Zul'Farrak|
 7520|N|Mosh'Ogg Lord||beta
 17776|Q|Twisted Evils|Maraudon|
-275010|N|Overlord Mugg||beta
+275010|B|Overseer Mugg|Krol'dok Stronghold|
 20643|Q|Oran's Gratitude|The Hinterlands|
 15615|N|Sandfury Blood Drinker||beta
 277211|Q|Torn Mystical Scroll|Stranglethorn Vale|
-275006|N|Nar'gurk||beta
+275006|B|Nar'gurk|Krol'dok Stronghold|
 14436|N|Sandfury Soul Eater||beta
 270093|Q|The Bloodsail Buccaneers|Stranglethorn Vale|
 9915|N|Mosh'Ogg Spellcrafter||beta
@@ -6975,22 +7013,25 @@ FGT.GEARSOURCES_FOREVER = [==[
 20640|Q|Southsea Shakedown|Tanaris|
 9921|N|Twilight Outrider||beta
 275028|Q|A Miner Problem|Riverglades|
-275002|N|War Handler Ashka||beta
-10763|N|Amnennar the Coldbringer||beta
-7720|N|High Inquisitor Whitemane||beta
+275002|B|Handler Ashka|Krol'dok Stronghold|
+10763|B|Amnennar the Coldbringer|Razorfen Downs|
+7720|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 271812|Q|Corpsefeeder's Carapace|Shen'dralas|
+15156|N|Sandfury Shadowcaster||beta
 14774|N|Sandfury Blood Drinker||beta
 276105|Q|WANTED: Scoutmaster Vargas|Riverglades|
 14831|N|Wastewander Thief||beta
-9394|N|Eric "The Swift"||beta
-7719|N|Herod||beta
+9394|B|The Lost Dwarves|Uldaman|
+7719|B|Herod|Scarlet Monastery|Armory
 279930|Q|Shady Saltseers|The Drowned City|
-274609|N|Min'loth the Serpent||beta
+274609|B|Min'loth the Serpent|The Drowned City|
 15363|N|Putridus Shadowstalker or Rock Worm||beta
 4124|Q|Return to Corporal Kaleb|Stranglethorn Vale|
+14591|N|Scorpid Hunter||beta
 9889|N|Brinescale Explorer||beta
 19972|Q|Rare Fish - Keefer's Angelfish|Fishing|
 4543|Q|Foul Magics|Arathi Highlands|
+2620|N|Nether Sorceress||beta
 4041|N|several creatures||beta
 4078|N|Brinescale Explorer||beta
 274959|Q|Preventative Measures|Riverglades|
@@ -6999,11 +7040,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 7456|N|Lesser Water Elemental||beta
 7441|N|several creatures||beta
 15134|N|Frozen Soul||beta
+9492|B|Mekgineer Thermaplugg|Gnomeregan|
 6720|Q|Frostmaw|Thunder Bluff|
 9859|N|Cleft Scorpid or Boulderfist Brute||beta
 9849|N|several creatures||beta
-274291|N|Bloodmage Thalnos||beta
+274291|B|Bloodmage Thalnos|Scarlet Monastery|Graveyard
 14584|N|Withered Reaver||beta
+7691|B|Fallen Champion|Scarlet Monastery|Graveyard
 4052|N|Bloodscalp Scout||beta
 4039|N|Scarlet Diviner||beta
 15550|N|Withered Spearhide||beta
@@ -7011,15 +7054,19 @@ FGT.GEARSOURCES_FOREVER = [==[
 7413|N|Bloodmage Thalnos||beta
 14753|N|Charlga Razorflank||beta
 1282|Q|Morbent Fel|Duskwood|
+6686|B|Overlord Ramtusk|Razorfen Kraul|
 10406|N|Large Solid Chest||beta
+6688|B|Earthcaller Halmgar|Razorfen Kraul|
 7130|Q|Brutal Helm||
 4048|N|Young Panther||beta
 6971|Q|Grimand's Armor||
 6389|N|Highland Strider||beta
+10288|N|Dalaran Summoner||beta
 252455|N|Dextren Ward||beta
 3556|Q|You Have Served Us Well|Stormwind City|
-274155|N|Roogug||beta
-273645|N|Odo the Blindwatcher||beta
+274155|B|Roogug|Razorfen Kraul|
+4724|N|Dun Garok Rifleman||beta
+273645|B|Odo the Blindwatcher|Shadowfang Keep|
 274021|V|Winklespark|The Barrens|
 274024|V|Zippie Fizzbolt|Winterspring|
 276199|V|Friz Frazzlespark|Riverglades|
@@ -7054,29 +7101,36 @@ FGT.GEARSOURCES_FOREVER = [==[
 19594|Q|The All-Seeing Eye of Zuldazar|Zul'Gurub|
 19609|Q|The Unmarred Vision of Voodress|Zul'Gurub|
 19617|Q|Zandalarian Shadow Mastery Talisman|Zul'Gurub|
+22327|B|Jarien and Sothos|Stratholme|living side
 22150|Q|Falrin's Vendetta|Dire Maul|
 22149|Q|Falrin's Vendetta|Dire Maul|
 272072|V|Creeg Bothunk|The Barrens|
 16309|Q|Blood of the Black Dragon Champion;Drakefire Amulet|Blackrock Spire|
+15411|Q|In Dreams|Western Plaguelands|
+22340|B|Lord Valthalak|Upper Blackrock Spire|
 271917|V|Bryanna Embreeze|The Barrens|
-12103|N|Grand Crusader Dathrohan||beta
-280009|N|Titanosaur||beta
-13141|N|General Drakkisath||beta
-18723|N|Ramstein the Gorger||beta
-12929|N|Pyroguard Emberseer||beta
-13960|N|Kirtonos the Herald||beta
+12103|B|Balnazzar|Stratholme|living side
+280009|B|Titanosaur|The Shaper's Terrace|
+13141|B|General Drakkisath|Upper Blackrock Spire|
+18723|B|Ramstein the Gorger|Stratholme|undead side
+18381|B|Immol'thar|Dire Maul West|
+18691|B|Vectus|Scholomance|
+18397|B|Magister Kalendris|Dire Maul West|
+12929|B|Pyroguard Emberseer|Upper Blackrock Spire|
+13960|B|Kirtonos the Herald|Scholomance|
 275736|Q|Work Well Done|Mount Hyjal|
-22403|N|Cannon Master Willey||beta
+22403|B|Cannon Master Willey|Stratholme|living side
+17044|Q|Aurius' Reckoning|Stratholme|
 22657|Q||Eastern Plaguelands|
-18728|N|Baroness Anastari||beta
+18728|B|Baroness Anastari|Stratholme|undead side
 19610|Q|Enchanted South Seas Kelp|Zul'Gurub|
 19611|Q|Enchanted South Seas Kelp|Zul'Gurub|
 281281|Q|Halt the Hail|Mount Hyjal|
-13212|N|Halycon||beta
+13212|B|Halycon|Lower Blackrock Spire|
 19579|Q|The Heathen's Brand|Zul'Gurub|
 19585|Q|The Heathen's Brand|Zul'Gurub|
 15704|Q|Past Endeavors|Winterspring|
-11933|N|Emperor Dagran Thaurissan||beta
+11933|B|Emperor Dagran Thaurissan|Blackrock Depths|
 19602|Q|Kezan's Taint|Zul'Gurub|
 19603|Q|Kezan's Taint|Zul'Gurub|
 19618|Q|The Maelstrom's Tendril|Zul'Gurub|
@@ -7091,12 +7145,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 19574|Q|Strength of Mount Mugamba|Zul'Gurub|
 19575|Q|Strength of Mount Mugamba|Zul'Gurub|
 20649|Q|Vyral the Vile|Silithus|
+13177|B|War Master Voone|Lower Blackrock Spire|
 19591|Q|The Eye of Zuldazar|Zul'Gurub|
 19592|Q|The Eye of Zuldazar|Zul'Gurub|
 19606|Q|Vision of Voodress|Zul'Gurub|
 19607|Q|Vision of Voodress|Zul'Gurub|
 19614|Q|Zandalarian Shadow Talisman|Zul'Gurub|
 19615|Q|Zandalarian Shadow Talisman|Zul'Gurub|
+13002|N|Plagued Hatchling||beta
 277202|Q|Greater Friend of the Library|Special|
 12059|Q|Operation: Death to Angerforge|Blackrock Depths|
 270126|Q|Operation: Death to Angerforge|Blackrock Depths|
@@ -7104,15 +7160,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 15799|Q|Mission Accomplished!|Western Plaguelands|
 274384|Q|Soldier's Solace|Mount Hyjal|
 281636|Q|Greater Friend of the Library|Special|
+18317|B|Hydrospawn|Dire Maul East|
 281286|Q|Stormwind's High Order|Eastern Plaguelands|
 11196|Q|Broken Alliances;Tremors of the Earth|Badlands|
 279893|Q|A Lost Memento|Blackmaw Hold|
+12035|N|Mangled Cadaver||beta
 16623|Q|Wildkin of Elune|Winterspring|
 281287|Q|Orgrimmar's Windshapers|Eastern Plaguelands|
 18289|N|Warpwood Crusher||beta
-279833|Q|Thrall Needs to Know|Alcaz Prison|
+10829|B|Shade of Eranikus|Sunken Temple|
+11755|B|Warder Stilgiss|Blackrock Depths|
+279833|Q|Shaw Needs To Know;Thrall Needs to Know||
 276900|Q|Thicker Than Water|City of Dalaran|
 13473|Q|Two Halves Become One|Western Plaguelands|
+17707|B|Princess Theradras|Maraudon|
 12025|N|Devilsaur||beta
 272073|V|Creeg Bothunk|The Barrens|
 271918|V|Bryanna Embreeze|The Barrens|
@@ -7121,12 +7182,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 260171|Q|Potential Panacea|Azshara|
 19159|Q|WANTED: Vile Priestess Hexx and Her Minions|The Hinterlands|
 4743|Q|Summoning the Princess|Arathi Highlands|
-13089|N|Shore Strider||beta
-9641|N|Antu'sul||beta
+13089|N|Shore Strider or Deadwood Warrior||beta
+9641|B|Antu'sul|Zul'Farrak|
 7888|Q|Necklace Recovery, Take 3|Uldaman|
 270095|Q|The Lost Tablets of Will|Uldaman|
 7673|Q|Restoring the Necklace|Uldaman|
-275004|N|Nar'gurk||beta
+275004|B|Nar'gurk|Krol'dok Stronghold|
 279859|Q|Tome of Twilight|Krol'dok Stronghold|
 6723|Q|Saving Yenniku;The Lost Tablets of Will||
 9243|N|several creatures||beta
@@ -7137,43 +7198,44 @@ FGT.GEARSOURCES_FOREVER = [==[
 12031|N|Wastewander Assassin||beta
 267090|Q|A Token of Vengeance|Krol'dok Stronghold|
 277981|Q|Noise Complaints;The Offense of Grom'gol|Stranglethorn Vale|
-7722|N|High Inquisitor Whitemane||beta
+7722|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 281302|Q|Whelps are the Worst!|Dustwallow Marsh|
 272185|Q|Forlorn Necklace|Shen'dralas|
 272184|Q|Forlorn Necklace|Shen'dralas|
 272074|V|Creeg Bothunk|The Barrens|
 4430|Q|The Crown of Will|Hillsbrad Foothills|
 271919|V|Bryanna Embreeze|The Barrens|
-274385|N|Glutton||beta
+274385|B|Glutton|Razorfen Downs|
 274955|Q|Jom-jom's Escape|Riverglades|
 12042|N|Krol'dok Shaman||beta
 17773|Q|Shadowshard Fragments|Maraudon|
 17772|Q|Shadowshard Fragments|Maraudon|
 7746|Q|Mythology of the Titans|Scarlet Monastery|
+10769|B|Mordresh Fire Eye|Razorfen Downs|
 12022|N|Krol'dok Brute||beta
 15690|Q|Bone Collector|Desolace|
 12030|N|Twilight Grunt||beta
 12040|N|Risen Sentry||beta
 279837|Q|Starving Arcane|City of Dalaran|
-273049|N|Shade of the Archmage||beta
-7731|N|Azshir the Sleepless||beta
+273049|B|Shade of the Archmage|City of Dalaran|
+7731|B|Azshir the Sleepless|Scarlet Monastery|Graveyard
 4614|N|several creatures||beta
 274749|V|Gezzy Gunkgear|Stranglethorn Vale|
-274068|N|Crowd Pummeler 9-60||beta
+274068|B|Crowd Pummeler 9-60|Gnomeregan|
 281258|Q|Sentiments of the Lost|Wetlands|
 12039|N|Houndmaster Loksey||beta
 12019|N|Anguished Dead||beta
 281321|Q|Gleaning Our Future|Wetlands|
-288926|W|||beta
+6695|B|Blind Hunter|Razorfen Kraul|
 5002|N|Large Solid Chest or Razorfen Spearhide||beta
 281290|Q|Gleaming Crescent Necklace|Ashenvale|
 279870|Q|Remember That I Love You|Duskwood|
 277204|Q|Friend of the Library|Special|
 277203|Q|Friend of the Library|Special|
-273088|N|Lady Anacondra||beta
-273457|N|Rethilgore||beta
+273088|B|Lady Anacondra|Wailing Caverns|
+273457|B|Rethilgore|Shadowfang Keep|
 281265|Q|Watching the Roads|Silverpine Forest|
-270227|N|Faldrim Anvilmar||beta
+270227|B|Faldrim Anvilmar|The Hall of Thanes|
 22479|Q|Bonescythe Pauldrons|Naxxramas|
 22439|Q|Cryptstalker Spaulders|Naxxramas|
 22419|Q|Dreadnaught Pauldrons|Naxxramas|
@@ -7205,6 +7267,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 272108|V|Creeg Bothunk|The Barrens|
 22073|Q|Anthion's Parting Words||
 22112|Q|Anthion's Parting Words||
+20055|V|Samuel Hawke|Arathi Highlands|
+20061|V|Samuel Hawke|Arathi Highlands|
+20058|V|Samuel Hawke|Arathi Highlands|
+20059|V|Samuel Hawke|Arathi Highlands|
+20060|V|Samuel Hawke|Arathi Highlands|
+20057|V|Samuel Hawke|Arathi Highlands|
 22101|Q|Anthion's Parting Words|Orgrimmar|
 22068|Q|Anthion's Parting Words||
 22093|Q|Anthion's Parting Words|Ironforge|
@@ -7217,63 +7285,104 @@ FGT.GEARSOURCES_FOREVER = [==[
 271954|V|Bryanna Embreeze|The Barrens|
 271959|V|Bryanna Embreeze|The Barrens|
 22082|Q|Anthion's Parting Words||
-10263|N|Ramstein the Gorger||beta
+10263|N|Ramstein the Gorger or Doctor Theolen Krastinov||beta
+10390|N|Ramstein the Gorger||beta
 10274|N|Overlord Wyrmthalak||beta
-22412|N|Baron Rivendare||beta
-13358|N|Grand Crusader Dathrohan||beta
+18720|B|Balnazzar|Stratholme|living side
+22412|B|Baron Rivendare|Stratholme|undead side
+13358|B|Balnazzar|Stratholme|living side
+18384|B|Immol'thar|Dire Maul West|
+280075|B|Varrox Bleakhoof|Blackmaw Hold|
+18686|B|Rattlegore|Scholomance|
 279904|Q|Crystalline Elements|The Shaper's Terrace|
-14538|N|Rattlegore||beta
+14538|B|Rattlegore|Scholomance|
+14503|B|Ras Frostwhisper|Scholomance|
+18757|B|Lord Hel'nurath|Dire Maul West|
 279903|Q|Panic at the Digsite|The Shaper's Terrace|
+18374|B|Magister Kalendris|Dire Maul West|
 10142|N|Jandice Barov||beta
 10163|N|Aspect of Corruption or Blackhand Veteran||beta
-13533|N|Nerub'enkan||beta
-18681|N|Instructor Malicia||beta
+10153|N|Jandice Barov or Darkmaster Gandling||beta
+14548|B|Jandice Barov|Scholomance|
+13533|B|Nerub'enkan|Stratholme|undead side
+18681|B|several bosses|Scholomance|
+18528|B|Gordok Tribute|Dire Maul North|
 275737|Q|Work Well Done|Mount Hyjal|
-22405|N|Cannon Master Willey||beta
+22305|B|Theldren|Blackrock Depths|
+22405|B|Cannon Master Willey|Stratholme|living side
+14633|B|several bosses|Scholomance|
 287042|N|Eastgrotto Gorilla||beta
-13955|N|Kirtonos the Herald||beta
-12927|N|Pyroguard Emberseer||beta
+13955|B|Kirtonos the Herald|Scholomance|
+13185|B|Crystal Fang|Lower Blackrock Spire|
+12927|B|Pyroguard Emberseer|Upper Blackrock Spire|
 19849|Q|Paragons of Power: The Demoniac's Mantle|Zul'Gurub|
 19845|Q|Paragons of Power: The Illusionist's Mantle|Zul'Gurub|
 19835|Q|Paragons of Power: The Madcap's Mantle|Zul'Gurub|
-16679|N|Overlord Wyrmthalak||beta
-16701|N|Jandice Barov||beta
+16679|B|Overlord Wyrmthalak|Lower Blackrock Spire|
+18493|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
+18494|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
+16695|B|Solakar Flamewreath|Upper Blackrock Spire|
+16701|B|Jandice Barov|Scholomance|
 16995|Q|Duskwing, Oh How I Hate Thee...|Eastern Plaguelands|
+10210|N|several creatures||beta
 13961|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
 8310|N|Blackhand Dreadweaver||beta
-16689|N|Ras Frostwhisper||beta
+16729|B|The Beast|Upper Blackrock Spire|
+16689|B|Ras Frostwhisper|Scholomance|
+10228|N|High General Abbendis||beta
+16669|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 272640|V|Lady Palanseer|Orgrimmar|
 272724|V|Captain Dirgehammer|Stormwind City|
-13166|N|Highlord Omokk||beta
-16733|N|Warchief Rend Blackhand||beta
+16708|B|Cannon Master Willey|Stratholme|living side
+13166|B|Highlord Omokk|Lower Blackrock Spire|
+13374|B|Ramstein the Gorger|Stratholme|undead side
+16733|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 18742|N|Crypt Beast||beta
-13538|N|Baroness Anastari||beta
+16718|B|Gizrul the Slavener|Lower Blackrock Spire|
+13538|B|Baroness Anastari|Stratholme|undead side
+8288|N|Baroness Anastari||beta
 15784|Q|High Chief Winterfall|Winterspring|
-13257|N|Shadow Hunter Vosh'gajin||beta
+13257|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
+12557|B|Emperor Dagran Thaurissan|Blackrock Depths|
 281538|Q|Too Bad to Bear|Winterspring|
+8301|N|Spire Scarab or Thuzadin Acolyte||beta
 275666|Q|Summit Sentries|Mount Hyjal|
 12109|Q|The Rise of the Machines|Blackrock Depths|
 10281|N|Scholomance Necromancer||beta
 10237|N|Firebrand Pyromancer||beta
 15792|Q|The Crystal of Zin-Malor|Winterspring|
 12082|Q|A Taste of Flame|Blackrock Depths|
+11782|B|Warder Stilgiss|Blackrock Depths|
+10100|N|Smolderthorn Axe Thrower||beta
+22241|B|Warder Stilgiss|Blackrock Depths|
+277117|B|Grizzle|Blackrock Depths|
+13405|B|The Unforgiven|Stratholme|living side
+10113|N|Scholomance Neophyte||beta
 11874|Q|Ancient Spirit|Felwood|
-22212|N|Phalanx||beta
+22212|B|Phalanx|Blackrock Depths|
 15812|Q|A Matter of Time|Western Plaguelands|
-10170|N|Scholomance Necrolyte||beta
+10170|N|Spirestone Battle Mage or Scholomance Necrolyte||beta
+11722|B|Grizzle|Blackrock Depths|
+11842|B|Fineous Darkvire|Blackrock Depths|
+10172|N|Phalanx||beta
 279829|Q|A Bit of Wet Work;A Little Payback|Alcaz Prison|
 15822|Q|Runecloth|Blackmaw Hold|
 11916|Q|Shizzle's Flyer|Un'Goro Crater|
+11685|B|Eviscerator|Blackrock Depths|
 11871|Q|Calm Before the Storm||
-276741|N|The Questioner||beta
+276741|B|The Questioner|Alcaz Prison|
+22234|B|Lord Roccor|Blackrock Depths|
 11963|Q|Ribbly Screwspigot|Blackrock Depths|
-17732|N|Rotgrip||beta
+17732|B|Rotgrip|Maraudon|
 260169|Q|Potential Panacea|Azshara|
+10783|B|Troll Mini Bosses|Sunken Temple|
+11632|B|Lord Roccor|Blackrock Depths|
+11624|B|High Interrogator Gerstahn|Blackrock Depths|
 20517|Q|Voodoo Feathers||
 287022|N|Strashaz Enchantress||beta
-17749|N|Razorlash||beta
+17749|B|Razorlash|Maraudon|
 11889|Q|The Mystery of Morrowgrain|Feathermoon Stronghold|
-9476|N|Chief Ukorz Sandscalp||beta
+9476|B|Chief Ukorz Sandscalp|Zul'Farrak|
 10745|Q|Prayer to Elune|Searing Gorge|
 281275|Q|Mirrorscale|Feralas|
 281276|Q|Mirrorscale|Feralas|
@@ -7282,28 +7391,34 @@ FGT.GEARSOURCES_FOREVER = [==[
 270098|Q|Tiara of the Deep|Zul'Farrak|
 19037|Q|Zukk'ash Report|Feralas|
 9647|Q|Rescue OOX-22/FE!|Feralas|
+14273|N|Angerclaw Bear||beta
 16739|Q|The Dunemaul Compound|Tanaris|
+11310|B|Galgann Firehammer|Uldaman|
 17779|Q|Twisted Evils|Maraudon|
-274638|N|Theka the Martyr||beta
+14787|N|Deadwood Gardener||beta
+274638|B|Theka the Martyr|Zul'Farrak|
 9531|Q|Tiara of the Deep|Zul'Farrak|
 287014|N|Twilight Peon or Twilight Grunt||beta
 11502|Q|Return to Apothecary Zinge|Undercity|
 15617|N|Gordunni Mage-Lord||beta
 277236|Q|Aeonas the Vindicated||
+9411|B|Ancient Stone Keeper|Uldaman|
 277220|Q|Lost for Words|Feralas|
 13115|N|Sister of Celebrian||beta
 274751|V|Rettrick|Tanaris|
 14432|N|Frayfeather Stagwing||beta
-274996|N|Slavecrusher Grox||beta
+274996|B|Slavecrusher Grox|Krol'dok Stronghold|
 271811|Q|Corpsefeeder's Carapace|Shen'dralas|
-7718|N|Herod||beta
-19507|N|High Inquisitor Fairbanks||beta
+10774|B|Glutton|Razorfen Downs|
+7718|B|Herod|Scarlet Monastery|Armory
+7482|N|Ancient Treasure||beta
+19507|B|High Inquisitor Fairbanks|Scarlet Monastery|Cathedral
 9904|N|Scarlet Defender||beta
 8163|N|Krol'dok Centurion||beta
-9389|N|Revelosh||beta
+9389|B|Revelosh|Uldaman|
 279879|Q|The Web of Magic|Dalaran|
 14901|N|Wastewander Thief||beta
-274607|N|Deathless Marrow||beta
+274607|B|Deathless Guardians|The Drowned City|
 3765|Q|Taretha's Gift|Hillsbrad Foothills|
 4725|N|several creatures||beta
 6747|Q|The Corrupter|Desolace|
@@ -7313,6 +7428,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16793|Q|Book of the Ancients|Desolace|
 14596|N|Withered Reaver||beta
 7459|N|Saltseer Manhunter||beta
+7712|B|Arcanist Doan|Scarlet Monastery|Library
 13103|N|Empowered Brute||beta
 7445|N|Chasm Crawler or Saltseer Manhunter||beta
 7435|N|several creatures||beta
@@ -7324,59 +7440,66 @@ FGT.GEARSOURCES_FOREVER = [==[
 4443|Q|To Steal From Thieves|Undercity|
 15562|N|Hatefury Shadowstalker||beta
 279839|Q|Heart of Disruption|City of Dalaran|
-7684|N|Bloodmage Thalnos||beta
+7684|B|Bloodmage Thalnos|Scarlet Monastery|Graveyard
 270044|Q|Bride of the Embalmer|Duskwood|
-4721|N|Scarlet Gallant||beta
+4721|N|Redridge Scout or Scarlet Gallant||beta
 6404|N|Saltscale Warrior||beta
 3560|Q|Bride of the Embalmer|Duskwood|
-273051|N|Shade of the Archmage||beta
+273051|B|Shade of the Archmage|City of Dalaran|
 4140|Q|Bad Medicine|Stranglethorn Vale|
 14201|N|Razorfen Earthbreaker||beta
 7367|N|Mekgineer Thermaplugg or Panther||beta
 7408|N|Elemental Slave||beta
 7750|Q|Vorrel's Revenge|Scarlet Monastery|
 11884|Q|Return to Vahlarriel|Desolace|
-273028|N|Relic Guardian||beta
-273047|N|Unstable Sentinel||beta
-6697|N|Blind Hunter||beta
+273028|B|Relic Guardian|Excavation Site: Wetlands|
+273047|B|Unstable Sentinel|City of Dalaran|
+6697|B|Blind Hunter|Razorfen Kraul|
 9824|N|Dark Iron Agent||beta
 5820|Q|The Branch of Cenarius|Ashenvale|
 9834|N|Fragmented Sentry||beta
 15345|N|Quilguard Champion||beta
-6685|N|Death Speaker Jargba||beta
+6685|B|Death Speaker Jargba|Razorfen Kraul|
+4835|V|||
 6399|N|Highland Spider||beta
 270046|Q|Humbert's Sword|Hillsbrad Foothills|
 9536|Q|A Fine Mess|Gnomeregan|
 6388|N|Unfettered Spirit||beta
 17047|Q|Fallen Sky Lake|Ashenvale|
 15531|N|Xavian Betrayer||beta
-7415|N|Irradiated Horror||beta
+7415|N|Irradiated Horror or Kirin Tor Necromancer||beta
 270039|Q|Ormer's Revenge|Wetlands|
-6395|N|several creatures||beta
+6395|N|Nightbane Dark Runner||beta
 13131|N|Snapjaw||beta
+6597|N|Dun Garok Priest||beta
 15457|Q|Grimtotem Spying|Thousand Needles|
+3748|B|Wolf Master Nandos|Shadowfang Keep|
 3324|Q|Deathstalkers in Shadowfang|Shadowfang Keep|
 4833|V|Robert Aebischer|Hillsbrad Foothills|
 2913|Q|Uncovering the Past|Wetlands|
 14182|N|Razorfen Groundshaker||beta
+14573|N|Needles Cougar||beta
 270024|Q|Deathstalkers in Shadowfang|Shadowfang Keep|
 9796|N|Thicket Hunter or Defias Inmate||beta
-4705|N|Elder Crocolisk||beta
+4705|N|Dragonmaw Warder or Elder Crocolisk||beta
 5274|Q|Morganth|Redridge Mountains|
 14378|N|Raging Agam'ar or Foulweald Totemic||beta
-6461|N|Mutanus the Devourer||beta
+6461|B|Mutanus the Devourer|Wailing Caverns|
 9807|N|Thicket Lurker or Skeletal Fiend||beta
 270023|Q|Deathstalkers in Shadowfang|Shadowfang Keep|
 17695|Q|Allegiance to the Old Gods|Blackfathom Deeps|
-273804|N|Targorr the Dread||beta
+273804|B|Targorr the Dread|The Stockade|
 9817|N|Pridewing Patriarch or Irradiated Pillager||beta
+14749|N|Galak Scout||beta
 15116|N|Ghamoo-ra||beta
 10657|Q|In Nightmares|The Barrens|
 6664|Q|Jin'Zil's Forest Magic|Stonetalon Mountains|
+4709|N|Alliance Chest||beta
 15513|N|Twilight Aquamancer||beta
 12998|N|Caverndeep Burrower||beta
 276720|Q|WANTED: Syndicate Personnel|Hillsbrad Foothills|
 280363|V|Vayn Moongaze|Zephras Isle|
+11840|B|Fineous Darkvire|Blackrock Depths|
 221316|Q|Ever After|Blackrock Depths|
 3427|V|Lisbeth Schneider|Stormwind City|
 3426|V|Lisbeth Schneider|Stormwind City|
@@ -7385,6 +7508,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16060|V|||
 859|Q|A Hunter's Challenge|Loch Modan|
 3342|Q|Captain Sander's Hidden Treasure|Westfall|
+5107|N|Southsea Brigand or Southsea Cannoneer||beta
 2575|Q|Red Linen Goods|Elwynn Forest|
 273812|V|Taliaa Brightsky|Zephras Isle|
 273813|V|Taliaa Brightsky|Zephras Isle|
@@ -7414,77 +7538,118 @@ FGT.GEARSOURCES_FOREVER = [==[
 19838|Q|Paragons of Power: The Haruspex's Tunic|Zul'Gurub|
 19834|Q|Paragons of Power: The Madcap's Tunic|Zul'Gurub|
 19822|Q|Paragons of Power: The Vindicator's Breastplate|Zul'Gurub|
-16674|N|General Drakkisath||beta
-16730|N|General Drakkisath||beta
-280027|N|Snowtalon||beta
-16726|N|General Drakkisath||beta
+10151|N|Jandice Barov||beta
+16674|B|General Drakkisath|Upper Blackrock Spire|
+16730|B|General Drakkisath|Upper Blackrock Spire|
+280027|B|Snowtalon or Vitrix|The Shaper's Terrace|
+16726|B|General Drakkisath|Upper Blackrock Spire|
 10220|N|Blackhand Dreadweaver||beta
-280016|N|Venomridge||beta
-14637|N|The Ravenian||beta
+15413|Q|In Dreams|Western Plaguelands|
+16721|B|General Drakkisath|Upper Blackrock Spire|
+280016|B|Venomridge|The Shaper's Terrace|
+22409|B|Baron Rivendare|Stratholme|undead side
+16666|B|General Drakkisath|Upper Blackrock Spire|
+16706|B|General Drakkisath|Upper Blackrock Spire|
+12895|Q|Breastplate of the Chromatic Flight|Western Plaguelands|
+18373|B|Prince Tortheldrin|Dire Maul West|
+18503|B|Captain Kromcrush|Dire Maul North|
+18530|B|Gordok Tribute|Dire Maul North|
+13944|B|Darkmaster Gandling|Scholomance|
+14611|B|several bosses|Scholomance|
+280073|N|Unbound Spirit||beta
+14637|B|several bosses|Scholomance|
+14624|B|several bosses|Scholomance|
 275708|Q|Bait the Beast|Mount Hyjal|
-10275|N|Overlord Wyrmthalak||beta
-18478|N|Gordok Tribute||beta
-13168|N|Highlord Omokk||beta
+12603|B|Solakar Flamewreath|Upper Blackrock Spire|
+12609|B|Solakar Flamewreath|Upper Blackrock Spire|
+13388|B|Postmaster Malown|Stratholme|living side
+10275|N|Overlord Wyrmthalak or Rage Talon Dragonspawn||beta
+10230|N|Blackhand Veteran||beta
+18478|B|Gordok Tribute|Dire Maul North|
+276399|B|Malor the Zealous|Stratholme|living side
+13168|B|Highlord Omokk|Lower Blackrock Spire|
 272490|V|Lady Palanseer|Orgrimmar|
-10104|N|Scholomance Necrolyte||beta
+10105|N|Overlord Wyrmthalak or Thuzadin Shadowcaster||beta
+10104|N|Overlord Wyrmthalak or Scholomance Necrolyte||beta
+18312|B|Alzzin the Wildshaper|Dire Maul East|
 15786|Q|High Chief Winterfall|Winterspring|
 15827|Q|Put Her Down;The Pack Mistress|Blackrock Spire|
+13394|B|Skul|Stratholme|living side
 15825|Q|Put Her Down;The Pack Mistress|Blackrock Spire|
 15787|Q|High Chief Winterfall|Winterspring|
 12108|Q|The Rise of the Machines|Blackrock Depths|
 18304|N|Pusillin||beta
+10181|N|Bloodaxe Evoker||beta
 10118|N|Chromatic Dragonspawn||beta
-11820|N|General Angerforge||beta
-13378|N|Hearthsinger Forresten||beta
-10182|N|Plague Ghoul||beta
+11820|B|General Angerforge|Blackrock Depths|
+13378|B|Hearthsinger Forresten|Stratholme|living side
+10182|N|Scholomance Adept or Plague Ghoul||beta
 21322|Q|Winterfall Activity|Timbermaw Hold|
 21320|Q|Winterfall Activity|Timbermaw Hold|
+14288|N|Skeletal Highborne||beta
 11193|Q|Broken Alliances;Tremors of the Earth|Badlands|
 275832|Q|The Experimental Method|Mount Hyjal|
+11926|B|The Seven|Blackrock Depths|
 14924|N|Winterfall Totemic||beta
 11194|Q|Broken Alliances;Tremors of the Earth|Badlands|
+11726|B|Gorosh the Dervish|Blackrock Depths|
 11195|Q|Broken Alliances;Tremors of the Earth|Badlands|
+14958|N|Blackmaw Thrall||beta
+8245|N|Monstrous Plaguebat||beta
 14287|N|Warpwood Treant or Deadwood Avenger||beta
 11876|Q|The Bait for Lar'korwi|Un'Goro Crater|
+8258|N|Skeletal Acolyte||beta
+11678|B|Anub'shiah|Blackrock Depths|
 274758|V|Zippie Fizzbolt|Winterspring|
+10240|N|Spire Spiderling||beta
 9650|Q|Venom to the Undercity|The Hinterlands|
-12793|N|Plugger Spazzring||beta
-10806|N|Jammal'an the Prophet||beta
+12793|B|Plugger Spazzring|Blackrock Depths|
+10806|B|Jammal'an the Prophet|Sunken Temple|
 270118|Q|Abandoned Hope|Blackrock Depths|
+276739|B|Katerina the Cleaner|Alcaz Prison|
 287020|N|Defias Bounty Hunter||beta
-10128|N|Spawn of Hakkar||beta
+10128|N|Spawn of Hakkar or Dreamscythe||beta
+11633|B|Hedrum the Creeper|Blackrock Depths|
 14437|N|Stonelash Scorpid||beta
-10845|N|Shade of Hakkar||beta
+10845|B|Avatar of Hakkar|Sunken Temple|
 14915|N|Frenzied Pterrordax||beta
 12049|Q|Ribbly Screwspigot|Blackrock Depths|
-10784|N|Loro||beta
+10784|B|Troll Mini Bosses|Sunken Temple|
 22272|Q|A Better Ingredient||
 22274|Q|A Better Ingredient||
 260178|Q|Ley of the Land|Azshara|
 10203|N|Anvilrage Guardsman||beta
 260181|Q|Murloc Thieves|Azshara|
+17742|B|Meshlok the Harvester|Maraudon|
+7527|N|Anvilrage Patrol||beta
 19127|Q|WANTED: Overseer Maltorius|Searing Gorge|
 19128|Q|WANTED: Overseer Maltorius|Searing Gorge|
 270113|Q|WANTED: Overseer Maltorius|Searing Gorge|
-9473|N|Shadowpriest Sezz'ziz||beta
+9957|N|Anvilrage Guardsman||beta
+9473|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 281299|Q|Witch Doctor Ti'ik|The Hinterlands|
+14655|N|Deadwood Warrior||beta
 21311|Q|Timbermaw Ally|Felwood|
-9469|N|Gahz'rilla||beta
+9469|B|Gahz'rilla|Zul'Farrak|
 19042|Q|Improved Quality|Feralas|
 19041|Q|Improved Quality|Feralas|
 10827|Q|Gahz'ridian|Tanaris|
 20642|Q|Oran's Gratitude|The Hinterlands|
-9415|N|Grimlok||beta
+8138|N|Anvilrage Overseer||beta
+9415|B|Grimlok|Uldaman|
 17777|Q|Twisted Evils|Maraudon|
-274639|N|Theka the Martyr||beta
+274639|B|Theka the Martyr|Zul'Farrak|
 270096|Q|Mai'Zoth|Stranglethorn Vale|
 4138|Q|The Bloodsail Buccaneers|Stranglethorn Vale|
 9663|Q|Delivering the Relic|Feralas|
 277221|Q|Lost for Words|Feralas|
 281303|Q|Whelps are the Worst!|Dustwallow Marsh|
+274428|B|Obsidian Sentinel|Uldaman|
+10764|B|Amnennar the Coldbringer|Razorfen Downs|
 4119|Q|Raptor Mastery|Stranglethorn Vale|
+9874|N|Earthen Rocksmasher||beta
 4508|Q|Trol'kalar|Arathi Highlands|
-10775|N|Tuten'kash||beta
+10775|B|Tuten'kash|Razorfen Downs|
 270082|Q|Trol'kalar|Arathi Highlands|
 6773|Q|Khan Hratha|Desolace|
 279881|Q|Findings for the Explorer's League|Ironforge|
@@ -7495,8 +7660,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 274942|Q|Snargl's Snout|Riverglades|
 274938|Q|Snargl's Snout|Riverglades|
 15567|N|Skeletal Summoner or Shadowshard Smasher||beta
-274611|N|Primeval Elemental||beta
-7454|N|Farholde Scout||beta
+274611|B|Primeval Elemental|The Drowned City|
+7454|N|Kurzen Subchief or Farholde Scout||beta
 10328|N|Scarlet Champion||beta
 9854|N|several creatures||beta
 270054|Q|An Unholy Alliance|Razorfen Downs|
@@ -7505,42 +7670,47 @@ FGT.GEARSOURCES_FOREVER = [==[
 4074|N|Scarlet Monk||beta
 14202|N|Death's Head Geomancer||beta
 7353|N|Elemental Slave||beta
-7418|N|Lashtail Raptor or Shadowforge Digger||beta
+7688|B|Ironspine|Scarlet Monastery|Graveyard
+7418|N|several creatures||beta
 9819|N|Plains Creeper||beta
-273038|N|Fel Ancient||beta
+273038|B|Fel Ancient|City of Dalaran|
 277514|Q|Hate the Hatefury|Desolace|
 9836|N|Scarlet Diviner||beta
 9835|N|Bloodscalp Scavenger||beta
 14751|N|Saltstone Crystalhide||beta
 270043|Q|Baron Aquanis|Ashenvale|
-273035|N|Arcane Anomaly||beta
+6396|N|Dalaran Summoner||beta
+273035|B|Arcane Anomaly|City of Dalaran|
 6609|N|Unfettered Spirit||beta
 9516|Q|Astral Knot Garment||
 1488|N|Razorfen Defender||beta
-273026|N|Shadetooth||beta
+273026|B|Shadetooth|Excavation Site: Wetlands|
 4071|N|Kurzen Medicine Man||beta
 9515|Q|Nether-lace Garment||
 15128|N|Quilguard Champion||beta
 15524|N|Ward Guardian||beta
 7133|Q|Brutal Hauberk||
 6603|N|several creatures||beta
+6972|Q|Furen's Armor||
 3750|Q|Humbert's Sword|Hillsbrad Foothills|
 5814|Q|Fallen Sky Lake|Ashenvale|
 14180|N|Quilguard Champion||beta
-6592|N|Fallen Warrior or Feral Mountain Lion||beta
+6592|N|Fallen Warrior||beta
 15471|Q|WANTED: Arnak Grimtotem|Thousand Needles|
 9791|N|Mana Fiend or Thicket Lurker||beta
 3566|Q|Ormer's Revenge|Wetlands|
-15337|N|Twilight Elementalist||beta
+15337|N|Screeching Windcaller or Twilight Elementalist||beta
+14570|N|Xavian Betrayer||beta
 7335|Q|Reception from Tyrande|Stonetalon Mountains|
 3053|N|Dun Garok Mountaineer||beta
-6627|N|Mutanus the Devourer||beta
+6627|B|Mutanus the Devourer|Wailing Caverns|
+14372|N|Lorgus Jett||beta
 9809|N|Young Riptooth||beta
 17005|Q|King of the Foulweald|Ashenvale|
 6608|N|Dragonmaw Raider||beta
 6670|Q|The Den|Stonetalon Mountains|
 270035|Q|Reclaiming the Charred Vale|Stonetalon Mountains|
-273805|N|Targorr the Dread||beta
+273805|B|Targorr the Dread|The Stockade|
 14158|N|Laughing Sister||beta
 15118|N|Barbed Crustacean or Foulweald Totemic||beta
 5316|Q|Betrayal from Within|The Barrens|
@@ -7549,16 +7719,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 5317|Q|Betrayal from Within|The Barrens|
 1273|Q|Blisters on the Land|Wetlands|
 9818|N|Mutanus the Devourer or Defias Inmate||beta
-6584|N|Young Crocolisk or Mosshide Fenrunner||beta
-6907|N|Ghamoo-ra||beta
-10399|N|Edwin VanCleef||beta
+6642|B|Deathsworn Captain|Shadowfang Keep|
+6584|N|several creatures||beta
+6907|B|Ghamoo-ra|Blackfathom Deeps|
+10399|B|Edwin VanCleef|Deadmines|
 6721|Q|Supplies to Auberdine|Ashenvale|
-5202|N|Edwin VanCleef||beta
+5202|B|Edwin VanCleef|Deadmines|
 15500|N|Bloodfury Harpy or Blackfathom Myrmidon||beta
 279869|Q|Bloodied Insignia|Ruins of Lordaeron|
 2041|Q|The Defias Brotherhood|Deadmines|
 7336|Q|Reception from Tyrande|Stonetalon Mountains|
-6473|N|Lord Pythas||beta
+6473|B|Lord Pythas|Wailing Caverns|
 9782|N|Mosshide Trapper or Murloc Scout||beta
 14175|N|Wetlands Crocolisk||beta
 6580|N|Mottled Screecher||beta
@@ -7566,35 +7737,33 @@ FGT.GEARSOURCES_FOREVER = [==[
 3733|Q|The Rescue|Hillsbrad Foothills|
 14562|N|Druid of the Fang||beta
 286978|N|several creatures||beta
-14730|N|Fallenroot Hellcaller or Deviate Venomwing||beta
-271212|N|Viktor the Vile||beta
+14730|N|Deviate Venomwing or Fallenroot Hellcaller||beta
+271212|B|Viktor the Vile|Ruins of Lordaeron|
 3585|Q|The Weaver|Silverpine Forest|
 3752|Q|The Rescue|Hillsbrad Foothills|
 6502|Q|Egg Hunt|The Barrens|
 15488|N|Blackfathom Myrmidon||beta
-2989|N|Blackrock Summoner||beta
+2989|N|Shadowfang Glutton or Blackrock Summoner||beta
 6561|N|Solid Chest or Blackrock Shadowcaster||beta
-271205|N|The Baron||beta
-14121|N|Lady Anacondra||beta
+271205|B|The Butcher|Ruins of Lordaeron|
+14121|N|Lady Anacondra or Venture Co. Overseer||beta
 270022|Q|The Absent Minded Prospector|Wetlands|
-271206|N|The Baron||beta
+271206|B|The Butcher|Ruins of Lordaeron|
 15018|N|Fallenroot Satyr||beta
 9783|N|several creatures||beta
 4781|V|Halija Whitestrider|The Barrens|
-6552|N|Murloc Flesheater||beta
 6536|N|Sister Rathtalon or Dire Condor||beta
 3310|N|Searing Blade Warlock||beta
-3306|N|Deviate Coiler||beta
+3306|N|Deviate Coiler or Deviate Guardian||beta
 3313|N|Razormane Raider||beta
-271098|N|Plunder||beta
+271098|B|Plunder|The Hall of Thanes|
 6545|N|several creatures||beta
-2973|N|Slavering Worg||beta
-2969|N|Skeletal Soldier or Redridge Poacher||beta
+2973|N|Slavering Worg or Moonrage Darksoul||beta
+2969|N|Redridge Poacher or Skeletal Soldier||beta
 15304|N|Devouring Ectoplasm or Baron Longshore||beta
 14096|N|Molten Elemental||beta
-2977|N|Spider or Ghoul||beta
+2977|N|several creatures||beta
 15487|N|Theramore Preserver or Searing Blade Cultist||beta
-1211|N|Redridge Mongrel||beta
 9757|N|several creatures||beta
 3166|Q|Filthy Paws|Loch Modan|
 9749|N|Dark Iron Engineer||beta
@@ -7602,12 +7771,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 5420|Q|The Demon Seed|Durotar|
 3292|N|Kolkar Stormer or Razormane Water Seeker||beta
 270000|Q|WANTED: "Hogger"|Elwynn Forest|
-6266|N|Defias Smuggler||beta
+3283|N|Southsea Brigand||beta
+6266|N|Broodling or Defias Smuggler||beta
 7229|Q|Bashal'Aran|Darkshore|
 6085|Q|WANTED: "Hogger"|Elwynn Forest|
-6336|N|Wandering Spirit or Tormented Soul||beta
+6336|N|Tormented Soul||beta
 263333|Q|Unfortunate News|Zephras Isle|
-6268|N|Leper Gnome or Dark Iron Spy||beta
+6268|N|several creatures||beta
 257344|Q|Desperate Times|Zephras Isle|
 3288|N|Molten Elemental||beta
 2817|Q|Protecting the Herd|Dun Morogh|
@@ -7615,11 +7785,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 277062|V|Brother Zendraas|Zephras Isle|
 277068|V|Brother Zendraas|Zephras Isle|
 277074|V|Brother Zendraas|Zephras Isle|
+14094|N|Al'Aketh Guardian||beta
 15479|N|Ornery Galestrider||beta
 281284|Q|Hides for the Forsaken|Tirisfal Glades|
 263401|Q|Avenged Tenfold|Zephras Isle|
 15010|N|several creatures||beta
-2965|N|Vile Fin Seer||beta
 22518|Q|Belt of Faith|Naxxramas|
 22482|Q|Bonescythe Waistguard|Naxxramas|
 22442|Q|Cryptstalker Girdle|Naxxramas|
@@ -7642,78 +7812,133 @@ FGT.GEARSOURCES_FOREVER = [==[
 22062|Q|Just Compensation||
 22086|Q|Just Compensation|Ironforge|
 22078|Q|Just Compensation||
-13142|N|General Drakkisath||beta
-280011|N|Titanosaur||beta
-18104|N|Warchief Rend Blackhand||beta
+13142|B|General Drakkisath|Upper Blackrock Spire|
+280011|B|Titanosaur|The Shaper's Terrace|
+18104|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+13502|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+20043|V|Samuel Hawke|Arathi Highlands|
+20047|V|Samuel Hawke|Arathi Highlands|
+20042|V|Samuel Hawke|Arathi Highlands|
+20045|V|Samuel Hawke|Arathi Highlands|
+20046|V|Samuel Hawke|Arathi Highlands|
+20041|V|Samuel Hawke|Arathi Highlands|
 10259|N|General Drakkisath||beta
-13526|N|Maleki the Pallid||beta
-14502|N|Ras Frostwhisper||beta
-18721|N|Cannon Master Willey||beta
-13956|N|Kirtonos the Herald||beta
-18529|N|Gordok Tribute||beta
-13387|N|Archivist Galford||beta
+18391|B|Immol'thar|Dire Maul West|
+13526|B|Maleki the Pallid|Stratholme|undead side
+14502|B|Ras Frostwhisper|Scholomance|
+10255|N|several creatures||beta
+10269|N|Overlord Wyrmthalak||beta
+18505|B|Captain Kromcrush|Dire Maul North|
+18721|B|Cannon Master Willey|Stratholme|living side
+22325|B|Mor Grayhoof|Lower Blackrock Spire|
+280067|N|Blackmaw Behemoth||beta
+14614|B|several bosses|Scholomance|
+14636|B|several bosses|Scholomance|
+13956|B|Kirtonos the Herald|Scholomance|
+12606|B|Solakar Flamewreath|Upper Blackrock Spire|
+14620|B|several bosses|Scholomance|
+12589|B|Solakar Flamewreath|Upper Blackrock Spire|
+18529|B|Gordok Tribute|Dire Maul North|
+13387|B|Archivist Galford|Stratholme|living side
+10387|N|Risen Warrior||beta
+22306|B|Mor Grayhoof|Lower Blackrock Spire|
 275741|Q|Work Well Done|Mount Hyjal|
+22232|B|Urok Doomhowl|Lower Blackrock Spire|
+10154|N|Volchan or Blackhand Veteran||beta
+18740|B|Nerub'enkan|Stratholme|undead side
+18393|B|Tendris Warpwood|Dire Maul West|
 19829|Q|Paragons of Power: The Augur's Belt|Zul'Gurub|
 19842|Q|Paragons of Power: The Confessor's Bindings|Zul'Gurub|
 19826|Q|Paragons of Power: The Freethinker's Belt|Zul'Gurub|
 19839|Q|Paragons of Power: The Haruspex's Belt|Zul'Gurub|
 19832|Q|Paragons of Power: The Predator's Belt|Zul'Gurub|
 19823|Q|Paragons of Power: The Vindicator's Belt|Zul'Gurub|
+12634|B|Bannok Grimaxe|Lower Blackrock Spire|
+13252|B|Quartermaster Zigris|Lower Blackrock Spire|
+10144|N|Chromatic Dragonspawn||beta
+18451|B|several bosses|Dire Maul North|
+18475|B|Gordok Tribute|Dire Maul North|
 13959|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
 272494|V|Lady Palanseer|Orgrimmar|
 272700|V|Captain Dirgehammer|Stormwind City|
 272397|V|Pix Xizzix|Stranglethorn Vale|
-22207|N|Emperor Dagran Thaurissan||beta
+22207|B|Emperor Dagran Thaurissan|Blackrock Depths|
 13962|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
-10145|N|Overlord Wyrmthalak||beta
+13403|B|Timmy the Cruel|Stratholme|living side
+8306|N|several creatures||beta
+10145|N|Overlord Wyrmthalak or Rage Talon Dragonspawn||beta
 275434|Q|Water of Hyjal|Mount Hyjal|
 15859|Q|Bijou's Reconnaissance Report|Blackrock Spire|
 14864|N|Arcane Torrent||beta
-18327|N|Alzzin the Wildshaper||beta
-16680|N|Firebrand Grunt or Quartermaster Zigris||beta
+18327|B|Alzzin the Wildshaper|Dire Maul East|
+16680|B|Quartermaster Zigris|Lower Blackrock Spire|
+16736|N|several creatures||beta
 15707|Q|A Final Blow|Felwood|
-16673|N|several creatures||beta
-16696|N|Quartermaster Zigris||beta
+16673|B|Quartermaster Zigris|Lower Blackrock Spire|
+16696|B|Quartermaster Zigris|Lower Blackrock Spire|
 16702|N|Thuzadin Shadowcaster||beta
-10216|N|Bloodaxe Evoker||beta
+10216|N|Firebrand Invoker or Bloodaxe Evoker||beta
 15709|Q|A Final Blow|Felwood|
-16723|N|Crimson Gallant||beta
+16723|N|Crimson Gallant or Crimson Guardsman||beta
 16685|N|Thuzadin Necromancer or Smolderthorn Mystic||beta
-16713|N|Quartermaster Zigris or Scarshield Legionnaire||beta
+15673|N|Ironbark Protector||beta
+10221|N|Risen Guard||beta
+13384|B|Hearthsinger Forresten|Stratholme|living side
+11807|B|Bael'Gar|Blackrock Depths|
+16713|B|Quartermaster Zigris|Lower Blackrock Spire|
 15791|Q|The Crystal of Zin-Malor|Winterspring|
 12083|Q|A Taste of Flame|Blackrock Depths|
-16716|N|Spectral Researcher||beta
-11783|N|Warder Stilgiss||beta
-10370|N|Chromatic Whelp||beta
+16716|B|Quartermaster Zigris|Lower Blackrock Spire|
+11783|B|Warder Stilgiss|Blackrock Depths|
+10370|N|Monstrous Plaguebat or Chromatic Whelp||beta
 14309|N|Deadwood Den Watcher||beta
 15813|Q|A Matter of Time|Western Plaguelands|
 12115|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
-22242|N|Verek||beta
+22242|B|Warder Stilgiss|Blackrock Depths|
 275827|Q|Ewe Wandered Off|Elderwild|
 260196|Q|Vek'zol|Blasted Lands|
 260184|Q|Blackmaw Counter-Offensive|Azshara|
 281261|Q|Microcrystal Contamination|Un'Goro Crater|
 281262|Q|Microcrystal Contamination|Un'Goro Crater|
 11909|Q|Roll the Bones|Un'Goro Crater|
+11686|B|Eviscerator|Blackrock Depths|
 279473|Q|Blood Red Bandanas|Alcaz Prison|
 11866|Q|The Love Potion|Blackrock Depths|
 10122|N|Smolderthorn Shadow Priest||beta
+11703|B|Grizzle|Blackrock Depths|
 274757|V|Zippie Fizzbolt|Winterspring|
+11662|B|Ok'thor the Breaker|Blackrock Depths|
+10103|N|Black Broodling||beta
 8268|N|Scarshield Spellbinder||beta
 14856|N|Deadwood Shaman||beta
+12466|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
+276742|B|The Questioner|Alcaz Prison|
 14454|N|Deadwood Shaman||beta
+20088|V|Samuel Hawke|Arathi Highlands|
+20097|V|Samuel Hawke|Arathi Highlands|
+20106|V|Samuel Hawke|Arathi Highlands|
+20115|V|Samuel Hawke|Arathi Highlands|
+20103|V|Samuel Hawke|Arathi Highlands|
+20124|V|Samuel Hawke|Arathi Highlands|
 8315|N|Anvilrage Medic||beta
+10788|B|Troll Mini Bosses|Sunken Temple|
 260179|Q|Ley of the Land|Azshara|
 260182|Q|Murloc Thieves|Azshara|
 10180|N|Blazing Fireguard||beta
-17750|N|Razorlash||beta
+10190|N|Anvilrage Footman||beta
+10798|B|Atal'alarion|Sunken Temple|
+17750|B|Razorlash|Maraudon|
+10243|N|Spawn of Hakkar or Anvilrage Warden||beta
 281260|Q|Memories of Rockard|Blasted Lands|
-17755|N|Lord Vyletongue||beta
+17755|B|Lord Vyletongue|Maraudon|
+8255|N|Black Broodling||beta
 9666|Q|Dark Heart|Feralas|
+15636|N|Felpaw Scavenger||beta
+14661|N|Blackmaw Den Watcher||beta
 19125|Q|Fiery Menace!|Searing Gorge|
 9657|Q|Wandering Shay|Feralas|
 21312|Q|Timbermaw Ally|Felwood|
-274653|N|Hydromancer Velratha||beta
+274653|B|Hydromancer Velratha|Zul'Farrak|
 14276|N|Deep Borer||beta
 10706|Q|Doling Justice|Feralas|
 17778|Q|Vyletongue Corruption|Maraudon|
@@ -7722,24 +7947,33 @@ FGT.GEARSOURCES_FOREVER = [==[
 11861|Q|Ledger from Tanaris|Searing Gorge|
 279854|Q|Tome of Twilight|Krol'dok Stronghold|
 277216|Q|Lost for Words|Feralas|
+10088|N|Galgann Firehammer or Ancient Treasure||beta
 9636|Q|Deliver to MacKinley|Tanaris|
 4131|Q|Zanzil's Secret|Stranglethorn Vale|
-274997|N|Slavecrusher Grox||beta
+274997|B|Slavecrusher Grox|Krol'dok Stronghold|
 4117|Q|Akiris by the Bundle|Stranglethorn Vale|
+20089|V|Samuel Hawke|Arathi Highlands|
+20098|V|Samuel Hawke|Arathi Highlands|
+20107|V|Samuel Hawke|Arathi Highlands|
+20116|V|Samuel Hawke|Arathi Highlands|
+20104|V|Samuel Hawke|Arathi Highlands|
+20125|V|Samuel Hawke|Arathi Highlands|
 9705|Q|Army of the Black Dragon|Dustwallow Marsh|
 270087|Q|Overlord Mok'Morokk's Concern|Dustwallow Marsh|
 272187|Q|Rot and Regret|Maraudon|
+10768|B|Ragglesnout|Razorfen Downs|
 15613|N|Wastewander Rogue||beta
+9968|N|Ancient Treasure||beta
 6788|Q|Khan Hratha|Desolace|
 279882|Q|Shady Saltseers|The Drowned City|
 15369|N|Shadowshard Smasher||beta
 14245|N|Shadowshard Rumbler||beta
-10771|N|Mordresh Fire Eye||beta
+10771|B|Mordresh Fire Eye|Razorfen Downs|
 9288|N|Murloc Warrior||beta
 7485|N|Eastsea Buccaneer||beta
 6726|Q|Safety First|Thousand Needles|
 10747|Q|Mazen's Behest|Stormwind City|
-274605|N|Captain Dreadrise||beta
+274605|B|Captain Dreadrise|The Drowned City|
 9901|N|Bound Elemental||beta
 8159|N|Revelosh||beta
 3985|N|Mok'rash||beta
@@ -7762,69 +7996,81 @@ FGT.GEARSOURCES_FOREVER = [==[
 277232|Q|Returning to Port|Stranglethorn Vale|
 277224|Q|Returning to Port|Stranglethorn Vale|
 15587|Q|Clam Bait|Desolace|
-273039|N|Fel Ancient||beta
+273039|B|Fel Ancient|City of Dalaran|
 9853|N|Scarlet Chaplain||beta
 3753|Q|Costly Menace|Hillsbrad Foothills|
-274042|N|Grubbis||beta
+274042|B|Grubbis|Gnomeregan|
 7107|Q|Look to the Stars|Duskwood|
 3758|Q|Syndicate Assassins|Alterac Mountains|
 271769|Q|Fallen in the Fen|Excavation Site: Wetlands|
 9687|Q|Return to Vahlarriel|Desolace|
-273041|N|Mana Devourer||beta
+20090|V|Samuel Hawke|Arathi Highlands|
+20099|V|Samuel Hawke|Arathi Highlands|
+20108|V|Samuel Hawke|Arathi Highlands|
+20117|V|Samuel Hawke|Arathi Highlands|
+20105|V|Samuel Hawke|Arathi Highlands|
+20126|V|Samuel Hawke|Arathi Highlands|
+273041|B|Mana Devourer|City of Dalaran|
 271768|Q|Fallen in the Fen|Excavation Site: Wetlands|
 14209|N|Blackfathom Myrmidon||beta
 11229|Q|The Branch of Cenarius|Ashenvale|
-7406|N|Dark Iron Agent or Fragmented Sentry||beta
+7406|N|Dark Iron Agent||beta
 7422|N|Haunting Phantasm or Scarlet Torturer||beta
-14205|N|Burning Blade Adept||beta
+14205|N|Burning Blade Adept or Screeching Windcaller||beta
 7370|N|Fallen Mage||beta
-273023|N|Saltspine||beta
+6911|B|Aku'mai|Blackfathom Deeps|
+273023|B|Saltspine|Excavation Site: Wetlands|
 10404|N|Scarlet Trainee or Fallen Mage||beta
 3747|Q|Elixir of Agony|Hillsbrad Foothills|
-273846|N|Twilight Lord Kelris||beta
+14406|N|Kolkar Centaur||beta
+9827|N|Snapjaw||beta
+273846|B|Twilight Lord Kelris|Blackfathom Deeps|
 6719|Q|Highperch Venom|Dustwallow Marsh|
 6740|Q|The Sacred Flame|Thunder Bluff|
-273807|N|Kam Deepfury||beta
+6392|B|Archmage Arugal|Shadowfang Keep|
+273807|B|Kam Deepfury|The Stockade|
 6398|N|several creatures||beta
 4712|N|Irradiated Pillager||beta
 6611|N|Kirin Tor Necromancer||beta
 15469|Q|Free at Last|Thousand Needles|
 6594|N|several creatures||beta
 5355|Q|Isha Awak|The Barrens|
+14194|N|Razorfen Stalker||beta
 3562|Q|The Fury Runs Deep|The Stockade|
 16659|Q|Je'neu of the Earthen Ring|Ashenvale|
 16987|Q|Bloodfury Bloodline|Stonetalon Mountains|
 4714|N|Defias Insurgent||beta
 16975|Q|Warsong Supplies|Ashenvale|
-6319|N|Odo the Blindwatcher||beta
+6319|B|Odo the Blindwatcher|Shadowfang Keep|
 9799|N|Blackrock Tracker||beta
 15120|N|Blackfathom Sea Witch||beta
-6908|N|Ghamoo-ra||beta
+6908|B|Ghamoo-ra|Blackfathom Deeps|
 7000|Q|Twilight Falls|Blackfathom Deeps|
-14373|N|Raging Agam'ar||beta
+14373|N|Deep Pool Threshfin or Raging Agam'ar||beta
 15515|N|Razorfen Warden or Barbed Crustacean||beta
 9801|N|Mottled Razormaw or Mosshide Fenrunner||beta
 4708|N|Defias Inmate or Skeletal Horror||beta
-6460|N|Lord Cobrahn||beta
-9814|N|Mottled Raptor or Defias Prisoner||beta
+6460|B|Lord Cobrahn|Wailing Caverns|
+9814|N|several creatures||beta
 3429|N|Jailor Marlgen||beta
 276724|Q|Elixir of Pain|Hillsbrad Foothills|
 15329|N|Ghamoo-ra||beta
-14567|N|Twilight Acolyte||beta
+14567|N|Twilight Acolyte or Twilight Runner||beta
 6382|N|Son of Arugal||beta
 5750|N|Ma'ruk Wyrmscale||beta
-6576|N|Gray Bear||beta
+10403|B|Captain Greenskin|Deadmines|
+6576|N|Gray Bear or Syndicate Watchman||beta
 14746|N|Blackfathom Myrmidon||beta
 1299|N|Blackrock Shadowcaster||beta
-286980|N|Stone Watcher||beta
-6570|N|Vile Bat||beta
-273089|N|Lord Pythas||beta
+286980|N|Stone Watcher or Ghoul||beta
+6570|N|Vile Bat or Defias Pirate||beta
+273089|B|Lord Pythas|Wailing Caverns|
 5609|Q|Escape Through Force|Darkshore|
-10412|N|Lady Anacondra||beta
+10412|B|Lady Anacondra|Wailing Caverns|
 14164|N|several creatures||beta
 6581|N|Young Wetlands Crocolisk||beta
-271210|N|Bjork||beta
-271201|N|Witherfang||beta
+271210|B|Bjork|Ruins of Lordaeron|
+271201|B|Witherfang|Ruins of Lordaeron|
 14173|N|Mosshide Gnoll||beta
 4697|N|Ravenclaw Drudger||beta
 6477|Q|Consumed by Hatred|The Barrens|
@@ -7832,22 +8078,21 @@ FGT.GEARSOURCES_FOREVER = [==[
 11936|Q|The Absent Minded Prospector|Darkshore|
 15110|N|Deviate Viper||beta
 4786|V|Aldren Cordon|Loch Modan|
-9775|N|Black Dragon Whelp||beta
 15497|N|several creatures||beta
-14131|N|Nightmare Ectoplasm||beta
+14131|N|Nightmare Ectoplasm or Deviate Viper||beta
 15404|Q|WANTED: Murkdeep!|Darkshore|
-270230|N|Magmatus||beta
+270230|B|Magmatus|The Hall of Thanes|
 14559|N|Evolving Ectoplasm||beta
-9788|N|Shore Crawler or Defias Miner||beta
+9788|N|several creatures||beta
 4699|N|several creatures||beta
 270007|Q|Collecting Memories|Deadmines|
 279897|Q|The Restless Dead|The Hall of Thanes|
-6379|N|Dark Iron Looter||beta
+6379|N|Moonrage Darksoul or Dark Iron Looter||beta
 14025|N|Ragefire Trogg||beta
 16608|Q|Aquatic Form||
-6548|N|Tarantula||beta
+6548|N|Dalaran Mage or Tarantula||beta
 6539|N|several creatures||beta
-6558|N|Dark Iron Engineer or Ghoul||beta
+6558|N|several creatures||beta
 263405|Q|Confront Lorthuna|Zephras Isle|
 5275|Q|The Disruption Ends|The Barrens|
 15492|N|Deviate Stalker or Witchwing Harpy||beta
@@ -7885,7 +8130,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 21530|Q|Nefarius's Corruption|Blackwing Lair|
 22690|Q||Eastern Plaguelands|
 22085|Q|Anthion's Parting Words|Ironforge|
-12963|N|The Beast||beta
+10389|N|General Drakkisath||beta
+10252|N|General Drakkisath||beta
+12963|B|The Beast|Upper Blackrock Spire|
 20703|Q|Armaments of War|Silithus|
 20704|Q|Armaments of War|Silithus|
 20701|Q|Armaments of War|Silithus|
@@ -7894,78 +8141,148 @@ FGT.GEARSOURCES_FOREVER = [==[
 20700|Q|Armaments of War|Silithus|
 20705|Q|Armaments of War|Silithus|
 20707|Q|Armaments of War|Silithus|
-12964|N|The Beast||beta
-18380|N|Prince Tortheldrin||beta
+10141|N|Blackhand Elite||beta
+280025|B|Nanaya|The Shaper's Terrace|
+18524|B|King Gordok|Dire Maul North|
+22342|B|Lord Valthalak|Upper Blackrock Spire|
+280024|B|Nanaya|The Shaper's Terrace|
+22328|B|Jarien and Sothos|Stratholme|living side
+12965|B|The Beast|Upper Blackrock Spire|
+12964|B|The Beast|Upper Blackrock Spire|
+12935|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+10382|N|General Drakkisath||beta
+18380|B|Prince Tortheldrin|Dire Maul West|
 279901|Q|Digestible Research|The Shaper's Terrace|
-14522|N|Ras Frostwhisper||beta
+14545|B|Jandice Barov|Scholomance|
+22303|B|Kormok|Scholomance|
+12903|Q|Legplates of the Chromatic Defier|Western Plaguelands|
+12945|Q|Legplates of the Chromatic Defier|Western Plaguelands|
+14522|B|Ras Frostwhisper|Scholomance|
 279902|Q|Essence of Seeping Slimes|The Shaper's Terrace|
-18739|N|Nerub'enkan||beta
-14623|N|Doctor Theolen Krastinov||beta
-16694|N|Baron Rivendare||beta
-16668|N|Baron Rivendare||beta
-16732|N|Baron Rivendare||beta
-14632|N|The Ravenian||beta
-18390|N|Tendris Warpwood||beta
-16719|N|Baron Rivendare||beta
-8289|N|Venom Belcher||beta
-13498|N|Goraluk Anvilcrack||beta
+18378|B|Prince Tortheldrin|Dire Maul West|
+18690|B|Jandice Barov|Scholomance|
+16678|B|Baron Rivendare|Stratholme|undead side
+14612|B|several bosses|Scholomance|
+14638|B|several bosses|Scholomance|
+18739|B|Nerub'enkan|Stratholme|undead side
+13531|B|Nerub'enkan|Stratholme|undead side
+14623|B|several bosses|Scholomance|
+16694|B|Baron Rivendare|Stratholme|undead side
+16699|B|Baron Rivendare|Stratholme|undead side
+18682|B|several bosses|Scholomance|
+16668|B|Baron Rivendare|Stratholme|undead side
+16732|B|Baron Rivendare|Stratholme|undead side
+16728|B|Baron Rivendare|Stratholme|undead side
+16687|B|Baron Rivendare|Stratholme|undead side
+14632|B|several bosses|Scholomance|
+18386|B|Illyanna Ravenoak|Dire Maul West|
+16709|B|Baron Rivendare|Stratholme|undead side
+14577|B|Vectus|Scholomance|
+18390|B|Tendris Warpwood|Dire Maul West|
+13389|B|Postmaster Malown|Stratholme|living side
+280066|B|Blackmaw Behemoth|Blackmaw Hold|
+16719|B|Baron Rivendare|Stratholme|undead side
+13206|B|Gizrul the Slavener|Lower Blackrock Spire|
+8289|N|several creatures||beta
+13498|B|Goraluk Anvilcrack|Upper Blackrock Spire|
 272492|V|Lady Palanseer|Orgrimmar|
 272723|V|Captain Dirgehammer|Stormwind City|
-13170|N|Highlord Omokk||beta
-10236|N|Large Solid Chest||beta
-18305|N|Hydrospawn||beta
+18477|B|Gordok Tribute|Dire Maul North|
+13170|B|Highlord Omokk|Lower Blackrock Spire|
+18346|B|Tsu'zee|Dire Maul West|
+8300|N|Rage Talon Dragon Guard||beta
+13169|B|Highlord Omokk|Lower Blackrock Spire|
+10236|N|several creatures||beta
+11823|B|Golem Lord Argelmach|Blackrock Depths|
+18305|B|Hydrospawn|Dire Maul East|
+10101|N|Shrieking Banshee||beta
+11802|B|Bael'Gar|Blackrock Depths|
+14677|N|Chillwind Chimaera||beta
+11821|B|General Angerforge|Blackrock Depths|
+13383|B|Hearthsinger Forresten|Stratholme|living side
+14305|N|Wormwing Windwitch||beta
 276339|Q|Prey and Predator|Mount Hyjal|
+11929|B|The Seven|Blackrock Depths|
 270127|Q|Pusillin and the Elder Azj'Tordin|Dire Maul|
+22271|B|Gorosh the Dervish|Blackrock Depths|
+11927|B|The Seven|Blackrock Depths|
 10124|N|Crimson Guardsman||beta
+275721|Q|Contents Under Pressure|Mount Hyjal|
 18745|N|Crypt Beast||beta
+11728|B|Ok'thor the Breaker|Blackrock Depths|
+10169|N|Chromatic Whelp||beta
+8318|N|Smolderthorn Shadow Priest or Carrion Grub||beta
+8271|N|Skeletal Guardian||beta
 15655|N|Hyjal Owl||beta
+10177|N|Spire Spiderling||beta
 11882|Q|The Bait for Lar'korwi|Un'Goro Crater|
+10188|N|Plaguehound||beta
 11910|Q|A Little Help From My Friends|Un'Goro Crater|
+276746|B|Blazeroar|Alcaz Prison|
+10807|B|Jammal'an the Prophet|Sunken Temple|
 270115|Q|Jammal'an the Prophet|Sunken Temple|
 21316|Q|Deadwood of the North|Timbermaw Hold|
 279826|Q|A Bit of Wet Work;A Little Payback|Alcaz Prison|
 11123|Q|Jammal'an the Prophet|Sunken Temple|
-11841|N|Fineous Darkvire||beta
+11841|B|Fineous Darkvire|Blackrock Depths|
 11911|Q|A Little Help From My Friends|Un'Goro Crater|
 270122|Q|A Little Help From My Friends|Un'Goro Crater|
-8262|N|Spirestone Enforcer||beta
-10842|N|Shade of Hakkar||beta
+17711|B|Princess Theradras|Maraudon|
+8262|N|Smolderthorn Axe Thrower or Spirestone Enforcer||beta
+10842|B|Avatar of Hakkar|Sunken Temple|
 12041|Q|Abandoned Hope|Blackrock Depths|
 10740|Q|Rise, Obsidion!|Searing Gorge|
+10064|N|Shadowforge Peasant||beta
 9652|Q|Saving Sharpbeak|The Hinterlands|
-14668|N|Deadwood Den Watcher||beta
+10074|N|Scarshield Worg||beta
+11749|B|Pyromancer Loregrain|Blackrock Depths|
+10785|B|Troll Mini Bosses|Sunken Temple|
+13008|N|Black Broodling||beta
+14668|N|Deadwood Den Watcher or Deadwood Warrior||beta
 10133|N|Rotting Cadaver||beta
+17751|B|Razorlash|Maraudon|
+9954|N|Anvilrage Footman||beta
 10742|Q|Set Them Ablaze!|Searing Gorge|
 270114|Q|Set Them Ablaze!|Searing Gorge|
 270111|Q|Return to Primal Torntusk|The Hinterlands|
 8132|N|Hammered Patron||beta
+17754|B|Lord Vyletongue|Maraudon|
 19117|Q|Separation Anxiety|The Hinterlands|
+10208|N|Murk Worm||beta
+8123|N|Murk Worm||beta
+9474|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 281298|Q|Witch Doctor Ti'ik|The Hinterlands|
-274657|N|Gahz'rilla||beta
+9964|N|Green Sludge||beta
+14908|N|Felpaw Wolf||beta
+274657|B|Gahz'rilla|Zul'Farrak|
 19124|Q|STOLEN: Smithing Tuyere and Lookout's Spyglass|Searing Gorge|
+7519|N|Dark Iron Steamsmith||beta
 14840|N|Constrictor Vine||beta
 270097|Q|Mai'Zoth|Stranglethorn Vale|
-9933|N|Fungal Ooze||beta
+9414|B|Grimlok|Uldaman|
+9911|N|Dark Iron Slaver||beta
+9933|N|Fungal Ooze or Slime Maggot||beta
+4062|N|Grimlok||beta
 15168|N|Constrictor Vine||beta
 276201|V|Friz Frazzlespark|Riverglades|
-274999|N|Twilight Commander Zarmok||beta
+274999|B|Twilight Commander Zarmok|Krol'dok Stronghold|
 270090|Q|Cracking Maury's Foot|Stranglethorn Vale|
 275023|Q|Dunston Checks Out|Riverglades|
-10330|N|Scarlet Commander Mograine||beta
+10330|B|Herod or Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|
 270083|Q|Trol'kalar|Arathi Highlands|
 274962|Q|WANTED: Ghostmaw|Riverglades|
 270074|Q|Solution to Doom|Uldaman|
 9883|N|Krol'dok Centurion||beta
 279878|Q|The Web of Magic|Dalaran|
 4044|N|Twilight Raider||beta
-274602|N|Var'Taka||beta
+274602|B|Var'Taka|The Drowned City|
 4079|N|Twilight Lieutenant||beta
 274943|Q|Snargl's Snout|Riverglades|
 4976|Q|The Real Threat|Arathi Highlands|
 4108|Q|Panther Mastery|Stranglethorn Vale|
 14900|N|Rock Borer||beta
 274939|Q|Snargl's Snout|Riverglades|
-9407|N|Ironaya||beta
+9407|B|Ironaya|Uldaman|
 279888|Q|The Only Good Brinescale...|The Drowned City|
 270077|Q|The Curse of the Tides|Stranglethorn Vale|
 7440|N|Scarlet Champion or Mudfin Oracle||beta
@@ -7984,24 +8301,25 @@ FGT.GEARSOURCES_FOREVER = [==[
 15561|N|Mudrock Tortoise||beta
 14207|N|Saltstone Crystalhide||beta
 5016|Q|Jarl Needs a Blade|Dustwallow Marsh|
+7709|B|Azshir the Sleepless|Scarlet Monastery|Graveyard
 6737|Q|Parts of the Swarm|Thousand Needles|
-6690|N|Agathelos the Raging||beta
+6690|B|Agathelos the Raging|Razorfen Kraul|
 7423|N|Scarlet Gallant||beta
-274161|N|Overlord Ramtusk||beta
+274161|B|Overlord Ramtusk|Razorfen Kraul|
 15139|N|Enraged Reef Crawler or Blackfathom Myrmidon||beta
-9825|N|Bloodscalp Axe Thrower||beta
+9825|N|Bloodscalp Axe Thrower or Witherbark Witch Doctor||beta
 2954|Q|Morbent Fel|Duskwood|
-273048|N|Unstable Sentinel||beta
+273048|B|Unstable Sentinel|City of Dalaran|
 14404|N|Gelkis Windchaser||beta
-9833|N|Scarlet Chaplain or Kurzen Jungle Fighter||beta
-15541|N|Kraul Bat||beta
+9833|N|several creatures||beta
+15541|N|Kraul Bat or Sparkleshell Snapper||beta
 6282|Q|Battle of Hillsbrad|Hillsbrad Foothills|
-6910|N|Aku'mai||beta
+6910|B|Aku'mai|Blackfathom Deeps|
 10043|Q|The Tower of Althalaxx|Darkshore|
-273022|N|Saltspine||beta
+273022|B|Saltspine|Excavation Site: Wetlands|
 4505|Q|The Thandol Span|Wetlands|
 281310|Q|Carnage|Wetlands|
-6607|N|Thicket Hunter or Seeking Remnant||beta
+6607|N|Seeking Remnant or Thicket Hunter||beta
 3751|Q|Humbert's Sword|Hillsbrad Foothills|
 281309|Q|Carnage|Wetlands|
 4037|N|Dalaran Shield Guard||beta
@@ -8012,8 +8330,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 281295|Q|Packaged Pristine Pelts|Thousand Needles|
 15470|Q|WANTED: Arnak Grimtotem|Thousand Needles|
 14379|N|Kolkar Scout||beta
-6596|N|Caverndeep Burrower or Caverndeep Ambusher||beta
-6903|N|Twilight Lord Kelris||beta
+6596|N|several creatures||beta
+6903|B|Twilight Lord Kelris|Blackfathom Deeps|
 9797|N|Large Iron Bound Chest||beta
 270037|Q|Arikara|Thousand Needles|
 9808|N|Caverndeep Burrower||beta
@@ -8022,52 +8340,55 @@ FGT.GEARSOURCES_FOREVER = [==[
 6671|Q|The Den|Stonetalon Mountains|
 15521|N|Razorfen Quilguard||beta
 15336|N|Twilight Shadowmage||beta
-3067|N|Thicket Hunter||beta
-14574|N|Blackfathom Sea Witch||beta
+3067|N|Young Riptooth or Thicket Hunter||beta
+14574|N|Daughter of Cenarius or Blackfathom Sea Witch||beta
 2906|Q|Crime and Punishment|The Stockade|
-3056|N|Flesh Eater||beta
+3056|N|Bluegill Warrior or Flesh Eater||beta
 3048|N|Defias Convict||beta
 2545|Q|Apprentice's Duties|Wetlands|
-273647|N|Wolf Master Nandos||beta
+273647|B|Wolf Master Nandos|Shadowfang Keep|
 14748|N|Twilight Aquamancer||beta
 274741|V|Winklespark|The Barrens|
 6087|Q|The Defias Brotherhood|Deadmines|
 279868|Q|Bloodied Insignia|Ruins of Lordaeron|
 270020|Q|Assault on Fenris Isle|Silverpine Forest|
 15511|N|Twilight Reaver or Deviate Venomwing||beta
-4816|V|Morg Gnarltree|Duskwood|
+4816|V|Robert Aebischer|Hillsbrad Foothills|
 15117|N|several creatures||beta
 6587|N|several creatures||beta
 6568|N|Addled Leper||beta
-10410|N|Lord Cobrahn||beta
+10410|B|Lord Cobrahn|Wailing Caverns|
+4800|V|Robert Aebischer|Hillsbrad Foothills|
 270016|Q|Underground Assault|Deadmines|
-273289|N|Rhahk'Zor||beta
-271209|N|Bjork||beta
+273289|B|Rhahk'zor|Deadmines|
+271209|B|Bjork|Ruins of Lordaeron|
+2990|N|Defias Pirate||beta
 270011|Q|Free From the Hold|The Barrens|
 14565|N|Fallenroot Satyr||beta
 14125|N|Deviate Viper||beta
+5199|B|Gilnid|Deadmines|
 270014|Q|The Sleeper Has Awakened|Darkshore|
 15312|N|several creatures||beta
-2986|N|Defias Pirate or Haunted Servitor||beta
+2986|N|Haunted Servitor or Defias Pirate||beta
 6659|Q|Escape Through Stealth|Darkshore|
 5310|Q|The Guns of Northwatch|The Barrens|
-2982|N|Defias Highwayman||beta
+2982|N|Defias Highwayman or Bluegill Murloc||beta
 6480|Q|Deviate Hides|Wailing Caverns|
 1310|Q|The Everstill Bridge|Redridge Mountains|
-15017|N|Deviate Dreadfang||beta
+15017|N|several creatures||beta
 14370|N|Deviate Ravager||beta
-9789|N|Defias Miner or Greater Tarantula||beta
+9789|N|Dalaran Watcher or Defias Miner||beta
 14727|N|Deviate Crocolisk||beta
-6553|N|Defias Evoker or Dire Condor||beta
+6553|N|several creatures||beta
 10400|N|Defias Overseer||beta
 15493|N|Deepmoss Venomspitter or Evolving Ectoplasm||beta
-270260|N|Durgen Dirgehammer||beta
+270260|B|Durgen Dirgehammer|The Hall of Thanes|
 15450|Q|The Power to Destroy...|Ragefire Chasm|
 15451|Q|The Power to Destroy...|Ragefire Chasm|
 15449|Q|The Power to Destroy...|Ragefire Chasm|
 5327|Q|The Escape|The Barrens|
 15203|Q|The Blackwood Corrupted|Darkshore|
-1929|N|Defias Evoker||beta
+1929|N|Defias Wizard or Defias Evoker||beta
 3457|Q|Wand to Bethor|Silverpine Forest|
 15202|Q|The Blackwood Corrupted|Darkshore|
 6540|N|several creatures||beta
@@ -8077,9 +8398,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 1436|Q|In Defense of the King's Lands|Loch Modan|
 1832|Q|In Defense of the King's Lands|Loch Modan|
 2694|Q|Stolen Silver|The Barrens|
-6546|N|Skeletal Miner||beta
+6546|N|several creatures||beta
 3309|N|Deviate Stalker or Zhevra Runner||beta
-2974|N|Defias Pathstalker or Riverpaw Brute||beta
+2974|N|Skeletal Mage or Riverpaw Brute||beta
 2970|N|several creatures||beta
 3578|Q|The Killing Fields|Westfall|
 4909|Q|Rites of the Earthmother|Mulgore|
@@ -8092,30 +8413,29 @@ FGT.GEARSOURCES_FOREVER = [==[
 14097|N|several creatures||beta
 9747|N|several creatures||beta
 15485|N|Ragefire Trogg||beta
-3291|N|Thistle Bear or Kolkar Stormer||beta
+3291|N|several creatures||beta
 257342|Q|Desperate Times|Zephras Isle|
 263340|Q|Tower Defense|Zephras Isle|
 6084|Q|WANTED: "Hogger"|Elwynn Forest|
 263330|Q|Unfortunate News|Zephras Isle|
 5617|Q|Bashal'Aran|Darkshore|
-3282|N|Rageclaw or Al'Aketh Healer||beta
-6267|N|several creatures||beta
+3282|N|Earthborer or Al'Aketh Healer||beta
+6267|N|Young Goretusk||beta
 6337|N|Murloc Coastrunner||beta
 6269|N|Rotting Ancestor||beta
 10549|Q|Protecting the Herd|Dun Morogh|
-3287|N|Greater Plainstrider or Shadowgale Shriekling||beta
+3287|N|several creatures||beta
 277078|V|Brother Zendraas|Zephras Isle|
 277060|V|Brother Zendraas|Zephras Isle|
 277072|V|Brother Zendraas|Zephras Isle|
 277066|V|Brother Zendraas|Zephras Isle|
-14090|N|Wild Grell or Vile Sprite||beta
-15477|N|Befouled Webwood or Al'Aketh Stormchaser||beta
+14090|N|Vile Sprite||beta
+15477|N|Al'Aketh Stormchaser||beta
 281283|Q|Hides for the Forsaken|Tirisfal Glades|
 15009|N|Dustwind Savage||beta
 263307|Q|Mercy Falls on Deaf Ears|Zephras Isle|
 9599|Q|The Relics of Wakening|Teldrassil|
-2958|N|Scarlet Friar or Wailing Ancestor||beta
-2966|N|several creatures||beta
+2966|N|Dark Iron Spy||beta
 22480|Q|Bonescythe Sabatons|Naxxramas|
 22440|Q|Cryptstalker Boots|Naxxramas|
 22420|Q|Dreadnaught Sabatons|Naxxramas|
@@ -8135,63 +8455,133 @@ FGT.GEARSOURCES_FOREVER = [==[
 21373|Q|Stormcaller's Footguards|Ahn'Qiraj|
 21365|Q|Striker's Footguards|Ahn'Qiraj|
 21532|Q|The Nightmare Manifests|Moonglade|
-18102|N|Warchief Rend Blackhand||beta
+18102|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+22247|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+13369|B|Balnazzar|Stratholme|living side
+18521|B|King Gordok|Dire Maul North|
+20050|V|Samuel Hawke|Arathi Highlands|
+20054|V|Samuel Hawke|Arathi Highlands|
+20049|V|Samuel Hawke|Arathi Highlands|
+20052|V|Samuel Hawke|Arathi Highlands|
+20053|V|Samuel Hawke|Arathi Highlands|
+20048|V|Samuel Hawke|Arathi Highlands|
 10270|N|Rage Talon Captain||beta
-13398|N|Darkmaster Gandling||beta
-14537|N|Rattlegore||beta
-18047|N|Goraluk Anvilcrack||beta
+280017|B|Venomridge|The Shaper's Terrace|
+18424|Q|The Treasure of the Shen'dralar|Dire Maul|
+18507|B|Captain Kromcrush|Dire Maul North|
+13398|B|Darkmaster Gandling|Scholomance|
+14537|B|Rattlegore|Scholomance|
+18047|B|Goraluk Anvilcrack|Upper Blackrock Spire|
 10385|N|Rage Talon Captain||beta
-13527|N|Maleki the Pallid||beta
+13527|B|Maleki the Pallid|Stratholme|undead side
+18735|B|Maleki the Pallid|Stratholme|undead side
+18379|B|Immol'thar|Dire Maul West|
 279906|Q|Crystalline Elements|The Shaper's Terrace|
 279905|Q|Panic at the Digsite|The Shaper's Terrace|
-22311|N|The Beast||beta
-22231|N|War Master Voone||beta
-13259|N|Urok Doomhowl||beta
-13967|N|Kirtonos the Herald||beta
+18694|B|Ras Frostwhisper|Scholomance|
+18716|B|Archivist Galford|Stratholme|living side
+14616|B|several bosses|Scholomance|
+22472|B|Isalien|Dire Maul East|
+14641|B|several bosses|Scholomance|
+14621|B|several bosses|Scholomance|
+13530|B|Nerub'enkan|Stratholme|undead side
+10137|N|Overlord Wyrmthalak||beta
+22311|B|The Beast|Upper Blackrock Spire|
+22231|B|War Master Voone|Lower Blackrock Spire|
+13381|B|Cannon Master Willey|Stratholme|living side
+10155|N|Ramstein the Gorger||beta
+10146|N|Gyth||beta
+14631|B|several bosses|Scholomance|
+13259|B|Urok Doomhowl|Lower Blackrock Spire|
+13391|B|Postmaster Malown|Stratholme|living side
+13954|B|Stonespine|Stratholme|undead side
+13967|B|Kirtonos the Herald|Scholomance|
 22061|Q|Anthion's Parting Words||
 21995|Q|Anthion's Parting Words||
 22096|Q|Anthion's Parting Words|Orgrimmar|
 22003|Q|Anthion's Parting Words||
 22076|Q|Anthion's Parting Words||
 22107|Q|Anthion's Parting Words||
+15674|N|Gordok Brute||beta
+18476|B|Gordok Tribute|Dire Maul North|
+13210|B|Halycon|Lower Blackrock Spire|
 272496|V|Lady Palanseer|Orgrimmar|
 272701|V|Captain Dirgehammer|Stormwind City|
 22064|Q|Anthion's Parting Words||
 22087|Q|Anthion's Parting Words|Ironforge|
-15861|Q|The Darkstone Tablet|Blackrock Spire|
+15861|Q|Delivery to Ridgewell;The Darkstone Tablet|Blackrock Spire|
 22084|Q|Anthion's Parting Words||
-16734|N|Kirtonos the Herald||beta
-16691|N|Maleki the Pallid||beta
+16675|B|Nerub'enkan|Stratholme|undead side
+16670|B|Highlord Omokk|Lower Blackrock Spire|
+16734|B|Kirtonos the Herald|Scholomance|
+18692|B|Marduk Blackpool|Scholomance|
+16691|B|Maleki the Pallid|Stratholme|undead side
+16704|B|Baroness Anastari|Stratholme|undead side
 10211|N|Large Solid Chest or Crimson Defender||beta
-16682|N|Hearthsinger Forresten||beta
-10222|N|Large Solid Chest or Blackhand Veteran||beta
-11822|N|Golem Lord Argelmach||beta
-16711|N|Rattlegore||beta
-13402|N|Timmy the Cruel||beta
+12556|B|Emperor Dagran Thaurissan|Blackrock Depths|
+16725|B|Balnazzar|Stratholme|living side
+16682|B|Hearthsinger Forresten|Stratholme|living side
+18318|B|Alzzin the Wildshaper|Dire Maul East|
+10222|N|several creatures||beta
+13282|B|Spirestone Lord Magus|Lower Blackrock Spire|
+11822|B|Golem Lord Argelmach|Blackrock Depths|
+16711|B|Rattlegore|Scholomance|
+12553|B|Emperor Dagran Thaurissan|Blackrock Depths|
+13402|B|Timmy the Cruel|Stratholme|living side
+16715|B|Mother Smolderweb|Lower Blackrock Spire|
 10234|N|Spirestone Warlord||beta
 275438|Q|Blight No More|Mount Hyjal|
+10371|N|Spirestone Mystic||beta
 276341|Q|Blight No More|Mount Hyjal|
+18307|B|Hydrospawn|Dire Maul East|
+13070|N|Risen Protector||beta
+11787|B|Panzor the Invincible|Blackrock Depths|
+13284|B|Spirestone Battle Lord|Lower Blackrock Spire|
+18322|B|Hydrospawn|Dire Maul East|
 274720|Q|Leather for Inclement Weather|Mount Hyjal|
-22275|N|Hurley Blackbreath||beta
+18043|B|Hurley Blackbreath|Blackrock Depths|
+22275|B|Hurley Blackbreath|Blackrock Depths|
 274719|Q|Leather for Inclement Weather|Mount Hyjal|
 274718|Q|Back to the Grind|Mount Hyjal|
+10119|N|Spire Spider||beta
+11731|B|Anub'shiah|Blackrock Depths|
 18411|Q|Pusillin and the Elder Azj'Tordin|Dire Maul|
 274721|Q|Threading a Solution|Mount Hyjal|
 10095|N|Weapon Technician||beta
+22245|B|Panzor the Invincible|Blackrock Depths|
+10106|N|Carrion Grub||beta
 11908|Q|Roll the Bones|Un'Goro Crater|
 270120|Q|The Love Potion|Blackrock Depths|
 11919|Q|Beware of Pterrordax|Un'Goro Crater|
 8269|N|Scarshield Legionnaire||beta
+22270|B|Grizzle|Blackrock Depths|
 260185|Q|Blackmaw Counter-Offensive|Azshara|
-11675|N|Anub'shiah||beta
+11675|B|Anub'shiah|Blackrock Depths|
+10167|N|Wrath Hammer Construct||beta
+10846|B|Avatar of Hakkar|Sunken Temple|
 11872|Q|Calm Before the Storm||
 12050|Q|A Little Slime Goes a Long Way|Ironforge|
+10179|N|Scarshield Legionnaire||beta
 12021|Q|Abandoned Hope|Blackrock Depths|
+17728|B|Rotgrip|Maraudon|
+11627|B|Houndmaster Grebmar|Blackrock Depths|
+22240|B|High Interrogator Gerstahn|Blackrock Depths|
+20091|V|Samuel Hawke|Arathi Highlands|
+20094|V|Samuel Hawke|Arathi Highlands|
+20109|V|Samuel Hawke|Arathi Highlands|
+20112|V|Samuel Hawke|Arathi Highlands|
+20100|V|Samuel Hawke|Arathi Highlands|
+20127|V|Samuel Hawke|Arathi Highlands|
 11865|Q|Ribbly Screwspigot|Blackrock Depths|
 260167|Q|Master Feardred|Azshara|
+10786|B|Troll Mini Bosses|Sunken Temple|
+10238|N|Fireguard or Black Wyrmkin||beta
+8246|N|Black Wyrmkin||beta
+10801|B|Spawn of Hakkar|Sunken Temple|
 10707|Q|Return to Tymor|Ironforge|
 20255|Q|The Azure Key||
 14662|N|Thunderhead Skystormer||beta
+17748|B|Razorlash|Maraudon|
 10131|N|Anvilrage Guardsman||beta
 281259|Q|Memories of Rockard|Blasted Lands|
 270104|Q|Dark Heart|Feralas|
@@ -8200,6 +8590,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9646|Q|Rescue OOX-09/HL!|The Hinterlands|
 259890|Q|Winter Frontier Fishery|Azshara|
 14438|N|Strashaz Soldier||beta
+12470|B|Zerillis|Zul'Farrak|
 14259|N|Gahz'rilla or Frayfeather Patriarch||beta
 14911|N|Hulking Feral Scar||beta
 270094|Q|The Brood of Onyxia|Dustwallow Marsh|
@@ -8211,18 +8602,24 @@ FGT.GEARSOURCES_FOREVER = [==[
 9630|Q|The Mark of Quality|Feralas|
 9637|Q|Deliver to MacKinley|Tanaris|
 20641|Q|Southsea Shakedown|Tanaris|
-275003|N|War Handler Ashka||beta
+275003|B|Handler Ashka|Krol'dok Stronghold|
 9907|N|Deadly Cleft Scorpid||beta
 9658|Q|Gordunni Cobalt|Feralas|
 10702|Q|Overlord Mok'Morokk's Concern|Dustwallow Marsh|
+20092|V|Samuel Hawke|Arathi Highlands|
+20095|V|Samuel Hawke|Arathi Highlands|
+20110|V|Samuel Hawke|Arathi Highlands|
+20113|V|Samuel Hawke|Arathi Highlands|
+20101|V|Samuel Hawke|Arathi Highlands|
+20128|V|Samuel Hawke|Arathi Highlands|
 9662|Q|The Battle Plans|Feralas|
 4136|Q|Split Bone Necklace|Stranglethorn Vale|
 4137|Q|Split Bone Necklace|Stranglethorn Vale|
-7481|N|Mosh'gra or Twilight Champion||beta
+7481|N|several creatures||beta
 14769|N|Sprite Darter||beta
-19509|N|High Inquisitor Fairbanks||beta
+19509|B|High Inquisitor Fairbanks|Scarlet Monastery|Cathedral
 4109|Q|Excelsior|Stranglethorn Vale|
-9387|N|Revelosh||beta
+9387|B|Revelosh|Uldaman|
 10748|Q|Mazen's Behest|Stormwind City|
 6791|Q|The Karnitol Shipwreck|Desolace|
 9885|N|Stonevault Rockchewer||beta
@@ -8232,8 +8629,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 3764|Q|Taretha's Gift|Hillsbrad Foothills|
 19969|Q|Rare Fish - Brownell's Blue Striped Racer|Fishing|
 9876|N|Krol'dok Brute||beta
-6412|N|Stranglethorn Tigress||beta
-274294|N|Arcanist Doan||beta
+9398|B|The Lost Dwarves|Uldaman|
+6412|N|Shrike Bat or Stranglethorn Tigress||beta
+274294|B|Arcanist Doan|Scarlet Monastery|Library
+14418|N|Outcast Necromancer||beta
 270066|Q|Malin's Request|Arathi Highlands|
 15104|Q|Malin's Request|Arathi Highlands|
 6416|N|Saltseer Manhunter||beta
@@ -8251,15 +8650,22 @@ FGT.GEARSOURCES_FOREVER = [==[
 279840|Q|Heart of Disruption|City of Dalaran|
 274747|V|Gezzy Gunkgear|Stranglethorn Vale|
 4055|N|Unfettered Spirit||beta
-9450|N|Crowd Pummeler 9-60||beta
-273042|N|Mana Devourer||beta
+6406|N|Fishing Bobber||beta
+7354|N|Dalaran Shield Guard||beta
+9450|B|Crowd Pummeler 9-60|Gnomeregan|
+20093|V|Samuel Hawke|Arathi Highlands|
+20096|V|Samuel Hawke|Arathi Highlands|
+20111|V|Samuel Hawke|Arathi Highlands|
+20114|V|Samuel Hawke|Arathi Highlands|
+20102|V|Samuel Hawke|Arathi Highlands|
+20129|V|Samuel Hawke|Arathi Highlands|
+273042|B|Mana Devourer|City of Dalaran|
 286987|N|Fallen Mage||beta
-9454|N|Viscous Fallout||beta
-10409|N|Cave Yeti||beta
+9454|B|Viscous Fallout|Gnomeregan|
 270047|Q|Mortality Wanes|Razorfen Kraul|
 14196|N|Magram Outrunner||beta
-273024|N|Saltspine||beta
-273025|N|Shadetooth||beta
+273024|B|Saltspine|Excavation Site: Wetlands|
+273025|B|Shadetooth|Excavation Site: Wetlands|
 276727|Q|Elixir of Agony|Hillsbrad Foothills|
 6752|Q|Mortality Wanes|Razorfen Kraul|
 10653|Q|Horde Presence|The Barrens|
@@ -8269,17 +8675,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 277226|Q|WANTED: Incinerator Gar'im|Redridge Mountains|
 277218|Q|WANTED: Incinerator Gar'im|Redridge Mountains|
 15121|N|Razorfen Defender||beta
-6612|N|several creatures||beta
-273842|N|Lorgus Jett||beta
+6612|N|Shadowhide Darkweaver or Leprous Defender||beta
+273842|B|Lorgus Jett|Blackfathom Deeps|
 15458|Q|Grimtotem Spying|Thousand Needles|
 6668|Q|Gerenzo Wrenchwhistle|Stonetalon Mountains|
-273646|N|Fenrus the Devourer||beta
+273646|B|Fenrus the Devourer|Shadowfang Keep|
 3045|N|several creatures||beta
 16977|Q|Warsong Supplies|Ashenvale|
 14176|N|Blackfathom Sea Witch||beta
 2033|Q|Crime and Punishment|The Stockade|
 2232|N|Nightbane Dark Runner||beta
-9810|N|Son of Arugal or Black Widow Hatchling||beta
+9810|N|several creatures||beta
 2910|Q|Howling in the Hills|Redridge Mountains|
 9792|N|Defias Insurgent||beta
 15461|Q|Protect Kanati Greycloud|Thousand Needles|
@@ -8287,51 +8693,54 @@ FGT.GEARSOURCES_FOREVER = [==[
 6998|Q|Twilight Falls|Blackfathom Deeps|
 10658|Q|In Nightmares|The Barrens|
 16985|Q|New Life|Stonetalon Mountains|
+15330|N|Twilight Loreseeker||beta
 6482|Q|Elixir of Pain|Hillsbrad Foothills|
 3057|N|Defias Inmate||beta
+14742|N|Thistlefur Shaman||beta
 270019|Q|WANTED: Chok'sul|Loch Modan|
-271214|N|Rath'mael||beta
+271214|B|Rath'mael|Ruins of Lordaeron|
 3741|Q|Elixir of Pain|Hillsbrad Foothills|
 6095|Q|Return to Kristoff|Stormwind City|
-3065|N|Black Widow Hatchling||beta
+3065|N|Shadowfang Ragetooth or Black Widow Hatchling||beta
 6573|N|Chatter||beta
-10411|N|Lord Serpentis||beta
+10411|B|Lord Serpentis|Wailing Caverns|
 9767|N|Fallenroot Shadowstalker||beta
 6191|Q|WANTED: Chok'sul|Loch Modan|
-6459|N|Lord Serpentis||beta
+6459|B|Lord Serpentis|Wailing Caverns|
 6666|Q|Gerenzo's Orders|Stonetalon Mountains|
-14159|N|Befouled Water Elemental||beta
-6582|N|Mutanus the Devourer or Solid Chest||beta
-271211|N|Viktor the Vile||beta
+14159|N|Befouled Water Elemental or Blackfathom Myrmidon||beta
+6582|N|several creatures||beta
+271211|B|Viktor the Vile|Ruins of Lordaeron|
 5311|Q|Free From the Hold|The Barrens|
-2991|N|Blackrock Shadowcaster||beta
+2991|N|Blackrock Shadowcaster or Syndicate Watchman||beta
 15506|N|Druid of the Fang||beta
 6562|N|several creatures||beta
 4788|V|Kat Sampson|Loch Modan|
 9776|N|Ravenclaw Drudger||beta
 270013|Q|Oh Brother...|Deadmines|
-15498|N|Deviate Shambler||beta
+15498|N|several creatures||beta
 14129|N|several creatures||beta
 270009|Q|Serpentbloom|Wailing Caverns|
 14174|N|Greater Tarantula or Dire Condor||beta
 14560|N|Deviate Crocolisk or Druid of the Fang||beta
-9784|N|Slavering Worg||beta
+9784|N|Slavering Worg or Shadowfang Moonwalker||beta
 6092|Q|Underbelly Scales|Redridge Mountains|
-273007|N|Bazzalan||beta
+10402|N|Defias Strip Miner||beta
+273007|B|Bazzalan|Ragefire Chasm|
 15305|N|Deviate Guardian||beta
 2987|N|Pygmy Venom Web Spider||beta
 11853|Q|Stolen Silver|The Barrens|
 4789|V|||
-270229|N|Plunder||beta
+270229|B|Plunder|The Hall of Thanes|
 2037|Q|Collecting Memories|Deadmines|
 270006|Q|The People's Militia|Westfall|
 15406|Q|Fruit of the Sea|Darkshore|
 2983|N|several creatures||beta
 6551|N|Battered Chest||beta
-14114|N|Baron Longshore or Searing Blade Cultist||beta
+14114|N|several creatures||beta
 6557|N|several creatures||beta
-15489|N|Ragefire Trogg or Grimtotem Mercenary||beta
-15012|N|Sunscale Screecher||beta
+15489|N|Grimtotem Mercenary or Ragefire Trogg||beta
+15012|N|Venture Co. Overseer or Sunscale Screecher||beta
 5320|Q|Stolen Booty|The Barrens|
 3307|N|Moonkin||beta
 3302|N|Earthborer or Searing Blade Cultist||beta
@@ -8370,14 +8779,24 @@ FGT.GEARSOURCES_FOREVER = [==[
 22063|Q|An Earnest Proposition||
 22088|Q|An Earnest Proposition|Ironforge|
 22079|Q|An Earnest Proposition||
-12936|N|Warchief Rend Blackhand||beta
-12966|N|The Beast||beta
+12936|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+12966|B|The Beast|Upper Blackrock Spire|
+18525|B|King Gordok|Dire Maul North|
+18533|B|Gordok Tribute|Dire Maul North|
+18375|B|Prince Tortheldrin|Dire Maul West|
 21184|Q|Stalwart's Battlegear|Silithus|
-10265|N|Ras Frostwhisper||beta
+18394|B|Immol'thar|Dire Maul West|
+18754|B|Lord Hel'nurath|Dire Maul West|
+10265|N|Ras Frostwhisper or General Drakkisath||beta
 21186|Q|Stalwart's Battlegear|Silithus|
-13208|N|Gizrul the Slavener||beta
-22313|N|Halycon||beta
-13969|N|Kirtonos the Herald||beta
+13528|B|Maleki the Pallid|Stratholme|undead side
+13951|B|Darkmaster Gandling|Scholomance|
+10256|N|Rage Talon Dragonspawn||beta
+13208|B|Gizrul the Slavener|Lower Blackrock Spire|
+22313|B|Halycon|Lower Blackrock Spire|
+13969|B|Kirtonos the Herald|Scholomance|
+18351|B|Magister Kalendris|Dire Maul West|
+14629|B|several bosses|Scholomance|
 275739|Q|Work Well Done|Mount Hyjal|
 19830|Q|Paragons of Power: The Augur's Bracers|Zul'Gurub|
 19843|Q|Paragons of Power: The Confessor's Wraps|Zul'Gurub|
@@ -8388,64 +8807,91 @@ FGT.GEARSOURCES_FOREVER = [==[
 19836|Q|Paragons of Power: The Madcap's Bracers|Zul'Gurub|
 19833|Q|Paragons of Power: The Predator's Bracers|Zul'Gurub|
 19824|Q|Paragons of Power: The Vindicator's Armguards|Zul'Gurub|
-15860|Q|The Darkstone Tablet|Blackrock Spire|
+15860|Q|Delivery to Ridgewell;The Darkstone Tablet|Blackrock Spire|
 22667|Q||Eastern Plaguelands|
 22668|Q||Eastern Plaguelands|
-13179|N|War Master Voone||beta
+13179|B|War Master Voone|Lower Blackrock Spire|
+13537|B|Baroness Anastari|Stratholme|undead side
+18459|B|several bosses|Dire Maul North|
 10136|N|several creatures||beta
-10391|N|Blackhand Iron Guard||beta
+10391|N|several creatures||beta
 10156|N|Overlord Wyrmthalak||beta
-10147|N|Aspect of Malice||beta
+10147|N|Aspect of Malice or Overlord Wyrmthalak||beta
+18458|B|several bosses|Dire Maul North|
 272483|V|Lady Palanseer|Orgrimmar|
 272702|V|Captain Dirgehammer|Stormwind City|
-13211|N|Halycon||beta
+13211|B|Halycon|Lower Blackrock Spire|
+280061|N|Bonesnout the Unbroken||beta
+18497|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
+22204|B|Emperor Dagran Thaurissan|Blackrock Depths|
 13958|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
+287030|N|Blackmaw Champion||beta
+12626|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
 14682|N|Wormwing Harpy||beta
-18726|N|Magistrate Barthilas||beta
+18726|B|Magistrate Barthilas|Stratholme|undead side
 15796|Q|Guarding Secrets|Winterspring|
 275390|Q|Water of Hyjal|Mount Hyjal|
 15797|Q|Guarding Secrets|Winterspring|
-13400|N|Timmy the Cruel||beta
+13400|B|Timmy the Cruel|Stratholme|living side
 10213|N|Risen Bonewarder||beta
+18700|N|Risen Guard||beta
 10223|N|Spirestone Warlord||beta
 277222|Q|Wrap Return|Mount Hyjal|
-14869|N|Sand Skitterer or Felguard Sentinel||beta
-16681|N|Crimson Defender or Rage Talon Dragonspawn||beta
-16671|N|Splintered Skeleton||beta
-11764|N|Lord Incendius||beta
-16703|N|Quartermaster Zigris or Blackhand Dreadweaver||beta
-11767|N|Lord Incendius||beta
-11766|N|Lord Incendius||beta
-16722|N|Risen Protector||beta
+14869|N|several creatures||beta
+16681|N|several creatures||beta
+16671|N|Crypt Crawler or Splintered Skeleton||beta
+22205|B|Watchman Doomgrip|Blackrock Depths|
+16735|B|Quartermaster Zigris|Lower Blackrock Spire|
+11764|B|Lord Incendius|Blackrock Depths|
+16703|B|Quartermaster Zigris|Lower Blackrock Spire|
+11767|B|Lord Incendius|Blackrock Depths|
+11766|B|Lord Incendius|Blackrock Depths|
+10375|N|Crimson Initiate||beta
+16722|B|Lord Alexei Barov|Scholomance|
+16683|B|Quartermaster Zigris|Lower Blackrock Spire|
+11765|B|Lord Incendius|Blackrock Depths|
 270125|Q|Lethtendris's Web|Dire Maul|
-16710|N|Instructor Malicia or Plague Ghoul||beta
-13409|N|The Unforgiven||beta
+16710|B|Instructor Malicia|Scholomance|
+13409|B|The Unforgiven|Stratholme|living side
 270124|Q|Lethtendris's Web|Dire Maul|
+16714|N|Shrieking Banshee or Wailing Banshee||beta
+8285|N|Scarshield Legionnaire||beta
 12112|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
 8295|N|Rotting Cadaver||beta
-276884|N|Verek||beta
+276884|B|Warder Stilgiss|Blackrock Depths|
 11962|Q|The Love Potion|Blackrock Depths|
 270121|Q|The Love Potion|Blackrock Depths|
+11679|B|Eviscerator|Blackrock Depths|
 260183|Q|Blackmaw Counter-Offensive|Azshara|
 11917|Q|Shizzle's Flyer|Un'Goro Crater|
+17714|B|Princess Theradras|Maraudon|
 11875|Q|Further Corruption|Felwood|
-10126|N|Scarshield Legionnaire||beta
+10126|N|Spirestone Reaver or Scarshield Legionnaire||beta
+8311|N|Anvilrage Soldier||beta
 14301|N|Deadwood Den Watcher||beta
+10173|N|Nightmare Wyrmkin||beta
+10800|B|Atal'alarion|Sunken Temple|
+17746|B|Noxxion|Maraudon|
 270102|Q|Rescue OOX-17/TN!|Tanaris|
 270103|Q|Rescue OOX-17/TN!|Tanaris|
 9638|Q|Tooga's Quest|Tanaris|
+10059|N|Anvilrage Overseer||beta
 270110|Q|Facing Negolash|Stranglethorn Vale|
 4118|Q|Message in a Bottle|Stranglethorn Vale|
 270105|Q|Dark Heart|Feralas|
 10746|Q|Prayer to Elune|Searing Gorge|
+10076|N|Nightmare Whelp||beta
 281301|Q|Witch Doctor Ti'ik|The Hinterlands|
 9937|N|Deep Lurker||beta
+9949|N|Murk Worm||beta
+14663|N|Deadwood Warrior||beta
 14853|N|Renegade Conjurer or Northspring Windcaller||beta
 10705|Q|Doling Justice|Feralas|
 270100|Q|The Captain's Chest|Stranglethorn Vale|
 14439|N|Defias Bounty Hunter or Subterranean Diemetradon||beta
 11469|Q|The Captain's Chest|Stranglethorn Vale|
 279860|Q|Tome of Twilight|Krol'dok Stronghold|
+10094|N|Stonevault Mauler||beta
 14778|N|Wastewander Rogue||beta
 274750|V|Rettrick|Tanaris|
 10461|Q|Shadoweaver|Tailoring|
@@ -8453,27 +8899,30 @@ FGT.GEARSOURCES_FOREVER = [==[
 270091|Q|Cracking Maury's Foot|Stranglethorn Vale|
 9925|N|Twilight Grunt||beta
 272186|Q|Rot and Regret|Maraudon|
-274380|N|Plaguemaw the Rotting||beta
+9927|N|Boulderfist Lord||beta
+274380|B|Plaguemaw the Rotting|Razorfen Downs|
 4979|Q|Stone Is Better than Cloth|Badlands|
+9409|B|Ironaya|Uldaman|
 4045|N|Twilight Lieutenant||beta
 279883|Q|The Saltseer Captain|The Drowned City|
 14941|N|Rock Worm||beta
-19508|N|High Inquisitor Fairbanks||beta
+19508|B|High Inquisitor Fairbanks|Scarlet Monastery|Cathedral
 9285|N|Twilight Grunt||beta
 7484|N|Saltseer Murderer or Elder Mistvale Gorilla||beta
 270080|Q|WANTED: Otto and Falconcrest|Arathi Highlands|
 6793|Q|Reagents for Reclaimers Inc.|Desolace|
 8156|N|Elder Mistvale Gorilla||beta
 4545|Q|Foul Magics|Arathi Highlands|
+9388|B|Revelosh|Uldaman|
 14903|N|Rock Borer||beta
 270073|Q|Foul Magics|Arathi Highlands|
 270076|Q|The Curse of the Tides|Stranglethorn Vale|
 4745|Q|WANTED: Otto and Falconcrest|Arathi Highlands|
 4744|Q|WANTED: Marez Cowl|Arathi Highlands|
-274600|N|Zul'Alai||beta
+274600|B|Zul'Alai|The Drowned City|
 15864|Q|Ghost-o-plasm Round Up|Desolace|
 9896|N|Jumbo Crawfish or Lesser Rock Elemental||beta
-274599|N|Zul'Alai||beta
+274599|B|Zul'Alai|The Drowned City|
 270068|Q|WANTED: Marez Cowl|Arathi Highlands|
 4043|N|Saltseer Murderer||beta
 270055|Q|Power Stones|Uldaman|
@@ -8489,45 +8938,48 @@ FGT.GEARSOURCES_FOREVER = [==[
 10358|Q|Power Stones|Uldaman|
 2032|Q|To Steal From Thieves|Undercity|
 10333|N|Scarlet Protector||beta
-7447|N|Scarlet Monk||beta
+7447|N|Scarlet Monk or Redridge Trapper||beta
 7437|N|Solid Chest or Saltseer Manhunter||beta
 251965|Q|The Grave Knight|City of Dalaran|
 277214|Q|Returning to Port|Stranglethorn Vale|
 14759|N|Hatefury Hellcaller||beta
 9865|N|Bloodscalp Scout||beta
 271732|Q|Open the Maw|Excavation Site: Wetlands|
-9455|N|Dark Iron Ambassador||beta
+9455|B|Dark Iron Ambassador|Gnomeregan|
 271740|Q|Open the Maw|Excavation Site: Wetlands|
-9448|N|Electrocutioner 6000||beta
+9448|B|Electrocutioner 6000|Gnomeregan|
 270042|Q|A Fine Mess|Gnomeregan|
-273036|N|Atrexis the Grave Knight||beta
+273036|B|Atrexis the Grave Knight|City of Dalaran|
 7410|N|Snapjaw||beta
 9837|N|Dark Iron Tunneler||beta
 6722|Q|Fallen Sky Lake|Ashenvale|
 9821|N|Mana Echo or Snapjaw||beta
 9535|Q|A Fine Mess|Gnomeregan|
+15545|N|Quilguard Champion||beta
 14197|N|several creatures||beta
-273808|N|Kam Deepfury||beta
+273808|B|Kam Deepfury|The Stockade|
 270032|Q|Blackfathom Villainy|Blackfathom Deeps|
 6387|N|Mana Fiend or Mechanized Sentry||beta
 14402|N|Razorfen Earthbreaker or Death's Head Sage||beta
 9829|N|several creatures||beta
 4534|Q|The Book of Ur|Shadowfang Keep|
 15459|Q|Grimtotem Spying|Thousand Needles|
-6902|N|Old Serra'kis||beta
+6902|B|Old Serra'kis|Blackfathom Deeps|
 7003|Q|Researching the Corruption|Blackfathom Deeps|
 270033|Q|Morganth|Redridge Mountains|
-6602|N|Thicket Hunter or Cursed Marine||beta
+6602|N|Cursed Marine or Thicket Hunter||beta
 270028|Q|Bloodfury Bloodline|Stonetalon Mountains|
 4036|N|Thicket Hunter||beta
 6675|Q|Reclaiming the Charred Vale|Stonetalon Mountains|
-3230|N|Fenrus the Devourer||beta
+3230|B|Fenrus the Devourer|Shadowfang Keep|
+3204|N|Mudsnout Gnoll||beta
 6665|Q|Jin'Zil's Forest Magic|Stonetalon Mountains|
+3228|B|Bruegal Ironknuckle|The Stockade|
 15348|N|Blackfathom Myrmidon||beta
 270021|Q|Researching the Corruption|Blackfathom Deeps|
 9803|N|several creatures||beta
 14177|N|Blackfathom Sea Witch||beta
-4795|V|||
+4795|V|Bernard Brubaker|Redridge Mountains|
 279388|Q|Brewer's Trade|Hillsbrad Foothills|
 12999|N|Caverndeep Burrower||beta
 9793|N|Skeletal Horror||beta
@@ -8545,11 +8997,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 279875|Q|Light's Justice|Ruins of Lordaeron|
 251486|Q|A Frightened Request|Ruins of Lordaeron|
 3647|N|several creatures||beta
-15331|N|Hecklefang Stalker||beta
+15331|N|Hecklefang Stalker or Ashenvale Outrunner||beta
 270015|Q|Underground Assault|Deadmines|
 14569|N|Deviate Ravager||beta
 14743|N|Blindlight Murloc or Bristleback Geomancer||beta
-273293|N|Sneed||beta
+273293|B|Sneed's Shredder|Deadmines|
 286981|N|Skeletal Soldier||beta
 9768|N|Lord Serpentis or Deviate Adder||beta
 6583|N|Mo'grosh Shaman or Mutanus the Devourer||beta
@@ -8557,18 +9009,19 @@ FGT.GEARSOURCES_FOREVER = [==[
 270010|Q|Earthen Arise|Stonetalon Mountains|
 281256|Q|Silver of the Waves|Loch Modan|
 6563|N|several creatures||beta
-271202|N|Witherfang||beta
+271202|B|Witherfang|Ruins of Lordaeron|
 1306|Q|Earthen Arise|Stonetalon Mountains|
 9777|N|Great Goretusk||beta
 14166|N|Goblin Shipbuilder||beta
 3211|N|Murloc Scout||beta
 15507|N|Lord Cobrahn||beta
 14160|N|Druid of the Fang||beta
-271096|N|Faldrim Anvilmar||beta
-14147|N|Jergosh the Invoker||beta
-14148|N|Taragaman the Hungerer||beta
+271096|B|Faldrim Anvilmar|The Hall of Thanes|
+14147|B|Jergosh the Invoker|Ragefire Chasm|
+14148|B|Taragaman the Hungerer|Ragefire Chasm|
 15452|Q|Returning the Lost Satchel|Ragefire Chasm|
 270003|Q|Returning the Lost Satchel|Ragefire Chasm|
+15499|N|Venture Co. Overseer||beta
 15403|Q|WANTED: Murkdeep!|Darkshore|
 14122|N|Druid of the Fang||beta
 15453|Q|Returning the Lost Satchel|Ragefire Chasm|
@@ -8583,7 +9036,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6556|N|several creatures||beta
 15495|N|Grimtotem Mercenary||beta
 6550|N|several creatures||beta
-6543|N|Ghoul or Redridge Mongrel||beta
+6543|N|Redridge Mongrel or Ghoul||beta
 263338|Q|Tower Defense|Zephras Isle|
 263336|Q|Breaking the Breaker|Zephras Isle|
 263311|Q|Free the Hollows|Zephras Isle|
@@ -8614,60 +9067,99 @@ FGT.GEARSOURCES_FOREVER = [==[
 271950|V|Bryanna Embreeze|The Barrens|
 271945|V|Bryanna Embreeze|The Barrens|
 10260|N|General Drakkisath||beta
-22410|N|Baron Rivendare||beta
-18527|N|King Gordok||beta
-280028|N|Vitrix||beta
-10251|N|Darkmaster Gandling or Thuzadin Acolyte||beta
-14525|N|Ras Frostwhisper||beta
-13525|N|Maleki the Pallid||beta
+280026|B|Snowtalon|The Shaper's Terrace|
+13344|B|Baron Rivendare|Stratholme|undead side
+22410|B|Baron Rivendare|Stratholme|undead side
+22343|B|Lord Valthalak|Upper Blackrock Spire|
+18527|B|King Gordok|Dire Maul North|
+280028|B|Cinder or Vitrix|The Shaper's Terrace|
+10251|N|several creatures||beta
+10268|N|Blackhand Assassin||beta
+14525|B|Ras Frostwhisper|Scholomance|
+13525|B|Maleki the Pallid|Stratholme|undead side
+18722|B|Magistrate Barthilas|Stratholme|undead side
 21178|Q|Volunteer's Battlegear|Silithus|
-18377|N|Immol'thar||beta
-18693|N|Ras Frostwhisper||beta
+10386|N|Volchan||beta
+18377|B|Immol'thar|Dire Maul West|
+18693|B|Ras Frostwhisper|Scholomance|
 20133|Q|The Darkreaver Menace||
-14615|N|Doctor Theolen Krastinov||beta
-13532|N|Nerub'enkan||beta
-13957|N|Kirtonos the Herald||beta
+14615|B|several bosses|Scholomance|
+14640|B|several bosses|Scholomance|
+13532|B|Nerub'enkan|Stratholme|undead side
+14622|B|several bosses|Scholomance|
+13184|B|Crystal Fang|Lower Blackrock Spire|
+18383|B|Illyanna Ravenoak|Dire Maul West|
+13957|B|Kirtonos the Herald|Scholomance|
+18349|B|Illyanna Ravenoak|Dire Maul West|
+22304|B|Isalien|Dire Maul East|
 10149|N|Overlord Wyrmthalak||beta
-13162|N|Overlord Wyrmthalak||beta
-13258|N|Urok Doomhowl||beta
+13162|B|Overlord Wyrmthalak|Lower Blackrock Spire|
+13258|B|Urok Doomhowl|Lower Blackrock Spire|
+12637|B|Bannok Grimaxe|Lower Blackrock Spire|
+13539|B|Baroness Anastari|Stratholme|undead side
+18387|B|Tsu'zee|Dire Maul West|
 20650|Q|Vyral the Vile|Silithus|
 16994|Q|Duskwing, Oh How I Hate Thee...|Eastern Plaguelands|
-13244|N|Mother Smolderweb||beta
+13244|B|Mother Smolderweb|Lower Blackrock Spire|
 18367|Q|Unfinished Gordok Business|Dire Maul|
 18368|Q|Unfinished Gordok Business|Dire Maul|
 18366|Q|Unfinished Gordok Business|Dire Maul|
 18369|Q|Unfinished Gordok Business|Dire Maul|
 281279|Q|Halt the Hail|Mount Hyjal|
+13253|B|Quartermaster Zigris|Lower Blackrock Spire|
 281280|Q|Halt the Hail|Mount Hyjal|
 272495|V|Lady Palanseer|Orgrimmar|
 272703|V|Captain Dirgehammer|Stormwind City|
-18730|N|Baroness Anastari||beta
+14323|N|Gordok Mastiff||beta
+18730|B|Baroness Anastari|Stratholme|undead side
 13963|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
-16676|N|War Master Voone||beta
-10214|N|Overlord Wyrmthalak||beta
+14863|N|Gordok Warlock||beta
+16676|B|War Master Voone|Lower Blackrock Spire|
+16692|B|Archivist Galford|Stratholme|living side
+16705|B|Lorekeeper Polkelt|Scholomance|
+10214|N|High General Abbendis or Overlord Wyrmthalak||beta
 15858|Q|Bijou's Reconnaissance Report|Blackrock Spire|
-16672|N|Pyroguard Emberseer||beta
-16737|N|Ramstein the Gorger||beta
-16724|N|Timmy the Cruel||beta
-16684|N|Doctor Theolen Krastinov||beta
+16672|B|Pyroguard Emberseer|Upper Blackrock Spire|
+16737|B|Ramstein the Gorger|Stratholme|undead side
+18309|B|Alzzin the Wildshaper|Dire Maul East|
+276395|B|Ezra Grimm|Stratholme|living side
+12554|B|Emperor Dagran Thaurissan|Blackrock Depths|
+16724|B|Timmy the Cruel|Stratholme|living side
+16684|B|Doctor Theolen Krastinov|Scholomance|
+10225|N|several creatures||beta
 275669|Q|Unsealing Blackthorne Pact|Mount Hyjal|
-16712|N|Shadow Hunter Vosh'gajin||beta
+18326|B|Alzzin the Wildshaper|Dire Maul East|
+16712|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
+13395|B|Skul|Stratholme|living side
+13255|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
+16717|B|The Unforgiven|Stratholme|living side
 15708|Q|A Final Blow|Felwood|
 21318|Q|Winterfall Activity|Timbermaw Hold|
 15795|Q|The Crystal of Zin-Malor|Winterspring|
-10232|N|Scholomance Dark Summoner||beta
+10232|N|Crypt Crawler or Scholomance Dark Summoner||beta
+12631|Q|Fiery Plate Gauntlets|Winterspring|
+18306|B|Zevrim Thornhoof|Dire Maul East|
 21319|Q|Winterfall Activity|Timbermaw Hold|
 14933|N|Wormwing Harpy||beta
+10369|N|Scholomance Adept or Skeletal Guardian||beta
 12111|Q|The Rise of the Machines|Blackrock Depths|
+11814|B|Ambassador Flamelash|Blackrock Depths|
 277215|Q|Wrap Return|Mount Hyjal|
+8287|N|Bloodaxe Worg or Plague Ghoul||beta
+13181|B|Burning Felguard|Lower Blackrock Spire|
 10277|N|Plague Ghoul||beta
+22256|B|Watchman Doomgrip|Blackrock Depths|
 275715|Q|Contents Under Pressure|Mount Hyjal|
-11745|N|Phalanx||beta
+11730|B|Eviscerator|Blackrock Depths|
+8298|N|Rockwing Screecher||beta
+11745|B|Phalanx|Blackrock Depths|
 12114|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
-10121|N|Mezzir the Howler||beta
+10121|N|Mezzir the Howler or Scholomance Necrolyte||beta
 260211|Q|Deadliest Catch|Azshara|
 15823|Q|Runecloth|Blackmaw Hold|
+10099|N|Scarshield Acolyte||beta
 22006|Q|Just Compensation|Orgrimmar|
+10808|B|Jammal'an the Prophet|Sunken Temple|
 11918|Q|Beware of Pterrordax|Un'Goro Crater|
 279824|Q|A Little Payback|Alcaz Prison|
 272096|V|Creeg Bothunk|The Barrens|
@@ -8675,7 +9167,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 272102|V|Creeg Bothunk|The Barrens|
 272098|V|Creeg Bothunk|The Barrens|
 274755|V|Zippie Fizzbolt|Winterspring|
-10165|N|Scarshield Legionnaire||beta
+10165|N|Smolderthorn Shadow Priest or Scarshield Legionnaire||beta
 279825|Q|A Bit of Wet Work|Alcaz Prison|
 271941|V|Bryanna Embreeze|The Barrens|
 271949|V|Bryanna Embreeze|The Barrens|
@@ -8684,13 +9176,23 @@ FGT.GEARSOURCES_FOREVER = [==[
 22081|Q|Just Compensation|Ironforge|
 12051|Q|A Little Slime Goes a Long Way|Ironforge|
 10176|N|Tainted Shrubbery||beta
+11665|B|Ok'thor the Breaker|Blackrock Depths|
 15184|N|Whip Lasher or Fledgling Chillwind||beta
+11634|B|Hedrum the Creeper|Blackrock Depths|
+12464|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
 14451|N|Deadwood Den Watcher||beta
 11867|Q|Ogre Head On A Stick = Party|Burning Steppes|
-10787|N|Zul'Lor||beta
+17736|B|Landslide|Maraudon|
+10787|B|Troll Mini Bosses|Sunken Temple|
 20369|Q|Da Voodoo||
+10196|N|High Interrogator Gerstahn||beta
+276733|B|Overseer Wrex|Alcaz Prison|
+10242|N|Plaguebat||beta
+14959|N|Spitelash Siren||beta
 8249|N|Scarshield Worg||beta
 19116|Q|Separation Anxiety|The Hinterlands|
+10080|N|Dark Iron Steamsmith||beta
+14282|N|Deadwood Warrior||beta
 19119|Q|The Final Message to the Wildhammer|The Hinterlands|
 14792|N|Alcaz Jailer||beta
 11888|Q|The Mystery of Morrowgrain|Feathermoon Stronghold|
@@ -8698,12 +9200,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 9656|Q|Wandering Shay|Feralas|
 19126|Q|Curse These Fat Fingers|Searing Gorge|
 19123|Q|STOLEN: Smithing Tuyere and Lookout's Spyglass|Searing Gorge|
-9640|N|Antu'sul||beta
+9640|B|Antu'sul|Zul'Farrak|
 16738|Q|The Dunemaul Compound|Tanaris|
 17770|Q|Vyletongue Corruption|Maraudon|
 15625|N|Constrictor Vine||beta
-18083|N|Witch Doctor Zum'rah||beta
+18083|B|Witch Doctor Zum'rah|Zul'Farrak|
+7521|N|Slime Maggot||beta
 9634|Q|Return to Apothecary Zinge|Undercity|
+9410|B|Ancient Stone Keeper|Uldaman|
 276200|V|Friz Frazzlespark|Riverglades|
 270089|Q|An Ambassador of Evil|Badlands|
 9632|Q|The Mark of Quality|Feralas|
@@ -8712,29 +9216,33 @@ FGT.GEARSOURCES_FOREVER = [==[
 9631|Q|The Mark of Quality|Feralas|
 277223|Q|No Honor Among Thieves|Desolace|
 4083|N|Solid Chest||beta
+7724|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 275021|Q|Dunston Checks Out|Riverglades|
 9920|N|Stone Steward or Solid Chest||beta
-10765|N|Amnennar the Coldbringer||beta
+10765|B|Amnennar the Coldbringer|Razorfen Downs|
 9967|N|Twilight Mauler||beta
 4063|N|Naga Explorer||beta
 270086|Q|Overlord Mok'Morokk's Concern|Dustwallow Marsh|
 9704|Q|Identifying the Brood|Dustwallow Marsh|
-10777|N|Tuten'kash||beta
+10777|B|Tuten'kash|Razorfen Downs|
 270075|Q|Solution to Doom|Uldaman|
 867|N|Gordunni Brute||beta
 7471|N|Twilight Lieutenant||beta
 14241|N|Grimtotem Naturalist||beta
+9287|N|Mosh'gra||beta
 6727|Q|Safety First|Thousand Needles|
 14606|N|Rock Borer||beta
 270072|Q|Crushridge Warmongers|Alterac Mountains|
 270060|Q|Agmond's Fate|Uldaman|
 9892|N|Krol'dok Brute||beta
 270059|Q|Agmond's Fate|Uldaman|
+9390|B|Revelosh|Uldaman|
 14897|N|Shadowshard Rumbler||beta
 4509|Q|Drowned Sorrows|Arathi Highlands|
 9880|N|several creatures||beta
 6794|Q|Reagents for Reclaimers Inc.|Desolace|
 4042|N|Solid Chest or Twilight Neophyte||beta
+10760|B|Plaguemaw the Rotting|Razorfen Downs|
 16873|Q|Portals of the Legion|Desolace|
 1988|N|Scarlet Guardsman||beta
 6419|N|several creatures||beta
@@ -8749,27 +9257,27 @@ FGT.GEARSOURCES_FOREVER = [==[
 6784|Q|Centaur Bounty|Desolace|
 9518|Q|Hungry!|Dustwallow Marsh|
 279849|Q|Power Overwhelming|City of Dalaran|
-9861|N|Scarlet Protector||beta
+9861|N|Scarlet Protector or Kurzen Headshrinker||beta
 274745|V|Gezzy Gunkgear|Stranglethorn Vale|
+7690|B|Fallen Champion|Scarlet Monastery|Graveyard
 4121|Q|Hostile Takeover|Stranglethorn Vale|
 15585|Q|Clam Bait|Desolace|
-7756|N|Houndmaster Loksey||beta
-9445|N|Grubbis||beta
+7756|B|Houndmaster Loksey|Scarlet Monastery|Library
+9445|B|Grubbis|Gnomeregan|
 4040|N|Redridge Scout||beta
-273054|N|Lyn the Ignored||beta
-286992|N|Fragmented Sentry||beta
+273054|B|Lyn the Ignored|City of Dalaran|
 15137|N|Kolkar Windchaser||beta
 9698|Q|Return to Vahlarriel|Desolace|
 6744|Q|Alliance Relations|Orgrimmar|
 3759|Q|Syndicate Assassins|Alterac Mountains|
 7421|N|Fragmented Sentry||beta
 3754|Q|Costly Menace|Hillsbrad Foothills|
-274159|N|Aggem Thorncurse||beta
+274159|B|Aggem Thorncurse|Razorfen Kraul|
 7106|Q|Look to the Stars|Duskwood|
 14583|N|Hatefury Betrayer||beta
 7366|N|Snapjaw||beta
-273034|N|Arcane Anomaly||beta
-7412|N|Elemental Slave or Dalaran Summoner||beta
+273034|B|Arcane Anomaly|City of Dalaran|
+7412|N|Elemental Slave||beta
 270045|Q|Gyrodrillmatic Excavationators|Gnomeregan|
 7129|Q|Brutal Gauntlets||
 6974|Q|Klockmort's Creation||
@@ -8781,24 +9289,25 @@ FGT.GEARSOURCES_FOREVER = [==[
 4072|N|Seeking Remnant||beta
 270038|Q|Horde Presence|The Barrens|
 15538|N|Death's Head Sage||beta
+6397|N|Young Riptooth||beta
 6615|N|several creatures||beta
-6906|N|Gelihast||beta
+6906|B|Gelihast|Blackfathom Deeps|
 6595|N|several creatures||beta
 6605|N|Mechanized Sentry||beta
 6393|N|Thicket Stalker or Dark Iron Dwarf||beta
 270030|Q|The Book of Ur|Shadowfang Keep|
 270029|Q|Crime and Punishment|The Stockade|
 3047|N|Mosshide Trapper||beta
-888|N|Lady Sarevess||beta
+888|B|Lady Sarevess|Blackfathom Deeps|
 15527|N|Fallenroot Shadowstalker||beta
 270034|Q|Morganth|Redridge Mountains|
 270025|Q|Twilight Falls|Blackfathom Deeps|
 9806|N|Dragonmaw Swamprunner or Defias Inmate||beta
 16978|Q|Warsong Supplies|Ashenvale|
 15334|N|Cenarion Botanist||beta
-9795|N|Shadowfang Ragetooth or Thicket Lurker||beta
+9795|N|several creatures||beta
 3058|N|several creatures||beta
-9813|N|Flesh Eater||beta
+9813|N|several creatures||beta
 15463|Q|Protect Kanati Greycloud|Thousand Needles|
 16986|Q|New Life|Stonetalon Mountains|
 279877|Q|The New Plague|Ruins of Lordaeron|
@@ -8806,15 +9315,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 14572|N|Deviate Moccasin or Twilight Reaver||beta
 2230|Q|Elixir of Pain|Hillsbrad Foothills|
 6481|Q|Deviate Eradication|Wailing Caverns|
-6577|N|Son of Arugal or Mottled Raptor||beta
-14747|N|Blackfathom Myrmidon||beta
-14162|N|Sap Beast||beta
-6586|N|Blackrock Renegade or Hillsbrad Peasant||beta
-5970|N|Lord Serpentis||beta
+6577|N|several creatures||beta
+14747|N|Bloodfury Ambusher or Blackfathom Myrmidon||beta
+14162|N|Stormhide or Sap Beast||beta
+6586|N|Blackrock Renegade||beta
+5970|B|Lord Serpentis|Wailing Caverns|
+12994|N|Syndicate Rogue||beta
 892|N|Mosshide Mistweaver||beta
-5195|N|Sneed||beta
-271208|N|The Abandoned||beta
+5195|B|Sneed's Shredder|Deadmines|
+271208|B|The Abandoned|Ruins of Lordaeron|
 7606|Q|Underground Assault|Deadmines|
+15115|N|Blindlight Murloc||beta
 286979|N|Ragged Ghoul||beta
 3559|Q|Eight-Legged Menaces|Duskwood|
 9780|N|several creatures||beta
@@ -8832,8 +9343,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 5312|Q|Free From the Hold|The Barrens|
 5630|Q|The Absent Minded Prospector|Darkshore|
 10413|N|Druid of the Fang||beta
-14367|N|Deviate Adder||beta
-14564|N|Deviate Python or Deviate Guardian||beta
+2988|N|Slavering Worg||beta
+14367|N|several creatures||beta
+14564|N|several creatures||beta
 9787|N|several creatures||beta
 10919|Q|Dig Rat Stew;Serpentbloom||
 1302|Q|Underbelly Scales|Redridge Mountains|
@@ -8841,23 +9353,27 @@ FGT.GEARSOURCES_FOREVER = [==[
 2036|Q|Collecting Memories|Deadmines|
 7738|Q|Tharnariun's Hope|Darkshore|
 15310|N|Deviate Adder||beta
-270231|N|Magmatus||beta
+270231|B|Magmatus|The Hall of Thanes|
 3458|Q|Wand to Bethor|Silverpine Forest|
 2984|N|several creatures||beta
 276723|Q|A Recipe For Death|Silverpine Forest|
 6554|N|several creatures||beta
 15405|Q|Fruit of the Sea|Darkshore|
 4676|N|Undead Excavator||beta
+6547|N|Defias Miner||beta
 280096|Q|Important Heirlooms|The Hall of Thanes|
 14117|N|Witchwing Slayer or Theramore Marine||beta
 281315|Q|Arugal's Folly|Silverpine Forest|
+15016|N|Searing Blade Cultist||beta
 5337|Q|Stolen Booty|The Barrens|
 6541|N|Bloodhound Runt or Murloc Warrior||beta
 3308|N|Venture Co. Drudger or Witchwing Roguefeather||beta
 12522|Q|Bingles' Missing Supplies|Loch Modan|
 15491|N|Sunscale Lashtail or Searing Blade Cultist||beta
 10637|Q|Sample for Helbrim|Undercity|
-3314|N|Deepmoss Creeper or Deviate Slayer||beta
+3314|N|Deviate Slayer or Deepmoss Creeper||beta
+2976|N|Lake Skulker||beta
+2980|N|Ghoul||beta
 270004|Q|Deep Ocean, Vast Sea|Darkshore|
 263337|Q|Breaking the Breaker|Zephras Isle|
 273876|Q|Desperate Times|Zephras Isle|
@@ -8903,8 +9419,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 21207|Q|The Path of the Invoker|Tanaris|
 21393|Q|Signet of Unyielding Strength|Ahn'Qiraj|
 21402|Q|Signet of the Unseen Path|Ahn'Qiraj|
-18522|N|King Gordok||beta
+22326|B|Kormok|Scholomance|
+18103|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+18522|B|King Gordok|Dire Maul North|
 272068|V|Creeg Bothunk|The Barrens|
+22433|B|Darkmaster Gandling|Scholomance|
+16058|Q|In Dreams|Western Plaguelands|
 275969|Q|A Ring of Gems|Winterspring|
 275968|Q|A Ring of Gems|Winterspring|
 275970|Q|A Ring of Gems|Winterspring|
@@ -8912,51 +9432,76 @@ FGT.GEARSOURCES_FOREVER = [==[
 272064|V|Creeg Bothunk|The Barrens|
 271913|V|Bryanna Embreeze|The Barrens|
 18399|Q|A Hero's Reward|Azshara|
-13098|N|General Drakkisath||beta
+13098|B|General Drakkisath|Upper Blackrock Spire|
+22339|B|Lord Valthalak|Upper Blackrock Spire|
+13345|B|Baron Rivendare|Stratholme|undead side
 271908|V|Bryanna Embreeze|The Barrens|
 18398|Q|A Hero's Reward|Azshara|
 21179|Q|Volunteer's Battlegear|Silithus|
+22334|B|Jarien and Sothos|Stratholme|living side
+22331|B|Kormok|Scholomance|
 260217|Q|Blackmaw Reclamation|Blackmaw Hold|
 17001|Q|Ramstein|Stratholme|
+18395|B|Prince Tortheldrin|Dire Maul West|
 260219|Q|Blackmaw Reclamation|Blackmaw Hold|
 260218|Q|Blackmaw Reclamation|Blackmaw Hold|
 21189|Q|Stalwart's Battlegear|Silithus|
+18760|B|Death Knight Darkreaver|Scholomance|
 260216|Q|Blackmaw Reclamation|Blackmaw Hold|
 18022|Q|Ramstein|Stratholme|
 13217|Q|Houses of the Holy|Stratholme|
-11934|N|Emperor Dagran Thaurissan||beta
-12926|N|Pyroguard Emberseer||beta
+17045|Q|Aurius' Reckoning|Stratholme|
+18684|B|several bosses|Scholomance|
+11934|B|Emperor Dagran Thaurissan|Blackrock Depths|
+12926|B|Pyroguard Emberseer|Upper Blackrock Spire|
 275738|Q|Return to Jereman|Mount Hyjal|
 12016|N|Ramstein the Gorger||beta
+13143|B|Overlord Wyrmthalak|Lower Blackrock Spire|
 11979|N|Rage Talon Fire Tongue||beta
 275740|Q|Work Well Done|Mount Hyjal|
 12344|Q|Seal of Ascension|Blackrock Spire|
+18500|B|Gordok Tribute|Dire Maul North|
+13392|B|Postmaster Malown|Stratholme|living side
+13373|B|Ramstein the Gorger|Stratholme|undead side
 12545|Q|The Princess Saved?|Blackrock Depths|
-18464|N|Guard Mol'dar||beta
+18464|B|several bosses|Dire Maul North|
+12548|Q|The Princess's Surprise|Blackrock Depths|
+18345|B|Tsu'zee|Dire Maul West|
 15855|Q|Hidden Treasures|Eastern Plaguelands|
-13178|N|Urok Doomhowl||beta
+13178|B|Urok Doomhowl|Lower Blackrock Spire|
 21196|Q|The Path of the Protector|Tanaris|
 21201|Q|The Path of the Conqueror|Tanaris|
 21206|Q|The Path of the Invoker|Tanaris|
+12543|Q|The Princess's Surprise|Blackrock Depths|
 12544|Q|The Princess Saved?|Blackrock Depths|
 19065|Q|Praise from the Emerald Circle <NYI> <TXT>|Felwood|
-18314|N|Alzzin the Wildshaper||beta
-18315|N|Alzzin the Wildshaper||beta
+13283|B|Spirestone Lord Magus|Lower Blackrock Spire|
+11669|B|Golem Lord Argelmach|Blackrock Depths|
+18343|N|Ironbark Protector||beta
+18314|B|Alzzin the Wildshaper|Dire Maul East|
+18315|B|Alzzin the Wildshaper|Dire Maul East|
 275685|Q|Unsealing Blackthorne Pact|Mount Hyjal|
+18302|B|Lethtendris|Dire Maul East|
 275831|Q|Tarnished Treasures|Mount Hyjal|
 11978|N|Spire Scarab||beta
+12004|N|Risen Protector or Diseased Ghoul||beta
 13812|Q|<NYI> <TXT> Ring of the Dawn|Eastern Plaguelands|
 273800|Q|Belle's Ring|Mount Hyjal|
+22257|B|Gorosh the Dervish|Blackrock Depths|
 18402|Q|Uncovering Past Secrets|Moonglade|
+22255|B|Watchman Doomgrip|Blackrock Depths|
 18400|Q|Uncovering Past Secrets|Moonglade|
 276333|Q|Wood Remains|Mount Hyjal|
 281288|Q|Orgrimmar's Windshapers;Stormwind's High Order|Eastern Plaguelands|
 12015|N|Spire Scorpid||beta
 15702|Q|Melding of Influences|Undercity|
-17713|N|Princess Theradras||beta
+13475|Q|Locked Away|Western Plaguelands|
+17713|B|Princess Theradras|Maraudon|
+11824|B|Ok'thor the Breaker|Blackrock Depths|
 270119|Q|The Last Element|Blackrock Depths|
+10795|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
 12038|Q|The Last Element|Blackrock Depths|
-12002|N|Whip Lasher||beta
+12002|N|Whip Lasher or Solid Chest||beta
 12102|Q|The Smoldering Ruins of Thaurissan|Ironforge|
 11868|Q|Ogre Head On A Stick = Party|Burning Steppes|
 272069|V|Creeg Bothunk|The Barrens|
@@ -8969,17 +9514,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 20006|Q|Blood of Morphaz||
 942|N|Anvilrage Medic||beta
 11862|Q|Bone-Bladed Weapons|Orgrimmar|
+11989|N|Deadwood Gardener||beta
 9642|Q|Tooga's Quest|Tanaris|
 9655|Q|The Morrow Stone|Feralas|
 270109|Q|Facing Negolash|Stranglethorn Vale|
-274642|N|Witch Doctor Zum'rah||beta
+12013|N|Deadwood Warrior||beta
+274642|B|Witch Doctor Zum'rah|Zul'Farrak|
 19038|Q|Zukk'ash Report|Feralas|
-11118|N|Archaedas||beta
+11118|B|Archaedas|Uldaman|
 9533|Q|Divino-matic Rod|Zul'Farrak|
 17768|Q|Vyletongue Corruption|Maraudon|
 4550|Q|Death From Below|Arathi Highlands|
+10634|N|Atal'ai Deathwalker||beta
 4549|Q|Death From Below|Arathi Highlands|
-286428|N|Bossman Toof||beta
+286428|B|Bossman Toof|Krol'dok Stronghold|
 275043|Q|Bloodmaster's Ring|Riverglades|
 275044|Q|Bloodmaster's Ring|Riverglades|
 277208|Q|No Honor Among Thieves|Desolace|
@@ -8991,9 +9539,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 272066|V|Creeg Bothunk|The Barrens|
 271915|V|Bryanna Embreeze|The Barrens|
 271910|V|Bryanna Embreeze|The Barrens|
-274295|N|Herod||beta
+274295|B|Herod|Scarlet Monastery|Armory
 12011|N|Twilight Fanatic||beta
-274614|N|Deathless Marrow||beta
+274614|B|Deathless Guardians|The Drowned City|
+282705|N|Ruul Onestone||beta
 11972|N|Twilight Grunt||beta
 277209|Q|Terror of the Desert Skies|Badlands|
 274961|Q|Preventative Measures|Riverglades|
@@ -9003,10 +9552,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 276899|Q|Past Due;Small Book, Big Effort||
 274915|Q|In Memoriam|Riverglades|
 11971|N|Shadowmaw Panther or Magram Windchaser||beta
-9461|N|Mekgineer Thermaplugg||beta
-12010|N|Makrura Snapper||beta
+9461|B|Mekgineer Thermaplugg|Gnomeregan|
+12010|N|Makrura Snapper or Syndicate Conjuror||beta
 1996|N|Bloodscalp Witch Doctor||beta
-6693|N|Charlga Razorflank||beta
+6693|B|Charlga Razorflank|Razorfen Kraul|
 5009|N|several creatures||beta
 279845|Q|Opportunistic Education|City of Dalaran|
 278019|Q|Twice Misplaced Trust|Stranglethorn Vale|
@@ -9014,6 +9563,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4135|Q|Bloody Bone Necklaces|Stranglethorn Vale|
 11985|N|Enraged Reef Crawler or Death's Head Geomancer||beta
 281634|Q|Greater Friend of the Library|Special|
+7686|B|Ironspine|Scarlet Monastery|Graveyard
 270051|Q|A Daughter's Love|Duskwood|
 18586|Q|Service to the Horde|Dustwallow Marsh|
 9588|Q|Nogg's Ring Redo|Orgrimmar|
@@ -9027,18 +9577,18 @@ FGT.GEARSOURCES_FOREVER = [==[
 270052|Q|Jarl Needs a Blade|Dustwallow Marsh|
 9538|Q|Gnome Improvement|Ironforge|
 15689|Q|Bodyguard for Hire|Desolace|
-9447|N|Electrocutioner 6000||beta
+9447|B|Electrocutioner 6000|Gnomeregan|
 270050|Q|A Grim Task|Wetlands|
 271670|Q|Horrors in the Highland|Excavation Site: Wetlands|
-273030|N|Relic Guardian||beta
+273030|B|Relic Guardian|Excavation Site: Wetlands|
 2917|Q|A Grim Task|Wetlands|
 3760|Q|Battle of Hillsbrad|Hillsbrad Foothills|
 274078|Q|Willix the Importer|Razorfen Kraul|
 6790|Q|Centaur Bounty|Desolace|
 281320|Q|Gleaning Our Future|Wetlands|
-273031|N|Arcane Anomaly||beta
+273031|B|Arcane Anomaly|City of Dalaran|
 5007|N|Seeking Remnant||beta
-273032|N|Atrexis the Grave Knight||beta
+273032|B|Atrexis the Grave Knight|City of Dalaran|
 15467|Q|Hypercapacitor Gizmo|Thousand Needles|
 4535|Q|A King's Tribute|Ironforge|
 6748|Q|Willix the Importer|Razorfen Kraul|
@@ -9047,45 +9597,40 @@ FGT.GEARSOURCES_FOREVER = [==[
 2933|Q|An Audience with the King|Stormwind City|
 6750|Q|Willix the Importer|Razorfen Kraul|
 6749|Q|Willix the Importer|Razorfen Kraul|
-288929|W|||beta
-288930|W|||beta
-288928|W|||beta
-288927|W|||beta
-288931|W|||beta
 11984|N|Mechanized Sentry||beta
 11969|N|Leprous Assistant||beta
 6414|Q|Arugal Must Die|Shadowfang Keep|
 6678|Q|Reception from Tyrande|Stonetalon Mountains|
 11995|N|Leprous Technician||beta
 281673|Q|The Offering of Blood|Silverpine Forest|
-273820|N|Dextren Ward||beta
+273820|B|Dextren Ward|The Stockade|
 12008|N|Razorfen Warden or Highland Spider||beta
 4999|N|Dragonmaw Thaumaturgist or Twilight Acolyte||beta
 5001|N|Mana Fiend or Dun Garok Mountaineer||beta
-273839|N|Ghamoo-ra||beta
+273839|B|Ghamoo-ra|Blackfathom Deeps|
 11983|N|Thicket Lurker or Fallenroot Shadowstalker||beta
-6463|N|Mutanus the Devourer||beta
+6463|B|Mutanus the Devourer|Wailing Caverns|
 1077|N|Defias Enchanter||beta
 281252|Q|Bloodfury Trinkets|Stonetalon Mountains|
-6321|N|Baron Silverlaine||beta
+6321|B|Baron Silverlaine|Shadowfang Keep|
 17694|Q|Allegiance to the Old Gods|Blackfathom Deeps|
 1076|N|Defias Insurgent or Defias Captive||beta
-12007|N|Razorfen Quilguard or Elder Moss Creeper||beta
+12007|N|Razorfen Quilguard||beta
 277210|Q|The Horn of Xelthos||
 1319|Q|Howling in the Hills|Redridge Mountains|
 6669|Q|The Den|Stonetalon Mountains|
 3739|Q|Souvenirs of Death|Hillsbrad Foothills|
 6743|Q|Knowledge in the Deeps|Blackfathom Deeps|
 5313|Q|Revenge of Gann|The Barrens|
-12054|N|Twilight Reaver||beta
+12054|N|Twilight Reaver or Blackfathom Sea Witch||beta
 1449|Q|WANTED: Chok'sul|Loch Modan|
 17692|Q|Vorsha the Lasher|Ashenvale|
 279867|Q|Abominable Creatures;Unending Torment||
 11982|N|several creatures||beta
 11967|N|Defias Inmate||beta
 5622|Q|The Tower of Althalaxx|Darkshore|
-284715|N|Mr. Smite||beta
-1156|N|Gilnid||beta
+284715|B|Mr. Smite|Deadmines|
+1156|B|Gilnid|Deadmines|
 12052|N|Haunted Servitor or Starving Dire Wolf||beta
 5351|Q|Hezrul Bloodmark|The Barrens|
 11981|N|Deviate Venomwing or Wailing Guardsman||beta
@@ -9108,11 +9653,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 272439|V|Pix Xizzix|Stranglethorn Vale|
 272438|V|Pix Xizzix|Stranglethorn Vale|
 13965|Q|For The Horde!;General Drakkisath's Demise|Blackrock Spire|
-280032|N|Bolt||beta
-22268|N|General Drakkisath||beta
+280032|B|Bolt|The Shaper's Terrace|
+18537|B|Gordok Tribute|Dire Maul North|
+22268|B|General Drakkisath|Upper Blackrock Spire|
 13968|Q|For The Horde!;General Drakkisath's Demise|Blackrock Spire|
 13966|Q|For The Horde!;General Drakkisath's Demise|Blackrock Spire|
+20071|V|Samuel Hawke|Arathi Highlands|
 14022|Q|The Last Barov|Western Plaguelands|
+14023|Q|The Last Barov|Western Plaguelands|
 268873|V|Dala Fairmaw|Mount Hyjal|
 21326|Q|The Root of All Evil|Timbermaw Hold|
 18465|Q|Garona: A Study on Stealth and Treachery|Dire Maul|
@@ -9124,13 +9672,19 @@ FGT.GEARSOURCES_FOREVER = [==[
 18471|Q|Frost Shock and You|Dire Maul|
 18472|Q|The Light and How To Swing It|Dire Maul|
 18473|Q|The Greatest Race of Hunters|Dire Maul|
-18370|N|Immol'thar||beta
-22321|N|Overlord Wyrmthalak||beta
-18371|N|Magister Kalendris||beta
+18370|B|Immol'thar|Dire Maul West|
+280065|B|Blackmaw Behemoth|Blackmaw Hold|
+13382|B|Cannon Master Willey|Stratholme|living side
+280071|B|Unbound Spirit|Blackmaw Hold|
+22321|B|Overlord Wyrmthalak|Lower Blackrock Spire|
+13164|B|Overlord Wyrmthalak|Lower Blackrock Spire|
+18371|B|Magister Kalendris|Dire Maul West|
 19812|Q|The Active Agent|Stratholme|
 13209|Q|The Active Agent|Stratholme|
 13171|Q|The Great Ezra Grimm|Stratholme|
+12930|B|Jed Runewatcher|Upper Blackrock Spire|
 10455|Q|The Essence of Eranikus|Sunken Temple|
+11810|B|General Angerforge|Blackrock Depths|
 17690|Q|Proving Grounds|Alterac Valley|
 17905|Q|Rise and Be Recognized|Alterac Valley|
 17906|Q|Honored Amongst the Clan|Alterac Valley|
@@ -9138,9 +9692,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 17908|Q|Legendary Heroes|Alterac Valley|
 17909|Q|The Eye of Command|Alterac Valley|
 17759|Q|Alas, Andorhal|Western Plaguelands|
+18354|B|Lethtendris|Dire Maul East|
 15867|Q|Urok Doomhowl|Blackrock Spire|
 15873|Q|Mother's Milk|Blackrock Spire|
-13515|N|Ramstein the Gorger||beta
+13515|B|Ramstein the Gorger|Stratholme|undead side
+13213|B|Mother Smolderweb|Lower Blackrock Spire|
 13544|Q|Kirtonos the Herald|Scholomance|
 17691|Q|Proving Grounds|Alterac Valley|
 17900|Q|Rise and Be Recognized|Alterac Valley|
@@ -9151,10 +9707,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 22678|Q||Eastern Plaguelands|
 12065|Q|Jail Break!|Blackrock Depths|
 275347|Q|Final Death|Mount Hyjal|
-11819|N|Golem Lord Argelmach||beta
+11819|B|Golem Lord Argelmach|Blackrock Depths|
 276337|Q|Blind Vengeance|Mount Hyjal|
+11832|B|Ambassador Flamelash|Blackrock Depths|
+11815|B|Emperor Dagran Thaurissan|Blackrock Depths|
 260308|Q|Top of the Post|Mount Hyjal|
-13379|N|Hearthsinger Forresten||beta
+13379|B|Hearthsinger Forresten|Stratholme|living side
 269741|Q|Open Season|Mount Hyjal|
 274386|Q|Soldier's Solace|Mount Hyjal|
 10659|Q|Heroes of Old|Blasted Lands|
@@ -9166,8 +9724,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 274761|V|Zippie Fizzbolt|Winterspring|
 272061|V|Creeg Bothunk|The Barrens|
 271903|V|Bryanna Embreeze|The Barrens|
-276743|N|The Questioner||beta
+276743|B|The Questioner|Alcaz Prison|
 272060|V|Creeg Bothunk|The Barrens|
+21117|V|Samuel Hawke|Arathi Highlands|
 271906|V|Bryanna Embreeze|The Barrens|
 20534|Q|Trolls of a Feather||
 19990|Q|Blood of Morphaz||
@@ -9179,7 +9738,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 20512|Q|Forging the Mightstone||
 270276|Q|Saving Sharpbeak|The Hinterlands|
 270275|Q|Saving Sharpbeak|The Hinterlands|
-17744|N|Noxxion||beta
+17744|B|Noxxion|Maraudon|
 270225|Q|Job Opening: Guard Captain of Revantusk Village|The Hinterlands|
 19120|Q|Job Opening: Guard Captain of Revantusk Village|The Hinterlands|
 11122|Q|Gahz'rilla|Zul'Farrak|
@@ -9191,21 +9750,23 @@ FGT.GEARSOURCES_FOREVER = [==[
 2820|Q|This Is Going to Be Hard|Badlands|
 4130|Q|Facing Negolash|Stranglethorn Vale|
 17774|Q|The Pariah's Instructions|Maraudon|
-274648|N|Sergeant Bly||beta
-274641|N|Theka the Martyr||beta
+274648|B|Sergeant Bly|Zul'Farrak|
+274641|B|Theka the Martyr|Zul'Farrak|
 744|Q|Sweet Amber|Westfall|
-274615|N|Primeval Elemental||beta
+21118|V|Samuel Hawke|Arathi Highlands|
+274615|B|Primeval Elemental|The Drowned City|
 277844|Q|Mirage Mirror|Badlands|
 272059|V|Creeg Bothunk|The Barrens|
 271905|V|Bryanna Embreeze|The Barrens|
 272062|V|Creeg Bothunk|The Barrens|
 271904|V|Bryanna Embreeze|The Barrens|
 280766|Q|Changing Tastes;Heartwoven|Excavation Site: Wetlands|
-274152|N|Roogug||beta
+21119|V|Samuel Hawke|Arathi Highlands|
+274152|B|Roogug|Razorfen Kraul|
 276895|Q|The Broodmother|Mulgore|
-273840|N|Gelihast||beta
-273643|N|Commander Springvale||beta
-273298|N|Cookie||beta
+273840|B|Gelihast|Blackfathom Deeps|
+273643|B|Commander Springvale|Shadowfang Keep|
+273298|B|Cookie|Deadmines|
 274445|V|Master Sergeant Biggins|Stormwind City|
 274444|V|Brave Stonehide|Orgrimmar|
 19019|Q|Rise, Thunderfury!|Legendary|
@@ -9231,17 +9792,35 @@ FGT.GEARSOURCES_FOREVER = [==[
 22378|Q|The Perfect Poison|Silithus|
 22377|Q|The Perfect Poison|Silithus|
 15240|N|Legion Hulk||beta
-280029|N|Cinder||beta
+280029|B|Cinder|The Shaper's Terrace|
 13984|Q|The Lich, Ras Frostwhisper|Scholomance|
-13361|N|Baron Rivendare||beta
-280012|N|Tor'Rel||beta
-18737|N|Maleki the Pallid||beta
+12590|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+13360|B|Balnazzar|Stratholme|living side
+280022|N|Direhorn Matriarch||beta
+13361|B|Baron Rivendare|Stratholme|undead side
+280012|B|Ravasaur Hunters|The Shaper's Terrace|
+280021|B|Direhorn Matriarch|The Shaper's Terrace|
+18737|B|Maleki the Pallid|Stratholme|undead side
+14487|B|Ras Frostwhisper|Scholomance|
+13368|B|Baron Rivendare|Stratholme|undead side
 279908|Q|Mapping the Way Forward;The Dark Crystal|The Shaper's Terrace|
-18758|N|Death Knight Darkreaver||beta
-13964|N|Darkmaster Gandling||beta
-14024|N|Kirtonos the Herald||beta
+15246|N|Scholomance Occultist||beta
+18758|B|Death Knight Darkreaver|Scholomance|
+18376|B|Prince Tortheldrin|Dire Maul West|
+13964|B|Darkmaster Gandling|Scholomance|
+280068|B|Elder Shaman Bloodmane|Blackmaw Hold|
+18484|B|King Gordok|Dire Maul North|
+13218|B|Crystal Fang|Lower Blackrock Spire|
+15239|N|Bloodaxe Veteran or Thuzadin Necromancer||beta
+14024|B|Kirtonos the Herald|Scholomance|
+18683|B|several bosses|Scholomance|
 17002|Q|The Corpulent One|Eastern Plaguelands|
+22317|B|Theldren|Blackrock Depths|
 15806|Q|Kirtonos the Herald|Scholomance|
+13401|B|Timmy the Cruel|Stratholme|living side
+22322|B|Mor Grayhoof|Lower Blackrock Spire|
+18347|B|Illyanna Ravenoak|Dire Maul West|
+13204|B|Ghok Bashguud|Lower Blackrock Spire|
 15783|Q|Shy-Rotam|Winterspring|
 15782|Q|Shy-Rotam|Winterspring|
 12061|Q|Jail Break!|Blackrock Depths|
@@ -9249,65 +9828,92 @@ FGT.GEARSOURCES_FOREVER = [==[
 260213|Q|Claws That Rend, Tusks that Gore|Blackmaw Hold|
 281587|Q|Head Scratcher|Mount Hyjal|
 15814|Q|Hameya's Plea|Eastern Plaguelands|
-12582|N|War Master Voone||beta
-276398|N|Malor the Zealous||beta
+18498|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
+13198|B|Ghok Bashguud|Lower Blackrock Spire|
+12582|B|War Master Voone|Lower Blackrock Spire|
+18463|B|several bosses|Dire Maul North|
+276398|B|Malor the Zealous|Stratholme|living side
 12062|Q|Jail Break!|Blackrock Depths|
+13183|B|Mother Smolderweb|Lower Blackrock Spire|
 15853|Q|Dawn's Gambit|Scholomance|
 15219|N|several creatures||beta
+18310|B|Alzzin the Wildshaper|Dire Maul East|
 275700|Q|Drum Up Trouble|Mount Hyjal|
 15800|Q|Mission Accomplished!|Western Plaguelands|
 274383|Q|Soldier's Solace|Mount Hyjal|
+13286|B|Spirestone Butcher|Lower Blackrock Spire|
 15801|Q|Mission Accomplished!|Western Plaguelands|
-15238|N|Plague Ghoul||beta
+15238|N|several creatures||beta
+13036|N|Rage Talon Dragonspawn||beta
+11922|B|The Seven|Blackrock Depths|
 274265|Q|Celastrus the Bitter|Mount Hyjal|
 276338|Q|Kits and Cats|Mount Hyjal|
-15218|N|Weapon Technician||beta
+15218|N|Weapon Technician or Bloodaxe Worg||beta
 274271|Q|Celastrus the Bitter|Mount Hyjal|
+10847|B|Shade of Eranikus|Sunken Temple|
+22266|B|Gorosh the Dervish|Blackrock Depths|
 15706|Q|The Remains of Trey Lightforge|Felwood|
+13182|B|Burning Felguard|Lower Blackrock Spire|
 15705|Q|The Remains of Trey Lightforge|Felwood|
-279474|Q|Thrall Needs to Know|Alcaz Prison|
+11744|B|Phalanx|Blackrock Depths|
+10828|B|Shade of Eranikus|Sunken Temple|
+274517|N|Forgotten Soldier||beta
+279474|Q|Shaw Needs To Know;Thrall Needs to Know||
 15862|Q|Return to Tinkee|Winterspring|
-276738|N|Katerina the Cleaner||beta
+10804|B|Jammal'an the Prophet|Sunken Temple|
+11635|B|Hedrum the Creeper|Blackrock Depths|
+276738|B|Katerina the Cleaner|Alcaz Prison|
 10750|Q|The God Hakkar|Sunken Temple|
-15217|N|Tyrant Devilsaur||beta
-15228|N|Whip Lasher||beta
+15217|N|several creatures||beta
+10797|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
+17719|B|Tinkerer Gizlock|Maraudon|
+15228|N|Atal'ai High Priest or Whip Lasher||beta
 17705|Q|Corruption of Earth and Seed|Maraudon|
 260172|Q|Ley of the Land|Azshara|
 20035|Q|Destroy Morphaz||
+15236|N|Legashi Hellcaller||beta
 260180|Q|Murloc Thieves|Azshara|
+15216|N|Twilight's Hammer Torturer||beta
+17752|B|Lord Vyletongue|Maraudon|
+15245|N|Slavering Hound||beta
 15227|N|Defias Truthfinder or Strashaz Soldier||beta
+9379|B|Antu'sul|Zul'Farrak|
 15235|N|Subterranean Diemetradon||beta
 19040|Q|Zapped Giants|Feralas|
-9467|N|Gahz'rilla||beta
-275007|N|Overlord Mugg||beta
+4088|N|Deadwood Warrior||beta
+9467|B|Gahz'rilla|Zul'Farrak|
+275007|B|Overseer Mugg|Krol'dok Stronghold|
 279852|Q|Eye of Mugg|Krol'dok Stronghold|
 1608|N|Deeprot Stomper or Noxious Slime||beta
+9419|B|Galgann Firehammer|Uldaman|
 270092|Q|The Bloodsail Buccaneers|Stranglethorn Vale|
 11856|Q|A Hero's Welcome|Feralas|
 4987|Q|An Ambassador of Evil|Badlands|
 10703|Q|Challenge Overlord Mok'Morokk|Dustwallow Marsh|
 274753|V|Rettrick|Tanaris|
 6831|Q|In the Name of the Light|Scarlet Monastery|
-10761|N|Amnennar the Coldbringer||beta
+10761|B|Amnennar the Coldbringer|Razorfen Downs|
 275025|Q|Dunston Checks Out|Riverglades|
 277979|Q|Noise Complaints;The Offense of Grom'gol|Stranglethorn Vale|
-274995|N|Slavecrusher Grox||beta
+3187|N|Murta Grimgut||beta
+274995|B|Slavecrusher Grox|Krol'dok Stronghold|
 6802|Q|Into The Scarlet Monastery|Scarlet Monastery|
 6829|Q|In the Name of the Light|Scarlet Monastery|
 10823|Q|Bring the End;Bring the Light|Razorfen Downs|
 8194|N|Sandfury Blood Drinker||beta
+9401|B|The Lost Dwarves|Uldaman|
 272180|Q|Tempered Expectations|Shen'dralas|
 9680|Q|Threat From the Sea|Swamp of Sorrows|
 271802|Q|Khan Jehn|Desolace|
 279887|Q|A Tale Spun Around the Fire|Stranglethorn Vale|
 274952|Q|Jom-jom's Escape|Riverglades|
 15244|N|Rock Worm||beta
-10772|N|Glutton||beta
+10772|B|Glutton|Razorfen Downs|
 9520|Q|Call to Arms|Arathi Highlands|
 15214|N|several creatures||beta
 213105|Q|Taste Testing|Arathi Highlands|
 274920|Q|Saving Sunnyglade|Riverglades|
-274598|N|Zul'Alai||beta
+274598|B|Zul'Alai|The Drowned City|
 274928|Q|Helping Hands|Riverglades|
 1207|N|several creatures||beta
 271796|Q|Proof of Concept|Shen'dralas|
@@ -9315,54 +9921,62 @@ FGT.GEARSOURCES_FOREVER = [==[
 1465|N|Freezing Spirit or Scarlet Myrmidon||beta
 863|N|several creatures||beta
 15213|N|several creatures||beta
-6692|N|Charlga Razorflank||beta
+6692|B|Charlga Razorflank|Razorfen Kraul|
 277246|Q|The Eye of Bhossca||
-6691|N|Agathelos the Raging||beta
-7682|N|Interrogator Vishas||beta
+7687|B|Ironspine|Scarlet Monastery|Graveyard
+9457|B|Dark Iron Ambassador|Gnomeregan|
+6691|B|Agathelos the Raging|Razorfen Kraul|
+12248|V|Jutak|Stranglethorn Vale|
+2080|N|Witherbark Witch Doctor||beta
+7682|B|Interrogator Vishas|Scarlet Monastery|Graveyard
 277515|Q|Hate the Hatefury|Desolace|
 15232|N|Bloodscalp Mystic||beta
 271664|Q|Horrors in the Highland|Excavation Site: Wetlands|
 280805|Q|Changing Tastes|Excavation Site: Wetlands|
 281314|Q|Stopping the Cycle|Wetlands|
-9453|N|Viscous Fallout||beta
+9453|B|Viscous Fallout|Gnomeregan|
 270048|Q|Insane Druids|Ashenvale|
 17046|Q|Raene's Cleansing|Ashenvale|
 865|N|several creatures||beta
-15231|N|Slitherblade Naga or Mechanized Sentry||beta
+15231|N|several creatures||beta
 15242|N|Snapjaw||beta
 16886|Q|Baron Aquanis|Ashenvale|
-6220|N|Archmage Arugal||beta
-6904|N|Old Serra'kis||beta
+4825|V|||
+6220|B|Archmage Arugal|Shadowfang Keep|
+6904|B|Old Serra'kis|Blackfathom Deeps|
 2819|N|several creatures||beta
 15241|N|several creatures||beta
+2942|B|Bruegal Ironknuckle|The Stockade|
+2941|B|Bruegal Ironknuckle|The Stockade|
 5752|N|Pridewing Patriarch||beta
 15224|N|several creatures||beta
-1292|N|Razorclaw the Butcher||beta
+1292|B|Razorclaw the Butcher|Shadowfang Keep|
 281293|Q|Valuable Vantages|Hillsbrad Foothills|
 1935|N|Tormented Officer||beta
-5191|N|Edwin VanCleef||beta
+5191|B|Edwin VanCleef|Deadmines|
 251485|Q|A Frightened Request|Ruins of Lordaeron|
 279876|Q|The New Plague|Ruins of Lordaeron|
 16890|Q|Torek's Assault|Ashenvale|
-6472|N|Lord Pythas||beta
-6633|N|Razorclaw the Butcher||beta
+6472|B|Lord Pythas|Wailing Caverns|
+6633|B|Razorclaw the Butcher|Shadowfang Keep|
 15211|N|Bael'dun Excavator||beta
-6448|N|Skum||beta
-5192|N|Mr. Smite||beta
-271218|N|Viktor the Vile||beta
-1937|N|Sneed's Shredder||beta
+5196|B|Mr. Smite|Deadmines|
+6448|B|Skum|Wailing Caverns|
+5192|B|Mr. Smite|Deadmines|
+271218|B|Viktor the Vile|Ruins of Lordaeron|
+1937|B|Sneed's Shredder|Deadmines|
 16891|Q|Arachnophobia|Stonetalon Mountains|
-5197|N|Cookie||beta
+5197|B|Cookie|Deadmines|
 282639|N|Emogg the Crusher||beta
 5321|Q|Serena Bloodfeather|The Barrens|
 5279|Q|Serena Bloodfeather|The Barrens|
 3184|N|several creatures||beta
-271204|N|The Baron||beta
+271204|B|The Butcher|Ruins of Lordaeron|
 5627|Q|The Absent Minded Prospector|Wetlands|
 2908|Q|A Dark Threat Looms|Loch Modan|
 1951|N|Defias Squallshaper||beta
 899|N|Venom Web Spider||beta
-14151|N|Jergosh the Invoker||beta
+14151|B|Jergosh the Invoker|Ragefire Chasm|
 15443|Q|Hidden Enemies|Orgrimmar|
 2078|N|several creatures||beta
 2089|Q|Red Silk Bandanas|Deadmines|
@@ -9370,8 +9984,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 2074|Q|Red Silk Bandanas|Deadmines|
 3572|Q|A Hunter's Challenge|Loch Modan|
 281254|Q|Banner of the Fallen|Loch Modan|
-2079|N|Shore Crawler||beta
-4571|N|Deviate Slayer or Evolving Ectoplasm||beta
+2079|N|Defias Evoker or Shore Crawler||beta
+4571|N|several creatures||beta
 281257|Q|Twisting the Knife|Loch Modan|
 15210|N|several creatures||beta
 6969|Q|Weapons of Elunite||
@@ -9388,7 +10002,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4974|Q|Supervisor Fizsprocket|Mulgore|
 248007|Q|Rare Books|Elwynn Forest|
 286730|Q|Threat from Below|Durotar|
-2140|N|Al'Aketh Assassin or Wind Hollow||beta
+2140|N|several creatures||beta
 277988|Q|Stalk With The Earthmother|Mulgore|
 4947|Q|Skull Rock|Durotar|
 18957|Q|Druid of the Claw|Teldrassil|
@@ -9402,39 +10016,58 @@ FGT.GEARSOURCES_FOREVER = [==[
 278469|V|Sergeant Thunderhorn|Orgrimmar|
 272591|V|Sergeant Thunderhorn|Orgrimmar|
 14002|Q|The Lich, Ras Frostwhisper|Scholomance|
-12602|N|General Drakkisath||beta
-18499|N|Gordok Tribute||beta
-18696|N|Ras Frostwhisper||beta
+22336|B|Lord Valthalak|Upper Blackrock Spire|
+12602|B|General Drakkisath|Upper Blackrock Spire|
+280014|B|Ravasaur Hunters|The Shaper's Terrace|
+18499|B|Gordok Tribute|Dire Maul North|
+18756|B|Lord Hel'nurath|Dire Maul West|
+18696|B|Ras Frostwhisper|Scholomance|
+14528|B|Rattlegore|Scholomance|
 16998|Q|Order Must Be Restored;The Scarlet Oracle, Demetria|Eastern Plaguelands|
-13529|N|Nerub'enkan||beta
-13205|N|Gizrul the Slavener||beta
+13529|B|Nerub'enkan|Stratholme|undead side
+15943|N|Rockwing Gargoyle or Ramstein the Gorger||beta
+18485|B|King Gordok|Dire Maul North|
+18352|B|Tendris Warpwood|Dire Maul West|
+13205|B|Gizrul the Slavener|Lower Blackrock Spire|
+13375|B|Ramstein the Gorger|Stratholme|undead side
 10363|N|Thuzadin Acolyte||beta
+14973|N|Mana Remnant||beta
+276456|B|Black Guard Swordsmith|Stratholme|undead side
 275649|Q|A Thorny Solution|Mount Hyjal|
 18535|Q|Shards of the Felvine|Moonglade|
 281637|Q|Greater Friend of the Library|Special|
 274418|V|Dala Fairmaw|Mount Hyjal|
+10362|N|Bloodaxe Summoner||beta
+11785|B|Panzor the Invincible|Blackrock Depths|
+8320|N|Scarlet Curate||beta
 276334|Q|Wood Remains|Mount Hyjal|
 260210|Q|Deadliest Catch|Azshara|
-8275|N|Crimson Guardsman||beta
+10835|B|Shade of Eranikus|Sunken Temple|
+8275|N|Crimson Guardsman or Scarshield Legionnaire||beta
 10686|Q|Venom to the Undercity|The Hinterlands|
-279831|Q|Thrall Needs to Know|Alcaz Prison|
+279831|Q|Shaw Needs To Know;Thrall Needs to Know||
+10204|N|Patchwork Horror||beta
 11915|Q|Shizzle's Flyer|Un'Goro Crater|
 276754|Q|The Dying Ancients|Mount Hyjal|
-17718|N|Tinkerer Gizlock||beta
+17718|B|Tinkerer Gizlock|Maraudon|
+11631|B|Lord Roccor|Blackrock Depths|
 9643|Q|Rescue OOX-17/TN!|Tanaris|
-275864|N|Lord Vyletongue||beta
-274652|N|Hydromancer Velratha||beta
+275864|B|Lord Vyletongue|Maraudon|
+9958|N|Atal'ai Warrior||beta
+274652|B|Hydromancer Velratha|Zul'Farrak|
 275049|Q|Bring Me His Head|Riverglades|
 275051|Q|Bring Me His Head|Riverglades|
 277258|Q|Greater Friend of the Library|Special|
 4652|Q|Scrounging|Badlands|
 276204|V|Friz Frazzlespark|Riverglades|
-7726|N|Scarlet Commander Mograine||beta
+7726|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 4129|Q|Cracking Maury's Foot|Stranglethorn Vale|
 9661|Q|The Battle Plans|Feralas|
 9706|Q|Army of the Black Dragon|Dustwallow Marsh|
-274608|N|Min'loth the Serpent||beta
+274608|B|Min'loth the Serpent|The Drowned City|
+9404|B|The Lost Dwarves|Uldaman|
 4507|Q|Trol'kalar|Arathi Highlands|
+10767|B|Ragglesnout|Razorfen Downs|
 17508|Q|Compendium of the Fallen|Scarlet Monastery|
 7747|Q|Compendium of the Fallen|Scarlet Monastery|
 6746|Q|The Corrupter|Desolace|
@@ -9451,28 +10084,28 @@ FGT.GEARSOURCES_FOREVER = [==[
 6828|Q|Galen's Escape|Swamp of Sorrows|
 4115|Q|The Defense of Grom'gol|Stranglethorn Vale|
 9873|N|Scarlet Defender||beta
-9458|N|Mekgineer Thermaplugg||beta
+9458|B|Mekgineer Thermaplugg|Gnomeregan|
 16788|Q|Claim Rackmore's Treasure!|Desolace|
 9522|Q|Power Stones|Uldaman|
-6694|N|Charlga Razorflank||beta
+6694|B|Charlga Razorflank|Razorfen Kraul|
 6725|Q|A Vengeful Fate;The Crone of the Kraul|Razorfen Kraul|
 6223|Q|Bride of the Embalmer|Duskwood|
 2916|Q|A Grim Task|Wetlands|
-274043|N|Grubbis||beta
-274290|N|Interrogator Vishas||beta
-273055|N|Lyn the Ignored||beta
+274043|B|Grubbis|Gnomeregan|
+274290|B|Interrogator Vishas|Scarlet Monastery|Graveyard
+273055|B|Lyn the Ignored|City of Dalaran|
 7330|N|Arcane Nullifier X-21||beta
 3761|Q|Battle of Hillsbrad|Hillsbrad Foothills|
 9830|N|Leprous Defender||beta
 15892|N|Razorfen Thornweaver||beta
 281307|Q|Old Habits|Wetlands|
 4064|N|Kirin Tor Necromancer||beta
-273811|N|Hamhock||beta
+273811|B|Hamhock|The Stockade|
 1547|Q|Worgen in the Woods|Duskwood|
 7002|Q|Blackfathom Villainy|Blackfathom Deeps|
 277257|Q|The Phylactery|Duskwood|
 15466|Q|Arikara|Thousand Needles|
-6320|N|Commander Springvale||beta
+6320|B|Commander Springvale|Shadowfang Keep|
 6598|N|Nightbane Shadow Weaver||beta
 3743|Q|Dangerous!|Hillsbrad Foothills|
 6676|Q|Reclaiming the Charred Vale|Stonetalon Mountains|
@@ -9483,17 +10116,19 @@ FGT.GEARSOURCES_FOREVER = [==[
 9607|Q|The Tome of Valor||
 9816|N|Tormented Officer||beta
 4820|V|Kara Adams|Redridge Mountains|
-6630|N|Verdan the Everliving||beta
+6630|B|Verdan the Everliving|Wailing Caverns|
 6383|N|Blackrock Shadowcaster||beta
 15512|N|Druid of the Fang||beta
-271213|N|Rath'mael||beta
+271213|B|Rath'mael|Ruins of Lordaeron|
 276889|Q|Chol'aruk the Ravener|The Barrens|
+6572|N|Hillsbrad Farmhand||beta
 4822|V|Kara Adams|Redridge Mountains|
-15504|N|Fallenroot Hellcaller||beta
+15504|N|Fallenroot Hellcaller or Druid of the Fang||beta
 1557|Q|The Coastal Menace|Westfall|
 5302|Q|Cry of the Thunderhawk|The Barrens|
 6970|Q|The Shieldsmith||
-13245|N|Kresh||beta
+5443|B|Miner Johnson|Deadmines|
+13245|B|Kresh|Wailing Caverns|
 7120|Q|Trial at the Field of Giants||
 15207|Q|The Sleeper Has Awakened|Darkshore|
 14729|N|Druid of the Fang||beta
@@ -9503,57 +10138,61 @@ FGT.GEARSOURCES_FOREVER = [==[
 6380|N|several creatures||beta
 6187|Q|In Defense of the King's Lands|Loch Modan|
 15014|N|Lost Barrens Kodo||beta
-6560|N|several creatures||beta
+6560|N|Defias Digger or Skeleton||beta
 6559|N|Dark Iron Engineer or Ghoul||beta
 5325|Q|Samophlange|The Barrens|
 3450|Q|Pyrewood Ambush|Silverpine Forest|
 3160|Q|Filthy Paws|Loch Modan|
-3651|N|Redridge Thrasher||beta
 3654|N|several creatures||beta
 3652|N|Dark Iron Looter||beta
 246265|Q|Making Repairs||
 275290|Q|The Skybreaker Bulwark||
 9764|N|several creatures||beta
 15298|N|Lightning Hide||beta
-15486|N|Ursal the Mauler or Burning Blade Apprentice||beta
+15486|N|Burning Blade Apprentice or Al'Aketh Spiritcaller||beta
 263305|Q|A Firm Response|Zephras Isle|
 272841|V|Captain O'Neal|Stormwind City|
 272594|V|Sergeant Thunderhorn|Orgrimmar|
 16996|Q|Order Must Be Restored;The Scarlet Oracle, Demetria|Eastern Plaguelands|
-18680|N|Lorekeeper Polkelt||beta
+18680|B|several bosses|Scholomance|
 15288|N|Mana Remnant||beta
-18482|N|Gordok Tribute||beta
-18729|N|Baroness Anastari||beta
+22318|B|Theldren|Blackrock Depths|
+18482|B|Gordok Tribute|Dire Maul North|
+18729|B|Baroness Anastari|Stratholme|undead side
+12653|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
 20646|Q|WANTED: Deathclasp, Terror of the Sands|Silithus|
-18323|N|Zevrim Thornhoof||beta
+18323|B|Zevrim Thornhoof|Dire Maul East|
 275439|Q|Feathers in Flight|Mount Hyjal|
 275441|Q|Feathers in Flight|Mount Hyjal|
 16622|Q|Wildkin of Elune|Winterspring|
 276902|Q|Thicker Than Water|City of Dalaran|
+11628|B|Houndmaster Grebmar|Blackrock Depths|
 17753|Q|Corruption of Earth and Seed|Maraudon|
 15291|N|Deep Stinger||beta
 19114|Q|Return to Primal Torntusk|The Hinterlands|
 270107|Q|Dark Vessels|The Hinterlands|
 11308|V|Lhara|Elwynn Forest|
-274646|N|Sergeant Bly||beta
+274646|B|Sergeant Bly|Zul'Farrak|
 15287|N|Frayfeather Skystormer||beta
 277254|Q|Greater Friend of the Library|Special|
 17686|Q|Big Game Hunter|Stranglethorn Vale|
 4087|N|Solid Chest or Wastewander Bandit||beta
 275052|Q|The Rog'mar Situation|Riverglades|
-11305|V|Lhara|Elwynn Forest|
-3037|N|Scarlet Beastmaster||beta
+11305|V|||
+3037|N|Scarlet Beastmaster or Drysnap Crawler||beta
 15285|N|Young Panther||beta
+6696|B|Blind Hunter|Razorfen Kraul|
 11306|V|||
 5817|Q|Answered Questions|Ashenvale|
 3493|Q|Ormer's Revenge|Wetlands|
 6739|Q|The Sacred Flame|Thunder Bluff|
 15284|N|several creatures||beta
 3742|Q|Dangerous!|Hillsbrad Foothills|
+273843|N|Lorgus Jett||beta
 8183|N|several creatures||beta
-3078|N|Lady Sarevess||beta
-6469|N|Lord Serpentis||beta
-3039|N|Fallenroot Shadowstalker||beta
+3078|B|Lady Sarevess|Blackfathom Deeps|
+6469|B|Lord Serpentis|Wailing Caverns|
+3039|N|several creatures||beta
 4576|N|several creatures||beta
 11304|V|||
 11303|V|||
@@ -9576,60 +10215,96 @@ FGT.GEARSOURCES_FOREVER = [==[
 21412|Q|Shroud of Infinite Wisdom|Ahn'Qiraj|
 21418|Q|Shroud of Unspoken Names|Ahn'Qiraj|
 272411|V|Pix Xizzix|Stranglethorn Vale|
+20073|V|Samuel Hawke|Arathi Highlands|
 272413|V|Pix Xizzix|Stranglethorn Vale|
 272414|V|Pix Xizzix|Stranglethorn Vale|
 272415|V|Pix Xizzix|Stranglethorn Vale|
-12967|N|The Beast||beta
-13340|N|Baron Rivendare||beta
+12967|B|The Beast|Upper Blackrock Spire|
+13340|B|Baron Rivendare|Stratholme|undead side
 272063|V|Creeg Bothunk|The Barrens|
 271907|V|Bryanna Embreeze|The Barrens|
-280045|N|Direhorn Matriarch||beta
-22269|N|General Drakkisath||beta
-18389|N|Immol'thar||beta
+12968|B|The Beast|Upper Blackrock Spire|
+18495|B|Gordok Tribute|Dire Maul North|
+280045|B|Direhorn Matriarch|The Shaper's Terrace|
+22269|B|General Drakkisath|Upper Blackrock Spire|
+22337|B|Lord Valthalak|Upper Blackrock Spire|
+15421|Q|In Dreams|Western Plaguelands|
+18389|B|Immol'thar|Dire Maul West|
 21187|Q|Volunteer's Battlegear|Silithus|
+18382|B|Prince Tortheldrin|Dire Maul West|
+18734|B|Maleki the Pallid|Stratholme|undead side
+18689|B|Jandice Barov|Scholomance|
+18350|B|Magister Kalendris|Dire Maul West|
+13386|B|Archivist Galford|Stratholme|living side
 275711|Q|Bait the Beast|Mount Hyjal|
 10249|N|General Drakkisath||beta
-12905|N|Pyroguard Emberseer||beta
+10267|N|Jandice Barov or General Drakkisath||beta
+22330|B|Theldren|Blackrock Depths|
+13397|B|Stonespine|Stratholme|undead side
+12905|B|Pyroguard Emberseer|Upper Blackrock Spire|
+10258|N|Volchan or Bloodaxe Veteran||beta
+13203|B|Ghok Bashguud|Lower Blackrock Spire|
+280062|B|Withermaw|Blackmaw Hold|
 15815|Q|Hameya's Plea|Eastern Plaguelands|
+18496|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
 272589|V|Brave Stonehide|Orgrimmar|
 272699|V|Master Sergeant Biggins|Stormwind City|
 272578|V|Brave Stonehide|Orgrimmar|
 272698|V|Master Sergeant Biggins|Stormwind City|
+11930|B|Emperor Dagran Thaurissan|Blackrock Depths|
 18339|N|Eldreth Phantasm||beta
 20218|Q|Confront Yeh'kinya|Zul'Gurub|
 10138|N|several creatures||beta
-13376|N|Magistrate Barthilas||beta
+14683|N|Arcane Aberration||beta
+10159|N|several creatures||beta
+13376|B|Magistrate Barthilas|Stratholme|undead side
+18328|B|Alzzin the Wildshaper|Dire Maul East|
 275668|Q|Summit Sentries|Mount Hyjal|
 20219|Q|Confront Yeh'kinya|Zul'Gurub|
-12608|N|Spirestone Butcher||beta
+12608|B|Spirestone Butcher|Lower Blackrock Spire|
+11812|B|Ambassador Flamelash|Blackrock Depths|
 14331|N|Wildspawn Felsworn||beta
 10148|N|Scourge Reanimator or Scholomance Handler||beta
 12110|Q|The Rise of the Machines|Blackrock Depths|
 12066|Q|A Taste of Flame|Blackrock Depths|
 17523|Q|When Smokey Sings, I Get Violent|Eastern Plaguelands|
+15681|N|Gordok Brute||beta
 275833|Q|The Experimental Method|Mount Hyjal|
+10212|N|several creatures||beta
 279891|Q|The Twin Bears|Blackmaw Hold|
 8304|N|Chromatic Whelp||beta
+10224|N|Spire Scarab||beta
 274035|Q|Rites of Respect|Mount Hyjal|
+14813|N|Predatory Hyjal Stag||beta
 279892|Q|The Twin Bears|Blackmaw Hold|
 15804|Q|Glyphed Oaken Branch|Western Plaguelands|
 15789|Q|Strange Sources|Winterspring|
 11873|Q|Ancient Spirit|Felwood|
+15671|N|Blackmaw Headhunter||beta
 12113|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
+8286|N|Spire Spiderling||beta
 15703|Q|Melding of Influences|Undercity|
+11677|B|Anub'shiah|Blackrock Depths|
 14313|N|Glutinous Ooze||beta
+10843|B|Avatar of Hakkar|Sunken Temple|
 276901|Q|Thicker Than Water|City of Dalaran|
+11626|B|High Interrogator Gerstahn|Blackrock Depths|
 272076|V|Creeg Bothunk|The Barrens|
 271921|V|Bryanna Embreeze|The Barrens|
-276737|N|Tidemistress Ca'zass||beta
+12465|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
+276737|B|Tidemistress Ca'zass|Alcaz Prison|
 19982|Q|The Azure Key||
-17739|N|Celebras the Cursed||beta
+17739|B|Celebras the Cursed|Maraudon|
 260168|Q|Potential Panacea|Azshara|
+11623|B|Houndmaster Grebmar|Blackrock Depths|
+10802|B|Spawn of Hakkar|Sunken Temple|
 19121|Q|WANTED: Vile Priestess Hexx and Her Minions|The Hinterlands|
 9648|Q|Rescue OOX-22/FE!|Feralas|
-274645|N|Nekrum Gutchewer||beta
+274645|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 14665|N|Creeping Sludge||beta
+9951|N|Witherbark Sadist||beta
 275050|Q|Bring Me His Head|Riverglades|
+11311|B|Galgann Firehammer|Uldaman|
 279855|Q|Tome of Twilight|Krol'dok Stronghold|
 275046|Q|Bring Me His Head|Riverglades|
 11858|Q|A Grim Discovery|Feralas|
@@ -9646,15 +10321,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 6789|Q|Khan Hratha|Desolace|
 6832|Q|Nothing But The Truth|Duskwood|
 4114|Q|Keep An Eye Out|Stranglethorn Vale|
+10776|B|Tuten'kash|Razorfen Downs|
 279884|Q|The Saltseer Captain|The Drowned City|
 15603|N|Shadowshard Smasher||beta
 277206|Q|Strahnbrad Mystery|Alterac Mountains|
 12253|V|Worb Strongstitch|Feralas|
 4735|N|Farholde Scout or Krol'dok Brute||beta
-274613|N|Var'Taka||beta
+274613|B|Var'Taka|The Drowned City|
 7474|N|Shadowhide Bully or Scarlet Centurion||beta
-274612|N|Primeval Elemental||beta
+274612|B|Primeval Elemental|The Drowned City|
 277207|Q|Terror of the Desert Skies|Badlands|
+7492|N|Skullsplitter Mystic||beta
 9890|N|Saltscale Muckdweller||beta
 9898|N|Stromgarde Vindicator or Saltseer Murderer||beta
 9877|N|Stonevault Oracle or Scarlet Centurion||beta
@@ -9676,38 +10353,42 @@ FGT.GEARSOURCES_FOREVER = [==[
 6745|Q|Alliance Relations|Orgrimmar|
 2953|Q|Morbent Fel|Duskwood|
 4716|N|Mechano-Frostwalker||beta
-273045|N|Arcanic Enigma||beta
+273045|B|Mana Elemental|City of Dalaran|
 281319|Q|Gleaning Our Future|Wetlands|
 4719|N|Fallen Warrior||beta
 16658|Q|The Hunt Completed|Ashenvale|
 4504|Q|The Thandol Span|Wetlands|
 281305|Q|Understanding Our Present|Wetlands|
-273825|N|Bazil Thredd||beta
+273825|B|Bazil Thredd|The Stockade|
+14198|N|Screeching Windcaller||beta
 2902|Q|Worgen in the Woods|Duskwood|
 7356|N|Kirin Tor Necromancer||beta
 3749|Q|Elixir of Agony|Hillsbrad Foothills|
 6751|Q|Mortality Wanes|Razorfen Kraul|
 7419|N|Viscous Fallout or Scarlet Torturer||beta
 9605|Q|Data Rescue|Gnomeregan|
-9838|N|Skeletal Warder||beta
+9838|N|Skeletal Warder or Hillsbrad Miner||beta
 273654|Q|Stronger than Steel|Mulgore|
-6901|N|Old Serra'kis||beta
+9822|N|Dun Garok Priest||beta
+6901|B|Old Serra'kis|Blackfathom Deeps|
 9831|N|several creatures||beta
 15468|Q|Free at Last|Thousand Needles|
 4711|N|Mana Phantom or Suffused Treant||beta
 6614|N|several creatures||beta
 15537|N|Foulweald Ursa||beta
 6667|Q|Gerenzo Wrenchwhistle|Stonetalon Mountains|
-15340|N|Bleakheart Hellcaller||beta
+15340|N|Bleakheart Hellcaller or Barbed Crustacean||beta
 7004|Q|Researching the Corruption|Blackfathom Deeps|
 16661|Q|Je'neu of the Earthen Ring|Ashenvale|
 16990|Q|Bloodfury Bloodline|Stonetalon Mountains|
-6314|N|Wolf Master Nandos||beta
+6314|B|Wolf Master Nandos|Shadowfang Keep|
 6593|N|Crimson Ooze||beta
-6340|N|Fenrus the Devourer||beta
+6604|N|Hillsbrad Footman||beta
+6340|B|Fenrus the Devourer|Shadowfang Keep|
 3561|Q|Apprentice's Duties|Wetlands|
 4713|N|several creatures||beta
-4797|V|Robert Aebischer|Hillsbrad Foothills|
+5193|B|Edwin VanCleef|Deadmines|
+4797|V|||
 4790|V|||
 9794|N|Suffused Treant or Blackrock Tracker||beta
 274740|V|Winklespark|The Barrens|
@@ -9716,38 +10397,42 @@ FGT.GEARSOURCES_FOREVER = [==[
 15526|N|Fallenroot Shadowstalker||beta
 9805|N|Large Solid Chest or Blackrock Outrunner||beta
 4793|V|||
-14179|N|Bael'dun Excavator||beta
-4799|V|Robert Aebischer|Hillsbrad Foothills|
+14179|N|several creatures||beta
+4799|V|Morg Gnarltree|Duskwood|
 6381|N|Shadowfang Ragetooth||beta
 279865|Q|Abominable Creatures;Unending Torment||
 4792|V|||
-6629|N|Verdan the Everliving||beta
+6629|B|Verdan the Everliving|Wailing Caverns|
 277289|Q|Wrongly Blamed, Justly Corrected|The Barrens|
-273084|N|Kresh||beta
+273084|B|Kresh|Wailing Caverns|
 4710|N|Wailing Guardsman or Shadowhide Gnoll||beta
 9812|N|several creatures||beta
-6449|N|Skum||beta
+6449|B|Skum|Wailing Caverns|
+14376|N|Druid of the Fang||beta
 14571|N|Bael'dun Excavator||beta
 5314|Q|Consumed by Hatred|The Barrens|
-6632|N|Deviate Faerie Dragon||beta
+6632|B|Deviate Faerie Dragon|Wailing Caverns|
 14745|N|Deviate Crocolisk or Deviate Guardian||beta
-14167|N|Blackrock Grunt||beta
+14167|N|Shadowfang Moonwalker or Blackrock Grunt||beta
 15508|N|Deviate Ravager or Druid of the Fang||beta
-15114|N|Druid of the Fang||beta
+5444|B|Miner Johnson|Deadmines|
+15114|N|Deviate Ravager or Druid of the Fang||beta
 3582|Q|A Recipe For Death|Silverpine Forest|
 9779|N|Goblin Engineer or Murloc Oracle||beta
 5343|Q|Raptor Horns|The Barrens|
-4695|N|Ghoul||beta
-14161|N|Cannoneer Whessan or Theramore Marine||beta
-273005|N|Bazzalan||beta
-271097|N|Faldrim Anvilmar||beta
+4695|N|Elder Lake Creeper or Ghoul||beta
+14161|N|several creatures||beta
+273005|B|Bazzalan|Ragefire Chasm|
+271097|B|Faldrim Anvilmar|The Hall of Thanes|
 1930|N|Defias Miner||beta
+14149|B|Taragaman the Hungerer|Ragefire Chasm|
 7739|Q|Tharnariun's Hope|Darkshore|
 279899|Q|An Ancient Grudge|The Hall of Thanes|
+15501|N|Deviate Ravager||beta
 14563|N|several creatures||beta
 14123|N|Witchwing Harpy or Evolving Ectoplasm||beta
 6378|N|Dark Iron Looter||beta
-4701|N|several creatures||beta
+4701|N|Bloodhound Runt or Ghoul||beta
 9786|N|several creatures||beta
 14724|N|Deviate Slayer||beta
 286427|Q|Exploring the Alliance|Stormwind City|
@@ -9774,6 +10459,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 13262|Q|<UNUSED> Good and Evil|Stratholme|
 21188|Q|Champion's Battlegear|Silithus|
 22348|Q|The Perfect Poison|Silithus|
+20069|V|Samuel Hawke|Arathi Highlands|
 272848|V|Captain O'Neal|Stormwind City|
 272851|V|Captain O'Neal|Stormwind City|
 272858|V|Captain O'Neal|Stormwind City|
@@ -9786,68 +10472,109 @@ FGT.GEARSOURCES_FOREVER = [==[
 272602|V|Sergeant Thunderhorn|Orgrimmar|
 272601|V|Sergeant Thunderhorn|Orgrimmar|
 272603|V|Sergeant Thunderhorn|Orgrimmar|
-12583|N|Warchief Rend Blackhand||beta
+18520|B|King Gordok|Dire Maul North|
+12592|B|General Drakkisath|Upper Blackrock Spire|
+12583|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+18420|Q|The Treasure of the Shen'dralar|Dire Maul|
 272079|V|Creeg Bothunk|The Barrens|
 15273|N|Rage Talon Captain||beta
+13348|B|Balnazzar|Stratholme|living side
+280018|B|Thunderhoof|The Shaper's Terrace|
+18717|B|Balnazzar|Stratholme|living side
 19106|Q||Alterac Valley|
-280023|N|Nanaya||beta
+22335|B|Lord Valthalak|Upper Blackrock Spire|
+280023|B|Nanaya|The Shaper's Terrace|
 271924|V|Bryanna Embreeze|The Barrens|
-12969|N|The Beast||beta
+18534|B|Gordok Tribute|Dire Maul North|
+13505|B|Baron Rivendare|Stratholme|undead side
+12969|B|The Beast|Upper Blackrock Spire|
+15418|Q|In Dreams|Western Plaguelands|
+18538|B|Gordok Tribute|Dire Maul North|
 13982|Q|The Lich, Ras Frostwhisper|Scholomance|
 279910|Q|Mapping the Way Forward;The Dark Crystal|The Shaper's Terrace|
 20724|Q|Into The Maw of Madness|Silithus|
-13163|N|Overlord Wyrmthalak||beta
+282085|N|Hematos||beta
+13983|B|Kirtonos the Herald|Scholomance|
+22333|B|Kormok|Scholomance|
+13937|B|Darkmaster Gandling|Scholomance|
+18759|B|Death Knight Darkreaver|Scholomance|
+18502|B|Captain Kromcrush|Dire Maul North|
+13163|B|Overlord Wyrmthalak|Lower Blackrock Spire|
+22394|B|Jandice Barov|Scholomance|
+18531|B|Gordok Tribute|Dire Maul North|
+14541|B|Jandice Barov|Scholomance|
+15266|N|Venom Belcher||beta
+22314|B|Isalien|Dire Maul East|
+13393|B|Postmaster Malown|Stratholme|living side
+22406|B|Cannon Master Willey|Stratholme|living side
 17004|Q|The Corpulent One|Eastern Plaguelands|
-18353|N|Tendris Warpwood||beta
-13161|N|Overlord Wyrmthalak||beta
+18353|B|Tendris Warpwood|Dire Maul West|
+13161|B|Overlord Wyrmthalak|Lower Blackrock Spire|
 15854|Q|Dawn's Gambit|Scholomance|
 10698|Q|Enchanted Azsharite Fel Weaponry|Stranglethorn Vale|
-13167|N|Highlord Omokk||beta
-276397|N|Malor the Zealous||beta
+13167|B|Highlord Omokk|Lower Blackrock Spire|
+276397|B|Malor the Zealous|Stratholme|living side
 281588|Q|Head Scratcher|Mount Hyjal|
 276335|Q|Yashiro's Windwalk|Mount Hyjal|
-276403|N|Crimson Hammersmith||beta
-13372|N|Ramstein the Gorger||beta
-15278|N|Ramstein the Gorger or Mana Remnant||beta
+276403|B|Crimson Hammersmith|Stratholme|living side
+18481|B|Gordok Tribute|Dire Maul North|
+13372|B|Ramstein the Gorger|Stratholme|undead side
+15278|N|several creatures||beta
 260214|Q|Claws That Rend, Tusks that Gore|Blackmaw Hold|
+280059|B|Bonesnout the Unbroken|Blackmaw Hold|
 260215|Q|Claws That Rend, Tusks that Gore|Blackmaw Hold|
 275742|Q|Flags of Our Forebears|Mount Hyjal|
-11931|N|Emperor Dagran Thaurissan||beta
-14531|N|Rattlegore||beta
-15256|N|Rage Talon Dragonspawn||beta
+11931|B|Emperor Dagran Thaurissan|Blackrock Depths|
+280056|B|Impaan the Imprisoner|Blackmaw Hold|
+14531|B|Rattlegore|Scholomance|
+11932|B|Emperor Dagran Thaurissan|Blackrock Depths|
+15256|N|several creatures||beta
+18725|B|Magistrate Barthilas|Stratholme|undead side
 275648|Q|Twisted Tools|Mount Hyjal|
-15272|N|Scholomance Necromancer||beta
+15272|N|Scholomance Necromancer or Blackhand Dreadweaver||beta
 275645|Q|Twisted Tools|Mount Hyjal|
 274419|V|Dala Fairmaw|Mount Hyjal|
 275701|Q|Drum Up Trouble|Mount Hyjal|
-15276|N|Rockwing Gargoyle||beta
-15265|N|Plague Ghoul||beta
-18311|N|Lethtendris||beta
+22208|B|Magmus|Blackrock Depths|
+15276|N|several creatures||beta
+15265|N|several creatures||beta
+18311|B|Lethtendris|Dire Maul East|
 275291|Q|Deeproar Down|Mount Hyjal|
 286408|Q|The Reliquary of Tyr||
-13285|N|Spirestone Battle Lord||beta
-18324|N|Hydrospawn||beta
+13285|B|Spirestone Battle Lord|Lower Blackrock Spire|
+18324|B|Hydrospawn|Dire Maul East|
 274420|V|Dala Fairmaw|Mount Hyjal|
 13044|N|Smolderthorn Headhunter or Unstable Corpse||beta
+647|N|Wrath Hammer Construct||beta
+15255|N|several creatures||beta
+11921|B|The Seven|Blackrock Depths|
 275729|Q|Contents Under Pressure|Mount Hyjal|
 18410|Q|Pusillin and the Elder Azj'Tordin|Dire Maul|
 274270|Q|Celastrus the Bitter|Mount Hyjal|
-11816|N|General Angerforge||beta
+11816|B|General Angerforge|Blackrock Depths|
+15264|N|Spirestone Reaver or Ravaged Cadaver||beta
 15271|N|Bloodaxe Raider||beta
+11809|B|Ambassador Flamelash|Blackrock Depths|
+11803|B|Bael'Gar|Blackrock Depths|
+11786|B|Panzor the Invincible|Blackrock Depths|
 11907|Q|The Mighty U'cha|Un'Goro Crater|
 260186|Q|Vek'zol|Blasted Lands|
 12000|Q|Hurley Blackbreath;Lost Thunderbrew Recipe|Blackrock Depths|
 260207|Q|Your Final Reward|Azshara|
 221518|Q|The Price of Hope||
 15254|N|Scarshield Spellbinder||beta
-17766|N|Princess Theradras||beta
+17766|B|Princess Theradras|Maraudon|
+12243|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
 1607|N|Skeletal Executioner||beta
-15275|N|Skeletal Guardian||beta
+10844|B|Avatar of Hakkar|Sunken Temple|
+15275|N|several creatures||beta
 272080|V|Creeg Bothunk|The Barrens|
-17730|N|Rotgrip||beta
+12463|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
+17730|B|Rotgrip|Maraudon|
+11750|B|Pyromancer Loregrain|Blackrock Depths|
 271925|V|Bryanna Embreeze|The Barrens|
 17743|Q|Corruption of Earth and Seed|Maraudon|
-276732|N|Overseer Wrex||beta
+276732|B|Overseer Wrex|Alcaz Prison|
 20083|Q|The Green Drake||
 20504|Q|Forging the Mightstone||
 22458|Q|A Better Ingredient||
@@ -9856,30 +10583,37 @@ FGT.GEARSOURCES_FOREVER = [==[
 13059|N|Twilight's Hammer Ambassador||beta
 11864|Q|Bone-Bladed Weapons|Orgrimmar|
 20556|Q|Da Voodoo||
-10799|N|Atal'alarion||beta
+10799|B|Atal'alarion|Sunken Temple|
 10652|Q|Weapons of Spirit|Feralas|
 270108|Q|Dark Vessels|The Hinterlands|
 19022|Q|Snapjaws, Mon!|The Hinterlands|
+15263|N|Anvilrage Guardsman||beta
 9683|Q|Weapons of Spirit|Feralas|
-9477|N|Chief Ukorz Sandscalp||beta
-1639|N|Anvilrage Guardsman||beta
-9418|N|Archaedas||beta
-9413|N|Archaedas||beta
+9477|B|Chief Ukorz Sandscalp|Zul'Farrak|
+9475|B|Shadowpriest Sezz'ziz|Zul'Farrak|
+1639|N|Anvilrage Guardsman or Deadwood Pathfinder||beta
+9418|B|Archaedas|Uldaman|
+9413|B|Archaedas|Uldaman|
 3208|N|Sandfury Blood Drinker||beta
 10826|Q|Gahz'ridian|Tanaris|
 8199|N|Jade Sludge or Sandfury Witch Doctor||beta
 279480|Q|Eye of Mugg|Krol'dok Stronghold|
-9416|N|Grimlok||beta
+9416|B|Grimlok|Uldaman|
+274654|B|Chief Ukorz Sandscalp|Zul'Farrak|
 279853|Q|Eye of Mugg|Krol'dok Stronghold|
+18082|B|Witch Doctor Zum'rah|Zul'Farrak|
 15270|N|Sandfury Shadowhunter||beta
 15262|N|Gahz'rilla||beta
 4134|Q|Saving Yenniku|Stranglethorn Vale|
 11857|Q|A Hero's Welcome|Feralas|
+274431|B|Ancient Stone Keeper|Uldaman|
 9527|Q|Tiara of the Deep|Zul'Farrak|
 1720|N|Sandfury Shadowcaster||beta
 275011|Q|Death to the Executioner|Riverglades|
 276203|V|Friz Frazzlespark|Riverglades|
 6830|Q|In the Name of the Light|Scarlet Monastery|
+7723|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
+1613|N|Stone Steward||beta
 272081|V|Creeg Bothunk|The Barrens|
 272179|Q|Tempered Expectations|Shen'dralas|
 270085|Q|Big Game Hunter|Stranglethorn Vale|
@@ -9894,12 +10628,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 9626|Q|The Hidden Chamber|Uldaman|
 271803|Q|Khan Jehn|Desolace|
 270078|Q|The Hidden Chamber|Uldaman|
-9408|N|Ironaya||beta
+9408|B|Ironaya|Uldaman|
 281308|Q|Sword in the Slime|Dustwallow Marsh|
+7717|B|Herod|Scarlet Monastery|Armory
 4983|Q|Murdaloc|Badlands|
 274963|Q|WANTED: Old Rot-Chum|Riverglades|
 271800|Q|Khan Jehn|Desolace|
-274606|N|Deathless Marrow||beta
+10758|B|Ragglesnout|Razorfen Downs|
+274606|B|Deathless Guardians|The Drowned City|
 1625|N|Venomlash Scorpid||beta
 4548|Q|Sunken Treasure|Arathi Highlands|
 4128|Q|Venture Company Mining|Stranglethorn Vale|
@@ -9908,7 +10644,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9517|Q|Celestial Power||
 270071|Q|Colonel Kurzen|Stranglethorn Vale|
 13054|N|Outcast Necromancer||beta
-274601|N|Var'Taka||beta
+274601|B|Var'Taka|The Drowned City|
 280604|Q|The Tempest's Weapons||
 15261|N|Nether Sorceress||beta
 15106|Q|The Completed Orb of Dar'Orahil||
@@ -9918,75 +10654,82 @@ FGT.GEARSOURCES_FOREVER = [==[
 6977|Q|Whirlwind Weapon||
 6976|Q|Whirlwind Weapon||
 274929|Q|Helping Hands|Riverglades|
-7713|N|Arcanist Doan||beta
+7713|B|Arcanist Doan|Scarlet Monastery|Library
 271794|Q|Test Your Theory|Desolace|
 271797|Q|Proof of Concept|Shen'dralas|
 15260|N|several creatures||beta
 271795|Q|Test Your Theory|Desolace|
-9459|N|Mekgineer Thermaplugg||beta
+12251|V|Zulrg|Dustwallow Marsh|
+9459|B|Mekgineer Thermaplugg|Gnomeregan|
 9385|N|several creatures||beta
 1990|N|Brinescale Explorer||beta
 279841|Q|Heart of Disruption|City of Dalaran|
 1522|N|Bloodscalp Headhunter||beta
-7710|N|Houndmaster Loksey||beta
+7710|B|Houndmaster Loksey|Scarlet Monastery|Library
 279844|Q|Heart of Disruption|City of Dalaran|
 2000|Q|A Daughter's Love|Duskwood|
+7689|B|Fallen Champion|Scarlet Monastery|Graveyard
 3197|N|several creatures||beta
 3185|N|several creatures||beta
-6687|N|Overlord Ramtusk||beta
-273037|N|Fel Ancient||beta
-9449|N|Crowd Pummeler 9-60||beta
-273046|N|Unstable Sentinel||beta
+6687|B|Overlord Ramtusk|Razorfen Kraul|
+273037|B|Fel Ancient|City of Dalaran|
+9449|B|Crowd Pummeler 9-60|Gnomeregan|
+12250|V|Jaquilina Dramet|Stranglethorn Vale|
+273046|B|Unstable Sentinel|City of Dalaran|
 271767|Q|Earthen Echo;Prehistoric Prism|Excavation Site: Wetlands|
 271766|Q|Earthen Echo;Prehistoric Prism|Excavation Site: Wetlands|
 271667|Q|Horrors in the Highland|Excavation Site: Wetlands|
-273040|N|Mana Devourer||beta
+273040|B|Mana Devourer|City of Dalaran|
 3209|Q|Defeat Nek'rosh|Wetlands|
 5813|Q|Insane Druids|Ashenvale|
 281312|Q|Stopping the Cycle|Wetlands|
-9452|N|Viscous Fallout||beta
+9452|B|Viscous Fallout|Gnomeregan|
 270049|Q|Insane Druids|Ashenvale|
 3822|Q|Battle of Hillsbrad|Hillsbrad Foothills|
 281313|Q|Stopping the Cycle|Wetlands|
-274158|N|Aggem Thorncurse||beta
+6689|B|Earthcaller Halmgar|Razorfen Kraul|
+274158|B|Aggem Thorncurse|Razorfen Kraul|
 5815|Q|Raene's Cleansing|Ashenvale|
+12249|V|Ott|Hillsbrad Foothills|
 268484|Q|The Moonsilver Blade||
 5614|Q|The Tower of Althalaxx|Darkshore|
-6909|N|Aku'mai||beta
+6909|B|Aku'mai|Blackfathom Deeps|
 6953|Q|The Test of Righteousness||
 3210|N|Highland Lurker or Mechanized Sentry||beta
-288900|W|||beta
 9604|Q|Data Rescue|Gnomeregan|
 6679|N|Razorfen Spearhide||beta
 2077|N|several creatures||beta
-1155|N|Twilight Lord Kelris||beta
+1155|B|Twilight Lord Kelris|Blackfathom Deeps|
 3201|N|several creatures||beta
-273819|N|Dextren Ward||beta
+273819|B|Dextren Ward|The Stockade|
 15464|Q|Arikara|Thousand Needles|
 3206|N|several creatures||beta
-273817|N|Dextren Ward||beta
+273817|B|Dextren Ward|The Stockade|
 9486|N|Caverndeep Ambusher||beta
-273841|N|Lorgus Jett||beta
+273841|B|Lorgus Jett|Blackfathom Deeps|
 2072|N|several creatures||beta
-2280|N|Kam Deepfury||beta
+2280|B|Kam Deepfury|The Stockade|
 6093|Q|Tharil'zun|Redridge Mountains|
-6905|N|Gelihast||beta
+6905|B|Gelihast|Blackfathom Deeps|
 270027|Q|What Comes Around...|The Stockade|
+3191|B|Commander Springvale|Shadowfang Keep|
 5322|Q|Weapons of Choice|The Barrens|
 13041|N|Large Solid Chest||beta
+6641|B|Deathsworn Captain|Shadowfang Keep|
 1264|Q|The Fury Runs Deep|The Stockade|
-6318|N|Odo the Blindwatcher||beta
+6318|B|Odo the Blindwatcher|Shadowfang Keep|
 15249|N|several creatures||beta
 1317|Q|What Comes Around...|The Stockade|
 15259|N|several creatures||beta
 2950|Q|Return the Statuette|Wetlands|
 281296|Q|A Friend of the Family|Stormwind City|
-6631|N|Verdan the Everliving||beta
+6631|B|Verdan the Everliving|Wailing Caverns|
 15109|Q|The Orb of Soran'ruk||
 276887|Q|Chol'aruk the Ravener|The Barrens|
 1455|N|Blackrock Champion||beta
-271215|N|Rath'mael||beta
+271215|B|Rath'mael|Ruins of Lordaeron|
 6505|Q|Leaders of the Fang|Wailing Caverns|
+4818|V|Piter Verance|Dustwallow Marsh|
 251533|Q|The Wrath of Rath'mael|Ruins of Lordaeron|
 251534|Q|The Wrath of Rath'mael|Ruins of Lordaeron|
 270018|Q|Leaders of the Fang|Wailing Caverns|
@@ -9994,26 +10737,28 @@ FGT.GEARSOURCES_FOREVER = [==[
 16889|Q|Torek's Assault|Ashenvale|
 2042|Q|The Defias Brotherhood|Deadmines|
 3198|N|several creatures||beta
-5201|N|Captain Greenskin||beta
+5201|B|Captain Greenskin|Deadmines|
 277286|Q|Wrongly Blamed, Justly Corrected|The Barrens|
 279864|Q|Abominable Creatures;Unending Torment||
 2175|N|Shadowhide Warrior||beta
+7230|B|Mr. Smite|Deadmines|
 880|N|Skeletal Horror||beta
 5613|Q|The Tower of Althalaxx|Darkshore|
 286977|N|Ghoul||beta
-5194|N|Sneed||beta
+5194|B|Sneed's Shredder|Deadmines|
 3199|N|several creatures||beta
 4817|V|Ott|Hillsbrad Foothills|
 3452|Q|The Weaver|Silverpine Forest|
-5200|N|Captain Greenskin||beta
+5200|B|Captain Greenskin|Deadmines|
 16894|Q|Arachnophobia|Stonetalon Mountains|
-271217|N|Bjork||beta
+271217|B|Bjork|Ruins of Lordaeron|
 3193|N|Rabid Shadowhide Gnoll||beta
+872|B|Rhahk'zor|Deadmines|
 2907|Q|A Dark Threat Looms|Loch Modan|
 15248|N|several creatures||beta
 1220|N|Redridge Drudger||beta
 1893|Q|Oh Brother...|Deadmines|
-271203|N|Witherfang||beta
+271203|B|Witherfang|Ruins of Lordaeron|
 5626|Q|The Absent Minded Prospector|Wetlands|
 5306|Q|Cry of the Thunderhawk|The Barrens|
 5615|Q|Mathystra Relics|Darkshore|
@@ -10023,8 +10768,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 11854|Q|Samophlange Manual|The Barrens|
 15424|Q|Hidden Enemies|Orgrimmar|
 3195|N|several creatures||beta
-3196|N|Deviate Viper||beta
-270228|N|Plunder||beta
+3196|N|several creatures||beta
+270228|B|Plunder|The Hall of Thanes|
 279895|Q|Old Ironforge Incursion|The Hall of Thanes|
 4777|V|||
 6094|Q|Red Silk Bandanas|Deadmines|
@@ -10064,7 +10809,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9513|Q|Ju-Ju Heaps;Mirror Lake||
 263312|Q|Deliver the News|Zephras Isle|
 4562|N|several creatures||beta
-8178|N|Burning Blade Apprentice or Murloc Forager||beta
+8178|N|Burning Blade Apprentice or Al'Aketh Brawler||beta
 22999|Q|Tabard of the Argent Dawn|Invasion|
 272695|V|Master Sergeant Biggins|Stormwind City|
 272450|V|Brave Stonehide|Orgrimmar|
@@ -10088,21 +10833,40 @@ FGT.GEARSOURCES_FOREVER = [==[
 21527|Q|The Wrath of Neptulon|Azshara|
 20033|Q|Paragons of Power: The Demoniac's Robes|Zul'Gurub|
 20034|Q|Paragons of Power: The Illusionist's Robes|Zul'Gurub|
-16690|N|General Drakkisath||beta
-16688|N|General Drakkisath||beta
-14626|N|Lorekeeper Polkelt||beta
+16690|B|General Drakkisath|Upper Blackrock Spire|
+16700|B|General Drakkisath|Upper Blackrock Spire|
+22301|B|Jarien and Sothos|Stratholme|living side
+16688|B|General Drakkisath|Upper Blackrock Spire|
+13346|B|Baron Rivendare|Stratholme|undead side
+13314|B|Ras Frostwhisper|Scholomance|
+14340|B|Ras Frostwhisper|Scholomance|
+18532|B|Gordok Tribute|Dire Maul North|
+18385|B|Immol'thar|Dire Maul West|
+8290|N|Risen Bonewarder||beta
+14626|B|several bosses|Scholomance|
+14303|N|Eldreth Spectre||beta
+13535|B|Baroness Anastari|Stratholme|undead side
 272722|V|Captain Dirgehammer|Stormwind City|
-18450|N|Guard Fengus||beta
+18450|B|several bosses|Dire Maul North|
+11924|B|Emperor Dagran Thaurissan|Blackrock Depths|
+22083|Q|Saving the Best for Last|Ironforge|
 15824|Q|Put Her Down;The Pack Mistress|Blackrock Spire|
-276745|N|Blazeroar||beta
+280057|B|Impaan the Imprisoner|Blackmaw Hold|
+8252|N|Bloodaxe Raider||beta
+276745|B|Blazeroar|Alcaz Prison|
+10065|N|Scarlet Praetorian or Scarshield Legionnaire||beta
+12462|B|Avatar of Hakkar|Sunken Temple|
 9649|Q|Venom to the Undercity|The Hinterlands|
+11747|B|Pyromancer Loregrain|Blackrock Depths|
 20530|Q|Trolls of a Feather||
+17741|B|Meshlok the Harvester|Maraudon|
 7518|N|Anvilrage Footman||beta
 19129|Q|Kill 'Em With Sleep Deprivation|Searing Gorge|
 17775|Q|Twisted Evils|Maraudon|
+940|N|Atal'ai Warrior||beta
 14244|N|Sandfury Shadowcaster||beta
 7468|N|Greater Firebird||beta
-10762|N|Amnennar the Coldbringer||beta
+10762|B|Amnennar the Coldbringer|Razorfen Downs|
 9884|N|Twilight Shadowmancer or Jungle Stalker||beta
 6801|Q|... and Bugs|Dustwallow Marsh|
 274941|Q|Snargl's Snout|Riverglades|
@@ -10111,42 +10875,47 @@ FGT.GEARSOURCES_FOREVER = [==[
 2231|Q|WANTED: Baron Vardus|Hillsbrad Foothills|
 4120|Q|The Curse of the Tides|Stranglethorn Vale|
 6900|Q|The Completed Robe||
-7711|N|Arcanist Doan||beta
+7711|B|Arcanist Doan|Scarlet Monastery|Library
 9623|Q|Rig Wars;The Grand Betrayal|Gnomeregan|
 15455|Q|Hints of a New Plague?|Hillsbrad Foothills|
 17043|Q|An Unholy Alliance|Razorfen Downs|
 7728|N|Unfettered Spirit||beta
 9826|N|Bloodscalp Hunter||beta
 1997|N|Bloodscalp Mystic||beta
-273044|N|Arcanic Enigma||beta
+273044|B|Mana Elemental|City of Dalaran|
 7511|Q|Astral Knot Garment||
+6682|B|Death Speaker Jargba|Razorfen Kraul|
 7512|Q|Nether-lace Garment||
 4035|N|Caverndeep Reaver||beta
-6324|N|Archmage Arugal||beta
+6324|B|Archmage Arugal|Shadowfang Keep|
 7334|Q|Reception from Tyrande|Stonetalon Mountains|
 3558|Q|Blisters on the Land|Wetlands|
 3555|Q|Missing In Action|Redridge Mountains|
 5812|Q|Ruuzel|Ashenvale|
+6569|N|Hillsbrad Councilman||beta
 3461|Q|Assault on Fenris Isle|Silverpine Forest|
-14127|N|Twilight Loreseeker or Sap Beast||beta
+14127|N|several creatures||beta
+6226|B|Razorclaw the Butcher|Shadowfang Keep|
+14371|N|Deviate Shambler||beta
 6503|Q|Egg Hunt|The Barrens|
-6465|N|Lord Cobrahn||beta
+6465|B|Lord Cobrahn|Wailing Caverns|
 2981|N|Shadowfang Whitescalp||beta
 14120|N|Nightmare Ectoplasm or Druid of the Fang||beta
 7510|Q|Spellfire Robes||
 7509|Q|Manaweave Robe||
-14150|N|Jergosh the Invoker||beta
-270261|N|Durgen Dirgehammer||beta
+14150|B|Jergosh the Invoker|Ragefire Chasm|
+270261|B|Durgen Dirgehammer|The Hall of Thanes|
 6528|N|Ragged Ghoul||beta
 1561|Q|The Killing Fields|Westfall|
 3161|Q|Filthy Paws|Loch Modan|
-9748|N|Ragged Ghoul||beta
+9748|N|Plague Ghoul or Ragged Ghoul||beta
 6527|N|Al'Aketh Guardian||beta
 6512|N|Rockjaw Bonesnapper||beta
 263332|Q|Unfortunate News|Zephras Isle|
 9598|Q|Druid of the Claw|Teldrassil|
 21523|Q|Treasure of the Timeless One|Silithus|
 21521|Q|Treasure of the Timeless One|Silithus|
+18348|Q|The Forging of Quel'Serrar|Onyxia's Lair|
 21395|Q|Blade of Eternal Justice|Ahn'Qiraj|
 21413|Q|Blade of Vaulted Secrets|Ahn'Qiraj|
 21410|Q|Gavel of Infinite Wisdom|Ahn'Qiraj|
@@ -10159,53 +10928,80 @@ FGT.GEARSOURCES_FOREVER = [==[
 272681|V|Sergeant Thunderhorn|Orgrimmar|
 272597|V|Sergeant Thunderhorn|Orgrimmar|
 272683|V|Sergeant Thunderhorn|Orgrimmar|
+20070|V|Samuel Hawke|Arathi Highlands|
 22379|Q|The Perfect Poison|Silithus|
 22380|Q|The Perfect Poison|Silithus|
 271928|V|Bryanna Embreeze|The Barrens|
 20648|Q|Hero of the Frostwolf;Hero of the Stormpike|Alterac Valley|
-12940|N|Warchief Rend Blackhand||beta
+12940|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 272083|V|Creeg Bothunk|The Barrens|
 272091|V|Creeg Bothunk|The Barrens|
 271936|V|Bryanna Embreeze|The Barrens|
-12709|N|The Beast||beta
-13349|N|Baron Rivendare||beta
+12709|B|The Beast|Upper Blackrock Spire|
+13349|B|Baron Rivendare|Stratholme|undead side
 15220|N|several creatures||beta
+22332|B|Kormok|Scholomance|
+18372|B|Immol'thar|Dire Maul West|
 20723|Q|Brann Bronzebeard's Lost Letter|Silithus|
-13953|N|Darkmaster Gandling||beta
+13952|B|Ras Frostwhisper|Scholomance|
+18396|B|Prince Tortheldrin|Dire Maul West|
+13953|B|Darkmaster Gandling|Scholomance|
+22315|B|Isalien|Dire Maul East|
 17003|Q|The Corpulent One|Eastern Plaguelands|
+22404|B|Cannon Master Willey|Stratholme|living side
 281586|Q|Head Scratcher|Mount Hyjal|
 10696|Q|Enchanted Azsharite Fel Weaponry|Stranglethorn Vale|
-18048|N|Goraluk Anvilcrack||beta
-276404|N|Crimson Hammersmith||beta
+11684|B|Emperor Dagran Thaurissan|Blackrock Depths|
+18462|B|several bosses|Dire Maul North|
+18048|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+276404|B|Crimson Hammersmith|Stratholme|living side
 20647|Q|WANTED: Deathclasp, Terror of the Sands|Silithus|
 275647|Q|Twisted Tools|Mount Hyjal|
+12621|B|Bannok Grimaxe|Lower Blackrock Spire|
+14576|B|Marduk Blackpool|Scholomance|
+18321|B|Alzzin the Wildshaper|Dire Maul East|
 275293|Q|Deeproar Down|Mount Hyjal|
 275698|Q|Drum Up Trouble|Mount Hyjal|
 275836|Q|Taste of Ash|Mount Hyjal|
-18044|N|Hurley Blackbreath||beta
+18044|B|Hurley Blackbreath|Blackrock Depths|
 18491|Q|Lethtendris's Web|Dire Maul|
-13408|N|The Unforgiven||beta
+13408|B|The Unforgiven|Stratholme|living side
+11923|B|The Seven|Blackrock Depths|
+11902|Q|It's Dangerous to Go Alone|Un'Goro Crater|
+11817|B|General Angerforge|Blackrock Depths|
+11805|B|Bael'Gar|Blackrock Depths|
+10837|B|Shade of Eranikus|Sunken Temple|
+11920|B|The Seven|Blackrock Depths|
+12791|B|Plugger Spazzring|Blackrock Depths|
 11906|Q|The Mighty U'cha|Un'Goro Crater|
 11120|Q|Revenge Exacted|Orgrimmar|
+11702|B|Grizzle|Blackrock Depths|
 11964|Q|Hurley Blackbreath;Lost Thunderbrew Recipe|Blackrock Depths|
 260209|Q|The Head of the Serpent|Azshara|
-10803|N|Ogom the Wretched||beta
+17780|B|Princess Theradras|Maraudon|
+10803|B|Jammal'an the Prophet|Sunken Temple|
+17710|B|Princess Theradras|Maraudon|
+10805|B|Jammal'an the Prophet|Sunken Temple|
 15863|Q|Return to Tinkee|Winterspring|
-11784|N|Warder Stilgiss||beta
+10838|B|Avatar of Hakkar|Sunken Temple|
+11784|B|Warder Stilgiss|Blackrock Depths|
 271929|V|Bryanna Embreeze|The Barrens|
 272084|V|Creeg Bothunk|The Barrens|
 272092|V|Creeg Bothunk|The Barrens|
-17943|N|Landslide||beta
+17943|B|Landslide|Maraudon|
 9651|Q|Saving Sharpbeak|The Hinterlands|
 271937|V|Bryanna Embreeze|The Barrens|
 276903|Q|A Taste of Home|City of Dalaran|
 10744|Q|Set Them Ablaze!|Searing Gorge|
 9684|Q|Weapons of Spirit|Feralas|
 9686|Q|Weapons of Spirit|Feralas|
-274647|N|Sergeant Bly||beta
-274998|N|Twilight Commander Zarmok||beta
+11086|B|Chief Ukorz Sandscalp|Zul'Farrak|
+9478|B|Chief Ukorz Sandscalp|Zul'Farrak|
+9639|B|Antu'sul|Zul'Farrak|
+274647|B|Sergeant Bly|Zul'Farrak|
+274998|B|Twilight Commander Zarmok|Krol'dok Stronghold|
 270088|Q|An Ambassador of Evil|Badlands|
-7721|N|High Inquisitor Whitemane||beta
+7721|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 271930|V|Bryanna Embreeze|The Barrens|
 272085|V|Creeg Bothunk|The Barrens|
 272093|V|Creeg Bothunk|The Barrens|
@@ -10217,12 +11013,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 270069|Q|Call to Arms|Arathi Highlands|
 4977|Q|The Real Threat|Arathi Highlands|
 4511|Q|Deep Sea Salvage|Arathi Highlands|
-274603|N|Captain Dreadrise||beta
+274603|B|Captain Dreadrise|The Drowned City|
 280607|Q|The Tempest's Weapons||
 270070|Q|Colonel Kurzen|Stranglethorn Vale|
 280605|Q|The Tempest's Weapons||
 6804|Q|Final Passage|Thousand Needles|
-7714|N|Arcanist Doan||beta
+7714|B|Arcanist Doan|Scarlet Monastery|Library
 15233|N|Skullsplitter Warrior||beta
 271799|Q|Test Your Theory|Desolace|
 4122|Q|The Hidden Key|Stranglethorn Vale|
@@ -10231,20 +11027,22 @@ FGT.GEARSOURCES_FOREVER = [==[
 17039|Q|An Unholy Alliance|Razorfen Downs|
 6738|Q|Parts of the Swarm|Thousand Needles|
 2044|Q|The Legend of Stalvan|Duskwood|
-9446|N|Electrocutioner 6000||beta
+9446|B|Electrocutioner 6000|Gnomeregan|
 4126|Q|Bad Medicine|Stranglethorn Vale|
+2816|B|Death Speaker Jargba|Razorfen Kraul|
 15225|N|Dalaran Theurgist||beta
-273053|N|Lyn the Ignored||beta
+273053|B|Lyn the Ignored|City of Dalaran|
 6194|Q|Defeat Nek'rosh|Wetlands|
 3755|Q|Stormwind Ho!|Hillsbrad Foothills|
-273827|N|Bazil Thredd||beta
-273809|N|Hamhock||beta
+273827|B|Bazil Thredd|The Stockade|
+273809|B|Hamhock|The Stockade|
 3186|N|Snapjaw||beta
+4824|V|Piter Verance|Dustwallow Marsh|
 3414|N|Blindlight Muckdweller||beta
 15212|N|several creatures||beta
-273637|N|Baron Silverlaine||beta
-4826|V|Ott|Hillsbrad Foothills|
-6323|N|Baron Silverlaine||beta
+273637|B|Baron Silverlaine|Shadowfang Keep|
+11121|B|Lady Sarevess|Blackfathom Deeps|
+6323|B|Baron Silverlaine|Shadowfang Keep|
 274744|V|Winklespark|The Barrens|
 3400|Q|What Comes Around...|The Stockade|
 2263|Q|Blisters on the Land|Wetlands|
@@ -10259,28 +11057,29 @@ FGT.GEARSOURCES_FOREVER = [==[
 279874|Q|Light's Justice|Ruins of Lordaeron|
 6504|Q|Leaders of the Fang|Wailing Caverns|
 790|W|||beta
-273297|N|Gilnid||beta
+273297|B|Gilnid|Deadmines|
 277288|Q|Wrongly Blamed, Justly Corrected|The Barrens|
-273456|N|Rethilgore||beta
-271216|N|The Abandoned||beta
+273456|B|Rethilgore|Shadowfang Keep|
+271216|B|The Abandoned|Ruins of Lordaeron|
 789|N|several creatures||beta
 1296|N|Blackrock Sentry or Blackrock Renegade||beta
 5757|Q|Mathystra Relics|Darkshore|
 15222|N|several creatures||beta
 270005|Q|Red Silk Bandanas|Deadmines|
 1469|N|Murloc Scout||beta
-272998|N|Oggleflint||beta
-14145|N|Taragaman the Hungerer||beta
-270256|N|Durgen Dirgehammer||beta
-271095|N|Magmatus||beta
+272998|B|Oggleflint|Ragefire Chasm|
+14145|B|Taragaman the Hungerer|Ragefire Chasm|
+270256|B|Durgen Dirgehammer|The Hall of Thanes|
+271095|B|Magmatus|The Hall of Thanes|
 15445|Q|Hidden Enemies|Orgrimmar|
-273003|N|Bazzalan||beta
+273003|B|Bazzalan|Ragefire Chasm|
 3154|Q|Gathering Idols|Loch Modan|
 1480|Q|The People's Militia|Westfall|
 1214|N|Redridge Brute||beta
 1958|N|Undead Dynamiter||beta
 3570|Q|Arugal's Folly|Silverpine Forest|
 5324|Q|Samophlange|The Barrens|
+1927|N|Defias Henchman||beta
 2073|N|several creatures||beta
 6966|Q|Weapons of Elunite||
 6968|Q|Weapons of Elunite||
@@ -10298,7 +11097,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6982|Q|Grey Iron Weapons||
 6984|Q|Grey Iron Weapons||
 5344|Q|Centaur Bracers|The Barrens|
-4569|N|several creatures||beta
+4569|W|||beta
 1009|Q|A Pilot's Revenge|Dun Morogh|
 5459|Q|Ursal the Mauler|Teldrassil|
 4766|V|Nargal Deatheye|The Barrens|
@@ -10314,6 +11113,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 278002|Q|Stalk With The Earthmother|Mulgore|
 272845|V|Captain O'Neal|Stormwind City|
 272598|V|Sergeant Thunderhorn|Orgrimmar|
+12939|B|Warchief Rend Blackhand|Upper Blackrock Spire|
+18392|B|Prince Tortheldrin|Dire Maul West|
+13399|B|Stonespine|Stratholme|undead side
+17738|B|Celebras the Cursed|Maraudon|
 11863|Q|Bone-Bladed Weapons|Orgrimmar|
 9608|Q|Gyrodrillmatic Excavationators|Gnomeregan|
 19366|Q|The Lord of Blackrock||
@@ -10321,32 +11124,47 @@ FGT.GEARSOURCES_FOREVER = [==[
 278157|V|Captain O'Neal|Stormwind City|
 272685|V|Sergeant Thunderhorn|Orgrimmar|
 272686|V|Sergeant Thunderhorn|Orgrimmar|
+13353|B|Balnazzar|Stratholme|living side
+18523|B|King Gordok|Dire Maul North|
 271932|V|Bryanna Embreeze|The Barrens|
+22329|B|Jarien and Sothos|Stratholme|living side
 272087|V|Creeg Bothunk|The Barrens|
-22253|N|General Drakkisath||beta
+22253|B|General Drakkisath|Upper Blackrock Spire|
 21185|Q|Stalwart's Battlegear|Silithus|
 279912|Q|Mapping the Way Forward;The Dark Crystal|The Shaper's Terrace|
+13524|B|Maleki the Pallid|Stratholme|undead side
+18695|B|Ras Frostwhisper|Scholomance|
 15805|Q|Kirtonos the Herald|Scholomance|
 13315|Q|The Restless Souls|Stratholme|
+22319|B|Mor Grayhoof|Lower Blackrock Spire|
+13385|B|Archivist Galford|Stratholme|living side
+18425|B|Stomper Kreeg|Dire Maul North|
 15857|Q|Hidden Treasures|Eastern Plaguelands|
-11928|N|Emperor Dagran Thaurissan||beta
+11928|B|Emperor Dagran Thaurissan|Blackrock Depths|
 18602|Q|Suppression||
 276336|Q|Yashiro's Windwalk|Mount Hyjal|
+15939|N|Crimson Guardsman||beta
 275671|Q|Unsealing Blackthorne Pact|Mount Hyjal|
+13261|B|Spirestone Lord Magus|Lower Blackrock Spire|
 18536|Q|Shards of the Felvine|Moonglade|
 274417|V|Dala Fairmaw|Mount Hyjal|
 275630|Q|Drawing Down the Malevolent|Mount Hyjal|
-11935|N|Magmus||beta
-18316|N|Pusillin||beta
+13371|N|Father Flame||beta
+11935|B|Magmus|Blackrock Depths|
+18316|B|Pusillin|Dire Maul East|
+15930|N|Spirestone Reaver||beta
 15984|N|Elder Diemetradon||beta
+11904|Q|It's Dangerous to Go Alone|Un'Goro Crater|
 15936|N|Spire Spiderling||beta
 260201|Q|Your Final Reward|Azshara|
 221344|Q|A Lesson in Literacy||
 260208|Q|The Head of the Serpent|Azshara|
 10709|Q|Revenge Exacted|Orgrimmar|
-10796|N|Hazzas||beta
+10796|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
 11870|Q|Calm Before the Storm||
 18762|Q|Kroshius' Infernal Core||
+17737|B|Landslide|Maraudon|
+11625|B|High Interrogator Gerstahn|Blackrock Depths|
 270112|Q|Saving Sharpbeak|The Hinterlands|
 271933|V|Bryanna Embreeze|The Barrens|
 272088|V|Creeg Bothunk|The Barrens|
@@ -10354,8 +11172,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 10708|Q|Return to Tymor|Ironforge|
 19115|Q|Return to Primal Torntusk|The Hinterlands|
 9644|Q|Rescue OOX-17/TN!|Tanaris|
-7557|N|Vilebranch Raiding Wolf||beta
-9914|N|Hammered Patron||beta
+7557|N|Vilebranch Raiding Wolf or Murk Worm||beta
+9914|N|Hammered Patron or Deep Lurker||beta
+12471|B|Dustwraith|Zul'Farrak|
 11859|Q|A Grim Discovery|Feralas|
 7555|N|Krol'dok Centurion||beta
 277260|Q|Greater Friend of the Library|Special|
@@ -10369,7 +11188,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9627|Q|The Hidden Chamber|Uldaman|
 271805|Q|Khan Jehn|Desolace|
 6774|Q|Khan Hratha|Desolace|
-10770|N|Mordresh Fire Eye||beta
+10770|B|Mordresh Fire Eye|Razorfen Downs|
 7749|Q|Compendium of the Fallen|Scarlet Monastery|
 4984|Q|Forbidden Knowledge|Badlands|
 7515|Q|Celestial Power||
@@ -10377,20 +11196,21 @@ FGT.GEARSOURCES_FOREVER = [==[
 15107|Q|The Completed Orb of Noh'Orahil||
 276897|Q|Small Book, Big Effort|Mulgore|
 15918|N|High Plains Buzzard||beta
-7685|N|Bloodmage Thalnos||beta
+7685|B|Bloodmage Thalnos|Scarlet Monastery|Graveyard
 276898|Q|Past Due|Scarlet Monastery|
 15929|N|Crystal Spine Basilisk||beta
 279838|Q|Starving Arcane|City of Dalaran|
 7609|N|several creatures||beta
-273052|N|Shade of the Archmage||beta
+273052|B|Shade of the Archmage|City of Dalaran|
 7344|Q|Morbent Fel|Duskwood|
 2943|Q|Cleansing the Eye|Wetlands|
 281306|Q|Old Habits|Wetlands|
-273027|N|Shadetooth||beta
+273027|B|Shadetooth|Excavation Site: Wetlands|
 15928|N|Fallen Mage||beta
 16887|Q|Baron Aquanis|Ashenvale|
 281318|Q|Bloom of the Heavens|Wetlands|
 9800|N|Fallen Warrior||beta
+13031|N|Blacksmith Verringtan||beta
 15947|N|Barbed Crustacean||beta
 15927|N|Irradiated Pillager or Thicket Lurker||beta
 274743|V|Winklespark|The Barrens|
@@ -10400,14 +11220,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 7558|N|Irradiated Pillager or Blackrock Champion||beta
 1131|Q|The Totem of Infliction|Duskwood|
 15946|N|Blackfathom Sea Witch||beta
-2879|N|Bluegill Murloc||beta
-273137|N|Skum||beta
+2879|N|Silithid Swarmer or Bluegill Murloc||beta
+273137|B|Skum|Wailing Caverns|
 1172|Q|The Coastal Menace|Westfall|
 281291|Q|Baron Marinous|Darkshore|
 281292|Q|Baron Marinous|Darkshore|
 7608|N|Riverpaw Overseer or Haunted Servitor||beta
 15206|Q|The Sleeper Has Awakened|Darkshore|
-6341|N|Fel Steed||beta
+6341|B|Commander Springvale|Shadowfang Keep|
 11855|Q|Samophlange Manual|The Barrens|
 3451|Q|A Recipe For Death|Silverpine Forest|
 15945|N|Theramore Marine||beta
@@ -10416,7 +11236,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15933|N|several creatures||beta
 15866|Q|Curing the Sick||
 15944|N|Dustwind Storm Witch or Bandit Highwayman||beta
-15932|N|Vile Fin Seer or Tormented Soul||beta
+15932|N|Tormented Soul||beta
 7507|Q|Mage-tastic Gizmonitor;The Balnir Farmstead||
 15969|N|Ornery Galestrider||beta
 15925|N|Wandering Spirit||beta
@@ -10424,6 +11244,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 13377|N|Cannon Master Willey||beta
 12654|N|Shadow Hunter Vosh'gajin||beta
 18042|Q|A Fair Trade;Arrows Are For Sissies||
+11630|N|Lord Roccor||beta
 11284|V|||
 11285|V|||
 3465|Q|Stealing Supplies|Desolace|
@@ -10435,24 +11256,26 @@ FGT.GEARSOURCES_FOREVER = [==[
 4960|Q|Sharing the Land|Mulgore|
 2516|V|||
 2512|V|||
+13173|N|War Master Voone||beta
 287077|Q|Flags of Our Forebears|Mount Hyjal|
+287076|Q|Noggle's Lost Satchel|Silithus|
 287075|Q|Revenge Exacted|Orgrimmar|
 20086|Q|Junkboxes Needed||
 270106|Q|Dark Vessels|The Hinterlands|
 287074|Q|Lard Lost His Lunch|The Hinterlands|
-274643|N|Nekrum Gutchewer||beta
+274643|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 287073|Q|Gordunni Cobalt|Feralas|
 287072|Q|WANTED: Blademaster Kaijo|Riverglades|
 287071|Q|Venture Company Mining|Stranglethorn Vale|
 3463|Q|Stealing Supplies|Desolace|
-274160|N|Agathelos the Raging||beta
+274160|B|Agathelos the Raging|Razorfen Kraul|
 287069|Q|Bartolo's Yeti Fur Cloak|Hillsbrad Foothills|
 287067|Q|Defeat Nek'rosh|Wetlands|
 287066|Q|Hypercapacitor Gizmo|Thousand Needles|
 274092|N|Defias Inmate||beta
 287064|Q|Field to Clear|The Barrens|
-285292|N|Sneed's Shredder||beta
-287063|V|||
+285292|B|Sneed's Shredder|Deadmines|
+287063|V|Rallic Finn|Elwynn Forest|
 287062|Q|WANTED: Jai'vhanel|Darkshore|
 287060|Q|Stormy Potential|Durotar|
 287059|Q|Riverpaw Gnoll Bounty|Elwynn Forest|
@@ -10463,38 +11286,52 @@ FGT.GEARSOURCES_FOREVER = [==[
 272595|V|Sergeant Thunderhorn|Orgrimmar|
 272599|V|Sergeant Thunderhorn|Orgrimmar|
 19107|Q||Alterac Valley|
-22408|N|Baron Rivendare||beta
+22408|B|Baron Rivendare|Stratholme|undead side
+280031|B|Bolt|The Shaper's Terrace|
 19108|Q||Alterac Valley|
-13938|N|Darkmaster Gandling||beta
-18388|N|Prince Tortheldrin||beta
+13938|B|Darkmaster Gandling|Scholomance|
+18761|B|Death Knight Darkreaver|Scholomance|
+18388|B|Prince Tortheldrin|Dire Maul West|
 16997|Q|Order Must Be Restored;The Scarlet Oracle, Demetria|Eastern Plaguelands|
-18738|N|Nerub'enkan||beta
-13380|N|Cannon Master Willey||beta
-13534|N|Baroness Anastari||beta
-15282|N|Emperor Dagran Thaurissan||beta
+18755|B|Lord Hel'nurath|Dire Maul West|
+18738|B|Nerub'enkan|Stratholme|undead side
+18483|B|King Gordok|Dire Maul North|
+13380|B|Cannon Master Willey|Stratholme|living side
+13534|B|Baroness Anastari|Stratholme|undead side
+15282|N|several creatures||beta
+15325|N|Ramstein the Gorger||beta
 16992|Q|When Smokey Sings, I Get Violent|Eastern Plaguelands|
 16993|Q|When Smokey Sings, I Get Violent|Eastern Plaguelands|
 22656|Q||Eastern Plaguelands|
-18460|N|Guard Mol'dar||beta
-12651|N|Shadow Hunter Vosh'gajin||beta
+18460|B|several bosses|Dire Maul North|
+12651|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
 275296|Q|Deeproar Down|Mount Hyjal|
 275837|Q|A Revenge Now Bitter|Mount Hyjal|
+18301|B|Lethtendris|Dire Maul East|
 276332|Q|Wood Remains|Mount Hyjal|
-15281|N|Old Rusthowl or Twilight's Hammer Ambassador||beta
-13396|N|Skul||beta
-15324|N|Supply Crate||beta
+15281|N|several creatures||beta
+13396|B|Skul|Stratholme|living side
+22254|B|Watchman Doomgrip|Blackrock Depths|
+15324|N|several creatures||beta
 13474|Q|Locked Away|Western Plaguelands|
-10836|N|Shade of Eranikus||beta
-12605|N|Jed Runewatcher||beta
-17717|N|Tinkerer Gizlock||beta
+13040|N|Risen Aberration||beta
+10836|B|Shade of Eranikus|Sunken Temple|
+12605|B|Jed Runewatcher|Upper Blackrock Spire|
+11629|B|Houndmaster Grebmar|Blackrock Depths|
+17717|B|Tinkerer Gizlock|Maraudon|
+11748|B|Pyromancer Loregrain|Blackrock Depths|
 15280|N|Blazing Fireguard||beta
-276735|N|Tidemistress Ca'zass||beta
+276735|B|Tidemistress Ca'zass|Alcaz Prison|
 20082|Q|Blood of Morphaz||
-15279|N|Noxxion||beta
+15279|N|Noxxion or Nightmare Scalebane||beta
+17745|B|Noxxion|Maraudon|
 9654|Q|The Morrow Stone|Feralas|
 19118|Q|Dark Vessels|The Hinterlands|
 290333|Q|Gettin' Buzzed|Azshara|
-274655|N|Ruuzlu||beta
+274655|B|Chief Ukorz Sandscalp|Zul'Farrak|
+4089|N|Deadwood Warrior||beta
+13039|N|Deadwood Warrior||beta
+9412|B|Galgann Firehammer|Uldaman|
 11860|Q|Ledger from Tanaris|Searing Gorge|
 10704|Q|Challenge Overlord Mok'Morokk|Dustwallow Marsh|
 277256|Q|Partial Mystical Notes|Stranglethorn Vale|
@@ -10504,17 +11341,18 @@ FGT.GEARSOURCES_FOREVER = [==[
 5215|N|Jungle Stalker||beta
 5249|Q|Crushridge Warmongers|Alterac Mountains|
 6806|Q|Final Passage|Thousand Needles|
-274604|N|Captain Dreadrise||beta
+274604|B|Captain Dreadrise|The Drowned City|
 4547|Q|Sunken Treasure|Arathi Highlands|
 5253|Q|Venture Company Mining|Stranglethorn Vale|
 7514|Q|Mage's Wand||
 274919|Q|Saving Sunnyglade|Riverglades|
 11263|Q|Mage's Wand||
+10766|B|Plaguemaw the Rotting|Razorfen Downs|
 7513|Q|Mage's Wand||
 4127|Q|Colonel Kurzen|Stranglethorn Vale|
 5247|Q|WANTED: Otto and Falconcrest|Arathi Highlands|
 15322|N|Snapjaw Crocolisk||beta
-274293|N|Arcanist Doan||beta
+274293|B|Arcanist Doan|Scarlet Monastery|Library
 6729|Q|News for Fizzle|Thousand Needles|
 15692|Q|Gizelton Caravan|Desolace|
 15691|Q|Gizelton Caravan|Desolace|
@@ -10528,16 +11366,18 @@ FGT.GEARSOURCES_FOREVER = [==[
 274084|Q|A Vengeful Fate;The Crone of the Kraul|Razorfen Kraul|
 279847|Q|Source of Power|City of Dalaran|
 274748|V|Gezzy Gunkgear|Stranglethorn Vale|
-7708|N|Azshir the Sleepless||beta
+9456|B|Dark Iron Ambassador|Gnomeregan|
+7708|B|Azshir the Sleepless|Scarlet Monastery|Graveyard
 5213|N|Scarlet Monk||beta
+13137|N|Witherbark Witch Doctor||beta
 3042|N|Large Iron Bound Chest or Agathelos the Raging||beta
-273029|N|Relic Guardian||beta
+273029|B|Relic Guardian|Excavation Site: Wetlands|
 13037|N|Burning Blade Felsworn||beta
 5214|N|Fragmented Sentry or Stranglethorn Raptor||beta
-273043|N|Arcanic Enigma||beta
+273043|B|Mana Elemental|City of Dalaran|
 3041|N|Mechano-Tank or Fallen Mage||beta
-273829|N|Bazil Thredd||beta
-273033|N|Atrexis the Grave Knight||beta
+273829|B|Bazil Thredd|The Stockade|
+273033|B|Atrexis the Grave Knight|City of Dalaran|
 5244|Q|Worgen in the Woods|Duskwood|
 5246|Q|Ormer's Revenge|Wetlands|
 5818|Q|Answered Questions|Ashenvale|
@@ -10546,19 +11386,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 5250|Q|Dangerous!|Hillsbrad Foothills|
 15465|Q|Arikara|Thousand Needles|
 5356|Q|Isha Awak|The Barrens|
-8186|N|Blackfathom Sea Witch||beta
+8186|N|Dragonmaw Saboteur or Blackfathom Sea Witch||beta
 6677|Q|Retrieval for Mauren|Stonetalon Mountains|
 8071|Q|Deviate Eradication|Wailing Caverns|
+5198|B|Cookie|Deadmines|
 7607|Q|Underground Assault|Deadmines|
 5240|Q|The Coastal Menace|Westfall|
 5252|Q|Beren's Peril|Silverpine Forest|
-5243|N|Deviate Faerie Dragon||beta
+5243|B|Deviate Faerie Dragon|Wailing Caverns|
 5207|N|several creatures||beta
 15205|Q|The Sleeper Has Awakened|Darkshore|
 5309|Q|The Guns of Northwatch|The Barrens|
 3567|Q|Murloc Poachers|Redridge Mountains|
 3040|N|several creatures||beta
-272999|N|Oggleflint||beta
+272999|B|Oggleflint|Ragefire Chasm|
 279894|Q|Old Ironforge Incursion|The Hall of Thanes|
 279896|Q|Old Ironforge Incursion|The Hall of Thanes|
 5241|Q|Gathering Idols|Loch Modan|
@@ -10572,11 +11413,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 4577|N|several creatures||beta
 5604|Q|Bashal'Aran|Darkshore|
 286743|Q|Rear Guard Patrol|Tirisfal Glades|
-5069|N|Sunscale Lashtail or Zhevra Runner||beta
+5069|N|several creatures||beta
 277255|Q|Leonid's Letter|Tirisfal Glades|
 3079|Q|The Demon Scarred Cloak|Mulgore|
 263430|Q|Boughs in the Wind||
 18714|Q|Ancient Sinew Wrapped Lamina||
+2663|B|Ribbly Screwspigot|Blackrock Depths|
+2662|B|Ribbly Screwspigot|Blackrock Depths|
 274926|Q|A Hunter's Quiver|Riverglades|
 7371|V|Marda Weller|Stormwind City|
 3604|Q|The Night Watch|Duskwood|
@@ -10591,27 +11434,38 @@ FGT.GEARSOURCES_FOREVER = [==[
 272433|V|Pix Xizzix|Stranglethorn Vale|
 272428|V|Pix Xizzix|Stranglethorn Vale|
 272427|V|Pix Xizzix|Stranglethorn Vale|
+23198|B|Magistrate Barthilas|Stratholme|undead side
 272429|V|Pix Xizzix|Stranglethorn Vale|
-23201|N|Lord Alexei Barov||beta
+23201|B|several bosses|Scholomance|
 272436|V|Pix Xizzix|Stranglethorn Vale|
 272435|V|Pix Xizzix|Stranglethorn Vale|
 272434|V|Pix Xizzix|Stranglethorn Vale|
 272430|V|Pix Xizzix|Stranglethorn Vale|
 272431|V|Pix Xizzix|Stranglethorn Vale|
-23200|N|Lord Alexei Barov or Doctor Theolen Krastinov||beta
-23199|N|Bile Spewer||beta
+23200|B|several bosses|Scholomance|
 272432|V|Pix Xizzix|Stranglethorn Vale|
-22395|N|Magmus||beta
+23199|N|Bile Spewer||beta
+22398|B|Mor Grayhoof|Lower Blackrock Spire|
+22401|B|Isalien|Dire Maul East|
+22345|B|Isalien|Dire Maul East|
+22397|B|Lord Roccor|Blackrock Depths|
+22400|B|Magmus|Blackrock Depths|
+22395|B|Magmus|Blackrock Depths|
 263411|Q|Aquatic Form||
+263412|Q|Call of Fire||
 6189|Q|WANTED: Chok'sul|Loch Modan|
-5404|N|Lady Anacondra||beta
-5254|N|Rethilgore||beta
+5404|B|Lady Anacondra|Wailing Caverns|
+5254|B|Rethilgore|Shadowfang Keep|
 15402|Q|Deep Ocean, Vast Sea|Darkshore|
 15401|Q|Deep Ocean, Vast Sea|Darkshore|
 10418|Q|Did You Lose This?|Blacksmithing|
-6681|N|Aggem Thorncurse||beta
-6447|N|Kresh||beta
-5187|N|Rhahk'Zor||beta
+3456|B|Houndmaster Loksey|Scarlet Monastery|Library
+7683|B|Interrogator Vishas|Scarlet Monastery|Graveyard
+6681|B|Aggem Thorncurse|Razorfen Kraul|
+9403|B|The Lost Dwarves|Uldaman|
+6447|B|Kresh|Wailing Caverns|
+9400|B|The Lost Dwarves|Uldaman|
+5187|B|Rhahk'zor|Deadmines|
 16604|Q|Garments of the Moon||
-2169|N|Sneed's Shredder||beta
+2169|B|Sneed's Shredder|Deadmines|
 ]==]
