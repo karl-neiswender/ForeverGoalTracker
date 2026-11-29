@@ -604,6 +604,31 @@ BOSS_PLACE["Onyxia"] = "Onyxia's Lair"
 -- a level 10 to 11 High Order Skyborne mob on Zephras Isle.
 BOSS_PLACE["Dextren Ward"] = "The Stockade"
 BOSS_PLACE["Al'Aketh Guardian"] = "Zephras Isle"
+-- More placed by hand (2026-11-29). Instanced creatures share loot with, or drop the same item
+-- family as, bosses the Forever site places there (Rotmender's with Rath'mael, Krol'dok Warplate
+-- with Nar'gurk, Violet Sorcerer's in Dalaran, Defias Enforcer's in Alcaz Prison). Open-world
+-- rares use their NPC page's map. Keys match the drop text exactly, "or" pairs included.
+for _, who in ipairs({ "Bonesnout the Unbroken", "Blackmaw Behemoth", "Unbound Spirit", "Varrox Bleakhoof" }) do
+    BOSS_PLACE[who] = "Blackmaw Hold"
+end
+for _, who in ipairs({ "Ghoul", "Ragged Ghoul", "Skeletal Soldier", "Stone Watcher or Ghoul" }) do
+    BOSS_PLACE[who] = "Ruins of Lordaeron"
+end
+for _, who in ipairs({ "Twilight Peon or Twilight Grunt", "Shadowhide Bully or Twilight Grunt" }) do
+    BOSS_PLACE[who] = "Krol'dok Stronghold"
+end
+BOSS_PLACE["Defias Bounty Hunter"] = "Alcaz Prison"
+BOSS_PLACE["Strashaz Enchantress"] = "Alcaz Prison"
+BOSS_PLACE["Fallen Mage"] = "City of Dalaran"
+BOSS_PLACE["Direhorn Matriarch"] = "The Shaper's Terrace"
+BOSS_PLACE["Lorgus Jett"] = "Blackfathom Deeps"
+BOSS_PLACE["Defias Inmate"] = "The Stockade"
+BOSS_PLACE["Captain Flat Tusk"] = "Durotar"
+BOSS_PLACE["Shal'ma"] = "Durotar"
+BOSS_PLACE["Emogg the Crusher"] = "Loch Modan"
+BOSS_PLACE["Ruul Onestone"] = "Arathi Highlands"
+BOSS_PLACE["Hematos"] = "Burning Steppes"
+BOSS_PLACE["Forgotten Soldier"] = "Mount Hyjal"
 
 -- Turn a Library piece's source wording ("Garr", "Gyth (Upper Blackrock Spire)",
 -- "the quest 'X'", "Molten Core trash", "PvP rank 13") into a source.
