@@ -696,15 +696,21 @@ local function Line(key, id)
     local first = texts[key]:find("\n" .. id .. "|", 1, true)
     if first then return texts[key]:match("^\n%d+|(%a)|([^|\n]*)|([^|\n]*)|([^|\n]*)", first) end
 end
--- A creature's dungeon or raid when Classic's list names it as a boss there (Cookie, Deadmines),
--- for drops the site lists without a place.
+-- A creature's dungeon or raid when a list names it as a boss there (Cookie, Deadmines), for
+-- drops the site lists without a place. Forever reads its own list first (its new dungeons, and
+-- bosses it moved), then Classic's; Era reads only Classic's.
 local bossPlaces = {}
+local function BossLine(key, pattern)
+    texts[key] = texts[key] or ("\n" .. (FGT[key] or ""))
+    return texts[key]:match(pattern)
+end
 local function KnownPlace(who)
     if BOSS_PLACE[who] then return BOSS_PLACE[who] end
     local cached = bossPlaces[who]
     if cached ~= nil then return cached or nil end
-    texts.GEARSOURCES = texts.GEARSOURCES or ("\n" .. (FGT.GEARSOURCES or ""))
-    local place = texts.GEARSOURCES:match("\n%d+|B|" .. who:gsub("%p", "%%%0") .. "|([^|\n]+)|")
+    local pattern = "\n%d+|B|" .. who:gsub("%p", "%%%0") .. "|([^|\n]+)|"
+    local place = FGT.isForever and BossLine("GEARSOURCES_FOREVER", pattern) or nil
+    place = place or BossLine("GEARSOURCES", pattern)
     bossPlaces[who] = place or false
     return place
 end
