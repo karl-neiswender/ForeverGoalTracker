@@ -614,11 +614,11 @@ local library = {
     },
 
     {
-        -- Wowhead Classic item 11809, checked 2026-10-25: rare (blue) Bind on Pickup two-hand polearm, item
-        -- level 56, requires level 51, chance on hit for a fire shield and a ring of fire (130 to 170 damage).
-        -- Dropped by Ambassador Flamelash in Blackrock Depths (GearSources agrees). Not in Forever's tables
-        -- yet, so not marked confirmed.
-        id = "flame_wrath", library = true, forever = "listed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
+        -- Wowhead Classic item 11809, checked 2026-10-25: rare (blue) Bind on Pickup two-hand polearm, item level
+        -- 56, requires level 51, chance on hit for a fire shield and a ring of fire (130 to 170 damage). Dropped by
+        -- Ambassador Flamelash in Blackrock Depths (GearSources agrees). Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows Ambassador Flamelash dropping it.
+        id = "flame_wrath", library = true, forever = "confirmed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
         icon = "inv_spear_01",
         name = "Flame Wrath",
         short = "Flame Wrath",
@@ -708,11 +708,12 @@ local library = {
     },
 
     {
-        -- Wowhead Classic item 13360, checked 2026-10-25: rare (blue) Bind on Pickup one-hand dagger, item
-        -- level 63, requires level 58, +5 Stamina, +10 Intellect, +6 Spirit. Wowhead lists Grand Crusader
-        -- Dathrohan (707 of 4,029 kills, about 17%) and Balnazzar, the one boss fight in Stratholme's living
-        -- side; GearSources names Balnazzar. Not in Forever's tables yet, so not marked confirmed.
-        id = "gift_of_the_elven_magi", library = true, forever = "listed", itemQuality = 3, instance = { 329, "Stratholme" },
+        -- Wowhead Classic item 13360, checked 2026-10-25: rare (blue) Bind on Pickup one-hand dagger, item level
+        -- 63, requires level 58, +5 Stamina, +10 Intellect, +6 Spirit. Wowhead lists Grand Crusader Dathrohan (707
+        -- of 4,029 kills, about 17%) and Balnazzar, the one boss fight in Stratholme's living side; GearSources
+        -- names Balnazzar. Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot shows Balnazzar dropping
+        -- it.
+        id = "gift_of_the_elven_magi", library = true, forever = "confirmed", itemQuality = 3, instance = { 329, "Stratholme" },
         icon = "inv_weapon_shortblade_15",
         name = "Gift of the Elven Magi",
         short = "Elven Magi",
@@ -869,11 +870,11 @@ local library = {
     },
 
     {
-        -- Wowhead Classic item 17719, checked 2026-10-25: rare (blue) Bind on Pickup one-hand sword, item level
-        -- 53, requires level 48, equip: +1% spell crit. Dropped by Tinkerer Gizlock in Maraudon (GearSources
-        -- agrees; Wowhead's sample is only five kills, so no drop rate is given). Not in Forever's tables yet,
-        -- so not marked confirmed.
-        id = "inventors_focal_sword", library = true, forever = "listed", itemQuality = 3, instance = { 349, "Maraudon" },
+        -- Wowhead Classic item 17719, checked 2026-10-25: rare (blue) Bind on Pickup one-hand sword, item level 53,
+        -- requires level 48, equip: +1% spell crit. Dropped by Tinkerer Gizlock in Maraudon (GearSources agrees;
+        -- Wowhead's sample is only five kills, so no drop rate is given). Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows Tinkerer Gizlock dropping it.
+        id = "inventors_focal_sword", library = true, forever = "confirmed", itemQuality = 3, instance = { 349, "Maraudon" },
         icon = "inv_sword_14",
         name = "Inventor's Focal Sword",
         short = "Focal Sword",
@@ -1229,12 +1230,12 @@ local library = {
     },
 
     {
-        -- Wowhead Classic item 18534, checked 2026-10-25: rare (blue) Bind on Pickup two-hand staff, item level
-        -- 63, requires level 58, +11 Stamina, +14 Intellect, +7 Spirit, equip: +1% spell crit and +23 spell
-        -- power. Wowhead lists Mizzle the Crafty (no drop chance) and the Gordok Tribute chest (1 of 8
-        -- opened) in Dire Maul North; GearSources names the Gordok Tribute. Not in Forever's tables yet
-        -- (Wowhead Forever has no page), so not marked confirmed.
-        id = "rod_of_the_ogre_magi", library = true, forever = "listed", itemQuality = 3, instance = { 429, "Dire Maul" },
+        -- Wowhead Classic item 18534, checked 2026-10-25: rare (blue) Bind on Pickup two-hand staff, item level 63,
+        -- requires level 58, +11 Stamina, +14 Intellect, +7 Spirit, equip: +1% spell crit and +23 spell power.
+        -- Wowhead lists Mizzle the Crafty (no drop chance) and the Gordok Tribute chest (1 of 8 opened) in Dire
+        -- Maul North; GearSources names the Gordok Tribute. Confirmed in Forever 2026-11-30: forever.warcraftdb.com
+        -- loot shows it in the Gordok Tribute.
+        id = "rod_of_the_ogre_magi", library = true, forever = "confirmed", itemQuality = 3, instance = { 429, "Dire Maul" },
         icon = "inv_staff_32",
         name = "Rod of the Ogre Magi",
         short = "Ogre Magi Rod",
@@ -1278,10 +1279,10 @@ local library = {
 
     {
         -- Wowhead Classic item 13953, checked 2026-10-25: rare (blue) Bind on Pickup main-hand sword, item level
-        -- 62, requires level 57, chance on hit to silence the target for 6 sec. Dropped by Darkmaster Gandling
-        -- in Scholomance (GearSources agrees; the sample is 15 kills, so no rate is given). Not in Forever's
-        -- tables yet (Wowhead Forever has no page), so not marked confirmed.
-        id = "silent_fang", library = true, forever = "listed", itemQuality = 3, instance = { 289, "Scholomance" },
+        -- 62, requires level 57, chance on hit to silence the target for 6 sec. Dropped by Darkmaster Gandling in
+        -- Scholomance (GearSources agrees; the sample is 15 kills, so no rate is given). Confirmed in Forever
+        -- 2026-11-30: forever.warcraftdb.com loot shows Darkmaster Gandling dropping it.
+        id = "silent_fang", library = true, forever = "confirmed", itemQuality = 3, instance = { 289, "Scholomance" },
         icon = "inv_sword_41",
         name = "Silent Fang",
         short = "Silent Fang",
@@ -1471,10 +1472,10 @@ local library = {
 
     {
         -- Wowhead Classic item 13937, checked 2026-10-25: epic Bind on Pickup two-hand staff, item level 62,
-        -- requires level 57, +30 Stamina, +20 Spirit, use: +20 Intellect to party members within 30 yards
-        -- (10 min cooldown). Dropped by Darkmaster Gandling in Scholomance (GearSources agrees). Not in
-        -- Forever's tables yet, so not marked confirmed.
-        id = "headmasters_charge", library = true, forever = "listed", itemQuality = 4, instance = { 289, "Scholomance" },
+        -- requires level 57, +30 Stamina, +20 Spirit, use: +20 Intellect to party members within 30 yards (10 min
+        -- cooldown). Dropped by Darkmaster Gandling in Scholomance (GearSources agrees). Confirmed in Forever
+        -- 2026-11-30: forever.warcraftdb.com loot shows Darkmaster Gandling dropping it.
+        id = "headmasters_charge", library = true, forever = "confirmed", itemQuality = 4, instance = { 289, "Scholomance" },
         icon = "inv_jewelry_talisman_12",
         name = "Headmaster's Charge",
         short = "Headmaster's Charge",
@@ -1541,12 +1542,13 @@ local library = {
     },
 
     -- Added 2026-10-26 from Karl's list. Stats come from the Wowhead Classic tooltips, sources from
-    -- GearSources and its warcraftdb cache (tools/.cache/warcraftdb). None is marked confirmed for Forever.
+    -- GearSources and its warcraftdb cache (tools/.cache/warcraftdb). Those whose Forever loot matched were marked confirmed 2026-11-30.
     {
-        -- Item 13401: rare (blue) Bind on Pickup one-hand mace, item level 61, requires level 56, chance on
-        -- hit lowers all attributes of the target by 15 for 1 min. Dropped by Timmy the Cruel in Stratholme's
-        -- living side (no drop chance listed).
-        id = "cruel_hand_of_timmy", library = true, forever = "listed", itemQuality = 3, instance = { 329, "Stratholme" },
+        -- Item 13401: rare (blue) Bind on Pickup one-hand mace, item level 61, requires level 56, chance on hit
+        -- lowers all attributes of the target by 15 for 1 min. Dropped by Timmy the Cruel in Stratholme's living
+        -- side (no drop chance listed). Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot shows Timmy
+        -- the Cruel dropping it.
+        id = "cruel_hand_of_timmy", library = true, forever = "confirmed", itemQuality = 3, instance = { 329, "Stratholme" },
         icon = "inv_misc_bone_elfskull_01",
         name = "The Cruel Hand of Timmy",
         short = "Hand of Timmy",
@@ -1566,10 +1568,11 @@ local library = {
     {
         -- Wowhead Classic item 13396, checked 2026-10-29: rare (blue) Bind on Pickup wand, item level 57, requires
         -- level 52, 70 to 131 Shadow damage, speed 1.80, equip: +14 shadow damage. Dropped by Skul (creature
-        -- 10393), a level 58 rare elite on Stratholme's living side (GearSources agrees); Wowhead's sample is 1 drop
-        -- in 3 kills, too small for a rate. Spawn spots are from a Wowhead comment: Festival Lane and by Fras
-        -- Siabi's shop near the living-side entrance. Not in Forever's tables yet, so not marked confirmed.
-        id = "skuls_ghastly_touch", library = true, forever = "listed", itemQuality = 3, instance = { 329, "Stratholme" },
+        -- 10393), a level 58 rare elite on Stratholme's living side (GearSources agrees); Wowhead's sample is 1
+        -- drop in 3 kills, too small for a rate. Spawn spots are from a Wowhead comment: Festival Lane and by Fras
+        -- Siabi's shop near the living-side entrance. Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot
+        -- shows Skul dropping it.
+        id = "skuls_ghastly_touch", library = true, forever = "confirmed", itemQuality = 3, instance = { 329, "Stratholme" },
         icon = "inv_misc_bone_elfskull_01",
         name = "Skul's Ghastly Touch",
         short = "Skul's Touch",
@@ -1590,8 +1593,9 @@ local library = {
 
     {
         -- Item 11923: rare (blue) Bind on Pickup main-hand mace, item level 57, requires level 52, equip: +31
-        -- healing. From the Chest of The Seven in Blackrock Depths.
-        id = "hammer_of_grace", library = true, forever = "listed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
+        -- healing. From the Chest of The Seven in Blackrock Depths. Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows it in the Chest of The Seven.
+        id = "hammer_of_grace", library = true, forever = "confirmed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
         icon = "inv_hammer_07",
         name = "The Hammer of Grace",
         short = "Hammer of Grace",
@@ -1610,9 +1614,10 @@ local library = {
     },
 
     {
-        -- Item 11920: rare (blue) Bind on Pickup main-hand axe, item level 56, requires level 51, chance on
-        -- hit steals 45 life. From the Chest of The Seven in Blackrock Depths.
-        id = "wraith_scythe", library = true, forever = "listed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
+        -- Item 11920: rare (blue) Bind on Pickup main-hand axe, item level 56, requires level 51, chance on hit
+        -- steals 45 life. From the Chest of The Seven in Blackrock Depths. Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows it in the Chest of The Seven.
+        id = "wraith_scythe", library = true, forever = "confirmed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
         icon = "inv_axe_13",
         name = "Wraith Scythe",
         short = "Wraith Scythe",
@@ -1631,10 +1636,11 @@ local library = {
     },
 
     {
-        -- Item 22254: rare (blue) Bind on Pickup wand, item level 57, requires level 52, +6 Intellect, equip:
-        -- 2 mana per 5 sec and +9 healing. Watchman Doomgrip in Blackrock Depths 0.75%, Warbringer Construct
-        -- 0.09%, Dark Coffer 0.3%, Secret Safe (warcraftdb).
-        id = "wand_of_eternal_light", library = true, forever = "listed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
+        -- Item 22254: rare (blue) Bind on Pickup wand, item level 57, requires level 52, +6 Intellect, equip: 2
+        -- mana per 5 sec and +9 healing. Watchman Doomgrip in Blackrock Depths 0.75%, Warbringer Construct 0.09%,
+        -- Dark Coffer 0.3%, Secret Safe (warcraftdb). Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot
+        -- shows Watchman Doomgrip dropping it.
+        id = "wand_of_eternal_light", library = true, forever = "confirmed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
         icon = "inv_wand_02",
         name = "Wand of Eternal Light",
         short = "Eternal Light",
@@ -1655,9 +1661,10 @@ local library = {
 
     {
         -- Item 17705: rare (blue) Bind on Pickup, Unique-Equipped one-hand sword, item level 53, chance on hit
-        -- grants an extra attack. A choice reward from Corruption of Earth and Seed (quests 7064 and 7065),
-        -- the Princess Theradras quest for Maraudon.
-        id = "thrash_blade", library = true, forever = "listed", itemQuality = 3, instance = { 349, "Maraudon" },
+        -- grants an extra attack. A choice reward from Corruption of Earth and Seed (quests 7064 and 7065), the
+        -- Princess Theradras quest for Maraudon. Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot shows
+        -- it as the reward for Corruption of Earth and Seed.
+        id = "thrash_blade", library = true, forever = "confirmed", itemQuality = 3, instance = { 349, "Maraudon" },
         icon = "inv_sword_36",
         name = "Thrash Blade",
         short = "Thrash Blade",
@@ -2050,10 +2057,11 @@ local library = {
     },
 
     {
-        -- Item 18680: rare (blue) Bind on Pickup bow, item level 61, requires level 56, +11 Agility. Shared
-        -- loot of six Scholomance bosses: Doctor Theolen Krastinov, Instructor Malicia, Lady Illucia Barov,
-        -- Lord Alexei Barov, Lorekeeper Polkelt and The Ravenian (warcraftdb, no drop chances listed).
-        id = "ancient_bone_bow", library = true, forever = "listed", itemQuality = 3, instance = { 289, "Scholomance" },
+        -- Item 18680: rare (blue) Bind on Pickup bow, item level 61, requires level 56, +11 Agility. Shared loot of
+        -- six Scholomance bosses: Doctor Theolen Krastinov, Instructor Malicia, Lady Illucia Barov, Lord Alexei
+        -- Barov, Lorekeeper Polkelt and The Ravenian (warcraftdb, no drop chances listed). Confirmed in Forever
+        -- 2026-11-30: forever.warcraftdb.com loot shows the same Scholomance bosses dropping it.
+        id = "ancient_bone_bow", library = true, forever = "confirmed", itemQuality = 3, instance = { 289, "Scholomance" },
         icon = "inv_weapon_bow_08",
         name = "Ancient Bone Bow",
         short = "Ancient Bone Bow",
@@ -2200,10 +2208,10 @@ local library = {
     },
 
     {
-        -- Item 12651: rare (blue) Bind on Pickup crossbow, item level 59, requires level 54, +3 Agility, equip:
-        -- +1% hit. Dropped by Shadow Hunter Vosh'gajin in Lower Blackrock Spire, 8% (warcraftdb). Not in
-        -- Forever's tables yet, so not marked confirmed.
-        id = "blackcrow", library = true, forever = "listed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
+        -- Item 12651: rare (blue) Bind on Pickup crossbow, item level 59, requires level 54, +3 Agility, equip: +1%
+        -- hit. Dropped by Shadow Hunter Vosh'gajin in Lower Blackrock Spire, 8% (warcraftdb). Confirmed in Forever
+        -- 2026-11-30: forever.warcraftdb.com loot shows Shadow Hunter Vosh'gajin dropping it.
+        id = "blackcrow", library = true, forever = "confirmed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
         icon = "inv_weapon_crossbow_04",
         name = "Blackcrow",
         short = "Blackcrow",
@@ -2293,8 +2301,9 @@ local library = {
         -- Wowhead Classic item 12791, checked 2026-10-29: rare (blue) Bind on Pickup main-hand dagger, item level
         -- 55, requires level 50, 51 to 95 damage, speed 2.00, chance on hit to make the target bleed for 100 damage
         -- over 30 sec. Dropped by Plugger Spazzring (creature 9499) in Blackrock Depths; Wowhead gives no drop
-        -- chance and GearSources agrees. Not in Forever's tables yet, so not marked confirmed.
-        id = "barman_shanker", library = true, forever = "listed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
+        -- chance and GearSources agrees. Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot shows Plugger
+        -- Spazzring dropping it.
+        id = "barman_shanker", library = true, forever = "confirmed", itemQuality = 3, instance = { 230, "Blackrock Depths" },
         icon = "inv_drink_10",
         name = "Barman Shanker",
         short = "Barman Shanker",
@@ -2526,9 +2535,9 @@ local library = {
     {
         -- Item 18526: rare (blue) Bind on Pickup cloth helm, item level 63, requires level 58, 73 armor, +16
         -- Stamina, +18 Intellect, +11 Spirit, equip: +1% spell crit. Dropped by King Gordok in Dire Maul North
-        -- (warcraftdb and GearSources; no drop chance listed). Not in Forever's tables yet, so not marked
-        -- confirmed.
-        id = "crown_of_the_ogre_king", library = true, forever = "listed", itemQuality = 3, instance = { 429, "Dire Maul" },
+        -- (warcraftdb and GearSources; no drop chance listed). Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows King Gordok dropping it.
+        id = "crown_of_the_ogre_king", library = true, forever = "confirmed", itemQuality = 3, instance = { 429, "Dire Maul" },
         icon = "inv_crown_01",
         name = "Crown of the Ogre King",
         short = "Ogre King's Crown",
@@ -2612,11 +2621,11 @@ local library = {
     },
 
     {
-        -- Item 12602: rare (blue) Bind on Pickup shield, item level 63, requires level 58, 2153 armor, 40
-        -- block, +7 Stamina, +10 Fire resistance, equip: +10 defense. Dropped by General Drakkisath in Upper
-        -- Blackrock Spire (warcraftdb and GearSources; no drop chance listed). Not in Forever's tables yet, so
-        -- not marked confirmed.
-        id = "draconian_deflector", library = true, forever = "listed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
+        -- Item 12602: rare (blue) Bind on Pickup shield, item level 63, requires level 58, 2153 armor, 40 block, +7
+        -- Stamina, +10 Fire resistance, equip: +10 defense. Dropped by General Drakkisath in Upper Blackrock Spire
+        -- (warcraftdb and GearSources; no drop chance listed). Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows General Drakkisath dropping it.
+        id = "draconian_deflector", library = true, forever = "confirmed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
         icon = "inv_shield_20",
         name = "Draconian Deflector",
         short = "Draconian Deflector",
@@ -2754,11 +2763,11 @@ local library = {
 
     {
         -- Item 13218: rare (blue) Bind on Pickup, Unique one-hand dagger, item level 61, requires level 56, no
-        -- stats; chance on hit slows the target's casting and attack speed 10% for 10 sec. Dropped by Crystal
-        -- Fang in Lower Blackrock Spire (warcraftdb and GearSources; no drop chance listed). Pairs with
-        -- Venomspitter (Mother Smolderweb, same dungeon) as the set Spider's Kiss. Not in Forever's tables
-        -- yet, so not marked confirmed.
-        id = "fang_of_the_crystal_spider", library = true, forever = "listed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
+        -- stats; chance on hit slows the target's casting and attack speed 10% for 10 sec. Dropped by Crystal Fang
+        -- in Lower Blackrock Spire (warcraftdb and GearSources; no drop chance listed). Pairs with Venomspitter
+        -- (Mother Smolderweb, same dungeon) as the set Spider's Kiss. Confirmed in Forever 2026-11-30:
+        -- forever.warcraftdb.com loot shows Crystal Fang dropping it.
+        id = "fang_of_the_crystal_spider", library = true, forever = "confirmed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
         icon = "inv_weapon_shortblade_16",
         name = "Fang of the Crystal Spider",
         short = "Crystal Spider Fang",
@@ -2779,8 +2788,9 @@ local library = {
     {
         -- Item 12590: epic Bind on Pickup one-hand dagger, item level 63, requires level 58, no stats; chance on
         -- hit makes all attacks land and crit for 3 sec. Dropped by Warchief Rend Blackhand in Upper Blackrock
-        -- Spire, 1% (warcraftdb and GearSources). Not in Forever's tables yet, so not marked confirmed.
-        id = "felstriker", library = true, forever = "listed", itemQuality = 4, instance = { 229, "Blackrock Spire" },
+        -- Spire, 1% (warcraftdb and GearSources). Confirmed in Forever 2026-11-30: forever.warcraftdb.com loot
+        -- shows Warchief Rend Blackhand dropping it.
+        id = "felstriker", library = true, forever = "confirmed", itemQuality = 4, instance = { 229, "Blackrock Spire" },
         icon = "inv_weapon_shortblade_25",
         name = "Felstriker",
         short = "Felstriker",
