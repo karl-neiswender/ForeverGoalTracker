@@ -492,6 +492,7 @@ local function CollectRule(rule)
         WATCH.stats[rule.stat.id] = true
     end
     for _, n in ipairs(AsList(rule.owned)) do WATCH.names[n] = true end
+    if rule.bonusName then WATCH.names[rule.bonusName] = true end
     for _, pat in ipairs(AsList(rule.ownedPattern)) do WATCH.patterns[pat] = true end
 end
 
@@ -960,7 +961,12 @@ local function RuleMet(rule)
     if rule.race then
         for _, c in pairs(roster) do if c.race == rule.race then return true, "race " .. c.race end end
     end
-    if rule.item and ItemTotal(AsList(rule.item), roster) >= (rule.count or 1) then return true, "item x" .. ItemTotal(AsList(rule.item), roster) end
+    -- a Gear Planner item with a planned random bonus: only that roll ("... of the Monkey") counts
+    if rule.item and rule.bonusName then
+        if OwnsName(function(n) return n == rule.bonusName end, roster) then return true, "owned " .. rule.bonusName end
+    elseif rule.item and ItemTotal(AsList(rule.item), roster) >= (rule.count or 1) then
+        return true, "item x" .. ItemTotal(AsList(rule.item), roster)
+    end
     -- a planned enchant, worn in its slot (on the planned item when the rule names one)
     if rule.enchant then
         for _, c in pairs(roster) do
@@ -1056,7 +1062,9 @@ function FGT.StepWho(rule)
             or (rule.guild and c.guilded)
             or (rule.friends and (c.friends or 0) >= rule.friends)
             or (rule.stat and ((c.stats and c.stats[rule.stat.id]) or 0) >= rule.stat.value)
-        if not ok and rule.item then
+        if not ok and rule.item and rule.bonusName then
+            ok = (c.owned and c.owned[rule.bonusName]) and true or false
+        elseif not ok and rule.item then
             for _, id in ipairs(AsList(rule.item)) do
                 if ((c.items and c.items[id]) or 0) > 0 then ok = true break end
             end
@@ -1160,7 +1168,7 @@ end
 local function RuleReadout(rule)
     if not rule then return nil end
     local roster = RosterFor(rule)
-    if rule.item and rule.count and rule.count > 1 then
+    if rule.item and rule.count and rule.count > 1 and not rule.bonusName then
         local have = ItemTotal(AsList(rule.item), roster)
         return string.format("%d / %d", math.min(have, rule.count), rule.count), math.min(have, rule.count), rule.count
     end
@@ -1290,7 +1298,8 @@ local function DescribeRule(rule)
     if rule.raceLevel then table.insert(parts, "a " .. rule.raceLevel.race .. " character reaches level " .. rule.raceLevel.level) end
     if rule.item then
         local ids = AsList(rule.item)
-        table.insert(parts, ((rule.count or 1) > 1 and ("you hold " .. rule.count .. "x ") or "you own ") .. itemName(ids[1]))
+        table.insert(parts, rule.bonusName and ("you own " .. rule.bonusName)
+            or (((rule.count or 1) > 1 and ("you hold " .. rule.count .. "x ") or "you own ") .. itemName(ids[1])))
     end
     if rule.quest then table.insert(parts, "you complete the quest") end
     if rule.questTaken then table.insert(parts, "you accept the quest") end
@@ -2197,7 +2206,7 @@ function FGT.EnableGoalLinks(f)
         if itemId then
             FGT.overLink = "item"
             local name = type(text) == "string" and text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("|H.-|h(.-)|h", "%1") or nil
-            FGT.ShowItemTip(self, itemId, self.ruleEntry, name)
+            FGT.ShowItemTip(self, itemId, self.ruleEntry, name, nil, nil, nil, link:find("^item:%d+:") and link or nil)
             return
         end
         local mapNpc = link:match("^fgtentrance:([%w_:]+)$")
@@ -14944,7 +14953,8 @@ do
     function FGT.SetStepLinks(row, rule, entry)
         row.itemId = rule and AsList(rule.item)[1] or nil
         row.questId = rule and (AsList(rule.quest)[1] or AsList(rule.questTaken)[1]) or nil
-        row.itemNames = rule and rule.owned and AsList(rule.owned) or nil
+        row.itemNames = rule and (rule.bonusName and { rule.bonusName } or rule.owned and AsList(rule.owned)) or nil
+        row.bonusId = rule and rule.bonusName and rule.bonus or nil
         row.extraLinks = type(entry) == "table" and entry.links or nil
         FGT.LinkItemName(row)
     end
@@ -14979,6 +14989,8 @@ do
             -- a mount type sold in several colors ("Swift Ram"): its own link,
             -- whose tooltip lists the colors (FGT.ShowVariantsTip)
             local linkType = "item:" .. id
+            -- a planned random bonus rides on the link (item:id:0:0:0:0:0:bonus): its tooltip shows the roll
+            if row.bonusId and id == row.itemId then linkType = linkType .. ":0:0:0:0:0:" .. row.bonusId end
             if variants then
                 FGT.variants = FGT.variants or {}
                 FGT.variants[id] = { name = names[1], items = variants.variants, npc = variants.npc, vendor = variants.vendor }
@@ -15092,7 +15104,7 @@ do
         end
         -- the open tooltip was waiting for this item: show the real one now
         if FGT.tip and FGT.tip.id == id and GameTooltip:IsOwned(FGT.tip.owner) then
-            FGT.ShowItemTip(FGT.tip.owner, id, FGT.tip.rule, FGT.tip.name, FGT.tip.compare)
+            FGT.ShowItemTip(FGT.tip.owner, id, FGT.tip.rule, FGT.tip.name, FGT.tip.compare, nil, nil, FGT.tip.link)
         end
         if ok == false or not waiting[id] then return end
         waiting[id] = nil
@@ -15112,14 +15124,15 @@ do
     -- name: the item's name from our data, shown when the game doesn't have it
     -- compare: also show the game's comparison with what you're wearing
     -- place: optional function(tip) that positions the tooltip instead of following the cursor
-    function FGT.ShowItemTip(owner, id, rule, name, compare, extra, place)
-        FGT.tip = { owner = owner, id = id, rule = rule, name = name, compare = compare }
+    -- link: optional full item link to show ("item:727:0:0:0:0:0:6": a planned random bonus)
+    function FGT.ShowItemTip(owner, id, rule, name, compare, extra, place, link)
+        FGT.tip = { owner = owner, id = id, rule = rule, name = name, compare = compare, link = link }
         GameTooltip.fgtNeedsItem = nil
         if place then GameTooltip:SetOwner(owner, "ANCHOR_NONE"); place(GameTooltip)
         else GameTooltip:SetOwner(owner, "ANCHOR_CURSOR") end
         local known = FGT.ItemInfo(id)
         if known then
-            GameTooltip:SetHyperlink("item:" .. id)
+            GameTooltip:SetHyperlink(link or ("item:" .. id))
         else
             -- not loaded: ask once, say "loading" briefly, then say it isn't
             -- in the game yet instead of the game's endless "Retrieving..."
@@ -15146,7 +15159,7 @@ do
                 GameTooltip:AddLine("Loading item...", C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3])
                 C_Timer.After(2.1, function() -- still hovering? show the outcome
                     if FGT.tip and FGT.tip.id == id and GameTooltip:IsOwned(owner) then
-                        FGT.ShowItemTip(owner, id, rule, name, compare, extra, place)
+                        FGT.ShowItemTip(owner, id, rule, name, compare, extra, place, link)
                     end
                 end)
             end

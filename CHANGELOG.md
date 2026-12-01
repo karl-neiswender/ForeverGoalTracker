@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added random bonuses to the Gear Planner: plan which roll a green item should have (of the Owl, of the Monkey), rank items by their best roll, and track only that roll in My Goals.
+
 ## 2.20.1
 
 - Added map pins for five Forever dungeons: The Shaper's Terrace, Blackmaw Hold, The Drowned City, The Hall of Thanes and Excavation Site: Wetlands.

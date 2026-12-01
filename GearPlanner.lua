@@ -34,7 +34,8 @@ local POOL_ROWS = 12 -- grows to fill the picker's height when it opens (PlacePi
 -- ------------------------------------------------------------
 -- ForeverGoalTrackerDB.gearPlanner = { version, prefs, characters[charKey] = { nextId, selected, builds } }
 -- A build is { id, name, level (target level; 60 when missing), slots = { [slot number] = item id },
--- enchants = { [slot number] = spell }, tracked, goalId, goalItems, preset }. goalItems lines up with the goal steps: { slot, id } or { slot, enchant }.
+-- enchants = { [slot number] = spell }, bonuses = { [slot number] = random bonus id }, tracked, goalId, goalItems,
+-- preset }. goalItems lines up with the goal steps: { slot, id, bonus } or { slot, enchant }.
 local function Root()
     local db = ForeverGoalTrackerDB
     db.gearPlanner = db.gearPlanner or { version = 2, characters = {} }
@@ -118,7 +119,9 @@ local function SyncGoal(build, ownerKey)
     local old, credit = build.goalItems or {}, {}
     local progress = DB.progress[id] or {}
     for i, item in ipairs(old) do
-        if progress[i] then credit[item.slot .. ":" .. (item.enchant and ("e" .. item.enchant) or item.id)] = true end
+        if progress[i] then
+            credit[item.slot .. ":" .. (item.enchant and ("e" .. item.enchant) or (item.id .. (item.bonus and ("b" .. item.bonus) or "")))] = true
+        end
     end
     if not goal then
         goal = { id = id, category = "Item Set", plannerOwner = ownerKey,
@@ -138,14 +141,21 @@ local function SyncGoal(build, ownerKey)
         local item = Cat.Get(build.slots[slot])
         if item then
             copies[item.id] = (copies[item.id] or 0) + 1
-            local acquisition, advice = Cat.Acquisition(item, owner and owner.faction)
+            -- a planned random bonus: the step names "Notched Shortsword of the Monkey" and only
+            -- that roll counts (FGT.StepRuleMet: rule.bonusName)
+            local bonusId = FGT.GearBonusOf(build, slot)
+            local bonusName = bonusId and Cat.BonusName(item, bonusId)
+            local named = bonusName and setmetatable({ name = bonusName }, { __index = item }) or item
+            local acquisition, advice = Cat.Acquisition(named, owner and owner.faction)
+            if bonusId then advice = FGT.GearBonusTip(item, bonusId) .. (advice and (" " .. advice) or "") end
             local finger = Cat.SLOT_NAMES[slot]:match("^Finger(%d)")
             local trinket = Cat.SLOT_NAMES[slot]:match("^Trinket(%d)")
             local suffix = finger and (finger == "0" and " (Finger 1)" or " (Finger 2)")
                 or trinket and (trinket == "0" and " (Trinket 1)" or " (Trinket 2)") or ""
             -- A step per planned slot; the same item twice needs two owned copies.
             local step = { text = acquisition .. suffix,
-                auto = { item = item.id, count = copies[item.id], forCharacter = ownerKey }, plannerSlot = slot,
+                auto = { item = item.id, count = copies[item.id], forCharacter = ownerKey, bonusName = bonusName, bonus = bonusId },
+                plannerSlot = slot,
                 slotSuffix = suffix ~= "" and suffix or nil, -- left off where the goal page shows the slot
                 tip = advice, reagents = Cat.Reagents(item.id) }
             local library, kind = Cat.GoalFor(item.id, owner and owner.faction)
@@ -158,8 +168,9 @@ local function SyncGoal(build, ownerKey)
             end
             goal.steps[#goal.steps + 1] = step
             build.goalItems[#build.goalItems + 1] = { slot = slot, id = item.id }
-            if advice then goal.tips[#goal.tips + 1] = "{item:" .. item.id .. ":" .. item.name .. "}: " .. advice end
-            if credit[slot .. ":" .. item.id] then nextProgress[#goal.steps] = true end
+            build.goalItems[#build.goalItems].bonus = bonusId
+            if advice then goal.tips[#goal.tips + 1] = "{item:" .. item.id .. ":" .. (bonusName or item.name) .. "}: " .. advice end
+            if credit[slot .. ":" .. item.id .. (bonusId and ("b" .. bonusId) or "")] then nextProgress[#goal.steps] = true end
             if U.watch then U.watch[item.id] = true end
             -- The planned enchant: a step of its own, done when the game shows it on that item.
             local e = build.enchants and Cat.Enchant(build.enchants[slot])
@@ -204,6 +215,8 @@ function FGT.PlannerElsewhere(goal, step)
     local mail, bound
     for key, c in pairs(chars) do
         local count = key ~= rule.forCharacter and c.items and c.items[item.id] or 0
+        -- a planned random bonus: only a character who has that roll (their saved names) holds one
+        if rule.bonusName and not (c.owned and c.owned[rule.bonusName]) then count = 0 end
         if count > 0 then
             local worn = 0
             for _, id in pairs(c.worn or {}) do if id == item.id then worn = worn + 1 end end
@@ -1266,7 +1279,22 @@ function LG.Wears(itemId)
     for _, id in pairs(c and c.worn or {}) do if id == itemId then return true end end
     return false
 end
-function LG.Has(itemId)
+-- named: the item's name with its planned random bonus ("... of the Monkey"); only that roll counts.
+function LG.HasNamed(itemId, named)
+    local who = Who()
+    if who.me then
+        local link = function(l) return l and l:find("item:" .. itemId .. ":", 1, true) and l:find("[" .. named .. "]", 1, true) end
+        for slot = 1, 19 do if link(GetInventoryItemLink and GetInventoryItemLink("player", slot)) then return true end end
+        for _, bag in ipairs({ 0, 1, 2, 3, 4 }) do
+            local n = (C_Container and C_Container.GetContainerNumSlots) and C_Container.GetContainerNumSlots(bag) or 0
+            for i = 1, n do if link(C_Container.GetContainerItemLink(bag, i)) then return true end end
+        end
+    end
+    local c = (ForeverGoalTrackerDB.characters or {})[who.key]
+    return (c and c.owned and c.owned[named]) and true or false
+end
+function LG.Has(itemId, named)
+    if named and FGT.GearCatalog.Get(itemId) and named ~= FGT.GearCatalog.Get(itemId).name then return LG.HasNamed(itemId, named) end
     if LG.Wears(itemId) then return true end
     local who = Who()
     if who.me then
@@ -1295,6 +1323,34 @@ function EN.Prune(build)
         if not Cat.EnchantFits(spell, Cat.Get(build.slots[slot])) then build.enchants[slot] = nil end
     end
     if next(build.enchants) == nil then build.enchants = nil end
+end
+-- Random bonuses ("of the Eagle"): a planned item that rolls one plans which (build.bonuses).
+-- EN.bonus: the picker lists the slot's item's bonuses (EN.mode is on too: no filters).
+local BN = {}
+-- The planned bonus for a slot, while its item still rolls it.
+function FGT.GearBonusOf(build, slot)
+    local id = build and build.bonuses and build.bonuses[slot]
+    local item = id and Cat.Get(build.slots[slot])
+    return item and Cat.BonusChance(item, id) and id or nil
+end
+function BN.Prune(build)
+    if not (build and build.bonuses) then return end
+    for slot in pairs(build.bonuses) do
+        if not FGT.GearBonusOf(build, slot) then build.bonuses[slot] = nil end
+    end
+    if next(build.bonuses) == nil then build.bonuses = nil end
+end
+-- "8% of drops", "1 in 3 drops" reads too exact for the site's sample: whole percents.
+function BN.Odds(chance)
+    if not chance then return "" end
+    return (chance >= 1 and tostring(math.floor(chance + 0.5)) or "<1") .. "% of drops"
+end
+-- The goal step's tip: the roll, its stats and odds, and where to look.
+function FGT.GearBonusTip(item, id)
+    local entry = Cat.BonusEntry(item, id)
+    return "Random bonus: only " .. entry.name .. " counts (" .. (entry.range ~= "" and (entry.range .. ", ") or "")
+        .. BN.Odds(entry.chance) .. "). The Auction House often has one."
+        .. (FGT.isForever and " Classic Era odds; Unconfirmed in WoW Forever." or "")
 end
 -- The slot column: "Equipment" and how many slots are filled, then the groups' rows in a scroll
 -- area with the shared scroll bar and edge fades (short windows scroll; nothing is cut off).
@@ -1577,7 +1633,7 @@ function FL.Layout()
 end
 local function Deselect()
     GameTooltip:Hide()
-    selectedSlot = nil; EN.mode = false; picker:Hide(); menu:Hide(); search:ClearFocus()
+    selectedSlot = nil; EN.mode, EN.bonus = false, false; picker:Hide(); menu:Hide(); search:ClearFocus()
     for _, button in pairs(slotButtons) do
         button.chosen = false; PaintButton(button)
         button.enchant.chosen = false; PaintButton(button.enchant)
@@ -1620,6 +1676,24 @@ LG.menuBtn.text:SetWidth(240); LG.menuBtn.text:SetWordWrap(false); LG.menuBtn.te
 LG.menuBtn.mark = LG.menuBtn:CreateTexture(nil, "OVERLAY")
 LG.menuBtn.mark:SetTexture(LG.ICON); LG.menuBtn.mark:SetSize(12, 12); LG.menuBtn.mark:Hide()
 local Refresh, Results, PickSet
+-- A planned item that rolls a random bonus: its roll, under the goal button. Click: choose another.
+BN.menuBtn = Button(menu, "", 150, 24, 10)
+BN.menuBtn:SetPoint("TOPLEFT", 0, -58); BN.menuBtn:SetPoint("TOPRIGHT", 0, -58)
+BN.menuBtn.text:SetWordWrap(false); BN.menuBtn.text:SetJustifyH("CENTER")
+BN.menuBtn:Hide()
+function BN.PaintMenu(item)
+    local rolls = item and Cat.Bonuses(item)
+    local b = BN.menuBtn
+    b:SetShown(rolls and true or false)
+    menu:SetHeight(rolls and 86 or 58)
+    if not rolls then return end
+    local id = selected and FGT.GearBonusOf(selected, slotIds[selectedSlot])
+    local entry = id and Cat.BonusEntry(item, id)
+    b.text:SetText(entry and ("Bonus: " .. entry.name .. (entry.range ~= "" and ("  |cffbdbdbd" .. entry.range .. "|r") or ""))
+        or "Choose a bonus")
+    b.text:SetWidth(math.max(80, (picker:GetWidth() or PICKER_W) - 60))
+    PaintButton(b)
+end
 
 -- A short line for the set: how much of it is filled, and the average item level
 -- (countOnly: just "17 of 21 filled", for the set cards).
@@ -1667,7 +1741,7 @@ local function Save(immediate)
         status:SetText("Enter a set name."); status:SetAlpha(1); return
     end
     selected.name = value
-    EN.Prune(selected)
+    EN.Prune(selected); BN.Prune(selected)
     if value ~= "" and draft == selected then
         local store = Store(); selected.id = store.nextId; store.nextId = store.nextId + 1
         store.builds[#store.builds + 1] = selected; store.selected = selected.id; draft = nil
@@ -1721,6 +1795,7 @@ function EN.Pick(e)
     Dress(true); Save(true); Deselect(); Refresh()
 end
 local function PickItem(item)
+    if item and item.bonusEntry then return BN.Pick(item) end
     if item and item.spell then return EN.Pick(item) end
     if item and not selected and selectedSlot then ES.StartFor() end -- the welcome: the pick starts a set
     if not selected or not selectedSlot or not item then return end
@@ -1737,8 +1812,23 @@ local function PickItem(item)
         if main and main.twoHand then selected.slots[16] = nil end
     end
     selected.slots[id] = item.id
+    local slotName = selectedSlot
+    local bonus = Cat.Bonuses(item) and Cat.BestBonus(item, Prefs().stat)
+    if selected.bonuses then selected.bonuses[id] = nil end
+    if bonus then selected.bonuses = selected.bonuses or {}; selected.bonuses[id] = bonus.id end
     Dress(true); Save(true); Deselect(); Refresh()
     if moved then status:SetText("Moved item to the selected slot.") end
+    -- an item that rolls a random bonus: its best roll is planned; its list opens to change it
+    if bonus then selectedSlot = slotName; EN.mode, EN.bonus = true, true; BN.Open(true) end
+end
+-- Plan a random bonus on the selected slot's item.
+function BN.Pick(entry)
+    if not (selected and selectedSlot and entry) then return end
+    local item = Cat.Get(selected.slots[slotIds[selectedSlot]])
+    selected.bonuses = selected.bonuses or {}
+    selected.bonuses[slotIds[selectedSlot]] = entry.bonus.id
+    Save(true); Deselect(); Refresh()
+    if item then status:SetText("Planned " .. Cat.BonusName(item, entry.bonus.id) .. ".") end
 end
 -- Plan every piece of a game item set at once; pieces that do not fit are skipped.
 PickSet = function(anchor)
@@ -1825,10 +1915,30 @@ function EN.Tooltip(owner, e, hint, place)
     if hint then GameTooltip:AddLine(hint, colors.TITLE[1], colors.TITLE[2], colors.TITLE[3]) end
     GameTooltip:Show()
 end
+-- A bonus row: the item's full name with it, its stats and how often it rolls.
+function BN.BindRow(row, entry)
+    local item = entry.item
+    row.icon:SetTexture(item.icon)
+    row.text:SetText(Cat.BonusName(item, entry.bonus.id))
+    local c = QUALITY[item.q] or QUALITY[1]
+    row.text:SetTextColor(c[1], c[2], c[3])
+    row.quality = item.q
+    local planned = selected and selectedSlot and FGT.GearBonusOf(selected, slotIds[selectedSlot])
+    row.chosen = planned and entry.ids[planned] or false
+    row.source:SetText((entry.range ~= "" and (entry.range .. " · ") or "") .. BN.Odds(entry.chance))
+    row.tag:SetText(row.chosen and "Selected" or ""); row.worn:SetText("")
+    row.tags:SetWidth(math.max(1, row.tag:GetStringWidth() or 0))
+    row.entrance = nil; row.pin:Hide(); row.setBtn:Hide(); row.goal = nil; row.goalBtn:Hide()
+    row.tags:ClearAllPoints(); row.tags:SetPoint("TOPRIGHT", -8, -5)
+    row.text:SetPoint("RIGHT", row.tags, "LEFT", -6, 0)
+    PaintButton(row)
+    row:Show()
+end
 local function BindRow(row, item, index)
     row.item = item
     row:ClearAllPoints(); row:SetPoint("TOPLEFT", pickerList.content, "TOPLEFT", 0, -(index - 1) * ROW_H)
     row:SetPoint("TOPRIGHT", pickerList.content, "TOPRIGHT", 0, -(index - 1) * ROW_H)
+    if item.bonusEntry then return BN.BindRow(row, item) end
     if item.spell then return EN.BindRow(row, item) end
     row.icon:SetTexture(item.icon)
     row.text:SetText(item.name)
@@ -1838,7 +1948,14 @@ local function BindRow(row, item, index)
     row.chosen = selected and selectedSlot and selected.slots[slotIds[selectedSlot]] == item.id
     local state = FGT.isForever and Cat.ForeverStatus(item)
     local statText = Prefs().stat and Cat.StatText(item, Prefs().stat)
-    local line = (statText and (statText .. " · ") or "")
+    local rolls = Cat.Bonuses(item)
+    if rolls and Prefs().stat then
+        local best, bonus = Cat.BestStat(item, Prefs().stat)
+        if bonus and best > 0 and best > Cat.Stat(item, Prefs().stat) then
+            statText = Cat.StatLine(best, Prefs().stat) .. " (" .. bonus.name .. ")"
+        end
+    end
+    local line = (statText and (statText .. " · ") or (rolls and "Random bonus · " or ""))
         .. (item.forever == 3 and "" or ("iLvl " .. item.ilvl .. " · ")) .. LG.ReqText(item)
     local sourceLine = Cat.SourceLabel(item)
     if state == "hidden" or item.forever == 3 then sourceLine = sourceLine .. " · Not revealed yet" end
@@ -1935,6 +2052,7 @@ local function EnsureRows(count)
         row:SetScript("OnClick", function(self, button)
             local item = self.item
             if not item then return end
+            if item.bonusEntry then if button ~= "RightButton" then BN.Pick(item) end return end
             if item.spell then if button ~= "RightButton" then EN.Pick(item) end return end
             -- Shift-click links, right-click opens Wowhead, Ctrl-click tries it on: same as step items.
             if FGT.StepLinkClick({ itemId = item.id, text = { GetText = function() return item.name end } }, button) then return end
@@ -1952,6 +2070,16 @@ local function EnsureRows(count)
             local item = row.item
             if not item then return end
             if item.spell then return EN.Tooltip(row.thumb, item, "Click: plan this enchant", PlaceBesidePicker) end
+            if item.bonusEntry then
+                local base = item.item
+                return FGT.ShowItemTip(row.thumb, base.id, nil, Cat.BonusName(base, item.bonus.id), false, function(tip)
+                    tip:AddLine(" ")
+                    tip:AddLine(item.bonus.name .. ": " .. item.range, 0.12, 1, 0, true)
+                    tip:AddLine("Rolls on " .. BN.Odds(item.chance) .. (FGT.isForever and " in Classic Era; Unconfirmed in WoW Forever" or ""),
+                        0.8, 0.75, 0.65, true)
+                    tip:AddLine("Click: plan this bonus", colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
+                end, PlaceBesidePicker, Cat.BonusLink(base.id, item.bonus.id))
+            end
             FGT.ShowItemTip(row.thumb, item.id, nil, item.name, false, function(tip)
                 tip:AddLine(" ")
                 tip:AddLine(Cat.SourceLabel(item), 0.8, 0.75, 0.65, true)
@@ -2015,7 +2143,29 @@ local function PaintFilters()
     FL.revealed.chosen = pref.revealed and true or false; PaintButton(FL.revealed)
 end
 -- The picker's enchant list for the selected slot's planned item.
+-- The slot's item's random bonuses (searchable by name or stat), likeliest first.
+function BN.Results(keepScroll)
+    local item = selected and Cat.Get(selected.slots[slotIds[selectedSlot]])
+    for i = #found, 1, -1 do found[i] = nil end
+    local q = (search:GetText() or ""):lower():match("^%s*(.-)%s*$")
+    for _, entry in ipairs(item and Cat.Bonuses(item) or {}) do
+        local b = entry.bonus
+        if item and (q == "" or b.name:lower():find(q, 1, true) or entry.range:lower():find(q, 1, true)) then
+            found[#found + 1] = { bonusEntry = true, bonus = b, chance = entry.chance, range = entry.range, ids = entry.ids,
+                item = item, id = item.id }
+        end
+    end
+    local count = #found
+    foundCount = count
+    pickerList.content:SetHeight(math.max(1, count * ROW_H))
+    if not keepScroll then pickerList.scroll:SetVerticalScroll(0) end
+    EnsureRows(POOL_ROWS)
+    pickerList:Finalize(); pickerList:Update(); Rebind()
+    noResults:SetText(count == 0 and (q == "" and "This item rolls no bonus." or "No matching bonuses.") or "")
+    pickerNote:SetText(count == 0 and "" or (count .. (count == 1 and " bonus" or " bonuses")))
+end
 function EN.Results(keepScroll)
+    if EN.bonus then return BN.Results(keepScroll) end
     local item = selected and Cat.Get(selected.slots[slotIds[selectedSlot]])
     Cat.SearchEnchants(item, search:GetText(), found)
     local count = #found
@@ -2036,16 +2186,18 @@ function EN.PaintMode()
     FL.revealed:SetShown(not EN.mode and FGT.isForever and true or false)
     FL.showAll:Hide(); FL.popup:Hide()
     local label = selectedSlot and SlotLabel(selectedSlot) or ""
-    picker.title:SetText(EN.mode and (label .. " enhancement") or label)
+    picker.title:SetText(EN.bonus and (label .. " bonus") or EN.mode and (label .. " enhancement") or label)
     local planned = not EN.mode and LG.Item()
     menu:SetShown(planned and true or false)
+    BN.PaintMenu(planned)
     if planned then
         local c = QUALITY[planned.q] or QUALITY[1]
         menu.item:SetText(planned.name); menu.item:SetTextColor(c[1], c[2], c[3])
         LG.PaintMenu()
     end
     FL.Layout()
-    search.hint:SetText(EN.mode and ("Search " .. label:lower() .. " enhancements") or "Search items or sets")
+    search.hint:SetText(EN.bonus and "Search bonuses" or EN.mode and ("Search " .. label:lower() .. " enhancements")
+        or "Search items or sets")
     pickerNote:ClearAllPoints()
     if EN.mode then
         pickerNote:SetPoint("BOTTOMLEFT", picker, "BOTTOMLEFT", 12, 10); pickerNote:SetJustifyH("LEFT")
@@ -2130,6 +2282,21 @@ local function OpenPicker(stay)
     if VIEW.painted ~= VIEW.Signature() then PaintGear() end
 end
 P:HookScript("OnSizeChanged", function() if picker:IsShown() then PlacePicker(); FL.Layout(); EN.PaintMode() end end)
+BN.Open = OpenPicker
+BN.menuBtn:SetScript("OnClick", function()
+    if not (selected and selectedSlot) then return end
+    local slot = selectedSlot
+    Deselect(); selectedSlot = slot; EN.mode, EN.bonus = true, true
+    OpenPicker(true)
+end)
+BN.menuBtn:HookScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_TOP")
+    GameTooltip:SetText("Random bonus", 1, 1, 1)
+    GameTooltip:AddLine("This item drops with one of several bonuses. Plan the one you want; only that roll completes its goal step.",
+        0.8, 0.75, 0.65, true)
+    GameTooltip:Show()
+end)
+BN.menuBtn:HookScript("OnLeave", function() GameTooltip:Hide() end)
 
 -- ------------------------------------------------------------
 -- Slot buttons
@@ -2148,9 +2315,15 @@ for _, spec in ipairs(slots) do
         self.hovered = true; Hover(self, true)
         PaintButton(self)
         local item = selected and Cat.Get(selected.slots[slotIds[slot]])
+        local bonusId = item and FGT.GearBonusOf(selected, slotIds[slot])
         if item then
-            FGT.ShowItemTip(self, item.id, nil, item.name, false, function(tip)
+            FGT.ShowItemTip(self, item.id, nil, Cat.BonusName(item, bonusId), false, function(tip)
                 tip:AddLine(SlotLabel(slot), 0.8, 0.75, 0.65)
+                if bonusId then
+                    tip:AddLine("Random bonus: rolls on " .. BN.Odds(Cat.BonusChance(item, bonusId)), 0.8, 0.75, 0.65, true)
+                elseif Cat.Bonuses(item) then
+                    tip:AddLine("Rolls a random bonus", 0.8, 0.75, 0.65, true)
+                end
                 tip:AddLine(" "); tip:AddLine(Cat.SourceLabel(item), 0.8, 0.75, 0.65, true)
                 if LG.TooHigh(item) then
                     tip:AddLine("Requires level " .. item.req .. ". This set plans for level " .. (selected and selected.level or 60) .. ".", 1, 0.35, 0.29, true)
@@ -2162,7 +2335,7 @@ for _, spec in ipairs(slots) do
                 end
                 if self.owned:GetAlpha() > 0 then tip:AddLine("You have it", colors.DONE[1], colors.DONE[2], colors.DONE[3]) end
                 tip:AddLine("Click: change item", colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
-            end, function(t) t:SetPoint("TOPLEFT", left, "TOPRIGHT", 8, 0) end)
+            end, function(t) t:SetPoint("TOPLEFT", left, "TOPRIGHT", 8, 0) end, bonusId and Cat.BonusLink(item.id, bonusId))
         else
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             GameTooltip:SetText(SlotLabel(slot), 1, 1, 1)
@@ -2271,6 +2444,8 @@ LG.menuBtn:SetScript("OnClick", function()
         single = item.id, tracked = true }
     local spell = current.enchants and current.enchants[slot]
     if spell then build.enchants = { [slot] = spell } end
+    local bonusId = FGT.GearBonusOf(current, slot)
+    if bonusId then build.bonuses = { [slot] = bonusId } end
     store.nextId = store.nextId + 1
     store.builds[#store.builds + 1] = build
     local own = SyncGoal(build, PlanKey())
@@ -2417,18 +2592,37 @@ end
 -- The totals, one row per stat: "Agility  187  +51". Enhancement effects join the item stat of the
 -- same name (and kind: a percentage stays apart from a flat number); others get rows of their own.
 local PERCENT_STATS = { h = true, c = true }
-band.ALIAS = { ["critical strike"] = "crit" }
+-- (the game's words for the totals' stats: enchants and random bonuses)
+band.ALIAS = { ["critical strike"] = "crit", ["healing spells"] = "healing" }
+band.BOTH = { "spell power", "healing" }
 function band.Paint(build, summary)
     local stats, byName = {}, {}
     for _, st in ipairs(Cat.STATS) do
         local s = { label = st[2], value = 0, pct = PERCENT_STATS[st[1]] and "%" or "", bonus = 0 }
         stats[#stats + 1] = s; byName[st[2]:lower() .. s.pct] = s
     end
+    local extra = {}
     for _, slot in ipairs(Cat.SLOT_ORDER) do
         local item = Cat.Get(build.slots[slot])
         if item then for i, st in ipairs(Cat.STATS) do stats[i].value = stats[i].value + Cat.Stat(item, st[1]) end end
+        -- the planned random bonus: its stats as the game words them ("+3 Agility, +3 Stamina")
+        local bonus = item and Cat.Bonus(FGT.GearBonusOf(build, slot))
+        for part in ((bonus and bonus.text) or ""):gmatch("[^,]+") do
+            for _, e in ipairs(EN.Effects({ text = part })) do
+                local word = e[3]:lower()
+                -- "Damage and Healing Spells" is both spell power and healing, as the items' own stats
+                for _, name in ipairs(word == "damage and healing spells" and band.BOTH or { band.ALIAS[word] or word }) do
+                    local key = name .. e[2]
+                    local st = byName[key]
+                    if not st then
+                        st = { label = e[3], value = 0, pct = e[2], bonus = 0 }
+                        byName[key] = st; extra[#extra + 1] = st
+                    end
+                    st.value = st.value + e[1]
+                end
+            end
+        end
     end
-    local extra = {}
     for _, spell in pairs(build.enchants or {}) do
         for _, p in ipairs(EN.Effects(Cat.Enchant(spell))) do
             local key = (band.ALIAS[p[3]:lower()] or p[3]:lower()) .. p[2]
@@ -2663,7 +2857,8 @@ Refresh = function()
         button.icon:SetAlpha(item and 1 or 0.5)
         if item then
             -- a planned item this set's level can't wear yet: its level in red before the name
-            button.itemName:SetText((LG.TooHigh(item) and ("|cffff5a4aLv " .. item.req .. "|r  ") or "") .. item.name)
+            button.itemName:SetText((LG.TooHigh(item) and ("|cffff5a4aLv " .. item.req .. "|r  ") or "")
+                .. Cat.BonusName(item, FGT.GearBonusOf(selected, slotIds[slot])))
             local c = QUALITY[item.q] or QUALITY[1]
             button.itemName:SetTextColor(c[1], c[2], c[3])
             button.itemName:Show(); button.slotName:Hide()
@@ -2676,7 +2871,7 @@ Refresh = function()
         end
         button.quality = item and item.q or nil
         PaintButton(button)
-        button.owned:SetAlpha(item and LG.Has(item.id) and 1 or 0)
+        button.owned:SetAlpha(item and LG.Has(item.id, item and Cat.BonusName(item, FGT.GearBonusOf(selected, slotIds[slot]))) and 1 or 0)
         local ench = button.enchant
         local can = item ~= nil and Cat.CanEnchant(item)
         local e = can and selected and selected.enchants and Cat.Enchant(selected.enchants[slotIds[slot]])
@@ -3183,17 +3378,17 @@ clear:SetScript("OnClick", function()
     if not selected then return end
     actions:Hide()
     if clearedBuild == selected then
-        selected.slots, selected.enchants = cleared, EN.cleared
+        selected.slots, selected.enchants, selected.bonuses = cleared, EN.cleared, BN.cleared
         if selected.goalId then
             selected.goalItems = clearedItems
             ForeverGoalTrackerDB.progress[selected.goalId] = clearedProgress
         end
         cleared, clearedBuild, clearedItems, clearedProgress = nil, nil, nil, nil
     else
-        cleared, clearedBuild, EN.cleared = selected.slots, selected, selected.enchants
+        cleared, clearedBuild, EN.cleared, BN.cleared = selected.slots, selected, selected.enchants, selected.bonuses
         clearedItems = selected.goalItems
         clearedProgress = selected.goalId and ForeverGoalTrackerDB.progress[selected.goalId]
-        selected.slots, selected.enchants = {}, nil
+        selected.slots, selected.enchants, selected.bonuses = {}, nil, nil
     end
     Deselect(); Dress(true); Save(true); Refresh()
 end)
@@ -3225,6 +3420,10 @@ fill:SetScript("OnClick", function()
             local e = link and Cat.EnchantByEffect(tonumber(link:match("item:%-?%d+:(%d+)")), item)
             selected.enchants = selected.enchants or {}
             selected.enchants[slot] = e and e.spell or nil
+            -- and its random bonus (item:id:enchant:gem:gem:gem:gem:bonus), when it rolled one this list knows
+            local bonusId = link and tonumber(link:match("item:%-?%d+:%-?%d*:%-?%d*:%-?%d*:%-?%d*:%-?%d*:(%-?%d+)") or "")
+            selected.bonuses = selected.bonuses or {}
+            selected.bonuses[slot] = bonusId and Cat.BonusChance(item, bonusId) and bonusId or nil
         end
     end
     actions:Hide(); Deselect(); Dress(true); Save(true); Refresh()
@@ -3239,6 +3438,10 @@ function SD.Duplicate(build)
     if build.enchants then
         copy.enchants = {}
         for slot, spell in pairs(build.enchants) do copy.enchants[slot] = spell end
+    end
+    if build.bonuses then
+        copy.bonuses = {}
+        for slot, id in pairs(build.bonuses) do copy.bonuses[slot] = id end
     end
     store.builds[#store.builds + 1] = copy; store.selected = copy.id
     actions:Hide(); Choose(copy)

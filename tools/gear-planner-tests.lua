@@ -733,9 +733,10 @@ Choose(T.filters.quality, 0)
 Choose(T.filters.stat, "s")
 local strong = T.found()
 assert(#strong > 1, "strength heads exist")
+-- (a random-bonus item counts by its best roll for the stat: "of the Bear" for Strength)
 for i, entry in ipairs(strong) do
-    assert(Cat.Stat(entry, "s") > 0, "the stat filter keeps items with that stat")
-    if i > 1 then assert(Cat.Stat(strong[i - 1], "s") >= Cat.Stat(entry, "s"), "best first by the chosen stat") end
+    assert(Cat.BestStat(entry, "s") > 0, "the stat filter keeps items with that stat")
+    if i > 1 then assert(Cat.BestStat(strong[i - 1], "s") >= Cat.BestStat(entry, "s"), "best first by the chosen stat") end
 end
 assert((T.results[1].source:GetText() or ""):find("Strength", 1, true), "rows show the stat value")
 -- type: the slot's armor types, remembered per slot
@@ -1190,6 +1191,65 @@ do
     assert(copy.enchants and copy.enchants[9] == chosen.spell and copy.enchants ~= filled.enchants, "duplicate copies enchants")
     F.ShowTab("tracker")
     print("  enchants: fit rules, square, picker, goal step, credit, fill and duplicate")
+end
+
+-- Random bonuses ("of the Owl"): grouped by name, the best roll planned and ranked, a list to
+-- change it, and a goal step that only that roll completes.
+do
+    local D = ForeverGoalTrackerDB
+    local cloakId = 9794 -- Ivycloth Cloak: rolls of the Owl, of the Eagle, of Spirit and more
+    local cloak = Cat.Get(cloakId)
+    local rolls = Cat.Bonuses(cloak)
+    assert(rolls and #rolls > 3, "the cloak rolls random bonuses")
+    local owl
+    for _, entry in ipairs(rolls) do if entry.name == "of the Owl" then owl = entry end end
+    assert(owl and owl.range == "+3-4 Intellect, +3-4 Spirit" and owl.chance > 20, "a bonus's strengths group under its name, odds added")
+    assert(owl.bonus.values.i == 4 and owl.bonus.values.p == 4, "the strongest of them is the one planned")
+    for i = 2, #rolls do assert(rolls[i - 1].chance >= rolls[i].chance, "likeliest first") end
+    local best, bonus = Cat.BestStat(cloak, "i")
+    assert(best >= 4 and bonus and bonus.values.i == best, "ranking uses the best roll for the stat")
+    assert(Cat.Stat(cloak, "i") == 0 and Cat.StatWith(cloak, "i", owl.bonus.id) == 4, "the planned roll's stats add to the item's")
+    assert(Cat.BonusName(cloak, owl.bonus.id) == "Ivycloth Cloak of the Owl" and Cat.BonusName(cloak, nil) == "Ivycloth Cloak", "full names")
+    assert(Cat.BonusLink(cloakId, 763) == "item:9794:0:0:0:0:0:763", "the game's link carries the roll")
+    assert(Cat.Bonuses(Cat.Get(16866)) == nil, "most items roll none")
+
+    F.ShowTab("gear")
+    T.new(); text(T.name, "Bonus test")
+    T.name:GetScript("OnEnterPressed")(T.name)
+    local build = T.store().builds[#T.store().builds]
+    Pick("BackSlot", cloakId)
+    assert(build.bonuses and build.bonuses[15], "picking a random-bonus item plans a roll")
+    assert(T.picker:IsShown() and T.found()[1] and T.found()[1].bonusEntry, "and opens its bonuses to choose from")
+    text(T.search, "owl")
+    assert(#T.found() == 1 and T.found()[1].bonus.name == "of the Owl", "one row per bonus name, searchable")
+    click(T.results[1])
+    assert(owl.ids[build.bonuses[15]] and not T.picker:IsShown(), "picking a bonus plans it and closes")
+    assert((T.slots.BackSlot.itemName:GetText() or ""):find("Ivycloth Cloak of the Owl", 1, true), "the slot names the roll")
+    -- the item's menu changes it
+    click(T.slots.BackSlot)
+    -- the goal step names the roll; the plain item does not complete it, that roll does
+    local key = F.MaterialsUI.charKey()
+    local previous = D.characters[key]
+    D.characters[key] = { items = { [cloakId] = 1 }, owned = {} }
+    T.clickAway:GetScript("OnEvent")()
+    click(T.add)
+    local goal = F.GoalById(build.goalId)
+    local index
+    for i, step in ipairs(goal.steps) do if step.auto and step.auto.item == cloakId then index = i end end
+    local step = goal.steps[index]
+    assert(step.text:find("Ivycloth Cloak of the Owl", 1, true) and step.auto.bonusName == "Ivycloth Cloak of the Owl", "the step names the roll")
+    assert(step.tip and step.tip:find("only of the Owl counts", 1, true), "its tip says only that roll counts")
+    F.RefreshPlannerGoals()
+    assert(not D.progress[goal.id][index], "another roll of the cloak does not complete it")
+    D.characters[key].owned["Ivycloth Cloak of the Owl"] = true
+    F.RefreshPlannerGoals()
+    assert(D.progress[goal.id][index], "owning that roll completes it")
+    D.characters[key] = previous
+    click(T.duplicate)
+    local copy = T.store().builds[#T.store().builds]
+    assert(copy.bonuses and copy.bonuses[15] == build.bonuses[15] and copy.bonuses ~= build.bonuses, "duplicate copies bonuses")
+    F.ShowTab("tracker")
+    print("  random bonuses: grouped, ranked, picked, named, tracked and copied")
 end
 
 -- A gear set goal shows the art of what it is built around (weapon, then armor set, then the

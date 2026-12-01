@@ -128,6 +128,7 @@ function C.Release(keep)
     for _, id in pairs(keep or {}) do kept[id] = known[id] end
     known = kept
     C.ReleaseSources()
+    C.ReleaseBonuses()
 end
 
 local setLower = {}
@@ -292,11 +293,146 @@ function C.Stat(item, code)
     return values[code] or 0
 end
 -- "+23 Agility", "+1% Crit"; nil when the item has none of it.
+function C.StatLine(n, code) return "+" .. n .. (PERCENT[code] and "% " or " ") .. STAT_NAME[code] end
 function C.StatText(item, code)
     local n = C.Stat(item, code)
     if n <= 0 then return nil end
-    return "+" .. n .. (PERCENT[code] and "% " or " ") .. STAT_NAME[code]
+    return C.StatLine(n, code)
 end
+
+-- ------------------------------------------------------------
+-- Random bonuses ("of the Eagle"): GearBonuses.lua (tools/bonusdb.py), from Classic's site.
+-- An item that rolls one lists its bonuses, 1% or likelier, likeliest first. A set plans one
+-- (build.bonuses[slot] = bonus id, the game's ItemRandomProperties id its links carry).
+-- Forever has no lists of its own: Classic items use Classic's there, Unconfirmed.
+-- ------------------------------------------------------------
+local bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil
+-- One bonus: { id, name = "of the Monkey", text = "+3 Agility, +3 Stamina", values = { a = 3, t = 3 } }.
+function C.Bonus(id)
+    id = tonumber(id)
+    if not id then return nil end
+    local cached = bonusCache[id]
+    if cached ~= nil then return cached or nil end
+    bonusText = bonusText or ("\n" .. (FGT.GEARBONUSES or ""))
+    local at = bonusText:find("\n" .. id .. "|", 1, true)
+    local bonus = false ---@type table|false
+    if at then
+        local name, text, codes = bonusText:match("^\n%d+|([^|\n]*)|([^|\n]*)|([^|\n]*)", at)
+        if name then
+            bonus = { id = id, name = name, text = text, values = {} }
+            for c, n in codes:gmatch("(%a)(%d+)") do bonus.values[c] = (bonus.values[c] or 0) + tonumber(n) end
+        end
+    end
+    bonusCache[id] = bonus
+    return bonus or nil
+end
+-- The bonuses an item rolls, one entry per name, likeliest first; nil when it rolls none. A name
+-- often comes in a few strengths ("of the Owl": +3 or +4 Intellect, +3 or +4 Spirit), each its own
+-- roll: an entry is { name, chance (all of them), range ("+3-4 Intellect, +3-4 Spirit"), ids,
+-- bonus (the strongest: what a set plans, and its stats count) }. Any of them is that bonus.
+local function Range(variants)
+    local order, low, high = {}, {}, {}
+    for _, v in ipairs(variants) do
+        for n, pct, what in v.text:gmatch("%+(%d+)(%%?)%s+([^,]+)") do
+            local k, key = tonumber(n), pct .. what
+            if not low[key] then order[#order + 1] = key; low[key], high[key] = k, k end
+            low[key], high[key] = math.min(low[key], k), math.max(high[key], k)
+        end
+    end
+    local parts = {}
+    for _, key in ipairs(order) do
+        local pct, what = key:match("^(%%?)(.*)$")
+        parts[#parts + 1] = "+" .. low[key] .. (high[key] > low[key] and ("-" .. high[key]) or "") .. pct .. " " .. what
+    end
+    return #parts > 0 and table.concat(parts, ", ") or variants[1].text
+end
+local function Strength(bonus)
+    local total = 0
+    for _, v in pairs(bonus.values) do total = total + v end
+    for n in bonus.text:gmatch("%+(%d+)") do total = total + tonumber(n) / 100 end -- (shown-only stats break ties)
+    return total
+end
+function C.Bonuses(item)
+    if not item or item.forever >= 2 then return nil end -- (Forever's own items: no lists yet)
+    local cached = itemBonusCache[item.id]
+    if cached ~= nil then return cached or nil end
+    if not bonusItemText then
+        -- which items roll one, once: searching the whole list for every item in a slot was slow
+        bonusItemText, bonusIndex = "\n" .. (FGT.GEARBONUSITEMS or ""), {}
+        for at, id in bonusItemText:gmatch("()\n(%d+)|") do bonusIndex[tonumber(id)] = at end
+    end
+    local at = bonusIndex and bonusIndex[item.id]
+    local list = false ---@type table|false
+    if at then
+        local byName = {}
+        list = {}
+        for id, chance in (bonusItemText:match("^\n%d+|([^\n]*)", at) or ""):gmatch("(%d+):([%d%.]+)") do
+            local bonus = C.Bonus(id)
+            if bonus then
+                local entry = byName[bonus.name]
+                if not entry then
+                    entry = { name = bonus.name, chance = 0, ids = {}, variants = {} }
+                    byName[bonus.name] = entry; list[#list + 1] = entry
+                end
+                entry.chance = entry.chance + tonumber(chance)
+                entry.ids[bonus.id] = true
+                entry.variants[#entry.variants + 1] = bonus
+                if not entry.bonus or Strength(bonus) > Strength(entry.bonus) then entry.bonus = bonus end
+            end
+        end
+        for _, entry in ipairs(list) do entry.range = Range(entry.variants); entry.variants = nil end
+        table.sort(list, function(x, y)
+            if x.chance ~= y.chance then return x.chance > y.chance end
+            return x.name < y.name
+        end)
+        if #list == 0 then list = false end
+    end
+    itemBonusCache[item.id] = list
+    return list or nil
+end
+-- The entry an id belongs to (any strength of that bonus), for this item.
+function C.BonusEntry(item, id)
+    id = tonumber(id)
+    for _, entry in ipairs(C.Bonuses(item) or {}) do
+        if entry.ids[id] then return entry end
+    end
+end
+-- The roll to plan by default: the most of `stat` (the likelier on a tie), or the likeliest.
+function C.BestBonus(item, stat)
+    local list = C.Bonuses(item)
+    if not list then return nil end
+    local best, bestValue = list[1], stat and (list[1].bonus.values[stat] or 0) or 0
+    if stat then
+        for _, entry in ipairs(list) do
+            local v = entry.bonus.values[stat] or 0
+            if v > bestValue then best, bestValue = entry, v end
+        end
+    end
+    return best.bonus, best.chance
+end
+function C.BonusChance(item, id)
+    local entry = C.BonusEntry(item, id)
+    return entry and entry.chance
+end
+-- "Notched Shortsword of the Monkey"; the item's own name without a bonus.
+function C.BonusName(item, id)
+    local bonus = id and C.Bonus(id)
+    return bonus and (item.name .. " " .. bonus.name) or item.name
+end
+-- The game's link for the item with that bonus (tooltips show its stats).
+function C.BonusLink(itemId, id)
+    return "item:" .. itemId .. (id and (":0:0:0:0:0:" .. id) or "")
+end
+-- The item's stat with the planned bonus, or with its best roll for that stat (rankings).
+function C.StatWith(item, code, bonusId)
+    local bonus = bonusId and C.Bonus(bonusId)
+    return C.Stat(item, code) + (bonus and bonus.values[code] or 0)
+end
+function C.BestStat(item, code)
+    local bonus = C.Bonuses(item) and C.BestBonus(item, code)
+    return C.Stat(item, code) + (bonus and bonus.values[code] or 0), bonus
+end
+function C.ReleaseBonuses() bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil end
 
 -- Armor and weapon types, for the type filter.
 C.TYPE_NAMES = { [401] = "Cloth", [402] = "Leather", [403] = "Mail", [404] = "Plate", [406] = "Shield",
@@ -312,7 +448,7 @@ local function Ranked(stat, first)
             if fa ~= fb then return fa > fb end
         end
         if stat then
-            local sa, sb = C.Stat(a, stat), C.Stat(b, stat)
+            local sa, sb = C.BestStat(a, stat), C.BestStat(b, stat)
             if sa ~= sb then return sa > sb end
         end
         return ByItemLevel(a, b)
@@ -348,7 +484,7 @@ function C.Search(slot, opts, out)
                 and (not opts.ammo or item.sub == opts.ammo)
                 and (not opts.kind or item.sub == opts.kind)
                 and (not opts.minLevel or C.PlanLevel(item) >= opts.minLevel)
-                and (not opts.stat or C.Stat(item, opts.stat) > 0) then
+                and (not opts.stat or C.BestStat(item, opts.stat) > 0) then
                 local ok = true
                 if wantId then ok = item.id == wantId
                 elseif tokens then
