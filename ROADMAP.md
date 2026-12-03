@@ -62,6 +62,8 @@ The [release planning notes](reports/Release-plan-2026-10-17.md) describe the pr
 
 ## Recently shipped
 
+- **2.21.0:** Random bonuses in the Gear Planner, recipe sources under crafted steps, Auction House prices on buy it links, profession warnings, Open in Gear Planner from My Goals, Blessing of Kalimdor on Forever, and named vendors and creature zones in gear set steps.
+
 - **2.20.1:** Map pins for five Forever dungeons, places for more Forever Gear Planner drops, one record per character again on Forever, icons for Forever Gear Planner items, and Gear Planner data for Forever's latest patch.
 
 - **2.20.0:** View set for Gear Planner sets, linked vendors, quest givers, quests and enchants in Gear Planner steps, slot labels with enchants under their items, This character hiding other races' and classes' rows, and Gear Planner data for Forever's latest patch.

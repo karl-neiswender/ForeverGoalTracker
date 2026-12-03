@@ -1,22 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.21.0
 
-- Added random bonuses to the Gear Planner: plan which roll a green item should have (of the Owl, of the Monkey), rank items by their best roll, see every roll an item can have from its dice button, and track only that roll in My Goals.
-- Added Open in Gear Planner to a gear set goal's right-click menu in My Goals.
-- Added a Needs warning to gear set steps when your character lacks a profession an item needs: to use it, or to craft one that binds on pickup. Hover it for why.
-- Added Auction House prices to "or buy it" steps: hover buy it for the price Auctionator or TradeSkillMaster last saw, and click it at the Auction House to search.
-- Added where to get the recipe under crafted gear set steps: its trainer, or the vendor, drop or quest that has it, with a buy it link.
-- Added buy it to gear set steps for drops that bind on equip.
-- Changed gear set steps to put the map pin on the NPC's zone, the way dungeon steps do.
-- Removed the Unconfirmed notices from gear set goals.
-- Changed goal steps to more comfortable line spacing.
-- Changed enchant steps in gear sets to line up with the other steps, without the extra icon.
-- Fixed gear set steps saying an item or recipe was sold by "a vendor": they now name the vendor for your faction and any currency it costs (30 Merchant's Favor), and say when only the other faction sells it.
-- Fixed recipe lines offering to buy recipes that bind on pickup, and guessing where a recipe comes from when no source is known.
-- Fixed gear set drop steps not saying where the creature is: they now name its zone or dungeon ("from Gordok Brute in Dire Maul").
-- Fixed gear set steps linking only part of a random-bonus item's name, and offering to buy crafted items that bind on pickup.
-- Added Blessing of Kalimdor to the Goal Library on Forever: the new cloak, ring and necklace set from three Barrens rares, with map pins for each.
+- Added random bonuses to the Gear Planner: pick a green item's roll and see every roll from its dice button.
+- Added where to get the recipe under crafted gear set steps: its trainer, or the vendor, drop or quest that has it.
+- Added Auction House prices from Auctionator or TradeSkillMaster to buy it links in gear set steps.
+- Added a Needs warning to gear set steps when your character lacks a profession an item needs.
+- Added Open in Gear Planner when you Right-click a gear set goal in My Goals.
+- Added Blessing of Kalimdor to the Goal Library on Forever: the cloak, ring and necklace set from three Barrens rares.
+- Fixed gear set steps that said "a vendor" or left out where a creature is.
+- UI improvements and bug fixes.
 
 ## 2.20.1
 

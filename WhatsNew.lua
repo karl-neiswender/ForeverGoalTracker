@@ -12,6 +12,16 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.21.0", date = "Dec 3, 2026", items = {
+        "Added random bonuses to the Gear Planner: pick a green item's roll and see every roll from its dice button",
+        "Added where to get the recipe under crafted gear set steps: its trainer, or the vendor, drop or quest that has it",
+        "Added Auction House prices from Auctionator or TradeSkillMaster to buy it links in gear set steps",
+        "Added a Needs warning to gear set steps when your character lacks a profession an item needs",
+        "Added Open in Gear Planner when you Right-click a gear set goal in My Goals",
+        "Added Blessing of Kalimdor to the Goal Library on Forever: the cloak, ring and necklace set from three Barrens rares",
+        "Fixed gear set steps that said \"a vendor\" or left out where a creature is",
+        "UI improvements and bug fixes",
+    } },
     { version = "2.20.1", date = "Nov 29, 2026", items = {
         "Added map pins for five Forever dungeons: The Shaper's Terrace, Blackmaw Hold, The Drowned City, The Hall of Thanes and Excavation Site: Wetlands",
         "Added dungeon and zone names to more Forever drops in the Gear Planner",
