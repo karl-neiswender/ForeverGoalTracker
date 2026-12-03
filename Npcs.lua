@@ -142,6 +142,14 @@ FGT.NPCS = {
     { id = 3690, name = "Kar Stormsinger", tag = "Kodo Riding Instructor", map = 1412, zone = "Mulgore", x = 46.8, y = 61.9 },
     { id = 4773, name = "Velma Warnam", tag = "Undead Horse Riding Instructor", map = 1420, zone = "Tirisfal Glades", x = 60.2, y = 52.4 },
     { id = 7953, name = "Xar'Ti", tag = "Raptor Riding Trainer", map = 1411, zone = "Durotar", x = 55.3, y = 75.5 },
+    -- Blessing of Kalimdor rares in The Barrens. Ids from Wowhead Forever's NPC pages; spots and routes from the
+    -- forg.gg and wowhandbook.com Forever set guides, 2026-12-03 (the pin is the centre of each route).
+    { id = 5842, name = "Takk the Leaper", tag = "Rare", map = 1413, zone = "The Barrens", x = 59.9, y = 9.7,
+      where = "He roams the northern plains around the Sludge Fen." },
+    { id = 5831, name = "Swiftmane", tag = "Rare", map = 1413, zone = "The Barrens", x = 60.7, y = 32.9,
+      where = "He roams the plains east of the Crossroads." },
+    { id = 5828, name = "Humar the Pridelord", tag = "Rare", map = 1413, zone = "The Barrens", x = 62.1, y = 33.3,
+      where = "He rests under the big tree north of Ratchet." },
     -- Cozy Sleeping Bag chain: objects on the ground, not NPCs (object = true; right-click opens Wowhead's
     -- object page). Ids from forever.warcraftdb.com, spots from the Method and wow.gg guides, 2026-11-07.
     -- Each faction starts at its own Burned-Out Remains and crosses to the other zone's Nailed Plank.

@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added random bonuses to the Gear Planner: plan which roll a green item should have (of the Owl, of the Monkey), rank items by their best roll, and track only that roll in My Goals.
+- Added Blessing of Kalimdor to the Goal Library on Forever: the new cloak, ring and necklace set from three Barrens rares, with map pins for each.
 
 ## 2.20.1
 

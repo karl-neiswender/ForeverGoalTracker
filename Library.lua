@@ -4251,6 +4251,37 @@ local sets = {
             "Full set requires level 45. No class restriction listed.",
         },
     },
+    {
+        -- Blessing of Kalimdor: client ItemSet 2132 (pieces 285329 to 285331; levels and Bind on Pickup from
+        -- Forever's ItemSparse). Set bonus from Wowhead Forever item-set 2132. forever.warcraftdb.com has no
+        -- source yet; foreverdb.net (build 71139, read 2026-12-01) has the Cloak and Signet "seen" from Takk the
+        -- Leaper and Swiftmane. Humar the Pridelord for the Mark is from the forg.gg and wowhandbook.com guides
+        -- only, 2026-12-03: Unconfirmed until a player reports the drop.
+        id = "set_blessing_of_kalimdor", library = true, forever = "new", needs = "forever",
+        itemQuality = 3,
+        icon = "inv_jewelry_necklace_04",
+        name = "Blessing of Kalimdor",
+        short = "Blessing of Kalimdor",
+        category = "Item Set", difficulty = "Moderate",
+        timeEstimate = "Days",
+        note = "New three-piece set of a cloak, a ring and a necklace from rare creatures in The Barrens. Owned pieces complete automatically.",
+        foreverNote = "A new leveling set from three Barrens rares. Two pieces give 5% movement speed in The Barrens and Stonetalon Mountains.",
+        steps = {
+            { text = "Loot {item:285329:Raptor Hide Cloak} from Takk the Leaper in The Barrens.", icon = "inv_misc_cape_17",
+              auto = { item = 285329, owned = { "Raptor Hide Cloak" } } },
+            { text = "Loot {item:285330:Signet of the Zhevra} from Swiftmane in The Barrens.", icon = "inv_jewelry_ring_03",
+              auto = { item = 285330, owned = { "Signet of the Zhevra" } } },
+            { text = "Loot {item:285331:Mark of the Pack Leader} from Humar the Pridelord in The Barrens.", icon = "inv_jewelry_necklace_04",
+              auto = { item = 285331, owned = { "Mark of the Pack Leader" } } },
+        },
+        tips = {
+            "Takk the Leaper is level 19, Swiftmane 21 and Humar the Pridelord 23. All three are rare spawns, so check back if one is not there.",
+            "Unconfirmed: guides say Humar the Pridelord drops {item:285331:Mark of the Pack Leader}, but no player has reported it yet.",
+            "Drop chances are Unconfirmed. Expect to kill each rare more than once.",
+            "All three pieces bind on pickup. {item:285329:Raptor Hide Cloak} needs level 16, {item:285330:Signet of the Zhevra} 18 and {item:285331:Mark of the Pack Leader} 20.",
+            "No class restriction listed.",
+        },
+    },
 }
 
 for _, goal in ipairs(sets) do
