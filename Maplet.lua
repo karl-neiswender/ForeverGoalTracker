@@ -933,7 +933,7 @@ local LINK_HEX = "c9b37a"
 
 function FGT.LocationTag(id, label)
     return "|cff" .. LINK_HEX .. "|Hfgtentrance:" .. id:gsub("^dungeon:", "") .. "|h|T" .. FGT.Icon("map-location")
-        .. ":15:15:0:-3|t" .. label .. "|h|r"
+        .. ":15:15:0:-5|t" .. label .. "|h|r"
 end
 
 -- Link outdoor dungeon approaches through the existing banner map and fallback map route.
@@ -995,15 +995,29 @@ local function NpcInLinkedText(text)
     end
 end
 
-function FGT.MapLinkText(text, done, skip, zoom)
+-- inPlace (gear set steps): the pin goes on the person's zone where the step names it, as
+-- dungeon steps pin theirs ("from Gearcutter Cogspinner in [pin]Dun Morogh, or buy it"), so it
+-- stays with its own line and never trails a "buy it" or a recipe line. Otherwise, or when the
+-- zone isn't named right after them, "Show on map" follows the step.
+function FGT.MapLinkText(text, done, skip, zoom, inPlace)
     if done or skip or type(text) ~= "string" or not C_Map then return text end
     -- A named location link already opens the map; avoid a second map action.
     if text:find("|Hfgtentrance:", 1, true) or text:find("|Hfgtmap:", 1, true) then return text end
     local n = NpcInLinkedText(text)
     if not n then return text end
-    -- the icon is set like the quest "!" (15 px, 3 down) and touches its text, one space after the step
-    return text .. " |cff" .. LINK_HEX .. "|Hfgtmap:" .. n.id .. (zoom and (":" .. zoom) or "") .. "|h|T" .. FGT.Icon("map-location")
-        .. ":15:15:0:-3|tShow on map|h|r"
+    -- the icon is set like the quest "!" (15 px, 5 down: its point on the baseline) and touches its text
+    local open = "|cff" .. LINK_HEX .. "|Hfgtmap:" .. n.id .. (zoom and (":" .. zoom) or "") .. "|h|T" .. FGT.Icon("map-location")
+        .. ":15:15:0:-5|t"
+    if inPlace and n.zone then
+        local at = text:find("|Hfgtnpc:" .. n.id .. "|h", 1, true)
+        local first, last
+        if at then first, last = text:find("|h|r in " .. n.zone, at, true) end
+        if first and not text:sub(last + 1, last + 1):find("[%w']") then
+            local zoneAt = first + #"|h|r in "
+            return text:sub(1, zoneAt - 1) .. open .. n.zone .. "|h|r" .. text:sub(last + 1)
+        end
+    end
+    return text .. " " .. open .. "Show on map|h|r"
 end
 
 function FGT.ShowMapLinkTip(owner, id)

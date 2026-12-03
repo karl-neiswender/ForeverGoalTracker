@@ -647,12 +647,12 @@ function C.Reagents(id)
     local recipe = C.Recipe(id)
     return recipe and recipe.reagents
 end
--- A recipe item's name and quality ("Pattern: Icy Cloak", 2), Forever's own list first there.
+-- A recipe item's name, quality and bind ("Pattern: Icy Cloak", 1, 0), Forever's own list first there.
 function C.RecipeItem(id)
     local line = (FGT.isForever and DB.foreverRecipeItems and DB.foreverRecipeItems[id]) or (DB.recipeItems and DB.recipeItems[id])
     if not line then return nil end
-    local name, q = line:match("^(.-)|(%d+)$")
-    return name and { id = id, name = name, q = tonumber(q) } or nil
+    local name, q, bind = line:match("^(.-)|(%d+)|?(%d*)$")
+    return name and { id = id, name = name, q = tonumber(q), bind = tonumber(bind) or 0 } or nil
 end
 -- The professions a character needs besides the item: one to use it (the game's "Requires
 -- Engineering (125)") and, for a crafted item that binds on pickup, the one to make it, since no
@@ -938,6 +938,14 @@ local function Parse(kind, who, place, detail)
             source.seen = detail == "beta"
             return source
         end
+        -- where the creatures live (tools/npczones.py, from QuestieDB): "from Gordok Brute in Dire
+        -- Maul", so the step says where to go (Karl, 2026-12-03). Kept as `where`, not `place`: a
+        -- creature's drop doesn't outrank a craft the way a boss's does (C.Source).
+        if place then
+            local from = who == "several creatures" and "creatures" or who
+            return { step = "Loot %s from " .. from .. " in " .. place, label = who .. " · " .. place,
+                seen = detail == "beta", where = place }
+        end
         return { step = "Loot %s from " .. who, label = "Drop · " .. who, seen = detail == "beta" }
     elseif kind == "W" then
         return { step = "Find %s as a world drop", label = "World drop", seen = detail == "beta",
@@ -946,7 +954,8 @@ local function Parse(kind, who, place, detail)
         return { step = "Buy %s from " .. (who ~= "" and who or "a vendor") .. (place and (" in " .. place) or ""),
             label = "Vendor · " .. (place or (who ~= "" and who) or "several vendors"), vendor = who ~= "" and who or nil, kind = "V" }
     elseif kind == "O" and who ~= "" then
-        return { step = "Loot %s from " .. who, label = who }
+        -- a chest or container (Knot Thimblejack's Cache), not a creature to loot
+        return { step = "Find %s in " .. who, label = who }
     end
 end
 local function Note(source, text)
@@ -1026,9 +1035,9 @@ end
 -- giver's NPC (a teal link: where they stand, Shift-click for the map pin) and the quest itself.
 -- Forever's own lists first there, then Classic's.
 local linkTexts = {}
-local function LinkLine(list, id)
-    local key = list .. (FGT.isForever and "_FOREVER" or "")
-    for _, name in ipairs(FGT.isForever and { key, list } or { list }) do
+local function LinkLine(list, id, classicOnly)
+    local key = list .. (FGT.isForever and not classicOnly and "_FOREVER" or "")
+    for _, name in ipairs(FGT.isForever and not classicOnly and { key, list } or { list }) do
         linkTexts[name] = linkTexts[name] or ("\n" .. (FGT[name] or ""))
         local first = linkTexts[name]:find("\n" .. id .. "|", 1, true)
         if first then return linkTexts[name]:match("^\n%d+|([^\n]*)", first), name end
@@ -1059,23 +1068,44 @@ end
 -- The linked step for a vendor or quest source, for a character of `faction` (nil: either).
 -- Nil when the generated lists know nothing for the item.
 local function LinkedStep(item, source, faction)
-    local line = source and (source.kind == "V" or source.kind == "Q") and LinkLine("GEARLINKS", item.id)
-    local kind, ids
-    if line then kind, ids = line:match("^(%a)|([%d,]+)$") end
+    local line, list
+    if source and (source.kind == "V" or source.kind == "Q") then line, list = LinkLine("GEARLINKS", item.id) end
+    local kind, ids, price
+    if line then kind, ids, price = line:match("^(%a)|([%d,]+)|?(.*)$") end
     if not kind then return nil end
     local side = SIDE[faction or ""]
     if kind == "V" then
         -- one vendor friendly to the set's faction, one with a map spot first
-        local best, others = nil, 0
-        for id in ids:gmatch("%d+") do
-            local npc = C.LinkNpc(tonumber(id))
-            if npc and (not side or npc.sides:find(side, 1, true)) then
-                if not best or (npc.map and not best.map) then best = npc end
-                others = others + 1
+        local best, others, rival = nil, 0, nil
+        local function Pick(vendorIds)
+            for id in vendorIds:gmatch("%d+") do
+                local npc = C.LinkNpc(tonumber(id))
+                if npc and (not side or npc.sides:find(side, 1, true)) then
+                    if not best or (npc.map and not best.map) then best = npc end
+                    others = others + 1
+                elseif npc and npc.sides ~= "" and not rival then
+                    rival = npc
+                end
             end
         end
+        Pick(ids)
+        -- Forever's site lists only the vendors players have seen (Pattern: Greater Adept's Robe:
+        -- three Alliance ones). None for this side: Classic's full list before "Alliance only".
+        if not best and list and list:find("_FOREVER", 1, true) then
+            local classic = LinkLine("GEARLINKS", item.id, true)
+            local more = classic and classic:match("^V|([%d,]+)")
+            if more then Pick(more) end
+        end
+        -- only the other faction's vendors sell it (Alterac Valley's): name one, and whose it is
+        local only = ""
+        if not best and rival then
+            best, others = rival, 1
+            only = rival.sides == "A" and " (Alliance only)" or rival.sides == "H" and " (Horde only)" or ""
+        end
         if not best then return nil end
-        return "Buy " .. item.name .. " from " .. NpcText(best) .. (others > 1 and " (or another vendor)" or "")
+        -- a price in a currency (Forever's Merchant's Favor) is named; gold isn't
+        return "Buy " .. item.name .. " from " .. NpcText(best) .. (price ~= "" and (" for " .. price) or "")
+            .. (others > 1 and " (or another vendor)" or "") .. only
     end
     -- a quest for the set's faction; its giver links too
     for id in ids:gmatch("%d+") do
@@ -1090,8 +1120,9 @@ local function LinkedStep(item, source, faction)
 end
 C.LinkedStep = LinkedStep
 
--- Where a crafted item's recipe comes from, for a line under its step: "Recipe (Tailoring 200):
--- Buy {item:4355:Pattern: Icy Cloak} from {npc:6567:Ghok'kah} in Dustwallow Marsh, or buy it",
+-- Where a crafted item's recipe comes from, for a line under its step: "Buy {item:4355:Pattern:
+-- Icy Cloak} from {npc:6567:Ghok'kah} in Dustwallow Marsh, or buy it" (no "Recipe (Tailoring
+-- 200):" in front: the pattern's own name and tooltip say that, Karl 2026-12-03),
 -- a drop or quest the same way, or a trainer when no item teaches the craft. The recipe item's
 -- own vendors are picked for the set's faction, like the planner's other vendor steps.
 function C.RecipeLine(item, faction)
@@ -1099,8 +1130,8 @@ function C.RecipeLine(item, faction)
     if not (source and source.skill) then return nil end
     local recipe = C.Recipe(item.id)
     if not recipe then return nil end
-    if #recipe.items == 0 then return "Recipe: Learn it from a " .. source.skill .. " trainer" end
-    local text, quest
+    if #recipe.items == 0 then return "Learn the recipe from a " .. source.skill .. " trainer" end
+    local text, quest, picked
     for _, id in ipairs(recipe.items) do
         local info = C.RecipeItem(id)
         if info then
@@ -1108,20 +1139,23 @@ function C.RecipeLine(item, faction)
             local from = Imported(id)
             if from then
                 local linked = LinkedStep(tagged, from, faction)
-                if linked then text, quest = linked, from.quest; break end
-                if not text then text, quest = from.step:format(tagged.name), from.quest end
+                if linked then text, quest, picked = linked, from.quest, info; break end
+                -- (never "from a vendor": a vendor step names its vendor, or the recipe item says nothing)
+                if not text and (from.kind ~= "V" or from.vendor) then
+                    text, quest, picked = from.step:format(tagged.name), from.quest, info
+                end
             end
-            text = text or ("Get " .. tagged.name)
+            -- (no source the databases agree on: say so, rather than guess)
+            if not text then text, picked = tagged.name .. ", source unknown", info end
         end
     end
-    if not text then return "Recipe: Learn it from a " .. source.skill .. " trainer" end
-    -- (a quest's reward can't be bought; a vendor's or a drop's often can)
-    if not quest then
-        local buy = recipe.items[1]
-        for _, id in ipairs(recipe.items) do if text:find("{item:" .. id .. ":", 1, true) then buy = id end end
-        text = text .. ", or |cff" .. (FGT.BUY_HEX or "c9b37a") .. "|Hfgtbuy:" .. buy .. "|hbuy it|h|r"
+    if not text then return "Learn the recipe from a " .. source.skill .. " trainer" end
+    -- "buy it" at the Auction House: not a quest's reward, nor a recipe that binds on pickup (most of
+    -- Forever's own), which nobody can sell
+    if not quest and picked and picked.bind ~= 1 then
+        text = text .. ", or |cff" .. (FGT.BUY_HEX or "c9b37a") .. "|Hfgtbuy:" .. picked.id .. "|hbuy it|h|r"
     end
-    return "Recipe" .. (recipe.rank > 1 and (" (" .. source.skill .. " " .. recipe.rank .. ")") or "") .. ": " .. text
+    return text
 end
 
 -- The goal step and an optional tip for collecting an item, for a character of `faction` (the
@@ -1143,6 +1177,12 @@ function C.Acquisition(item, faction)
         end
     end
     if source and source.skill and not source.bop and item.bind == 1 then text = text:gsub(", or buy it", "") end
+    -- a drop that binds on equip sells at the Auction House too: "Find X as a world drop, or buy it"
+    -- (not a quest reward or a vendor's stock, which nobody resells)
+    if item.bind == 2 and source and not (source.skill or source.quest or source.pvp or source.kind == "V")
+        and not text:find(", or buy it", 1, true) then
+        text = text .. ", or buy it"
+    end
     if item.note and not text:find(item.note, 1, true) and not (source and source.label:find(item.note, 1, true))
         and not (advice and advice:find(item.note, 1, true)) then
         advice = advice and (advice .. " " .. item.note .. ".") or (item.note .. ".")

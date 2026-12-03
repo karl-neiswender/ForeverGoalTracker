@@ -1323,11 +1323,30 @@ do
         assert(needs and needs[1].name == "Engineering" and needs[1].rank == 125, "Forever's remote needs Engineering 125")
     end
     -- a crafted item's recipe: a trainer when no item teaches it, else the recipe item, linked, with its rank
-    assert(Cat.RecipeLine(Cat.Get(7054)) == "Recipe: Learn it from a Tailoring trainer", "no recipe item: a trainer: " .. tostring(Cat.RecipeLine(Cat.Get(7054))))
+    assert(Cat.RecipeLine(Cat.Get(7054)) == "Learn the recipe from a Tailoring trainer", "no recipe item: a trainer: " .. tostring(Cat.RecipeLine(Cat.Get(7054))))
     local icy = Cat.RecipeLine(Cat.Get(4327)) or ""
-    assert(icy:find("^Recipe %(Tailoring %d+%): ") and icy:find("{item:4355:Pattern: Icy Cloak}", 1, true)
+    assert(icy:find("^Buy {item:4355:") and icy:find("{item:4355:Pattern: Icy Cloak}", 1, true)
         and icy:find("|Hfgtbuy:4355|h", 1, true), "a recipe item: named, linked and buyable: " .. icy)
     assert(Cat.RecipeLine(Cat.Get(19999)) and Cat.RecipeLine({ id = 999003, name = "Nothing" }) == nil, "only crafts have one")
+    -- a vendor is always named, for the set's faction, with a price in a currency; a recipe that
+    -- binds on pickup is never "buy it"; no source known says so (Karl, 2026-12-03)
+    local frost = select(1, Cat.Acquisition(Cat.Get(19083), "Alliance")) -- Frostwolf Legionnaire's Cloak
+    assert(frost:find("{npc:", 1, true) and frost:find("(Horde only)", 1, true), "the other side's vendor, named as theirs: " .. frost)
+    if F.isForever then
+        local helm = Cat.Get(250531) -- Acolyte's Silvered Chain Helm
+        local ally, horde = Cat.RecipeLine(helm, "Alliance") or "", Cat.RecipeLine(helm, "Horde") or ""
+        assert(ally:find("{npc:256730:Stondry Darkhammer} in Redridge Mountains for 30 Merchant's Favor", 1, true)
+            and not ally:find("buy it", 1, true), "the Alliance vendor and its price, no Auction House: " .. ally)
+        assert(horde:find("{npc:248197:Gor'mak} in The Barrens", 1, true), "the Horde one: " .. horde)
+        -- Forever's site lists only Alliance vendors for this pattern; Classic's has Millie Gregorian
+        local robe = Cat.RecipeLine(Cat.Get(6264), "Horde") or "" -- Greater Adept's Robe
+        assert(robe:find("{npc:", 1, true) and not robe:find("Alliance only", 1, true), "a Horde vendor from Classic's list: " .. robe)
+        -- a creature's drop says where the creature is (QuestieDB's zones, tools/npczones.py)
+        local martyr = Cat.RecipeLine(Cat.Get(250600)) or "" -- Martyr's Legplates
+        assert(martyr:find("from Gordok Brute in Dire Maul", 1, true), "the drop names its dungeon: " .. martyr)
+        local storm = Cat.RecipeLine(Cat.Get(10010)) or "" -- Stormcloth Pants: nobody has recorded its pattern
+        assert(storm:find("Pattern: Stormcloth Pants}, source unknown", 1, true), "an unknown source says so: " .. storm)
+    end
     print("  professions: needs to use, crafts that bind on pickup, warnings by character, recipes")
 end
 
@@ -1364,7 +1383,33 @@ do
     found = F.AuctionPrice(7054)
     assert(found and found.price == 5000 and found.source == "TradeSkillMaster" and found.market, "TradeSkillMaster's market value")
     TSM_API = nil
-    print("  buy it: Auction House link, Auctionator and TradeSkillMaster prices, search")
+    -- a drop that binds on equip can be bought too; one that binds on pickup, or a quest reward, can't
+    local mantle = Cat.Acquisition(Cat.Get(12998)) -- Magician's Mantle: a world drop, binds on equip
+    assert(mantle == "Find Magician's Mantle as a world drop, or buy it", "a bind-on-equip drop: " .. mantle)
+    local axe = Cat.Acquisition(Cat.Get(5194)) -- Taskmaster Axe: Sneed's Shredder, binds on pickup
+    assert(axe:find("Sneed", 1, true) and not axe:find("buy it", 1, true), "binds on pickup: no buying it: " .. axe)
+    assert(not Cat.Acquisition(Cat.Get(6085)):find("buy it", 1, true), "a quest reward: no buying it")
+    print("  buy it: Auction House link, Auctionator and TradeSkillMaster prices, search, drops that bind on equip")
+end
+
+-- Gear set steps pin the place an NPC is in ("from Gearcutter Cogspinner in [pin]Dun Morogh, or
+-- buy it"), so the pin stays on its own line, never after a recipe line's "buy it".
+do
+    local oldMap = C_Map
+    C_Map = C_Map or {}
+    local step = "Craft Gnomish Universal Remote with Engineering, or buy it\n"
+        .. "Buy Schematic from {npc:5175:Gearcutter Cogspinner} in Dun Morogh, or buy it"
+    local text = F.MapLinkText(F.LinkText(step), false, nil, nil, true)
+    local _, pins = text:gsub("|Hfgtmap:", "")
+    assert(pins == 1 and text:find(" in |cff%x+|Hfgtmap:5175|h|T[^|]+|tDun Morogh|h|r, or buy it$")
+        and not text:find("Show on map", 1, true), "the zone carries the pin: " .. (text:gsub("\n", " // ")))
+    assert(F.MapLinkText(F.LinkText(step)):find("Show on map|h|r$"), "other goals keep Show on map after the step")
+    text = F.MapLinkText(F.LinkText("Loot Mark from Humar the Pridelord in The Barrens"), false, nil, nil, true)
+    assert(text:find("|tThe Barrens|h|r$") and not text:find("Show on map", 1, true), "a Library-named NPC too: " .. text)
+    text = F.MapLinkText(F.LinkText("Buy it from {npc:5175:Gearcutter Cogspinner}"), false, nil, nil, true)
+    assert(text:find("Show on map|h|r$"), "no zone named: Show on map after the step")
+    C_Map = oldMap
+    print("  map pins: on the NPC's zone in gear set steps")
 end
 
 -- A gear set goal shows the art of what it is built around (weapon, then armor set, then the

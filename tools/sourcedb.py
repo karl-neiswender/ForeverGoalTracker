@@ -198,7 +198,19 @@ def clean(s):
     return re.sub(r"\s+", " ", (s or "").replace("|", "/")).strip()
 
 
-def line_for(rec):
+def drop_place(rows, zones):
+    """Where the creatures that drop an item live (tools/npczones.py): one zone or dungeon, or
+    two ("Dire Maul", "Westfall or Duskwood"); "" when unknown or spread wider."""
+    if not zones:
+        return ""
+    # (Classic's rows name the creature as npc_id, Forever's as source_id)
+    found = [zones.get(r.get("source_id") or r.get("npc_id")) for r in rows if r.get("link_node", "npc") == "npc"]
+    if not found or not all(found):
+        return ""
+    return either([place(z) for z in found]) or ""
+
+
+def line_for(rec, zones=None):
     """id|kind|who|place|detail, or None. Kinds: B boss, N named NPC drop, W world drop,
     Q quest, V vendor, O container."""
     tabs = rec["tabs"]
@@ -218,6 +230,13 @@ def line_for(rec):
         zones = list(dict.fromkeys(place(r.get("zone")) for r in quests
                                    if r.get("zone") and r["zone"] not in NOT_PLACES))
         return ("Q", names or "", zones[0] if len(zones) == 1 else "", "")
+    # A vendor beats a drop from creatures: it always has it (Pattern: Murloc Scale Belt is sold in
+    # Darkshore, Westfall and Silverpine, and only now and then dropped by two murloc hunters).
+    vendors = (tabs.get("sold-by") or {}).get("rows") or []
+    if vendors:
+        locs = list(dict.fromkeys(plain(r.get("location")) for r in vendors if plain(r.get("location"))))
+        who = either([r["name"] for r in vendors], 1)
+        return ("V", who or "", locs[0] if len(locs) == 1 else "", "")
     containers = (tabs.get("contained-in") or {}).get("rows") or []
     drops = tabs.get("dropped-by") or {}
     drop_rows = drops.get("rows") or []
@@ -226,18 +245,13 @@ def line_for(rec):
         seen = "beta" if any("sample" in r for r in drop_rows) else ""  # Forever: observed loot
         if total > WORLD_DROP:
             return ("W", "", "", seen)
-        return ("N", either([r["name"] for r in drop_rows]) or "several creatures", "", seen)
-    vendors = (tabs.get("sold-by") or {}).get("rows") or []
-    if vendors:
-        locs = list(dict.fromkeys(plain(r.get("location")) for r in vendors if plain(r.get("location"))))
-        who = either([r["name"] for r in vendors], 1)
-        return ("V", who or "", locs[0] if len(locs) == 1 else "", "")
+        return ("N", either([r["name"] for r in drop_rows]) or "several creatures", drop_place(drop_rows, zones), seen)
     if containers:
         return ("O", either([r.get("name") for r in containers]) or "", "", "")
     return None
 
 
-def lines_for(site, ids):
+def lines_for(site, ids, zones=None):
     cache = SITES[site][1]
     lines, kinds, missing = [], {}, 0
     for item_id in ids:
@@ -246,7 +260,12 @@ def lines_for(site, ids):
             missing += 1
             continue
         with open(path, encoding="utf-8") as f:
-            out = line_for(json.load(f))
+            rec = json.load(f)
+        out = line_for(rec, zones)
+        if out and out[0] == "N" and zones is not None:
+            for r in (rec["tabs"].get("dropped-by") or {}).get("rows") or []:
+                if r.get("source_id") or r.get("npc_id"):
+                    USED.setdefault(site, set()).add(r.get("source_id") or r.get("npc_id"))
         if out:
             kinds[out[0]] = kinds.get(out[0], 0) + 1
             lines.append("%d|%s" % (item_id, "|".join(clean(x) for x in out)))
@@ -283,7 +302,14 @@ def forget_unsourced(site, ids):
     print("%s: asking again for %d items without a source" % (site, dropped), flush=True)
 
 
+USED = {}
+
+
 def main():
+    import npczones
+    kept, _ = npczones.load()
+    # Forever's creatures first there, then Classic's (most of its world is Classic's)
+    zones = {"classic": kept["classic"], "forever": {**kept["classic"], **kept["forever"]}}
     all_items = items()
     only = [a for a in sys.argv[1:] if a in SITES]
     by_site = {}
@@ -293,8 +319,10 @@ def main():
             forget_unsourced(site, ids)
         if "--offline" not in sys.argv and (not only or site in only):
             fetch_all(ids, site, 2 if site == "forever" else WORKERS)
-        by_site[site] = lines_for(site, ids)
+        by_site[site] = lines_for(site, ids, zones[site])
     write(by_site)
+    npczones.save(kept, {"classic": USED.get("classic", set()) | USED.get("forever", set()),
+                         "forever": USED.get("forever", set())})
 
 
 if __name__ == "__main__":

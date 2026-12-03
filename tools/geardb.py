@@ -495,7 +495,8 @@ def recipe_items(client):
         if int(item_id) not in ids:
             ids.append(int(item_id))
         out[craft] = (sorted(ids)[:4], max(rank, num(row, "RequiredSkillRank")))
-        recipe_names[client][int(item_id)] = "%s|%d" % (clean(row["Display_lang"]), num(row, "OverallQualityID"))
+        recipe_names[client][int(item_id)] = "%s|%d|%d" % (clean(row["Display_lang"]), num(row, "OverallQualityID"),
+                                                         min(num(row, "Bonding"), 4))
     return out
 
 
@@ -646,7 +647,7 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         if recipes["forever"][item_id] != recipes["era"].get(item_id):
             f.write("        [%d] = %r,\n" % (item_id, recipes["forever"][item_id]))
     f.write("    },\n")
-    # recipeItems: the items that teach a craft, id -> "name|quality"; Forever lists only its differences
+    # recipeItems: the items that teach a craft, id -> "name|quality|bind"; Forever lists only its differences
     used = {c: {int(i) for line in recipes[c].values() if line.count("|") >= 3 for i in line.split("|")[2].split(",")}
             for c in ("era", "forever")}
     f.write("    recipeItems = {\n")

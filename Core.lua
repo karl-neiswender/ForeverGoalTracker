@@ -1597,6 +1597,9 @@ end
 -- WoW draws a line at the font's size, and SetSpacing adds the rest
 -- between wrapped lines.
 FGT.LINE_HEIGHT = 1.2
+-- Goal steps breathe more: a step and the line under it (a recipe, a tally, who finished it)
+-- read as separate lines, not one block (Karl, 2026-12-03).
+FGT.STEP_LINE_HEIGHT = 1.45
 function FGT.SetLineHeight(fs, size)
     fs:SetSpacing(math.floor(size * (FGT.LINE_HEIGHT - 1) + 0.5))
 end
@@ -2065,13 +2068,13 @@ end
 -- ============================================================
 do
     local YELLOW, DAILY_BLUE = "fff23a", "5cb8ff"
-    -- 15px, nudged 3px down: the icon's art sits high in its square
+    -- 15px, nudged 5px down: the icon's art sits high in its square, so its dot rests on the baseline
     local QUEST = "Interface\\GossipFrame\\AvailableQuestIcon"
     local DAILY = "Interface\\GossipFrame\\DailyQuestIcon"
     -- the blue daily "!" where the client has it, else the gold one
     if not (GetFileIDFromPath and GetFileIDFromPath(DAILY)) then DAILY = QUEST end
     local function Icon(path, dim)
-        return "|T" .. path .. ":15:15:0:-3" .. (dim and ":32:32:0:32:0:32:120:120:120" or "") .. "|t"
+        return "|T" .. path .. ":15:15:0:-5" .. (dim and ":32:32:0:32:0:32:120:120:120" or "") .. "|t"
     end
     FGT.QUEST_ICON, FGT.DAILY_ICON = Icon(QUEST), Icon(DAILY)
     -- the icons in front of links, and their greyed copies for finished
@@ -2375,8 +2378,10 @@ function FGT.ApplyWidgetFont(widget, spec)
         end
     end
     -- Preserve the old wrapped-line advance even when headings grow.
+    -- (a number is the widget's own multiple: goal steps' FGT.STEP_LINE_HEIGHT)
     if spec.lineHeight then
-        widget:SetSpacing(math.max(0, spec.size + math.floor(spec.size * (FGT.LINE_HEIGHT - 1) + 0.5) - size))
+        local multiple = type(spec.lineHeight) == "number" and spec.lineHeight or FGT.LINE_HEIGHT
+        widget:SetSpacing(math.max(0, spec.size + math.floor(spec.size * (multiple - 1) + 0.5) - size))
     end
 end
 function FGT.RegisterFont(widget, role, size, flags, lineHeight)
@@ -9492,6 +9497,7 @@ local function GetStepRow(index, view)
     end)
 
     row.text = NewFontString(row, 12, "", C.TEXT[1], C.TEXT[2], C.TEXT[3])
+    FGT.RegisterFont(row.text, "body", 12, "", FGT.STEP_LINE_HEIGHT)
     FGT.Shimmer(row.text) -- goal links in the step shine
     row.text:SetJustifyH("LEFT")
     row.text:SetWordWrap(true)
@@ -10265,19 +10271,22 @@ RefreshSteps = function(goal, view)
         -- a Gear Planner set names each step's slot (Head, Finger 1) in place of a number, in a
         -- wider column; the slot then needn't repeat in the step's text
         local slotLabel = FGT.GearStepSlot and FGT.GearStepSlot(goal, entry)
-        -- its planned enchant tucks in under the item: the checkbox steps in, and a green
-        -- "Enchant" with the Enchanting icon takes the slot's place (Karl, 2026-11-23)
+        -- its planned enchant tucks in under the item: the checkbox steps in, "Enchant" takes
+        -- the slot's place in the slot names' own grey, and its text keeps the steps' column, so
+        -- every step starts at one edge (Karl, 2026-12-03; the green label and Enchanting icon of
+        -- 2026-11-23 crowded the green enchant link beside them)
         local enchantRow = slotLabel and type(entry) == "table" and entry.auto and entry.auto.enchant and true or false
         if enchantRow then
             SetRowIndent(row, 2 + FGT.ENCHANT_INDENT)
-            slotLabel = "|TInterface\\Icons\\Trade_Engraving:12:12:0:0:64:64:5:59:5:59|t |cff4fa84fEnchant|r"
+            slotLabel = "Enchant"
         end
         row.num:SetText(slotLabel or (shown .. "."))
         row.num:SetJustifyH(slotLabel and "LEFT" or "RIGHT")
-        row.slotExtra = slotLabel and (54 + (enchantRow and FGT.ENCHANT_INDENT or 0)) or 0 -- 72 wide against a number's 18
+        row.slotExtra = slotLabel and 54 or 0 -- 72 wide against a number's 18
         if slotLabel then
             row.num:SetWordWrap(false) -- "Main Hand" stays on one line
-            row.num:SetWidth(72)
+            -- (narrower by the checkbox's step in, so the text starts where the other steps' do)
+            row.num:SetWidth(72 - (enchantRow and FGT.ENCHANT_INDENT or 0))
             if entry.slotSuffix and stepText:sub(-#entry.slotSuffix) == entry.slotSuffix then
                 stepText = stepText:sub(1, -#entry.slotSuffix - 1)
             end
@@ -10341,7 +10350,7 @@ RefreshSteps = function(goal, view)
             end
             -- a crafted item's recipe: where to learn or buy it, until the item is in hand
             if type(entry) == "table" and entry.recipe and not IsStepDone(goal.id, i) then
-                stepText = stepText .. "\n" .. FGT.RECIPE_ICON .. " |cff8f897c" .. FGT.StepText(entry.recipe) .. "|r"
+                stepText = stepText .. "\n|cff8f897c" .. FGT.StepText(entry.recipe) .. "|r"
             end
             -- a step that shows its goal's tally (Tallies.lua): "1,284 fish caught so far" under the step
             if type(entry) == "table" and entry.tally and FGT.TallyLine then
@@ -10352,7 +10361,8 @@ RefreshSteps = function(goal, view)
                 local who = FGT.StepWhoLine(entry.auto)
                 if who then stepText = stepText .. "\n|cff8f897c" .. who .. "|r" end
             end
-            row.text:SetText(FGT.MapLinkText and FGT.MapLinkText(stepText, IsStepDone(goal.id, i), nil, type(entry) == "table" and entry.mapZoom or nil) or stepText)
+            row.text:SetText(FGT.MapLinkText and FGT.MapLinkText(stepText, IsStepDone(goal.id, i), nil, type(entry) == "table" and entry.mapZoom or nil,
+                goal.plannerOwner ~= nil) or stepText)
             -- 22 more than the icon and number need, so a long line (and a "Show on map" link) stops short of the scroll bar
             row.text:SetWidth(math.max(50, width - (stepIcon and 58 or 46) - 22 - (row.slotExtra or 0)))
             -- item links first, so a finished step fades them too (Karl)
@@ -10373,7 +10383,11 @@ RefreshSteps = function(goal, view)
                     row.box:SetPoint("TOPLEFT", 2, -2 - over)
                 end
             end
-            rowHeight2 = math.max(stepIcon and 26 or 20, textHeight + 6)
+            -- (a step of two or more lines gets 4 more, so it stands apart from the next one, unless
+            -- the next one is its own enchant, which stays close under it)
+            local nextEntry = goal.steps and goal.steps[i + 1]
+            local ownEnchant = type(nextEntry) == "table" and nextEntry.auto and nextEntry.auto.enchant
+            rowHeight2 = math.max(stepIcon and 26 or 20, textHeight + ((textHeight > 20 and not ownEnchant) and 10 or 6))
 
             -- Steps with a detection rule: readout on the right, plus a
             -- bar for non-item counts (skill, gold, etc.). Item-collection
@@ -15043,10 +15057,9 @@ do
     -- 12 [gold] 34 [silver] 5 [copper]: each number with its coin after it, as the game shows money
     -- (a coin that is zero is left out, unless the whole amount is)
     FGT.needsTips = {} -- (the steps' "Needs Tailoring" tooltips, by goal and step)
-    -- Codex's white icons, tinted inline: the warning in the alert red, the recipe scroll in the
-    -- parchment gold of the small step links (64x64 textures)
-    FGT.ALERT_ICON = "|T" .. FGT.Icon("warning-white") .. ":14:14:0:-1:64:64:0:64:0:64:255:90:74|t"
-    FGT.RECIPE_ICON = "|T" .. FGT.Icon("recipe-scroll-white") .. ":14:14:0:-1:64:64:0:64:0:64:201:179:122|t"
+    -- Codex's white warning icon, tinted the alert red inline (a 64x64 texture). (The recipe line
+    -- under a crafted step goes without an icon: Karl, 2026-12-03.)
+    FGT.ALERT_ICON = "|T" .. FGT.Icon("warning-white") .. ":14:14:0:-5:64:64:0:64:0:64:255:90:74|t"
     local COINS = { "Interface\\MoneyFrame\\UI-GoldIcon", "Interface\\MoneyFrame\\UI-SilverIcon", "Interface\\MoneyFrame\\UI-CopperIcon" }
     function FGT.MoneyText(copper)
         copper = math.floor(copper or 0)
