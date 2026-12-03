@@ -54,6 +54,26 @@ def items():
             if m and int(m.group(1)) not in seen:
                 seen.add(int(m.group(1)))
                 out.append((int(m.group(1)), 1 if m.group(2) == "4" else int(m.group(2))))
+    return out + recipe_items(seen)
+
+
+def recipe_items(seen):
+    """(id, status) for the recipe items that teach the planner's crafts (GearData's recipes
+    lines: skill|reagents|recipe item ids|rank), so their vendors and drops are known too.
+    Era's apply to Forever unless foreverRecipes says otherwise."""
+    with open(os.path.join(ROOT, "GearData.lua"), encoding="utf-8") as f:
+        text = f.read()
+    era, forever = set(), set()
+    for key, into in (("recipes", era), ("foreverRecipes", forever)):
+        block = re.search(r"\n    %s = \{\n(.*?)\n    \}," % key, text, re.S)
+        for ids in re.findall(r"= '\d+\|[^|']*\|([\d,]+)\|\d+'", block.group(1) if block else ""):
+            into.update(int(i) for i in ids.split(","))
+    out = []
+    for item_id in sorted(era | forever):
+        if item_id not in seen:
+            seen.add(item_id)
+            # (an Era recipe item is looked up on both sites, as items both clients have are)
+            out.append((item_id, 1 if item_id in era else 2))
     return out
 
 

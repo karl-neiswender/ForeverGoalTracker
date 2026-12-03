@@ -532,8 +532,12 @@ end
 local function Quest(step, label, advice, place)
     return { step = step, label = label, advice = advice, place = place, quest = true }
 end
-local function Craft(skill, advice)
-    return { step = "Craft %s with " .. skill .. ", or buy it", label = skill .. " · craft or buy", advice = advice }
+-- bop: the item binds on pickup, so nobody can sell it: the set's character crafts it themselves.
+local function Craft(skill, advice, bop)
+    if bop then
+        return { step = "Craft %s with " .. skill, label = skill .. " · craft, binds on pickup", advice = advice, skill = skill, bop = true }
+    end
+    return { step = "Craft %s with " .. skill .. ", or buy it", label = skill .. " · craft or buy", advice = advice, skill = skill }
 end
 local function Vendor(step, label, advice)
     return { step = step, label = label, advice = advice }
@@ -627,11 +631,14 @@ function C.Recipe(id)
     local line = (FGT.isForever and DB.foreverRecipes and DB.foreverRecipes[id]) or (DB.recipes and DB.recipes[id])
     local recipe = false ---@type table|false
     if line then
-        local skill, list = line:match("^(%d+)|(.+)$")
-        recipe = { skill = PROFESSIONS[tonumber(skill)] or "a profession", reagents = {} }
-        for item, count in list:gmatch("(%d+):(%d+)") do
+        -- skill|reagent:count,...|recipe item ids|rank (the last two when an item teaches it)
+        local skill, list, taught, rank = line:match("^(%d+)|([^|]*)|?([%d,]*)|?(%d*)$")
+        recipe = { skill = PROFESSIONS[tonumber(skill)] or "a profession", reagents = {}, items = {},
+            rank = tonumber(rank) or 0 }
+        for item, count in (list or ""):gmatch("(%d+):(%d+)") do
             recipe.reagents[#recipe.reagents + 1] = { tonumber(item), tonumber(count) }
         end
+        for id in (taught or ""):gmatch("%d+") do recipe.items[#recipe.items + 1] = tonumber(id) end
     end
     recipeCache[id] = recipe
     return recipe or nil
@@ -639,6 +646,35 @@ end
 function C.Reagents(id)
     local recipe = C.Recipe(id)
     return recipe and recipe.reagents
+end
+-- A recipe item's name and quality ("Pattern: Icy Cloak", 2), Forever's own list first there.
+function C.RecipeItem(id)
+    local line = (FGT.isForever and DB.foreverRecipeItems and DB.foreverRecipeItems[id]) or (DB.recipeItems and DB.recipeItems[id])
+    if not line then return nil end
+    local name, q = line:match("^(.-)|(%d+)$")
+    return name and { id = id, name = name, q = tonumber(q) } or nil
+end
+-- The professions a character needs besides the item: one to use it (the game's "Requires
+-- Engineering (125)") and, for a crafted item that binds on pickup, the one to make it, since no
+-- one else's copy can reach them. { { name = "Engineering", rank = 125, craft = true? }, ... }
+local professionNames = {}
+for _, name in pairs(PROFESSIONS) do professionNames[name] = true end
+professionNames.Herbalism, professionNames.Skinning = true, true
+function C.Needs(item)
+    if not item then return nil end
+    local out = {}
+    for part in (item.note or ""):gmatch("[^;]+") do
+        local name, rank = part:match("^%s*Requires (.-) %((%d+)%)%s*$")
+        name = name or part:match("^%s*Requires (.-)%s*$")
+        if name and professionNames[name] then out[#out + 1] = { name = name, rank = tonumber(rank) or 1 } end
+    end
+    local source = C.Source(item)
+    if item.bind == 1 and source and source.skill and professionNames[source.skill] then
+        local same
+        for _, need in ipairs(out) do if need.name == source.skill then same = need end end
+        if same then same.craft = true else out[#out + 1] = { name = source.skill, rank = 1, craft = true } end
+    end
+    return out[1] and out or nil
 end
 
 -- ------------------------------------------------------------
@@ -820,6 +856,22 @@ local function Harvest()
             end
         end
     end
+    -- A Library set goal written as steps (Blessing of Kalimdor): "Loot {item:id:name} from Humar the
+    -- Pridelord in The Barrens." gives that piece its source.
+    for _, goal in ipairs(FGT.goals or {}) do
+        if goal.library and goal.category == "Item Set" and goal.steps then
+            for _, step in ipairs(goal.steps) do
+                local id = type(step) == "table" and step.auto and step.auto.item
+                local text = type(step) == "table" and type(step.text) == "string" and step.text or ""
+                local who, place = text:match("^Loot {item:%d+:[^}]*} from (.-) in (.-)%.$")
+                if type(id) == "number" and who and not harvested[id] then
+                    -- ({map:sfk:Shadowfang Keep} and {npc:id:name} tags read as their names)
+                    local function Plain(t) return (t:gsub("{%a+:[^}]-:([^}]*)}", "%1")) end
+                    harvested[id] = Loot(Plain(who), Plain(place))
+                end
+            end
+        end
+    end
     -- Tier 3 is a turn-in at Light's Hope Chapel; the rings come from Kel'Thuzad.
     for _, section in ipairs(tier3 and tier3.sections or {}) do
         for _, piece in ipairs(section.pieces or {}) do
@@ -908,13 +960,9 @@ local function Imported(id)
     -- a creature or two, so a Classic source (usually a world drop) wins over them.
     local source = FGT.isForever and Parse(Line("GEARSOURCES_FOREVER", id)) or nil
     local classic = (not source or source.seen) and Parse(Line("GEARSOURCES", id)) or nil
-    if classic then
-        source = classic
-        -- Forever keeps most Classic loot, but not every drop is confirmed there.
-        if FGT.isForever then Note(source, "Classic Era source; Unconfirmed in WoW Forever.") end
-    elseif source and source.seen then
-        Note(source, "Seen by WoW Forever players; Unconfirmed in the game's own data.")
-    end
+    -- (gear set steps carry no Unconfirmed notes: Karl, 2026-12-03. Forever keeps most Classic loot,
+    -- and its own drops are what players saw.)
+    if classic then source = classic end
     imported[id] = source or false
     return source
 end
@@ -930,7 +978,7 @@ function C.Source(item)
     local found = Imported(item.id)
     if found and (found.place or found.quest) then return found end
     local recipe = C.Recipe(item.id)
-    if recipe then return Craft(recipe.skill) end
+    if recipe then return Craft(recipe.skill, nil, item.bind == 1) end
     -- The game's own tables say when an item is a PvP reward; the site may name its quartermaster.
     local rank = item.note and item.note:match("^Requires (PvP rank %d+)$")
     if rank then
@@ -1042,6 +1090,40 @@ local function LinkedStep(item, source, faction)
 end
 C.LinkedStep = LinkedStep
 
+-- Where a crafted item's recipe comes from, for a line under its step: "Recipe (Tailoring 200):
+-- Buy {item:4355:Pattern: Icy Cloak} from {npc:6567:Ghok'kah} in Dustwallow Marsh, or buy it",
+-- a drop or quest the same way, or a trainer when no item teaches the craft. The recipe item's
+-- own vendors are picked for the set's faction, like the planner's other vendor steps.
+function C.RecipeLine(item, faction)
+    local source = C.Source(item)
+    if not (source and source.skill) then return nil end
+    local recipe = C.Recipe(item.id)
+    if not recipe then return nil end
+    if #recipe.items == 0 then return "Recipe: Learn it from a " .. source.skill .. " trainer" end
+    local text, quest
+    for _, id in ipairs(recipe.items) do
+        local info = C.RecipeItem(id)
+        if info then
+            local tagged = { id = id, name = "{item:" .. id .. ":" .. info.name .. "}" }
+            local from = Imported(id)
+            if from then
+                local linked = LinkedStep(tagged, from, faction)
+                if linked then text, quest = linked, from.quest; break end
+                if not text then text, quest = from.step:format(tagged.name), from.quest end
+            end
+            text = text or ("Get " .. tagged.name)
+        end
+    end
+    if not text then return "Recipe: Learn it from a " .. source.skill .. " trainer" end
+    -- (a quest's reward can't be bought; a vendor's or a drop's often can)
+    if not quest then
+        local buy = recipe.items[1]
+        for _, id in ipairs(recipe.items) do if text:find("{item:" .. id .. ":", 1, true) then buy = id end end
+        text = text .. ", or |cff" .. (FGT.BUY_HEX or "c9b37a") .. "|Hfgtbuy:" .. buy .. "|hbuy it|h|r"
+    end
+    return "Recipe" .. (recipe.rank > 1 and (" (" .. source.skill .. " " .. recipe.rank .. ")") or "") .. ": " .. text
+end
+
 -- The goal step and an optional tip for collecting an item, for a character of `faction` (the
 -- set's owner: which vendor and quest version to name).
 function C.Acquisition(item, faction)
@@ -1060,6 +1142,7 @@ function C.Acquisition(item, faction)
                 .. " the other pieces' sources may point the way." or ".")
         end
     end
+    if source and source.skill and not source.bop and item.bind == 1 then text = text:gsub(", or buy it", "") end
     if item.note and not text:find(item.note, 1, true) and not (source and source.label:find(item.note, 1, true))
         and not (advice and advice:find(item.note, 1, true)) then
         advice = advice and (advice .. " " .. item.note .. ".") or (item.note .. ".")

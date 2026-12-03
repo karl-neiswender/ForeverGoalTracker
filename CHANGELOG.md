@@ -2,7 +2,13 @@
 
 ## Unreleased
 
-- Added random bonuses to the Gear Planner: plan which roll a green item should have (of the Owl, of the Monkey), rank items by their best roll, and track only that roll in My Goals.
+- Added random bonuses to the Gear Planner: plan which roll a green item should have (of the Owl, of the Monkey), rank items by their best roll, see every roll an item can have from its dice button, and track only that roll in My Goals.
+- Added Open in Gear Planner to a gear set goal's right-click menu in My Goals.
+- Added a Needs warning to gear set steps when your character lacks a profession an item needs: to use it, or to craft one that binds on pickup. Hover it for why.
+- Added Auction House prices to "or buy it" steps: hover buy it for the price Auctionator or TradeSkillMaster last saw, and click it at the Auction House to search.
+- Added where to get the recipe under crafted gear set steps: its trainer, or the vendor, drop or quest that has it, with a buy it link.
+- Removed the Unconfirmed notices from gear set goals.
+- Fixed gear set steps linking only part of a random-bonus item's name, and offering to buy crafted items that bind on pickup.
 - Added Blessing of Kalimdor to the Goal Library on Forever: the new cloak, ring and necklace set from three Barrens rares, with map pins for each.
 
 ## 2.20.1

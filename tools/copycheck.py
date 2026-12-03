@@ -149,7 +149,7 @@ def hint_colon(rec, t):
 
 
 @rule("ui-sentence-case", "enforced",
-      "Buttons, headings and hints use sentence case; only named things stay capitalized (My Goals, Goal Library, Wowhead, Forever).")
+      "Buttons, headings and hints use sentence case; only named things stay capitalized (My Goals, Goal Library, Gear Planner, Wowhead, Forever).")
 def ui_sentence_case(rec, t):
     if rec["field"] != "ui":
         return None
@@ -159,7 +159,7 @@ def ui_sentence_case(rec, t):
     if len(words) >= 3 and words[0][0].isupper():
         small = {"of", "the", "to", "a", "an", "and", "in", "for", "from", "with", "by", "on", "at", "or"}
         caps = [w for w in words[1:] if w[0].isupper() and w.lower() not in small]
-        named = {"My", "Goals", "Goal", "Library", "Wowhead", "Forever", "Classic", "Era", "Alliance", "Horde", "TomTom"}
+        named = {"My", "Goals", "Goal", "Library", "Gear", "Planner", "Wowhead", "Forever", "Classic", "Era", "Alliance", "Horde", "TomTom"}
         stray = [w for w in caps if w not in named]
         if stray:
             return "Title Case: " + ", ".join(stray)

@@ -487,6 +487,8 @@ local function CollectRule(rule)
         for _, fid in ipairs(AsList(rule.rep.faction)) do WATCH.factions[fid] = true end
     end
     if rule.skill then WATCH.skills[rule.skill.name] = true end
+    -- a Gear Planner item's professions (to use it, or to craft one that binds on pickup)
+    for _, need in ipairs(rule.needs or {}) do WATCH.skills[need.name] = true end
     if rule.stat then
         WATCH.stats = WATCH.stats or {}
         WATCH.stats[rule.stat.id] = true
@@ -779,6 +781,9 @@ local function RecordCharacter()
         end
     end
     c.skills = SkillRanks()
+    -- which professions were looked at: one missing from c.skills is then known to be missing
+    c.skillsChecked = {}
+    for name in pairs(WATCH.skills) do c.skillsChecked[name] = true end
     -- Worn enchants for Gear Planner enchant steps: "itemId:enchantId" per equipment slot.
     -- Item links carry the enchant id in their second field (empty on newer clients when none).
     -- Worn items too: a Bind on Equip item someone wears is soulbound, so it can't be mailed.
@@ -2234,6 +2239,24 @@ function FGT.EnableGoalLinks(f)
             FGT.ShowSpellTip(self, spellId)
             return
         end
+        local needsKey = link:match("^fgtneeds:(.+)$")
+        if needsKey then
+            local tip = FGT.needsTips[needsKey]
+            if tip then
+                FGT.overLink = "needs"
+                GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+                GameTooltip:AddLine(tip.title, 1, 0.35, 0.29)
+                for _, line in ipairs(tip.lines) do GameTooltip:AddLine(line, C.INK2[1], C.INK2[2], C.INK2[3], true) end
+                GameTooltip:Show()
+            end
+            return
+        end
+        local buyId = tonumber(link:match("^fgtbuy:(%d+)") or "")
+        if buyId then
+            FGT.overLink = "buy"
+            FGT.ShowBuyTip(self, buyId, tonumber(link:match("^fgtbuy:%d+:(%d+)") or ""))
+            return
+        end
         local id = link:match("^fgtgoal:(.+)")
         local goal = id and FGT.GoalById(id)
         if not goal then return end
@@ -2255,6 +2278,12 @@ function FGT.EnableGoalLinks(f)
     end)
     f:SetScript("OnHyperlinkClick", function(self, link, text, button)
         GameTooltip:Hide()
+        local buyId = tonumber(link:match("^fgtbuy:(%d+)") or "")
+        if buyId then
+            FGT.BuyClick(buyId, tonumber(link:match("^fgtbuy:%d+:(%d+)") or ""))
+            return
+        end
+        if link:find("^fgtneeds:") then return end
         local mapNpc = link:match("^fgtentrance:([%w_:]+)$")
         mapNpc = mapNpc and (mapNpc:find(":", 1, true) and mapNpc or ("dungeon:" .. mapNpc)) or tonumber(link:match("^fgtmap:(%d+)") or "")
         if mapNpc then
@@ -2702,6 +2731,8 @@ end
 -- One line for tooltips (short) and the goal page notice, or nil when
 -- there's nothing to say. Unconfirmed goals only matter on Forever.
 function FGT.ForeverNote(goal, short)
+    -- a gear set is the player's own plan: no Forever notice (Karl, 2026-12-03)
+    if goal and goal.plannerOwner then return nil end
     local s = FGT.ForeverStatus(goal)
     if s == "new" or s == "updated" then
         return (not short and goal.foreverNote)
@@ -10298,6 +10329,20 @@ RefreshSteps = function(goal, view)
             -- a gear set's item that another character holds: where it is, and whether it can be mailed
             local elsewhere = not IsStepDone(goal.id, i) and FGT.PlannerElsewhere and FGT.PlannerElsewhere(goal, entry)
             if elsewhere then stepText = stepText .. "\n|cff8f897c" .. elsewhere .. "|r" end
+            -- and a profession its character lacks: an alert and "Needs Tailoring" after the step, the
+            -- reason in its tooltip (to use the item, or to craft one that binds on pickup)
+            local needs, why = nil, nil
+            if FGT.PlannerNeeds then needs, why = FGT.PlannerNeeds(goal, entry, IsStepDone(goal.id, i)) end
+            if needs then
+                local key = goal.id .. "#" .. i
+                FGT.needsTips[key] = { title = needs, lines = why }
+                stepText = stepText .. "  |Hfgtneeds:" .. key .. "|h" .. FGT.ALERT_ICON .. "|cffff5a4a "
+                    .. needs .. "|r|h"
+            end
+            -- a crafted item's recipe: where to learn or buy it, until the item is in hand
+            if type(entry) == "table" and entry.recipe and not IsStepDone(goal.id, i) then
+                stepText = stepText .. "\n" .. FGT.RECIPE_ICON .. " |cff8f897c" .. FGT.StepText(entry.recipe) .. "|r"
+            end
             -- a step that shows its goal's tally (Tallies.lua): "1,284 fish caught so far" under the step
             if type(entry) == "table" and entry.tally and FGT.TallyLine then
                 stepText = stepText .. "\n|cff8f897c" .. FGT.TallyLine(goal) .. "|r"
@@ -11972,7 +12017,7 @@ function FGT.OpenGoalMenu(card)
         M.catcher:RegisterForClicks("AnyUp")
         M.catcher:SetScript("OnClick", FGT.CloseGoalMenu)
         M.rows = {}
-        for i = 1, 5 do
+        for i = 1, 6 do
             local row = CreateFrame("Button", nil, M)
             row:SetHeight(MENU_ROW)
             row.hl = row:CreateTexture(nil, "BACKGROUND")
@@ -12031,6 +12076,14 @@ function FGT.OpenGoalMenu(card)
             FGT.CloseGoalMenu()
             if FGT.Feedback then FGT.Feedback.Open({ goalId = goal.id, about = goal.short or goal.name }) end
         end)
+        -- 6: a Gear Planner set's goal opens its set in the planner, on the character that owns it
+        M.rows[6].label:SetText("Open in Gear Planner")
+        M.rows[6].icon:SetTexture(FGT.Icon("plan-my-gear-helm"))
+        M.rows[6]:SetScript("OnClick", function()
+            local goal = M.goal
+            FGT.CloseGoalMenu()
+            if FGT.OpenGearSet then FGT.OpenGearSet(goal) end
+        end)
         -- new frames start shown
         M:Hide()
         M.catcher:Hide()
@@ -12040,8 +12093,12 @@ function FGT.OpenGoalMenu(card)
     M.goal = card.goal
     local fav = ForeverGoalTrackerDB.favorites[card.goal.id]
     M.rows[1].label:SetText(fav and "Remove from favorites" or "Add to favorites")
-    -- favorite, pop out, edit goal (when the goal has a target), feedback, remove last
+    -- open in Gear Planner (a planner set's goal), favorite, pop out, edit goal (when the goal has
+    -- a target), feedback, remove last
+    local planner = card.goal.plannerOwner ~= nil and FGT.OpenGearSet ~= nil
     local order = { M.rows[1], M.rows[4] }
+    if planner then table.insert(order, 1, M.rows[6]) end
+    M.rows[6]:SetShown(planner)
     if card.goal.target then table.insert(order, M.rows[3]) end
     table.insert(order, M.rows[5])
     table.insert(order, M.rows[2])
@@ -14937,6 +14994,130 @@ do
 end
 
 -- ============================================================
+-- Auction House prices for "or buy it" steps. The addon does not scan the
+-- Auction House itself: it reads the price another addon saved at its last
+-- scan (Auctionator, then TradeSkillMaster), and asks that addon (or the
+-- game's own Auction House) to search when it is open.
+-- ============================================================
+do
+    local CALLER = "Forever Goal Tracker" -- (the name Auctionator's API asks callers for)
+    -- Auctionator's public API (Auctionator.API.v1), when it is installed
+    local function AuctionatorAPI()
+        local addon = rawget(_G, "Auctionator")
+        return addon and addon.API and addon.API.v1
+    end
+    FGT.BUY_HEX = "c9b37a" -- the parchment gold of the other small step links ("show on map")
+    -- { price = copper, source = "Auctionator", age = days or nil, market = true when TSM's market value },
+    -- or nil and whether a price addon is installed at all
+    function FGT.AuctionPrice(itemId, link)
+        local api = AuctionatorAPI()
+        if api then
+            local ok, price
+            if link and api.GetAuctionPriceByItemLink then ok, price = pcall(api.GetAuctionPriceByItemLink, CALLER, link) end
+            if not (ok and price) and api.GetAuctionPriceByItemID then ok, price = pcall(api.GetAuctionPriceByItemID, CALLER, itemId) end
+            if ok and type(price) == "number" and price > 0 then
+                local age
+                if api.GetAuctionAgeByItemID then
+                    local fine, days = pcall(api.GetAuctionAgeByItemID, CALLER, itemId)
+                    age = fine and type(days) == "number" and days or nil
+                end
+                return { price = price, source = "Auctionator", age = age }
+            end
+        end
+        local tsm = rawget(_G, "TSM_API")
+        if tsm and tsm.GetCustomPriceValue then
+            local itemString = "i:" .. itemId
+            if link and tsm.ToItemString then
+                local ok, str = pcall(tsm.ToItemString, link)
+                if ok and type(str) == "string" then itemString = str end
+            end
+            for _, source in ipairs({ "DBMinBuyout", "DBMarket" }) do
+                local ok, price = pcall(tsm.GetCustomPriceValue, source, itemString)
+                if ok and type(price) == "number" and price > 0 then
+                    return { price = price, source = "TradeSkillMaster", market = source == "DBMarket" }
+                end
+            end
+        end
+        return nil, (api or tsm) and true or false
+    end
+    -- 12 [gold] 34 [silver] 5 [copper]: each number with its coin after it, as the game shows money
+    -- (a coin that is zero is left out, unless the whole amount is)
+    FGT.needsTips = {} -- (the steps' "Needs Tailoring" tooltips, by goal and step)
+    -- Codex's white icons, tinted inline: the warning in the alert red, the recipe scroll in the
+    -- parchment gold of the small step links (64x64 textures)
+    FGT.ALERT_ICON = "|T" .. FGT.Icon("warning-white") .. ":14:14:0:-1:64:64:0:64:0:64:255:90:74|t"
+    FGT.RECIPE_ICON = "|T" .. FGT.Icon("recipe-scroll-white") .. ":14:14:0:-1:64:64:0:64:0:64:201:179:122|t"
+    local COINS = { "Interface\\MoneyFrame\\UI-GoldIcon", "Interface\\MoneyFrame\\UI-SilverIcon", "Interface\\MoneyFrame\\UI-CopperIcon" }
+    function FGT.MoneyText(copper)
+        copper = math.floor(copper or 0)
+        local parts = { math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100 }
+        local out = {}
+        for i, n in ipairs(parts) do
+            if n > 0 or (i == 3 and #out == 0) then out[#out + 1] = n .. "|T" .. COINS[i] .. ":0:0:2:0|t" end
+        end
+        return table.concat(out, " ")
+    end
+    local function AuctionOpen()
+        local classic, modern = rawget(_G, "AuctionFrame"), rawget(_G, "AuctionHouseFrame")
+        return (classic and classic.IsShown and classic:IsShown()) or (modern and modern.IsShown and modern:IsShown()) or false
+    end
+    FGT.AuctionOpen = AuctionOpen
+    -- the item's name with its planned random bonus, as the Auction House lists it
+    local function BuyName(itemId, bonusId)
+        local name = FGT.ItemInfo(itemId)
+        local gear = FGT.GearCatalog and FGT.GearCatalog.Get(itemId)
+        if gear and bonusId and FGT.GearCatalog.BonusName then return FGT.GearCatalog.BonusName(gear, bonusId) end
+        -- (a recipe item the game hasn't sent yet: the planner's list knows its name)
+        local recipe = not (name or gear) and FGT.GearCatalog and FGT.GearCatalog.RecipeItem and FGT.GearCatalog.RecipeItem(itemId)
+        return name or (gear and gear.name) or (recipe and recipe.name)
+    end
+    function FGT.ShowBuyTip(owner, itemId, bonusId)
+        local link = bonusId and ("item:" .. itemId .. ":0:0:0:0:0:" .. bonusId) or nil
+        local found, installed = FGT.AuctionPrice(itemId, link)
+        GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
+        GameTooltip:AddLine("Buy " .. (BuyName(itemId, bonusId) or "it") .. " on the Auction House", 1, 1, 1, true)
+        if found then
+            GameTooltip:AddDoubleLine(found.market and "Market value" or "Lowest buyout", FGT.MoneyText(found.price),
+                C.INK2[1], C.INK2[2], C.INK2[3], 1, 1, 1)
+            local when = found.age and (found.age == 0 and ", today" or found.age == 1 and ", 1 day ago" or (", " .. found.age .. " days ago")) or ""
+            GameTooltip:AddLine("From " .. found.source .. "'s last scan" .. when .. ".", C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3], true)
+        elseif installed then
+            GameTooltip:AddLine("No price yet: your auction addon hasn't seen it in a scan.", C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3], true)
+        else
+            GameTooltip:AddLine("Install Auctionator or TradeSkillMaster to see its price here.", C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3], true)
+        end
+        GameTooltip:AddLine(AuctionOpen() and "Click: search the Auction House" or "Click at the Auction House to search for it",
+            C.TITLE[1], C.TITLE[2], C.TITLE[3])
+        GameTooltip:Show()
+    end
+    -- Search for it: Auctionator's search when it is installed, else the game's own Auction House.
+    function FGT.BuyClick(itemId, bonusId)
+        local name = BuyName(itemId, bonusId)
+        if not name then return false end
+        if not AuctionOpen() then
+            print(TAG .. "Open the Auction House, then click buy it to search for " .. name .. ".")
+            return false
+        end
+        local api = AuctionatorAPI()
+        if api and api.MultiSearchExact and pcall(api.MultiSearchExact, CALLER, { name }) then return true end
+        local browse, search = rawget(_G, "BrowseName"), rawget(_G, "AuctionFrameBrowse_Search")
+        if browse and search then
+            local tab = rawget(_G, "AuctionFrameTab1")
+            if tab and tab.Click then tab:Click() end
+            browse:SetText(name)
+            return pcall(search)
+        end
+        local modern = rawget(_G, "AuctionHouseFrame")
+        local bar = modern and modern.SearchBar
+        if bar and bar.SearchBox and bar.StartSearch then
+            bar.SearchBox:SetText(name)
+            return pcall(bar.StartSearch, bar)
+        end
+        return false
+    end
+end
+
+-- ============================================================
 -- Item and Wowhead links on steps. A step whose rule names an item
 -- (set pieces, materials to gather) shows the game's item tooltip on
 -- hover and links the item in chat on shift-click; right-click opens a
@@ -14999,12 +15180,15 @@ do
             ---@type string?
             local name, _, quality = FGT.ItemInfo(id)
             if variants then name = nil end -- "Swift Ram", not "Swift Brown Ram"
+            -- the item's own name goes first, except under a planned random bonus: then the full
+            -- name ("Ivycloth Cloak of Healing") is linked whole, the bare name only as a fallback
+            local at = (row.bonusId and id == row.itemId) and (#names + 1) or 1
             if not name and not variants then
                 -- an item Forever hasn't revealed: the planner's database still
                 -- knows its name and quality, so it stays a link (its tooltip
                 -- says "Not revealed yet")
                 local gear = FGT.GearCatalog and FGT.GearCatalog.Get(id)
-                if gear then table.insert(names, 1, gear.name); quality = quality or gear.q end
+                if gear then table.insert(names, at, gear.name); quality = quality or gear.q end
             end
             if not name then
                 -- (never ask again for an item the game said it doesn't have:
@@ -15014,10 +15198,10 @@ do
                     if C_Item and C_Item.RequestLoadItemDataByID then C_Item.RequestLoadItemDataByID(id) end
                 end
             else
-                table.insert(names, 1, name)
+                table.insert(names, at, name)
                 -- "Lok'delar, Stave of the Ancient Keepers" is "Lok'delar" in steps
                 local short = name:match("^(.-), ")
-                if short then table.insert(names, 2, short) end
+                if short then table.insert(names, at + 1, short) end
             end
             quality = quality or FGT.stepQuality
             -- white and grey items would vanish in the near-white step text,
@@ -15047,6 +15231,14 @@ do
                     end
                 end
                 if linked then break end
+            end
+        end
+        -- "Craft X with Tailoring, or buy it": "buy it" shows the Auction House price and searches for it
+        if row.itemId then
+            local s, e = text:find(", or buy it", 1, true)
+            if s then
+                text = text:sub(1, s + 4) .. "|cff" .. FGT.BUY_HEX .. "|Hfgtbuy:" .. row.itemId .. (row.bonusId and (":" .. row.bonusId) or "")
+                    .. "|hbuy it|h|r" .. text:sub(e + 1)
             end
         end
         row.text:SetText(text)

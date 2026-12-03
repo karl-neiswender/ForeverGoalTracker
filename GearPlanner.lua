@@ -154,8 +154,11 @@ local function SyncGoal(build, ownerKey)
                 or trinket and (trinket == "0" and " (Trinket 1)" or " (Trinket 2)") or ""
             -- A step per planned slot; the same item twice needs two owned copies.
             local step = { text = acquisition .. suffix,
-                auto = { item = item.id, count = copies[item.id], forCharacter = ownerKey, bonusName = bonusName, bonus = bonusId },
+                auto = { item = item.id, count = copies[item.id], forCharacter = ownerKey, bonusName = bonusName, bonus = bonusId,
+                    needs = Cat.Needs(item) },
                 plannerSlot = slot,
+                -- a crafted item: where its recipe comes from (a line under the step)
+                recipe = Cat.RecipeLine(item, owner and owner.faction),
                 slotSuffix = suffix ~= "" and suffix or nil, -- left off where the goal page shows the slot
                 tip = advice, reagents = Cat.Reagents(item.id) }
             local library, kind = Cat.GoalFor(item.id, owner and owner.faction)
@@ -192,7 +195,6 @@ local function SyncGoal(build, ownerKey)
     local preset = build.preset and Cat.PRESETS[build.preset]
     if preset and preset.note then goal.tips[#goal.tips + 1] = preset.note end
     if FGT.isForever then
-        if classic then goal.tips[#goal.tips + 1] = "Sources shown are from Classic Era. Availability in Forever is Unconfirmed." end
         if unrevealed then goal.tips[#goal.tips + 1] = "Some of these items are not revealed in Forever yet." end
     end
     DB.progress[id] = nextProgress
@@ -228,6 +230,78 @@ function FGT.PlannerElsewhere(goal, step)
     end
     if mail then return "On " .. mail .. ": mail it to " .. ownerName end
     if bound then return bound .. " has one, but it's soulbound. " .. ownerName .. " needs their own" end
+end
+-- A character's rank in a profession: read live for the one logged in, otherwise from their last
+-- login (only professions a tracked goal watched were saved). known: false when nobody looked.
+local SK = {}
+function SK.LiveSkill(name)
+    if GetProfessions and GetProfessionInfo then
+        local list = { GetProfessions() }
+        for i = 1, 6 do
+            if list[i] then
+                local n, _, rank = GetProfessionInfo(list[i])
+                if n == name then return rank or 0 end
+            end
+        end
+    end
+    if GetNumSkillLines and GetSkillLineInfo then
+        for i = 1, GetNumSkillLines() do
+            local n, header, _, rank = GetSkillLineInfo(i)
+            if n == name and not header then return rank or 0 end
+        end
+        return 0
+    end
+end
+function SK.SkillOf(key, name)
+    if key == U.charKey() then
+        local live = SK.LiveSkill(name)
+        if live then return live, true end
+    end
+    local c = (ForeverGoalTrackerDB.characters or {})[key]
+    local known = c and c.skillsChecked and c.skillsChecked[name] and true or false
+    return (c and c.skills and c.skills[name]) or 0, known
+end
+-- What a planned item needs that its character lacks, as tooltip lines ("Requires Engineering
+-- (125) to use. Pegasis has 80."), a tag for the slot row ("Engineering") and the step's short
+-- label ("Needs Engineering 125").
+-- done: the step is finished, so the craft no longer matters (using it still does).
+function FGT.GearNeeds(item, key, done)
+    local needs = Cat.Needs(item)
+    if not needs then return nil end
+    local c = (ForeverGoalTrackerDB.characters or {})[key]
+    local who = (c and c.name and FGT.CharacterFullName(c)) or (key == U.charKey() and UnitName("player")) or "This set's character"
+    local lines, tag, short = {}, nil, {}
+    for _, need in ipairs(needs) do
+        -- (once the item is in hand, only a profession to use it still matters)
+        local craft = need.craft and not done
+        local use = need.rank > 1 and ("Requires " .. need.name .. " (" .. need.rank .. ") to use.") or nil
+        if craft or use or not need.craft then
+            local have, known = SK.SkillOf(key, need.name)
+            if not known or have < need.rank then
+                local status = not known and "" or have > 0 and (" " .. who .. " has " .. have .. ".")
+                    or (" " .. who .. " has no " .. need.name .. ".")
+                if craft then
+                    lines[#lines + 1] = (use and (use .. " ") or "") .. "Binds on pickup, so " .. who .. " must craft it with "
+                        .. need.name .. "." .. status
+                else
+                    lines[#lines + 1] = (use or ("Requires " .. need.name .. " to use.")) .. status
+                end
+                if known then tag = tag or need.name end
+                short[#short + 1] = need.name .. ((use and not craft) and (" " .. need.rank) or "")
+            end
+        end
+    end
+    if not lines[1] then return nil end
+    return lines, tag, "Needs " .. table.concat(short, ", ")
+end
+-- The goal step's warning: the set's character lacks a profession its item needs. Returns the
+-- short label for the step ("Needs Tailoring") and the lines its tooltip explains it with.
+function FGT.PlannerNeeds(goal, step, done)
+    local rule = type(step) == "table" and step.auto
+    if not (goal and goal.plannerOwner and rule and rule.forCharacter and type(rule.item) == "number") then return nil end
+    local lines, _, short = FGT.GearNeeds(Cat.Get(rule.item), rule.forCharacter, done)
+    if not lines then return nil end
+    return short, lines
 end
 -- Another character's set shows that character's saved progress: say how fresh it is.
 function FGT.PlannerFreshness(goal)
@@ -1307,11 +1381,14 @@ function LG.Has(itemId, named)
     local c = (ForeverGoalTrackerDB.characters or {})[who.key]
     return ((c and c.items and c.items[itemId]) or 0) > 0
 end
--- A row reads: icon, name, the enhancement, the owned check. The name ends where the
--- enhancement begins (a "+" square, or the planned one's icon in a green frame).
+-- A row reads: icon, name, the random bonus dice, the enhancement, the owned check. The name ends
+-- where the first square begins (the dice, a "+" square, or the planned enhancement's icon).
 function EN.Anchor(button)
-    local ench = button.enchant
-    local stop = (ench.applied:IsShown() and ench.applied) or (ench:IsShown() and ench) or button.owned
+    local ench, roll = button.enchant, button.bonus
+    local after = (ench.applied:IsShown() and ench.applied) or (ench:IsShown() and ench) or nil
+    roll:ClearAllPoints()
+    if after then roll:SetPoint("RIGHT", after, "LEFT", -4, 0) else roll:SetPoint("RIGHT", button.owned, "LEFT", -6, 0) end
+    local stop = (roll:IsShown() and roll) or after or button.owned
     button.itemName:ClearAllPoints()
     button.itemName:SetPoint("LEFT", button.icon, "RIGHT", 7, 0)
     button.itemName:SetPoint("RIGHT", stop, "LEFT", -6, 0)
@@ -1350,7 +1427,52 @@ function FGT.GearBonusTip(item, id)
     local entry = Cat.BonusEntry(item, id)
     return "Random bonus: only " .. entry.name .. " counts (" .. (entry.range ~= "" and (entry.range .. ", ") or "")
         .. BN.Odds(entry.chance) .. "). The Auction House often has one."
-        .. (FGT.isForever and " Classic Era odds; Unconfirmed in WoW Forever." or "")
+end
+-- The dice square on a slot row: the item rolls a random bonus. The "+" square's size and border
+-- until a roll is planned; then the green frame planned enhancements wear, the dice in colour.
+BN.DICE = "Interface\\Buttons\\UI-GroupLoot-Dice-Up"
+function BN.EdgeAt(self, t)
+    if self.rolled then
+        if self.hovered then self:SetBackdropBorderColor(0.55, 1, 0.48, 1) else self:SetBackdropBorderColor(0.12, 1, 0, 0.9) end
+        return
+    end
+    local from, to = styles.button.edge, styles.btnHover.edge
+    self:SetBackdropBorderColor(from[1] + (to[1] - from[1]) * t, from[2] + (to[2] - from[2]) * t,
+        from[3] + (to[3] - from[3]) * t, (from[4] or 1) + ((to[4] or 1) - (from[4] or 1)) * t)
+end
+function BN.PaintSquare(roll)
+    PaintButton(roll)
+    roll.dice:SetDesaturated(not roll.rolled)
+    roll.dice:SetAlpha((roll.rolled or roll.hovered or roll.chosen) and 1 or 0.7)
+end
+-- The dice's tooltip: every bonus the item rolls, its stats and odds, the planned one in green.
+function BN.Tooltip(owner, item, plannedId)
+    local rolls = item and Cat.Bonuses(item)
+    if not rolls then return end
+    local planned = plannedId and Cat.BonusEntry(item, plannedId)
+    GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
+    GameTooltip:SetText("Random bonus", 1, 1, 1)
+    if planned then
+        GameTooltip:AddLine("Planned: " .. planned.name, 0.12, 1, 0)
+    else
+        GameTooltip:AddLine("None planned yet", 0.8, 0.75, 0.65)
+    end
+    GameTooltip:AddLine(" ")
+    for _, entry in ipairs(rolls) do
+        local mine = entry == planned
+        local left = entry.name .. (entry.range ~= "" and ("  |cff8f897c" .. entry.range .. "|r") or "")
+        local odds = (BN.Odds(entry.chance):gsub(" of drops", ""))
+        if mine then
+            GameTooltip:AddDoubleLine(left, odds, 0.12, 1, 0, 0.12, 1, 0)
+        else
+            GameTooltip:AddDoubleLine(left, odds, 0.93, 0.9, 0.84, 0.8, 0.75, 0.65)
+        end
+    end
+    if FGT.isForever then GameTooltip:AddLine("Classic Era odds; Unconfirmed in WoW Forever.", 0.8, 0.75, 0.65, true) end
+    GameTooltip:AddLine(" ")
+    GameTooltip:AddLine(planned and "Click: change · Right-click: remove" or "Click: choose a bonus",
+        colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
+    GameTooltip:Show()
 end
 -- The slot column: "Equipment" and how many slots are filled, then the groups' rows in a scroll
 -- area with the shared scroll bar and edge fades (short windows scroll; nothing is cut off).
@@ -1433,6 +1555,16 @@ for _, spec in ipairs(slots) do
     applied:SetPoint("RIGHT", button.owned, "LEFT", -6, 0)
     applied:Hide(); EN.PaintApplied(applied)
     ench.applied = applied
+    -- the dice: this item rolls a random bonus ("of the Owl"); hover lists them, click plans one
+    local roll = Button(button, "", 18, 18, 12)
+    roll:SetFrameLevel(button:GetFrameLevel() + 2)
+    roll:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    roll.EdgeAt = BN.EdgeAt
+    roll.dice = roll:CreateTexture(nil, "OVERLAY")
+    roll.dice:SetTexture(BN.DICE); roll.dice:SetSize(14, 14); roll.dice:SetPoint("CENTER")
+    roll:SetPoint("RIGHT", button.owned, "LEFT", -6, 0)
+    roll:Hide()
+    button.bonus = roll
 end
 -- Stack the groups: rows the character has (ammo only for classes that shoot, a quiver only for
 -- Hunters), each group under its small heading.
@@ -1638,6 +1770,7 @@ local function Deselect()
         button.chosen = false; PaintButton(button)
         button.enchant.chosen = false; PaintButton(button.enchant)
         button.enchant.applied.chosen = false; EN.PaintApplied(button.enchant.applied)
+        button.bonus.chosen = false; BN.PaintSquare(button.bonus)
     end
     -- a hidden helm or the other weapons go back once their slot is no longer being chosen
     -- (a gear fade under way repaints at its midpoint anyway)
@@ -2319,6 +2452,7 @@ for _, spec in ipairs(slots) do
         if item then
             FGT.ShowItemTip(self, item.id, nil, Cat.BonusName(item, bonusId), false, function(tip)
                 tip:AddLine(SlotLabel(slot), 0.8, 0.75, 0.65)
+                for _, line in ipairs((FGT.GearNeeds(item, Who().key)) or {}) do tip:AddLine(line, 1, 0.35, 0.29, true) end
                 if bonusId then
                     tip:AddLine("Random bonus: rolls on " .. BN.Odds(Cat.BonusChance(item, bonusId)), 0.8, 0.75, 0.65, true)
                 elseif Cat.Bonuses(item) then
@@ -2382,6 +2516,29 @@ for _, spec in ipairs(slots) do
     end)
     ench.applied:SetScript("OnLeave", function(self)
         self.hovered = false; EN.PaintApplied(self); GameTooltip:Hide()
+    end)
+    -- The dice: click opens the item's bonuses to plan one; right-click removes the planned one.
+    local roll = button.bonus
+    roll:SetScript("OnClick", function(self, mouse)
+        if not selected then return end
+        if mouse == "RightButton" then
+            if FGT.GearBonusOf(selected, slotIds[slot]) then
+                selected.bonuses[slotIds[slot]] = nil; BN.Prune(selected)
+                Deselect(); Save(true); Refresh()
+            end
+            return
+        end
+        Deselect(); selectedSlot = slot; EN.mode, EN.bonus = true, true
+        self.chosen = true; BN.PaintSquare(self)
+        OpenPicker(true)
+    end)
+    roll:SetScript("OnEnter", function(self)
+        self.hovered = true; Hover(self, true); BN.PaintSquare(self)
+        local item = selected and Cat.Get(selected.slots[slotIds[slot]])
+        BN.Tooltip(self, item, FGT.GearBonusOf(selected, slotIds[slot]))
+    end)
+    roll:SetScript("OnLeave", function(self)
+        self.hovered = false; Hover(self, false); BN.PaintSquare(self); GameTooltip:Hide()
     end)
 end
 -- The slot's planned item: its Library goal, or a gear set of its own made from it (build.single).
@@ -2857,7 +3014,9 @@ Refresh = function()
         button.icon:SetAlpha(item and 1 or 0.5)
         if item then
             -- a planned item this set's level can't wear yet: its level in red before the name
+            local _, lacking = FGT.GearNeeds(item, Who().key)
             button.itemName:SetText((LG.TooHigh(item) and ("|cffff5a4aLv " .. item.req .. "|r  ") or "")
+                .. (lacking and ((FGT.ALERT_ICON or "") .. "|cffff5a4a" .. lacking .. "|r  ") or "")
                 .. Cat.BonusName(item, FGT.GearBonusOf(selected, slotIds[slot])))
             local c = QUALITY[item.q] or QUALITY[1]
             button.itemName:SetTextColor(c[1], c[2], c[3])
@@ -2880,6 +3039,10 @@ Refresh = function()
         ench.applied:SetShown(e and true or false)
         if e then ench.applied.icon:SetTexture(Cat.EnchantIcon(e)); EN.PaintApplied(ench.applied) end
         PaintButton(ench)
+        local roll = button.bonus
+        roll.rolled = FGT.GearBonusOf(selected, slotIds[slot]) and true or false
+        roll:SetShown(item ~= nil and Cat.Bonuses(item) ~= nil)
+        BN.PaintSquare(roll)
         EN.Anchor(button)
         if button:IsShown() then shown = shown + 1; if item then filled = filled + 1 end end
     end

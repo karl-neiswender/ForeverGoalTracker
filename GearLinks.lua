@@ -133,6 +133,7 @@ FGT.GEARLINKS = [==[
 3586|Q|99
 3604|Q|58
 3605|Q|58
+3609|Q|1578
 3733|Q|498
 3739|Q|546
 3741|Q|501
@@ -187,6 +188,7 @@ FGT.GEARLINKS = [==[
 4139|Q|331
 4140|Q|204
 4197|Q|1102,1101
+4355|V|6567,2381
 4430|Q|521
 4443|Q|1164
 4504|Q|633
@@ -341,7 +343,9 @@ FGT.GEARLINKS = [==[
 5818|Q|1044
 5820|Q|1031
 5944|Q|153
+5973|V|2810,4877,2821,3958
 5976|V|5052,5188,5049,5190,5193,5191,5189
+6047|V|5411
 6084|Q|176
 6085|Q|176
 6087|Q|166
@@ -357,9 +361,17 @@ FGT.GEARLINKS = [==[
 6194|Q|474
 6215|Q|176
 6223|Q|253
+6270|V|3364,3522,66,4189,3485
+6272|V|3556,1250,4168,3499,3485
+6274|V|1347,3364,843,2394,5944
+6275|V|4168,1454,4577,3499,1474,2669
 6282|Q|550
 6335|Q|1013
+6401|V|2394,2669
 6414|Q|1014
+6474|V|5783
+6475|V|5783
+6476|Q|1487
 6477|Q|899
 6480|Q|1486
 6481|Q|1487
@@ -381,6 +393,7 @@ FGT.GEARLINKS = [==[
 6676|Q|1059
 6677|Q|1078
 6678|Q|1081
+6710|Q|1582
 6719|Q|1135
 6720|Q|1136
 6721|Q|976
@@ -391,6 +404,7 @@ FGT.GEARLINKS = [==[
 6727|Q|1189
 6729|Q|1137
 6732|Q|1137
+6735|Q|1618
 6737|Q|1184
 6738|Q|1184
 6739|Q|1197
@@ -459,8 +473,12 @@ FGT.GEARLINKS = [==[
 7002|Q|6561,1200
 7003|Q|1275
 7004|Q|1275
+7087|V|2670
+7088|V|6568
+7089|V|6576,6574
 7106|Q|181
 7107|Q|181
+7114|V|9636,2679
 7115|Q|1822
 7116|Q|1822
 7117|Q|1822
@@ -471,6 +489,8 @@ FGT.GEARLINKS = [==[
 7132|Q|1847
 7133|Q|1848
 7229|Q|957
+7289|V|2697
+7290|V|2679
 7298|Q|2242,2239,2206,1978
 7326|Q|1503
 7327|Q|1503
@@ -480,7 +500,10 @@ FGT.GEARLINKS = [==[
 7335|Q|1081
 7336|Q|1081
 7344|Q|55
+7361|V|6731
+7362|V|3537
 7371|V|4602,1287,7976
+7451|V|7854,4589,7852,4225
 7507|Q|1880,1882
 7508|Q|1884,1861
 7509|Q|1941
@@ -490,8 +513,10 @@ FGT.GEARLINKS = [==[
 7513|Q|1952
 7514|Q|1952
 7515|Q|1958
+7560|V|5175,6730
 7606|Q|2040
 7607|Q|2040
+7613|V|2698,2679
 7673|Q|2361
 7738|Q|2139
 7739|Q|2139
@@ -501,7 +526,25 @@ FGT.GEARLINKS = [==[
 7750|Q|1051
 7751|Q|1051
 7888|Q|2341
+7978|Q|2752
+7979|Q|2751
+7980|Q|2754
+7981|Q|2753
+7982|Q|2755
+7983|Q|2761
+7984|Q|2762
+7985|Q|2763
+7995|V|8176,8161
+8030|V|11278
 8071|Q|1487
+8403|Q|2848,2855
+8404|Q|2849,2856,82657
+8405|Q|2850,2857
+8406|Q|2851,2858
+8407|Q|2852,2859
+8408|Q|2853,2860
+8409|V|7854,8160
+9367|Q|2758
 9513|Q|1884,1861
 9514|Q|1880,1882
 9515|Q|1946
@@ -581,13 +624,20 @@ FGT.GEARLINKS = [==[
 9705|Q|1168
 9706|Q|1168
 10043|Q|981
+10311|V|4168,3005
+10314|V|3364,8681
+10317|V|3364,8681
+10318|V|2672
+10321|V|4577,8681
 10358|Q|2418
 10359|Q|2418
 10418|Q|3321
 10455|Q|3373
 10461|Q|3379
 10462|Q|3385
+10463|Q|3402
 10549|Q|314
+10607|V|8678
 10637|Q|1358
 10638|Q|1358
 10652|Q|3129
@@ -612,6 +662,7 @@ FGT.GEARLINKS = [==[
 10709|Q|3507
 10710|Q|3525
 10711|Q|1048
+10728|V|2663
 10739|Q|3566
 10740|Q|3566
 10741|Q|3566
@@ -633,6 +684,7 @@ FGT.GEARLINKS = [==[
 10824|Q|3341,3636
 10826|Q|3161
 10827|Q|3161
+10858|V|1471,9179,8878
 10919|Q|862,962
 11120|Q|3507
 11122|Q|2770
@@ -728,6 +780,9 @@ FGT.GEARLINKS = [==[
 12113|Q|3907,4263
 12114|Q|3907,4263
 12115|Q|3907,4263
+12162|V|2843,5512,3356
+12163|V|2482
+12164|V|2483,1146
 12185|Q|4621
 12247|V|225,3539,4235
 12248|V|2843,14846,4888,1146
@@ -750,9 +805,26 @@ FGT.GEARLINKS = [==[
 12548|Q|4363
 12584|V|12782
 12631|Q|5124
+12687|Q|7659
+12688|Q|7653
+12690|Q|7655
+12696|Q|5127
+12699|Q|5124
+12700|Q|7654
+12701|Q|7657
+12705|Q|7656
+12715|Q|7658
+12725|Q|7651
+12726|Q|7650
+12727|Q|7649
 12752|Q|5063
 12756|Q|5067
 12757|Q|5068
+12819|V|11278
+12821|Q|5306
+12823|V|11278
+12824|Q|8869,5305
+12825|Q|5307
 12895|Q|5166
 12903|Q|5167
 12945|Q|5167
@@ -763,6 +835,9 @@ FGT.GEARLINKS = [==[
 13243|Q|5265
 13246|Q|5265
 13249|Q|5265
+13287|V|2819
+13288|V|2816
+13309|V|2682,6730
 13315|Q|5282
 13473|Q|5051
 13474|Q|5060
@@ -782,6 +857,15 @@ FGT.GEARLINKS = [==[
 14002|Q|5466
 14022|Q|5342
 14023|Q|5344
+14469|V|7940
+14472|V|7940
+14481|V|11189
+14483|V|12022
+14488|V|7940
+14627|V|2668
+14630|V|2670
+14635|V|2699
+14639|V|2682,3495,2683
 15104|Q|697
 15105|Q|4975
 15106|Q|4964
@@ -856,6 +940,18 @@ FGT.GEARLINKS = [==[
 15707|Q|5242
 15708|Q|5242
 15709|Q|5242
+15724|V|12956
+15725|V|12942,12943
+15726|V|11874
+15729|V|12957
+15734|V|7854,7852
+15735|V|12958
+15740|V|11189
+15741|V|12942,12943
+15751|V|12957
+15756|V|12941
+15758|V|12959
+15762|V|12956
 15782|Q|5056
 15783|Q|5056
 15784|Q|5121
@@ -1027,6 +1123,11 @@ FGT.GEARLINKS = [==[
 17004|Q|6136
 17005|Q|6621
 17006|Q|6621
+17017|V|12944
+17018|V|12944
+17022|V|12944
+17023|V|12944
+17025|V|12944
 17039|Q|6521
 17042|Q|6521
 17043|Q|6521
@@ -1034,6 +1135,12 @@ FGT.GEARLINKS = [==[
 17045|Q|5125
 17046|Q|1046
 17047|Q|1035
+17049|V|12944
+17051|V|12944
+17052|V|12944
+17053|V|12944
+17059|V|12944
+17060|V|12944
 17508|Q|1049
 17523|Q|6041
 17578|V|12777
@@ -1094,6 +1201,7 @@ FGT.GEARLINKS = [==[
 17909|Q|7167
 18022|Q|6163
 18042|Q|7341,7342
+18239|V|2699
 18348|Q|7509
 18366|Q|7703,1318
 18367|Q|7703,1318
@@ -1145,12 +1253,15 @@ FGT.GEARLINKS = [==[
 18471|Q|7505
 18472|Q|7501
 18473|Q|7503
+18487|V|14371
 18491|Q|7488,7489
 18535|Q|5526
 18536|Q|5526
 18585|Q|7541
 18586|Q|7541
+18592|Q|7604
 18602|Q|7583
+18652|V|11185
 18714|Q|7634
 18762|Q|7603
 18825|V|12782
@@ -1197,6 +1308,7 @@ FGT.GEARLINKS = [==[
 18874|V|14581
 18876|V|12782
 18877|V|14581
+18949|V|4589,4225
 18951|Q|7704
 18957|Q|2561
 19019|Q|7787
@@ -1251,6 +1363,19 @@ FGT.GEARLINKS = [==[
 19128|Q|7701
 19141|Q|7727
 19159|Q|7861
+19203|V|10856,10857,11536
+19205|V|10856,10857,11536
+19206|V|12944
+19207|V|12944
+19208|V|12944
+19209|V|12944
+19210|V|12944
+19211|V|12944
+19212|V|12944
+19216|V|10856,10857,11536
+19217|V|10856,10857,11536
+19219|V|12944
+19220|V|12944
 19287|Q|7928
 19288|Q|7907
 19289|Q|7929
@@ -1271,6 +1396,12 @@ FGT.GEARLINKS = [==[
 19323|V|13216,13218,13219,13217
 19324|V|13216,13218,13219,13217
 19325|V|13216,13218,13219,13217
+19328|V|10856,10857,11536
+19329|V|10856,10857,11536
+19330|V|12944
+19331|V|12944
+19332|V|12944
+19333|V|12944
 19366|Q|7782,7784
 19383|Q|7782,7784
 19384|Q|7782,7784
@@ -1390,6 +1521,20 @@ FGT.GEARLINKS = [==[
 19619|Q|8146
 19620|Q|8147
 19621|Q|8148
+19764|V|14921
+19765|V|14921
+19766|V|14921
+19769|V|14921
+19770|V|14921
+19771|V|14921
+19772|V|14921
+19773|V|14921
+19776|V|14921
+19777|V|14921
+19778|V|14921
+19779|V|14921
+19780|V|14921
+19781|V|14921
 19812|Q|5213
 19822|Q|8079
 19823|Q|8078
@@ -1428,12 +1573,15 @@ FGT.GEARLINKS = [==[
 19990|Q|8257
 19991|Q|8232
 19992|Q|8232
+20000|V|14921
+20001|V|14921
 20006|Q|8257
 20033|Q|8077
 20034|Q|8069
 20035|Q|8253
 20036|Q|8253
 20037|Q|8253
+20040|V|12944
 20041|V|15127
 20042|V|15127
 20043|V|15127
@@ -1574,6 +1722,7 @@ FGT.GEARLINKS = [==[
 20220|V|15126
 20255|Q|8236
 20369|Q|8413
+20382|V|15293
 20425|V|14754
 20426|V|14754
 20427|V|14754
@@ -1593,6 +1742,12 @@ FGT.GEARLINKS = [==[
 20503|Q|8413
 20504|Q|8418
 20505|Q|8418
+20506|V|15293
+20507|V|15293
+20508|V|15293
+20509|V|15293
+20510|V|15293
+20511|V|15293
 20512|Q|8418
 20517|Q|8425
 20521|Q|8425
@@ -1600,6 +1755,7 @@ FGT.GEARLINKS = [==[
 20534|Q|8422
 20536|Q|8422
 20556|Q|8413
+20576|V|777
 20600|Q|8447
 20640|Q|8366
 20641|Q|8366
@@ -1847,6 +2003,10 @@ FGT.GEARLINKS = [==[
 22113|Q|8999,9007
 22149|Q|8949
 22150|Q|8949
+22209|V|15176
+22214|V|15176
+22219|V|15471
+22221|V|15471
 22272|Q|9053
 22274|Q|9053
 22347|Q|9023
@@ -1957,6 +2117,7 @@ FGT.GEARLINKS = [==[
 22678|Q|9228,9222,9224,9225
 22680|Q|9227,9221,9223,9226
 22681|Q|9227,9221,9223,9226
+22683|V|15179
 22688|Q|9227,9221,9223,9226
 22689|Q|9227,9221,9223,9226
 22690|Q|9227,9221,9223,9226
@@ -1974,6 +2135,15 @@ FGT.GEARLINKS = [==[
 22750|V|14753
 22752|V|14753
 22753|V|14753
+22766|V|15176
+22767|V|15176
+22768|V|15176
+22769|V|15293
+22770|V|15293
+22771|V|15293
+22772|V|15179
+22773|V|15179
+22774|V|15179
 22843|V|12792
 22852|V|12792
 22855|V|12792
@@ -2354,6 +2524,9 @@ FGT.GEARQUESTS = [==[
 1488|The Corrupter|H|5641|40
 1503|Forged Steel|H|5878|10
 1560|Tooga's Quest|AH|5955|50
+1578|Supplying the Front|A|6031|12
+1582|Moonglow Vest|A|6034|18
+1618|Gearing Redridge|A|6031|16
 1652|The Tome of Valor|A|6182|25
 1667|Dead-tooth Jack|A|294|10
 1682|Grey Iron Weapons|A|6031|10
@@ -2396,6 +2569,15 @@ FGT.GEARQUESTS = [==[
 2418|Power Stones|AH|2817|36
 2561|Druid of the Claw|A|7317|10
 2701|Heroes of Old|AH|7750|57
+2751|Barbaric Battlements|H|7790|32
+2752|On Iron Pauldrons|H|7790|32
+2753|Trampled Under Foot|H|7790|36
+2754|Horns of Frenzy|H|7790|36
+2755|Joys of Omosh|H|7790|36
+2758|The Origins of Smithing|A|7798|40
+2761|Smelt On, Smelt Off|AH|7802|45
+2762|The Great Silver Deceiver|AH|7802|45
+2763|The Art of the Imbue|AH|7802|45
 2767|Rescue OOX-22/FE!|AH|7807|45
 2768|Divino-matic Rod|AH|7407|47
 2770|Gahz'rilla|AH|4453|50
@@ -2404,6 +2586,18 @@ FGT.GEARQUESTS = [==[
 2841|Rig Wars|H|3412|35
 2845|Wandering Shay|A|7774|49
 2846|Tiara of the Deep|AH|6546|46
+2848|Wild Leather Shoulders|A|7852|45
+2849|Wild Leather Vest|A|7852|45
+2850|Wild Leather Helmet|A|7852|45
+2851|Wild Leather Boots|A|7852|45
+2852|Wild Leather Leggings|A|7852|45
+2853|Master of the Wild Leather|A|7852|45
+2855|Wild Leather Shoulders|H|7854|45
+2856|Wild Leather Vest|H|7854|45
+2857|Wild Leather Helmet|H|7854|45
+2858|Wild Leather Boots|H|7854|48
+2859|Wild Leather Leggings|H|7854|45
+2860|Master of the Wild Leather|H|7854|45
 2871|Delivering the Relic|A|7877|45
 2874|Deliver to MacKinley|AH|7881|45
 2903|The Battle Plans|H||43
@@ -2432,6 +2626,7 @@ FGT.GEARQUESTS = [==[
 3378|Prayer to Elune|A|8436|50
 3379|Shadoweaver|AH|8439|50
 3385|The Undermarket|AH|8439|50
+3402|The Undermarket|AH|8439|50
 3461|Return to Tymor|A|8392|52
 3463|Set Them Ablaze!|AH|8509|52
 3507|Betrayed|H|8576|56
@@ -2519,6 +2714,7 @@ FGT.GEARQUESTS = [==[
 5121|High Chief Winterfall|AH|9298|59
 5124|Fiery Plate Gauntlets|AH|10637|60
 5125|Aurius' Reckoning|AH|10917|60
+5127|The Demon Forge|AH|10918|60
 5147|Wanted - Arnak Grimtotem|H||29
 5151|Hypercapacitor Gizmo|H|10941|30
 5166|Breastplate of the Chromatic Flight|AH||60
@@ -2532,6 +2728,9 @@ FGT.GEARQUESTS = [==[
 5253|The Crystal of Zin-Malor|A|11079|58
 5265|The Argent Hold|AH|11034|60
 5282|The Restless Souls|AH|11140|60
+5305|Sweet Serenity|AH|11191|60
+5306|Snakestone of the Shadow Huntress|AH|11192|60
+5307|Corruption|AH|11193|60
 5321|The Sleeper Has Awakened|A|11218|20
 5342|The Last Barov|H|11022|60
 5344|The Last Barov|A|11023|60
@@ -2627,7 +2826,18 @@ FGT.GEARQUESTS = [==[
 7541|Service to the Horde|H|4047|45
 7583|Suppression|AH|14463|60
 7603|Kroshius' Infernal Core|AH|14470|55
+7604|A Binding Contract|AH||60
 7634|Ancient Sinew Wrapped Lamina|AH|14526|60
+7649|Enchanted Thorium Platemail: Volume I|AH||60
+7650|Enchanted Thorium Platemail: Volume II|AH||60
+7651|Enchanted Thorium Platemail: Volume III|AH||60
+7653|Imperial Plate Belt|AH|14567|60
+7654|Imperial Plate Boots|AH|14567|60
+7655|Imperial Plate Bracer|AH|14567|60
+7656|Imperial Plate Chest|AH|14567|60
+7657|Imperial Plate Helm|AH|14567|60
+7658|Imperial Plate Leggings|AH|14567|60
+7659|Imperial Plate Shoulders|AH|14567|60
 7701|WANTED: Overseer Maltorius|AH||50
 7703|Unfinished Gordok Business|AH|14325|60
 7704|Look at the Size of It!|AH||50
@@ -2864,6 +3074,7 @@ FGT.GEARQUESTS = [==[
 8790|Imperial Qiraji Regalia|AH|15378|60
 8791|The Fall of Ossirian|AH||60
 8802|The Savior of Kalimdor|AH|15379|60
+8869|Sweet Serenity|AH||60
 8905|An Earnest Proposition|A|16013|60
 8906|An Earnest Proposition|A|16013|60
 8907|An Earnest Proposition|A|16013|60
@@ -3041,8 +3252,10 @@ FGT.GEARQUESTS = [==[
 82062|Ever After|AH||
 82084|A Lesson in Literacy|AH||
 82086|A Lesson in Literacy|AH||
+82657|Wild Leather Vest|AH||
 ]==]
 FGT.GEARNPCS = [==[
+66|Tharynn Bouden|Trade Supplies|A|1429|41.8|67.2|Elwynn Forest
 151|Brog Hamfist|General Supplies|A|1429|43.9|65.9|Elwynn Forest
 152|Brother Danil|General Supplies|A|1429|47.5|41.6|Elwynn Forest
 167|Morhan Coppertongue|Metalsmith|A|1432|34.0|46.6|Loch Modan
@@ -3086,11 +3299,13 @@ FGT.GEARNPCS = [==[
 737|Kebok||AH|1434|27.0|77.1|Stranglethorn Vale
 739|Brother Nimetz||A|1434|37.8|3.6|Stranglethorn Vale
 773|Krazek||AH|1434|27.0|77.2|Stranglethorn Vale
+777|Amy Davenport|Tradeswoman|A|1433|29.1|47.3|Redridge Mountains
 789|Kimberly Hiett|Fletcher|A|1433|27.1|45.5|Redridge Mountains
 791|Lindsay Ashlock|General Supplies|A|1433|28.8|47.3|Redridge Mountains
 793|Kara Adams|Shield Crafter|A|1433|30.5|46.5|Redridge Mountains
 820|Scout Riell|The People's Militia|A|1436|56.7|47.4|Westfall
 829|Adlin Pridedrift|General Supplies|A|1426|30.1|71.5|Dun Morogh
+843|Gina MacGregor|Trade Supplies|A|1436|57.6|54.0|Westfall
 844|Antonio Perelli|Traveling Salesman|A|1429|78.1|72.9|Elwynn Forest
 859|Guard Berton||A|1433|26.3|46.6|Redridge Mountains
 878|Scout Galiaan|The People's Militia|A|1436|54.0|53.0|Westfall
@@ -3128,6 +3343,7 @@ FGT.GEARNPCS = [==[
 1343|Mountaineer Stormpike||A|1432|24.8|18.4|Loch Modan
 1344|Prospector Ironband||A|1432|65.9|65.6|Loch Modan
 1345|Magmar Fellhew||A|1432|64.9|66.7|Loch Modan
+1347|Alexandra Bolero|Tailoring Supplies|A|1453|43.2|74.1|Stormwind City
 1377|Pilot Stonegear||A|1426|49.6|48.6|Dun Morogh
 1379|Miran||A|1432|52.2|69.4|Loch Modan
 1416|Grimand Elmore||A|1453|51.8|12.1|Stormwind City
@@ -3142,6 +3358,8 @@ FGT.GEARNPCS = [==[
 1461|Murndan Derth|Gunsmith|A|1437|11.3|59.6|Wetlands
 1462|Edwina Monzor|Fletcher|A|1437|11.1|58.3|Wetlands
 1469|Vrok Blunderblast|Gunsmith|A|1432|35.8|43.5|Loch Modan
+1471|Jannos Ironwill|Superior Macecrafter|A|1417|46.0|47.7|Arathi Highlands
+1474|Rann Flamespinner|Tailoring Supplies|A|1432|35.9|45.9|Loch Modan
 1499|Magistrate Sevren||H|1420|61.3|50.8|Tirisfal Glades
 1500|Coleman Farthing||H|1420|61.7|52.3|Tirisfal Glades
 1646|Baros Alexston|City Architect|A|1453|49.2|30.3|Stormwind City
@@ -3174,7 +3392,9 @@ FGT.GEARNPCS = [==[
 2278|Melisara||H|1424|62.6|20.6|Hillsbrad Foothills
 2308|Andrew Brownell||H|1420|63.5|72.1|Tirisfal Glades
 2317|Elysa||AH|1416|39.3|14.3|Alterac Mountains
+2381|Micha Yance|Trade Goods|A|1424|48.9|55.0|Hillsbrad Foothills
 2382|Darren Malvew|Stablehand|A|1424|52.4|56.0|Hillsbrad Foothills
+2394|Mallen Swain|Tailoring Supplies|H|1424|61.9|21.0|Hillsbrad Foothills
 2401|Kayren Soothallow|General Goods|H|1424|62.6|19.9|Hillsbrad Foothills
 2418|Deathguard Samsa||H|1424|62.1|19.7|Hillsbrad Foothills
 2419|Deathguard Humbert||H|1424|62.7|20.2|Hillsbrad Foothills
@@ -3199,8 +3419,18 @@ FGT.GEARNPCS = [==[
 2594|Sprogger||AH|1434|26.7|73.7|Stranglethorn Vale
 2610|Shakes O'Breen|Blackwater Raiders|AH|1417|32.3|81.4|Arathi Highlands
 2634|Princess Poobah||AH|1434|38.5|80.6|Stranglethorn Vale
+2663|Narkk|Pirate Supplies|AH|1434|28.1|74.4|Stranglethorn Vale
+2668|Danielle Zipstitch|Tailoring Supplies|A|1431|75.9|45.6|Duskwood
+2669|Sheri Zipstitch|Tailoring Supplies|A|1431|75.7|45.6|Duskwood
+2670|Xizk Goodstitch|Tailoring Supplies|AH|1434|28.7|76.9|Stranglethorn Vale
+2672|Cowardly Crosby|Tailoring Supplies|AH|1434|27.0|82.5|Stranglethorn Vale
 2679|Wenna Silkbeard|Special Goods Dealer|A|1437|25.6|25.8|Wetlands
+2682|Fradd Swiftgear|Engineering Supplies|A|1437|26.4|25.8|Wetlands
+2683|Namdo Bizzfizzle|Engineering Supplies|A|1426|21.8|31.9|Dun Morogh
 2685|Mazk Snipeshot|Engineering Supplies|AH|1434|28.5|75.1|Stranglethorn Vale
+2697|Clyde Ranthal|Leatherworking Supplies|A|1433|89.0|70.9|Redridge Mountains
+2698|George Candarte|Leatherworking Supplies|H|1424|92.0|38.2|Hillsbrad Foothills
+2699|Rikqiz|Leatherworking Supplies|AH|1434|28.5|76.0|Stranglethorn Vale
 2700|Captain Nials||A|1417|45.8|47.6|Arathi Highlands
 2706|Tor'gan||H|1417|74.7|36.3|Arathi Highlands
 2712|Quae||A|1417|60.2|53.9|Arathi Highlands
@@ -3216,8 +3446,12 @@ FGT.GEARNPCS = [==[
 2803|Malygen|General Goods|A|1448|62.3|25.7|Felwood
 2806|Bale|General Goods|H|1448|34.7|53.2|Felwood
 2808|Vikki Lonsav|General Goods|A|1417|46.5|47.6|Arathi Highlands
+2810|Hammon Karwn|Superior Tradesman|A|1417|46.5|47.4|Arathi Highlands
+2816|Androd Fadran|Leatherworking Supplies|A|1417|45.1|46.8|Arathi Highlands
 2817|Rigglefuzz||AH|1418|42.4|52.9|Badlands
+2819|Tunkk|Leatherworking Supplies|H|1417|74.8|34.6|Arathi Highlands
 2820|Graud|General Goods|H|1417|74.1|32.4|Arathi Highlands
+2821|Keena|Trade Goods|H|1417|74.1|32.7|Arathi Highlands
 2839|Haren Kanmae|Superior Bowyer|AH|1434|28.3|74.6|Stranglethorn Vale
 2840|Kizz Bluntstrike|Macecrafter|AH|1434|28.3|75.2|Stranglethorn Vale
 2843|Jutak|Blade Trader|AH|1434|27.5|77.6|Stranglethorn Vale
@@ -3236,6 +3470,7 @@ FGT.GEARNPCS = [==[
 2988|Morin Cloudstalker||H|1412|57.2|61.2|Mulgore
 2993|Baine Bloodhoof||H|1412|47.5|60.2|Mulgore
 2997|Jyn Stonehoof|Weapons Merchant|H|1456|41.5|62.4|Thunder Bluff
+3005|Mahu|Leatherworking & Tailoring Supplies|H|1456|43.8|45.1|Thunder Bluff
 3015|Kuna Thunderhorn|Bowyer & Fletching Goods|H|1456|47.0|45.7|Thunder Bluff
 3018|Hogor Thunderhoof|Guns Merchant|H|1456|55.5|57.1|Thunder Bluff
 3019|Delgo Ragetotem|Axe Merchant|H|1456|54.1|57.2|Thunder Bluff
@@ -3264,6 +3499,8 @@ FGT.GEARNPCS = [==[
 3339|Captain Thalo'thas Brightsun||AH|1413|62.3|39.0|The Barrens
 3341|Gann Stonespire||H|1413|45.9|77.0|The Barrens
 3350|Asoran|General Goods Vendor|H|1454|46.1|40.8|Orgrimmar
+3356|Sumi|Blacksmithing Supplier|H|1454|82.6|23.9|Orgrimmar
+3364|Borya|Tailoring Supplies|H|1454|63.1|51.4|Orgrimmar
 3387|Jorn Skyseer||H|1413|44.9|59.1|The Barrens
 3388|Mahren Skyseer||AH|1413|65.8|43.9|The Barrens
 3389|Regthar Deathgate||H|1413|45.3|28.4|The Barrens
@@ -3289,12 +3526,16 @@ FGT.GEARNPCS = [==[
 3479|Nargal Deatheye|Weaponsmith|H|1413|51.2|29.2|The Barrens
 3481|Barg|General Supplies|H|1413|51.7|30.0|The Barrens
 3484|Kil'hala|Journeyman Tailor|H|1413|52.2|31.7|The Barrens
+3485|Wrahk|Tailoring Supplies|H|1413|52.3|31.7|The Barrens
 3486|Halija Whitestrider|Clothier|H|1413|52.3|31.9|The Barrens
 3488|Uthrok|Bowyer & Gunsmith|H|1413|51.1|29.1|The Barrens
 3492|Vexspindle|Cloth & Leather Armor Merchant|AH|1413|62.2|38.4|The Barrens
 3493|Grazlix|Armorer & Shieldcrafter|AH|1413|62.2|38.4|The Barrens
+3495|Gagsprocket|Engineering Goods|AH|1413|62.6|36.3|The Barrens
 3498|Jazzik|General Supplies|AH|1413|61.9|38.8|The Barrens
+3499|Ranik|Trade Supplies|AH|1413|61.9|38.7|The Barrens
 3521|Ak'Zeloth||H|1413|62.3|20.1|The Barrens
+3522|Constance Brisboise|Apprentice Clothier|H|1420|52.6|55.8|Tirisfal Glades
 3534|Wallace the Blind|Weaponsmith|AH|1421|46.5|86.5|Silverpine Forest
 3536|Kris Legace|Freewheeling Tradeswoman|AH|1424|80.1|38.9|Hillsbrad Foothills
 3537|Zixil|Merchant Supreme|AH|1424|55.6|34.8|Hillsbrad Foothills
@@ -3303,6 +3544,7 @@ FGT.GEARNPCS = [==[
 3543|Robert Aebischer|Superior Armorsmith|A|1424|51.2|57.0|Hillsbrad Foothills
 3552|Alexandre Lefevre|Leather Armor Merchant|H|1421|44.6|39.1|Silverpine Forest
 3554|Andrea Boynton|Clothier|H|1421|44.8|39.2|Silverpine Forest
+3556|Andrew Hilbert|Trade Goods|H|1421|43.2|40.7|Silverpine Forest
 3583|Barithras Moonshade||A|1439|37.3|43.6|Darkshore
 3587|Lyrai|General Supplies|A|1438|59.5|40.9|Teldrassil
 3589|Keina|Bowyer|A|1438|59.3|41.1|Teldrassil
@@ -3329,6 +3571,7 @@ FGT.GEARNPCS = [==[
 3897|Krolg|||1440|50.8|75.1|Ashenvale
 3920|Anilia||A|1440|78.3|44.8|Ashenvale
 3951|Bhaldaran Ravenshade|Bowyer|A|1440|50.3|67.3|Ashenvale
+3958|Lardan|Leatherworking Supplies|A|1440|34.8|49.8|Ashenvale
 3962|Haljan Oakheart|General Goods|A|1440|34.9|50.9|Ashenvale
 3978|Sage Truthseeker||H|1456|34.4|46.9|Thunder Bluff
 3979|Librarian Mae Paledust|Explorers' League|A|1426|63.1|23.1|Dun Morogh
@@ -3346,14 +3589,17 @@ FGT.GEARNPCS = [==[
 4085|Nizzik|Venture Armor Salesman|AH|1442|62.7|40.2|Stonetalon Mountains
 4086|Veenix|Venture Co. Merchant|AH|1442|58.2|51.7|Stonetalon Mountains
 4163|Syurna|Rogue Trainer|A|1457|37.0|21.9|Darnassus
+4168|Elynna|Tailoring Supplies|A|1457|64.6|21.6|Darnassus
 4170|Ellandrieth|General Goods Vendor|A|1457|64.8|52.9|Darnassus
 4173|Landria|Bow Merchant|A|1457|63.2|66.2|Darnassus
 4175|Vinasia|Cloth Armor Merchant|A|1457|60.7|72.5|Darnassus
 4182|Dalmond|General Goods|A|1439|37.4|40.5|Darkshore
 4185|Shaldyn|Clothier|A|1439|38.2|40.4|Darkshore
+4189|Valdaron|Tailoring Supplies|A|1439|38.1|40.6|Darkshore
 4198|Braelyn Firehand||H|1442|45.9|60.4|Stonetalon Mountains
 4201|Ziz Fizziks||AH|1442|59.0|62.6|Stonetalon Mountains
 4203|Ariyell Skyshadow|Weapon Merchant|A|1457|58.8|44.5|Darnassus
+4225|Saenorion|Leatherworking Supplies|A|1457|63.7|22.3|Darnassus
 4232|Glorandiir|Axe Merchant|A|1457|64.2|59.1|Darnassus
 4235|Turian|Thrown Weapons Merchant|A|1457|62.7|65.7|Darnassus
 4241|Mydrannul|General Goods Vendor|A|1457|70.7|45.4|Darnassus
@@ -3375,6 +3621,8 @@ FGT.GEARNPCS = [==[
 4558|Lauren Newcomb|Light Armor Merchant|H|1420|61.4|73.1|Tirisfal Glades
 4568|Anastasia Hartwell|Mage Trainer|H|1420|65.9|67.2|Tirisfal Glades
 4576|Josef Gregorian|Artisan Tailor|H|1420|62.8|71.6|Tirisfal Glades
+4577|Millie Gregorian|Tailoring Supplies|H|1420|62.8|71.5|Tirisfal Glades
+4589|Joseph Moore|Leatherworking Supplies|H|1420|62.7|77.5|Tirisfal Glades
 4602|Benijah Fenner|Weapon Merchant|H|1420|60.3|72.0|Tirisfal Glades
 4603|Nicholas Atwood|Gun Merchant|H|1420|61.1|70.7|Tirisfal Glades
 4604|Abigail Sawyer|Bow Merchant|H|1420|59.4|73.3|Tirisfal Glades
@@ -3386,6 +3634,7 @@ FGT.GEARNPCS = [==[
 4792|"Swamp Eye" Jarl||AH|1445|55.4|26.3|Dustwallow Marsh
 4794|Morgan Stern||A|1445|66.3|45.5|Dustwallow Marsh
 4876|Jawn Highmesa|General Goods|H|1441|45.9|51.5|Thousand Needles
+4877|Jandia|Trade Supplies|H|1441|46.2|51.5|Thousand Needles
 4884|Zulrg|Weaponsmith|H|1445|36.2|31.8|Dustwallow Marsh
 4888|Marie Holdston|Weaponsmith|A|1445|64.6|50.1|Dustwallow Marsh
 4889|Torq Ironblast|Gunsmith|A|1445|67.5|48.0|Dustwallow Marsh
@@ -3403,6 +3652,7 @@ FGT.GEARNPCS = [==[
 5123|Bretta Goldfury|Gun Merchant|A|1426|62.7|31.6|Dun Morogh
 5134|Jonivera Farmountain|General Goods|A|1459|43.1|17.5|Alterac Valley
 5144|Bink|Mage Trainer|A|1426|55.5|22.4|Dun Morogh
+5175|Gearcutter Cogspinner|Engineering Supplies|A|1426|62.0|27.9|Dun Morogh
 5188|Garyl|Tabard Vendor|H|1454|43.7|74.3|Orgrimmar
 5189|Thrumn|Tabard Vendor|H|1456|37.7|63.2|Thunder Bluff
 5190|Merill Pleasance|Tabard Vendor|H|1420|62.5|74.6|Tirisfal Glades
@@ -3415,10 +3665,12 @@ FGT.GEARNPCS = [==[
 5395|Felgur Twocuts||H|1443|56.2|59.6|Desolace
 5397|Uthek the Wise||AH|1443|36.2|79.3|Desolace
 5398|Warug||AH|1443|75.0|68.2|Desolace
+5411|Krinkle Goodsteel|Blacksmithing Supplies|AH|1446|51.5|28.8|Tanaris
 5413|Furen Longbeard||A|1453|58.1|16.5|Stormwind City
 5414|Apothecary Faustin|Royal Apothecary Society|H|1431|87.5|35.2|Duskwood
 5497|Jennea Cannon|Mage Trainer|A|1453|38.6|79.3|Stormwind City
 5510|Thulman Flintcrag|Guns Vendor|A|1453|54.6|15.6|Stormwind City
+5512|Kaita Deepforge|Blacksmithing Supplies|A|1453|56.3|17.2|Stormwind City
 5591|Dar||H|1435|44.7|57.2|Swamp of Sorrows
 5593|Katar||H|1435|83.8|80.4|Swamp of Sorrows
 5598|Atal'ai Exile||AH|1425|33.7|75.2|The Hinterlands
@@ -3430,12 +3682,15 @@ FGT.GEARNPCS = [==[
 5767|Nalpak|Disciple of Naralex|AH|1413|46.0|35.7|The Barrens
 5768|Ebru|Disciple of Naralex|AH|1413|46.0|35.7|The Barrens
 5770|Nara Wildmane||H|1456|75.7|31.6|Thunder Bluff
+5783|Kalldan Felmoon|Specialist Leatherworking Supplies|AH|1413|45.9|35.7|The Barrens
 5878|Thun'grim Firegaze||H|1413|57.2|30.3|The Barrens
 5880|Un'Thuwa|Mage Trainer|H|1411|56.3|75.1|Durotar
+5944|Yonada|Tailoring & Leatherworking Supplies|H|1413|45.0|59.3|The Barrens
 5955|Tooga||AH|1446|31.8|74.2|Tanaris
 6019|Hornizz Brimbuzzle||AH|1443|47.8|61.8|Desolace
 6028|Burkrum|Heavy Armor Merchant|H|1440|73.5|60.3|Ashenvale
 6031|Tormus Deepforge||A|1426|58.9|27.9|Dun Morogh
+6034|Lotherias||A|1457|64.4|22.1|Darnassus
 6142|Mathiel||A|1457|59.5|45.4|Darnassus
 6166|Yorus Barleybrew||A|1433|26.6|44.8|Redridge Mountains
 6169|Klockmort Spannerspan||A|1426|62.0|28.5|Dun Morogh
@@ -3452,9 +3707,15 @@ FGT.GEARNPCS = [==[
 6446|Therzok||H|1454|42.7|53.5|Orgrimmar
 6467|Mennet Carkad||H|1420|65.5|79.7|Tirisfal Glades
 6546|Tabetha||AH|1445|46.1|57.1|Dustwallow Marsh
+6567|Ghok'kah|Tailoring Supplies|H|1445|35.1|30.8|Dustwallow Marsh
+6568|Vizzklick|Tailoring Supplies|AH|1446|51.0|27.4|Tanaris
+6574|Jun'ha|Tailoring Supplies|H|1417|72.7|36.4|Arathi Highlands
+6576|Brienna Starglow|Tailoring Supplies|A|1444|89.0|46.0|Feralas
 6577|Bingles Blastenheimer||A|1432|63.6|47.9|Loch Modan
 6579|Shoni the Shilent||A|1453|55.5|12.5|Stormwind City
 6707|Fahrad|Grand Master Rogue|AH|1416|84.4|80.3|Alterac Mountains
+6730|Jinky Twizzlefixxit|Engineering Supplies|AH|1441|77.7|77.9|Thousand Needles
+6731|Harlown Darkweave|Leatherworking Supplies|A|1440|18.2|60.0|Ashenvale
 6826|Talvash del Kissel||A|1426|56.9|21.7|Dun Morogh
 6886|Onin MacHammar||A|1426|25.2|44.5|Dun Morogh
 6906|Baelog||A||||
@@ -3470,6 +3731,8 @@ FGT.GEARNPCS = [==[
 7774|Shay Leafrunner||A|1444|38.2|10.3|Feralas
 7776|Talo Thornhoof||H|1444|76.2|43.8|Feralas
 7784|Homing Robot OOX-17/TN||AH|1446|60.2|64.7|Tanaris
+7790|Orokk Omosh||H|1454|79.2|22.4|Orgrimmar
+7798|Hank the Hammer|The Mithril Order|A|1453|55.8|16.0|Stormwind City
 7802|Galvan the Ancient|Artisan Blacksmith of the Mithril Order|AH|1434|50.6|20.5|Stranglethorn Vale
 7804|Trenton Lighthammer|The Mithril Order|AH|1446|51.4|28.8|Tanaris
 7806|Homing Robot OOX-09/HL||AH|1425|49.4|37.7|The Hinterlands
@@ -3486,6 +3749,7 @@ FGT.GEARNPCS = [==[
 7882|Security Chief Bilgewhizzle|Water Co. Security|AH|1446|67.1|23.9|Tanaris
 7916|Erelas Ambersky||A|1438|55.5|92.1|Teldrassil
 7937|High Tinker Mekkatorque|King of Gnomes|A|1426|62.1|29.0|Dun Morogh
+7940|Darnall|Tailoring Supplies|AH|1450|51.5|33.2|Moonglade
 7942|Faralorn|General Supplies|A|1444|30.6|43.4|Feralas
 7950|Master Mechanic Castpipe||A|1426|62.3|28.8|Dun Morogh
 7957|Jer'kai Moonweaver||A|1444|66.0|45.6|Feralas
@@ -3495,6 +3759,9 @@ FGT.GEARNPCS = [==[
 8131|Blizrik Buckshot|Gunsmith|AH|1446|50.7|27.5|Tanaris
 8139|Jabbey|General Goods|AH|1446|67.0|22.0|Tanaris
 8159|Worb Strongstitch|Light Armor Merchant|H|1444|74.7|42.6|Feralas
+8160|Nioma|Leatherworking Supplies|A|1425|13.3|43.4|The Hinterlands
+8161|Harggan|Blacksmithing Supplies|A|1425|13.4|44.1|The Hinterlands
+8176|Gharash|Blacksmithing Supplies|H|1435|45.5|51.4|Swamp of Sorrows
 8358|Hewa|Cloth Armor Merchant|H|1456|45.6|56.6|Thunder Bluff
 8362|Kuruk|General Goods Vendor|H|1456|38.9|64.7|Thunder Bluff
 8379|Archmage Xylem||AH|1447|29.2|40.2|Azshara
@@ -3510,7 +3777,10 @@ FGT.GEARNPCS = [==[
 8579|Yeh'kinya||AH|1446|67.0|22.3|Tanaris
 8582|Kadrak||H|1413|48.1|5.4|The Barrens
 8659|Jes'rimon||H|1454|55.5|34.1|Orgrimmar
+8678|Jubie Gadgetspring|Engineering Supplier|AH|1447|45.3|91.0|Azshara
+8681|Outfitter Eric|Speciality Tailoring Supplies|A|1426|58.0|25.8|Dun Morogh
 8737|Linken||AH|1449|44.7|8.1|Un'Goro Crater
+8878|Muuran|Superior Macecrafter|H|1443|55.6|56.5|Desolace
 8879|Royal Historian Archesonus||A|1426|57.2|30.0|Dun Morogh
 8929|Princess Moira Bronzebeard|Princess of Ironforge|||||
 8997|Gershala Nightwhisper||A|1439|38.3|43.0|Darkshore
@@ -3522,6 +3792,7 @@ FGT.GEARNPCS = [==[
 9116|Eridan Bluewind|Emerald Circle|AH|1448|51.4|81.5|Felwood
 9136|Sha'ni Proudtusk||H||||
 9177|Oralius||A|1428|84.5|68.7|Burning Steppes
+9179|Jazzrik|Blacksmithing Supplies|AH|1418|42.5|52.5|Badlands
 9272|Spark Nilminer||AH|1449|43.5|7.4|Un'Goro Crater
 9298|Donova Snowden||AH|1452|31.3|45.2|Winterspring
 9317|Rilli Greasygob||H|1454|76.5|24.4|Orgrimmar
@@ -3542,6 +3813,7 @@ FGT.GEARNPCS = [==[
 9598|Arei||A||||
 9616|Laris Geardawdle||A|1426|63.3|24.9|Dun Morogh
 9619|Torwa Pathfinder||AH|1449|71.6|75.9|Un'Goro Crater
+9636|Kireena|Trade Goods|H|1443|51.0|53.5|Desolace
 9998|Shizzle||AH|1449|44.2|11.6|Un'Goro Crater
 9999|Ringo||AH|1449|51.9|49.8|Un'Goro Crater
 10136|Chemist Fuely||H|1420|57.9|80.6|Tirisfal Glades
@@ -3565,7 +3837,10 @@ FGT.GEARNPCS = [==[
 10799|Warosh|The Cursed|AH||||
 10837|High Executor Derrington||H|1420|83.1|68.9|Tirisfal Glades
 10838|Commander Ashlam Valorfist||A|1422|42.7|84.0|Western Plaguelands
+10856|Argent Quartermaster Hasana|The Argent Dawn|AH|1420|83.3|68.1|Tirisfal Glades
+10857|Argent Quartermaster Lightspark|The Argent Dawn|AH|1422|42.8|83.7|Western Plaguelands
 10917|Aurius||AH||||
+10918|Lorax||AH|1452|63.8|73.8|Winterspring
 10922|Greta Mosshoof|Emerald Circle|AH|1448|51.2|82.1|Felwood
 10926|Pamela Redpath||AH|1423|36.4|90.8|Eastern Plaguelands
 10929|Haleh||AH|1452|54.5|51.2|Winterspring
@@ -3581,8 +3856,14 @@ FGT.GEARNPCS = [==[
 11079|Wynd Nightchaser||A|1452|52.0|30.4|Winterspring
 11140|Egan||AH|1423|14.5|33.7|Eastern Plaguelands
 11184|Wixxrak|Weaponsmith & Gunsmith|AH|1452|61.7|38.0|Winterspring
+11185|Xizzer Fizzbolt|Engineering Supplies|AH|1452|60.8|38.6|Winterspring
+11189|Qia|Trade Goods Supplies|AH|1452|61.2|37.2|Winterspring
+11191|Lilith the Lithe||AH|1452|61.3|37.1|Winterspring
+11192|Kilram||AH|1452|61.3|37.1|Winterspring
+11193|Seril Scourgebane||AH|1452|61.3|37.2|Winterspring
 11216|Eva Sarkhoff||AH|1422|70.2|73.7|Western Plaguelands
 11218|Kerlonian Evershade|Druid of the Claw|A|1439|44.4|76.4|Darkshore
+11278|Magnus Frostwake||AH|1422|68.1|77.6|Western Plaguelands
 11286|Magistrate Marduke||AH|1422|70.6|74.0|Western Plaguelands
 11438|Bibbly F'utzbuckle||AH|1443|62.3|39.0|Desolace
 11536|Quartermaster Miranda Breechlock|The Argent Dawn|AH|1423|81.6|60.0|Eastern Plaguelands
@@ -3611,6 +3892,7 @@ FGT.GEARNPCS = [==[
 11878|Nathanos Blightcaller|Champion of the Banshee Queen|H|1423|26.5|74.7|Eastern Plaguelands
 11939|Umber||AH|1450|44.9|35.6|Moonglade
 12021|Daeolyn Summerleaf|General Goods|AH|1450|45.2|34.7|Moonglade
+12022|Lorelae Wintersong|Trade Supplies|AH|1450|48.2|40.1|Moonglade
 12023|Kharedon|Light Armor Merchant|AH|1450|56.6|29.9|Moonglade
 12027|Tukk|General Goods Vendor|H|1443|24.9|71.9|Desolace
 12029|Narianna|Bowyer|AH|1450|53.4|42.7|Moonglade
@@ -3631,6 +3913,13 @@ FGT.GEARNPCS = [==[
 12799|Sergeant Ba'sha|Accessories Quartermaster|H|1454|41.5|68.6|Orgrimmar
 12805|Officer Areyn|Accessories Quartermaster|A|1453|73.8|53.6|Stormwind City
 12858|Torek||H|1440|68.3|75.3|Ashenvale
+12941|Jase Farlane|Trade Supplies|AH|1423|80.6|57.6|Eastern Plaguelands
+12942|Leonard Porter|Leatherworking Supplies|A|1422|43.1|84.3|Western Plaguelands
+12943|Werg Thickblade|Leatherworking Supplies|H|1420|83.3|69.7|Tirisfal Glades
+12944|Lokhtos Darkbargainer|The Thorium Brotherhood|AH||||
+12956|Zannok Hidepiercer|Leatherworking Supplies|AH|1451|82.0|17.7|Silithus
+12957|Blimo Gadgetspring|Trade Supplier|AH|1447|45.2|90.8|Azshara
+12958|Gigget Zipcoil|Trade Supplies|AH|1425|34.5|38.6|The Hinterlands
 12959|Nergal|General Goods Vendor|AH|1449|43.3|7.7|Un'Goro Crater
 12960|Christi Galvanis|General Goods|A|1443|66.6|7.0|Desolace
 13020|Vaelastrasz the Corrupt||AH||||
@@ -3655,10 +3944,12 @@ FGT.GEARNPCS = [==[
 14355|Azj'Tordin||AH|1444|76.9|37.3|Feralas
 14358|Shen'dralar Ancient||AH||||
 14368|Lorekeeper Lydros||AH||||
+14371|Shen'dralar Provisioner||AH||||
 14463|Daio the Decrepit||AH|1419|34.1|50.1|Blasted Lands
 14470|Impsy|Niby's Minion|AH|1448|41.5|45.0|Felwood
 14508|Short John Mithril||AH|1434|29.6|47.4|Stranglethorn Vale
 14526|Hastat the Ancient||AH||||
+14567|Derotain Mudsipper|The Thorium Brotherhood|AH|1446|51.4|28.7|Tanaris
 14581|Sergeant Thunderhorn|Weapons Quartermaster|AH||||
 14624|Master Smith Burninate|The Thorium Brotherhood|AH|1427|38.8|28.5|Searing Gorge
 14627|Hansel Heavyhands|The Thorium Brotherhood|AH|1427|38.6|27.8|Searing Gorge
@@ -3677,6 +3968,7 @@ FGT.GEARNPCS = [==[
 14904|Maywiki of Zuldazar||AH|1434|15.3|16.0|Stranglethorn Vale
 14905|Falthir the Sightless||AH|1434|14.1|13.7|Stranglethorn Vale
 14910|Exzhal|Servitor of Rastakhan|AH|1434|15.3|15.5|Stranglethorn Vale
+14921|Rin'wosho the Trader|Zandalar Supplies and Repair|AH|1434|15.1|16.0|Stranglethorn Vale
 14983|Field Marshal Oslight||A|1417|45.8|45.4|Arathi Highlands
 15021|Deathmaster Dwire||H|1417|73.3|29.7|Arathi Highlands
 15077|Riggle Bassbait|Fishmaster|AH|1434|27.4|76.8|Stranglethorn Vale
@@ -3685,15 +3977,18 @@ FGT.GEARNPCS = [==[
 15127|Samuel Hawke|League of Arathor Supply Officer|A|1417|46.0|45.2|Arathi Highlands
 15174|Calandrath|Innkeeper|AH|1451|51.9|39.2|Silithus
 15176|Vargus|Blacksmith|AH|1451|51.2|38.9|Silithus
+15179|Mishta|General Trade Goods Vendor|AH|1451|49.9|36.3|Silithus
 15181|Commander Mar'alith||AH|1451|49.2|34.2|Silithus
 15183|Geologist Larksbane||AH|1451|49.7|37.4|Silithus
 15192|Anachronos||AH|1446|65.3|50.0|Tanaris
 15270|Huum Wildmane||AH|1451|48.6|37.9|Silithus
 15282|Aurel Goldleaf||AH|1451|51.9|38.2|Silithus
+15293|Aendel Windspear||AH|1451|62.6|49.8|Silithus
 15378|Merithra of the Dream||AH||||
 15379|Caelestrasz||AH||||
 15380|Arygos||AH||||
 15395|Nafien||AH|1448|64.8|8.1|Felwood
+15471|Lieutenant General Andorov||AH||||
 15498|Windcaller Yessendra||AH|1451|52.1|38.2|Silithus
 15499|Warden Haro||AH|1451|51.1|38.9|Silithus
 15500|Keyl Swiftclaw||AH|1451|51.7|39.5|Silithus
@@ -3768,10 +4063,10 @@ FGT.GEARLINKS_FOREVER = [==[
 2230|Q|501
 2231|Q|566
 2263|Q|275
-2512|V|829,3608,252390,4203,228,3481,9549,151,152,9548,4084,1687
-2515|V|252390,4203,228,3481,9549,9548,4084,1687,734,4182,1462,4555
-2516|V|829,3608,252390,3481,8131,151,152,9548,4084,4182,1250,3158
-2519|V|252390,3481,8131,9548,4084,734,4182,4555,4170,260566,255897,2820
+2512|V|4604,28989,252390,4203,228,3481,9549,151,152,9548,4084,1687
+2515|V|4604,28989,252390,4203,228,2806,3481,9549,11038,9548,4896,4084
+2516|V|252390,3481,8131,151,152,9548,4084,4182,1250,3158,4555,4170
+2519|V|252390,2806,3481,8131,11038,9548,4896,4084,734,4182,4555,4170
 2545|Q|471
 2575|Q|83
 2694|Q|3281
@@ -3795,8 +4090,8 @@ FGT.GEARLINKS_FOREVER = [==[
 2950|Q|286
 2953|Q|55
 2954|Q|55
-3030|V|228,9548,734,1462,4555,4170,1298,255897,2820,2908,255895,1452
-3033|V|8131,9548,734,4555,4170,260566,255897,2820,2908,255895,1452,3962
+3030|V|4604,28989,228,2806,11038,9548,4896,734,1462,4555,4170,1298
+3033|V|2806,8131,11038,9548,4896,734,4555,4170,260566,255897,2820,2908
 3079|Q|770
 3103|Q|314
 3154|Q|297
@@ -3850,6 +4145,7 @@ FGT.GEARLINKS_FOREVER = [==[
 3586|Q|99
 3604|Q|58
 3605|Q|58
+3609|Q|1578
 3733|Q|498
 3739|Q|546
 3741|Q|501
@@ -3931,24 +4227,27 @@ FGT.GEARLINKS_FOREVER = [==[
 4766|V|3479
 4777|V|222
 4778|V|222
+4781|V|3486
 4786|V|1214
 4788|V|954
 4789|V|1669,954
 4790|V|3096,3486,1454
-4792|V|3096,3486,1454
-4793|V|3096,3486,1454
+4792|V|3096,1454
+4793|V|3096,1454
 4794|V|3536
-4795|V|3536
 4796|V|3536
-4797|V|3543
-4799|V|3543
-4816|V|226
+4797|V|226,3543
+4799|V|226
+4800|V|3543
+4816|V|3543
 4817|V|3539
+4818|V|4890
 4820|V|793
 4822|V|793
-4824|V|3539
-4826|V|3539
+4824|V|4890
+4825|V|3539,4890
 4833|V|3543
+4835|V|4890,3543
 4909|Q|776
 4939|Q|827
 4947|Q|827
@@ -4015,8 +4314,8 @@ FGT.GEARLINKS_FOREVER = [==[
 5356|Q|873
 5357|Q|873
 5420|Q|924
-5439|V|4203,228,9549,9548,1687,1462,1298,2839,3610,3589,789,3015
-5441|V|3018,1686,2997,3322,1297,268238,9551,3488
+5439|V|4604,28989,4203,228,9549,9548,1687,1462,1298,2839,3610,3589
+5441|V|3018,1686,2997,3322,1297,268238,9551,3488,1469
 5459|Q|486
 5587|Q|486
 5604|Q|957
@@ -4041,7 +4340,8 @@ FGT.GEARLINKS_FOREVER = [==[
 5818|Q|1044
 5820|Q|1031
 5944|Q|153
-5976|V|5188,5191,5189
+5973|V|2810,2821,12245
+5976|V|5191,5189
 6084|Q|176
 6085|Q|176
 6087|Q|166
@@ -4057,9 +4357,17 @@ FGT.GEARLINKS_FOREVER = [==[
 6194|Q|474
 6215|Q|176
 6223|Q|253
+6270|V|3364,66,4189
+6272|V|3556,1250
+6274|V|1347,3364,843,2394
+6275|V|1454,1474,2669
 6282|Q|550
 6335|Q|1013
+6401|V|2394,2669,12246
 6414|Q|1014
+6474|V|5783
+6475|V|5783
+6476|Q|1487
 6477|Q|899
 6480|Q|1486
 6481|Q|1487
@@ -4081,6 +4389,7 @@ FGT.GEARLINKS_FOREVER = [==[
 6676|Q|1059
 6677|Q|1078
 6678|Q|1081
+6710|Q|1582
 6719|Q|1135
 6720|Q|1136
 6721|Q|976
@@ -4091,6 +4400,7 @@ FGT.GEARLINKS_FOREVER = [==[
 6727|Q|1189
 6729|Q|1137
 6732|Q|1137
+6735|Q|1618
 6737|Q|1184
 6738|Q|1184
 6739|Q|1197
@@ -4123,6 +4433,8 @@ FGT.GEARLINKS_FOREVER = [==[
 6801|Q|1258
 6802|Q|1048
 6803|Q|1048
+6804|Q|1394
+6806|Q|1394
 6828|Q|1393
 6829|Q|1053
 6830|Q|1053
@@ -4137,6 +4449,7 @@ FGT.GEARLINKS_FOREVER = [==[
 6969|Q|1693
 6970|Q|1702
 6971|Q|1706
+6972|Q|1782
 6973|Q|1711
 6974|Q|1709
 6975|Q|1792
@@ -4156,6 +4469,9 @@ FGT.GEARLINKS_FOREVER = [==[
 7002|Q|6561,1200
 7003|Q|1275
 7004|Q|1275
+7087|V|12246
+7088|V|260570,6568
+7089|V|6576,6574
 7106|Q|181
 7107|Q|181
 7115|Q|1822
@@ -4178,6 +4494,7 @@ FGT.GEARLINKS_FOREVER = [==[
 7336|Q|1081
 7344|Q|55
 7371|V|1287
+7451|V|7854,4589,4225,12245
 7507|Q|1880,1882
 7508|Q|1884,1861
 7509|Q|1941
@@ -4187,8 +4504,10 @@ FGT.GEARLINKS_FOREVER = [==[
 7513|Q|1952
 7514|Q|1952
 7515|Q|1958
+7560|V|5175,6730
 7606|Q|2040
 7607|Q|2040
+7613|V|12245
 7673|Q|2361
 7738|Q|2139
 7739|Q|2139
@@ -4198,7 +4517,26 @@ FGT.GEARLINKS_FOREVER = [==[
 7750|Q|1051
 7751|Q|1051
 7888|Q|2341
+7978|Q|2752
+7979|Q|2751
+7980|Q|2754
+7981|Q|2753
+7982|Q|2755
+7983|Q|2761
+7984|Q|2762
+7985|Q|2763
+7994|Q|2756
+7995|V|8176
+8030|V|11278
 8071|Q|1487
+8403|Q|2848,2855
+8404|Q|2849,2856,82656,82657
+8405|Q|2850,2857
+8406|Q|2851,2858
+8407|Q|2852,2859
+8408|Q|2853,2860
+8409|V|7854
+9367|Q|2758
 9513|Q|1884,1861
 9514|Q|1880,1882
 9515|Q|1946
@@ -4277,13 +4615,19 @@ FGT.GEARLINKS_FOREVER = [==[
 9705|Q|1168
 9706|Q|1168
 10043|Q|981
+10311|V|3005
+10314|V|3364,8681
+10317|V|3364,8681
+10321|V|8681
 10358|Q|2418
 10359|Q|2418
 10418|Q|3321
 10455|Q|3373
 10461|Q|3379
 10462|Q|3385
+10463|Q|3402
 10549|Q|314
+10607|V|8678
 10637|Q|1358
 10638|Q|1358
 10652|Q|3129
@@ -4328,6 +4672,7 @@ FGT.GEARLINKS_FOREVER = [==[
 10824|Q|3341,3636
 10826|Q|3161
 10827|Q|3161
+10858|V|1471,9179,8878
 10919|Q|862,962
 11120|Q|91531
 11122|Q|2770
@@ -4341,12 +4686,13 @@ FGT.GEARLINKS_FOREVER = [==[
 11262|Q|1053
 11263|Q|1952
 11265|Q|1383
-11284|V|8131,9548,734,4555,260566,255897,2820,2908,255895,3018,8139,3322
-11285|V|228,9548,734,4555,1298,255897,2820,2908,255895,2839,8139,2401
-11303|V|257422
-11304|V|9549,1687,1459,1668
-11306|V|3015
-11362|V|4203,228,9549,9548,1687,1462,1298,2839,3610,3589,789,3015
+11284|V|2806,8131,11038,9548,4896,734,4555,260566,255897,2820,2908,255895
+11285|V|4604,228,2806,11038,9548,4896,734,4555,1298,255897,2820,2908
+11303|V|4604,1198
+11304|V|9549,1687,1459
+11305|V|2839
+11306|V|4604,1298,3015
+11362|V|4604,28989,4203,228,9549,9548,1687,1462,1298,2839,3610,3589
 11469|Q|614,8551
 11502|Q|864
 11853|Q|3281
@@ -4377,6 +4723,8 @@ FGT.GEARLINKS_FOREVER = [==[
 11884|Q|1440
 11888|Q|3791
 11889|Q|3791
+11902|Q|3962
+11904|Q|3962
 11905|Q|3962
 11906|Q|4301
 11907|Q|4301
@@ -4403,6 +4751,9 @@ FGT.GEARLINKS_FOREVER = [==[
 12050|Q|4513
 12051|Q|4513
 12059|Q|4132
+12061|Q|4322
+12062|Q|4322
+12065|Q|4322
 12066|Q|4024
 12082|Q|4024
 12083|Q|4024
@@ -4415,36 +4766,75 @@ FGT.GEARLINKS_FOREVER = [==[
 12113|Q|3907,4263
 12114|Q|3907,4263
 12115|Q|3907,4263
+12162|V|2843,5512,3356
+12163|V|2482
+12164|V|2483,1146
 12185|Q|4621
+12249|V|3539
+12250|V|2483
+12251|V|4884
 12253|V|8159
 12295|Q|153
 12296|Q|14
 12344|Q|4743
 12522|Q|2038
+12543|Q|4363
+12544|Q|4004
+12545|Q|4004
+12548|Q|4363
+12631|Q|5124
+12687|Q|7659
+12688|Q|7653
+12690|Q|7655
+12696|Q|5127
+12699|Q|5124
+12700|Q|7654
+12701|Q|7657
+12703|V|11278
+12705|Q|7656
+12715|Q|7658
+12725|Q|7651
+12726|Q|7650
+12727|Q|7649
+12819|V|11278
+12821|Q|5306,85699
+12823|V|11278
+12824|Q|8869,5305
+12825|Q|5307,85700
+12895|Q|5166
+12903|Q|5167
+12945|Q|5167
 13171|Q|5214
 13209|Q|5213
 13216|Q|5243
 13217|Q|5243
 13262|Q|6202
+13309|V|6730
 13315|Q|5282
 13473|Q|5051
 13474|Q|5060
+13475|Q|5060
+13517|V|256629
 13544|Q|5384
 13811|Q|5530
 13812|Q|5532
-13958|Q|4903
-13959|Q|4903
-13961|Q|4903
-13962|Q|4903
-13963|Q|4903
-13965|Q|4974
-13966|Q|4974
-13968|Q|4974
+13958|Q|5081,4903
+13959|Q|5081,4903
+13961|Q|5081,4903
+13962|Q|5081,4903
+13963|Q|5081,4903
+13965|Q|4974,5102
+13966|Q|4974,5102
+13968|Q|4974,5102
 13982|Q|5466
 13984|Q|5466
 13986|Q|5466
 14002|Q|5466
 14022|Q|5342
+14023|Q|5344
+14481|V|11189
+14627|V|2668
+14630|V|12246
 15104|Q|697
 15105|Q|4975
 15106|Q|4964
@@ -4467,6 +4857,10 @@ FGT.GEARLINKS_FOREVER = [==[
 15404|Q|4740
 15405|Q|1138
 15406|Q|1138
+15411|Q|5944
+15413|Q|5944
+15418|Q|5944
+15421|Q|5944
 15424|Q|5730
 15443|Q|5730
 15444|Q|5730
@@ -4510,6 +4904,10 @@ FGT.GEARLINKS_FOREVER = [==[
 15707|Q|5242
 15708|Q|5242
 15709|Q|5242
+15725|V|12942,12943
+15729|V|12957
+15740|V|11189
+15756|V|12941
 15782|Q|5056
 15783|Q|5056
 15784|Q|5121
@@ -4533,17 +4931,17 @@ FGT.GEARLINKS_FOREVER = [==[
 15815|Q|6024
 15822|Q|6031
 15823|Q|6031
-15824|Q|4724
-15825|Q|4724
-15827|Q|4724
+15824|Q|4701,4724
+15825|Q|4701,4724
+15827|Q|4701,4724
 15853|Q|4771
 15854|Q|4771
 15855|Q|5942
 15857|Q|5942
 15858|Q|4983
 15859|Q|4983
-15860|Q|4768
-15861|Q|4768
+15860|Q|4765,4768
+15861|Q|4765,4768
 15862|Q|4810
 15863|Q|4810
 15864|Q|6134
@@ -4551,6 +4949,7 @@ FGT.GEARLINKS_FOREVER = [==[
 15866|Q|6124,6129
 15867|Q|4867
 15873|Q|4866
+16058|Q|5944
 16059|V|1214,1291,3486,8358,4558
 16060|V|1214,1291,3486,8358,4558
 16309|Q|6602,6502
@@ -4602,6 +5001,8 @@ FGT.GEARLINKS_FOREVER = [==[
 17039|Q|6521
 17042|Q|6521
 17043|Q|6521
+17044|Q|5125
+17045|Q|5125
 17046|Q|1046
 17047|Q|1035
 17508|Q|1049
@@ -4640,6 +5041,7 @@ FGT.GEARLINKS_FOREVER = [==[
 17909|Q|7167
 18022|Q|6163
 18042|Q|7341,7342
+18348|Q|7509
 18366|Q|7703
 18367|Q|7703
 18368|Q|7703
@@ -4653,6 +5055,9 @@ FGT.GEARLINKS_FOREVER = [==[
 18406|Q|7496,7491
 18410|Q|7441
 18411|Q|7441
+18420|Q|7877
+18421|Q|7877
+18424|Q|7877
 18465|Q|7498
 18466|Q|7499
 18467|Q|7502
@@ -4662,11 +5067,12 @@ FGT.GEARLINKS_FOREVER = [==[
 18471|Q|7505
 18472|Q|7501
 18473|Q|7503
-18491|Q|7489
+18491|Q|7488,7489
 18535|Q|5526
 18536|Q|5526
 18585|Q|7541
 18586|Q|7541
+18592|Q|7604
 18602|Q|7583
 18714|Q|7634
 18762|Q|7603
@@ -4703,10 +5109,16 @@ FGT.GEARLINKS_FOREVER = [==[
 19129|Q|7702
 19141|Q|7727
 19159|Q|7861
+19203|V|10856,10857,11536
+19205|V|10856,10857,11536
+19216|V|10856,10857,11536
+19217|V|10856,10857,11536
 19287|Q|7928
 19288|Q|7907
 19289|Q|7929
 19290|Q|7927
+19328|V|10856,10857,11536
+19329|V|10856,10857,11536
 19366|Q|7782,7784
 19383|Q|7782,7784
 19384|Q|7782,7784
@@ -4794,8 +5206,8 @@ FGT.GEARLINKS_FOREVER = [==[
 20130|Q|8425
 20131|Q|8122
 20132|Q|8115
-20133|Q|8258
-20134|Q|8258
+20133|Q|8258,97169
+20134|Q|8258,97169
 20213|Q|8201
 20215|Q|8201
 20216|Q|8201
@@ -4997,8 +5409,11 @@ FGT.GEARLINKS_FOREVER = [==[
 22078|Q|8934,8940
 22079|Q|8909,8916
 22080|Q|9003,9009
+22081|Q|8934
 22082|Q|9019,8955
+22083|Q|9003
 22084|Q|9019,8955
+22085|Q|8955
 22086|Q|8933
 22087|Q|8954
 22088|Q|8908
@@ -5135,6 +5550,7 @@ FGT.GEARLINKS_FOREVER = [==[
 23206|Q|9120
 23207|Q|9120
 213105|Q|79678
+217274|Q|80241
 219345|Q|81919
 221316|Q|82062
 221344|Q|82084,82086
@@ -5146,6 +5562,10 @@ FGT.GEARLINKS_FOREVER = [==[
 248006|Q|91777
 248007|Q|91777
 248008|Q|91777
+251390|Q|92818
+251458|Q|92818
+251460|Q|96026
+251468|Q|92189
 251485|Q|92401
 251486|Q|92401
 251533|Q|92422
@@ -5153,6 +5573,22 @@ FGT.GEARLINKS_FOREVER = [==[
 251962|Q|92489
 251963|Q|96986
 251965|Q|96986
+252761|V|258306
+252762|V|258306
+252763|V|258306
+252764|V|258306
+252826|V|258306
+252827|V|258306
+252828|V|258306
+252829|V|258306
+252830|V|258306
+252831|V|258306
+252832|V|258306
+252877|Q|90854
+252883|Q|92817
+252933|Q|90854
+254124|Q|95769
+254682|Q|92814
 257342|Q|92640
 257343|Q|92880
 257344|Q|92640
@@ -5193,6 +5629,7 @@ FGT.GEARLINKS_FOREVER = [==[
 260217|Q|92065
 260218|Q|92065
 260219|Q|92065
+260308|Q|93269
 263305|Q|93746
 263306|Q|93165
 263307|Q|93165
@@ -5220,6 +5657,7 @@ FGT.GEARLINKS_FOREVER = [==[
 263406|Q|93835,92646
 263407|Q|93835,92646
 263411|Q|31,5061
+263412|Q|97257
 263430|Q|93797
 267090|Q|94975
 268484|Q|95126
@@ -5337,8 +5775,8 @@ FGT.GEARLINKS_FOREVER = [==[
 270121|Q|4201
 270122|Q|4491
 270123|Q|4126,4134
-270124|Q|7489
-270125|Q|7489
+270124|Q|7488,7489
+270125|Q|7488,7489
 270126|Q|4132
 270127|Q|7441
 270225|Q|7862
@@ -5379,6 +5817,7 @@ FGT.GEARLINKS_FOREVER = [==[
 272185|Q|93609
 272186|Q|93404
 272187|Q|93404
+272393|V|227853
 272397|V|227853
 272406|V|227853
 272407|V|227853
@@ -5459,6 +5898,7 @@ FGT.GEARLINKS_FOREVER = [==[
 274419|V|256629
 274420|V|256629
 274444|V|12793
+274491|V|253139,253140
 274718|Q|92189
 274719|Q|90854
 274720|Q|90854
@@ -5511,6 +5951,7 @@ FGT.GEARLINKS_FOREVER = [==[
 275023|Q|94927
 275025|Q|94927
 275028|Q|96015
+275036|Q|94926
 275042|Q|94891
 275043|Q|95063
 275044|Q|95063
@@ -5546,6 +5987,7 @@ FGT.GEARLINKS_FOREVER = [==[
 275708|Q|93444
 275711|Q|93444
 275715|Q|93383
+275721|Q|93383
 275729|Q|93383
 275736|Q|93848
 275737|Q|93848
@@ -5605,6 +6047,14 @@ FGT.GEARLINKS_FOREVER = [==[
 276902|Q|96812
 276903|Q|96609
 276904|Q|96609
+276984|V|32287
+276985|V|32287
+276986|V|32287
+276987|V|32287
+276988|V|32287
+276989|V|32287
+276990|V|32287
+276991|V|32287
 277202|Q|84394
 277203|Q|78150
 277204|Q|78150
@@ -5643,6 +6093,7 @@ FGT.GEARLINKS_FOREVER = [==[
 277289|Q|97250
 277514|Q|97265
 277515|Q|97265
+277673|Q|95217,96874
 277717|Q|96384
 277844|Q|97821
 277979|Q|97405,97386
@@ -5658,14 +6109,14 @@ FGT.GEARLINKS_FOREVER = [==[
 279388|Q|98071
 279448|Q|96334
 279473|Q|96334
-279474|Q|95483
+279474|Q|95264,95483
 279480|Q|94982,94968
 279824|Q|96332
 279825|Q|96381
 279826|Q|96381,96332
 279829|Q|96381,96332
-279831|Q|95483
-279833|Q|95483
+279831|Q|95264,95483
+279833|Q|95264,95483
 279835|Q|92456
 279836|Q|92456
 279837|Q|92457
@@ -5826,7 +6277,7 @@ FGT.GEARLINKS_FOREVER = [==[
 287059|Q|11
 287060|Q|97282
 287062|Q|98025
-287063|V|1298,1198
+287063|V|1198
 287064|Q|98093
 287066|Q|5151
 287067|Q|474
@@ -5836,6 +6287,7 @@ FGT.GEARLINKS_FOREVER = [==[
 287073|Q|2987
 287074|Q|7840
 287075|Q|91531
+287076|Q|8282
 287077|Q|91794
 290333|Q|89013,91608
 ]==]
@@ -6085,6 +6537,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 1383|Nothing But The Truth|AH|5414|42
 1387|Centaur Bounty|AH|5752|31
 1393|Galen's Escape|AH||
+1394|Final Passage|AH||36
 1427|Threat From the Sea|AH||
 1436|Alliance Relations|AH|5641|
 1440|Return to Vahlarriel|AH|5644|33
@@ -6098,6 +6551,9 @@ FGT.GEARQUESTS_FOREVER = [==[
 1488|The Corrupter|AH|5641|40
 1503|Forged Steel|AH||
 1560|Tooga's Quest|AH||50
+1578|Supplying the Front|AH|6031|12
+1582|Moonglow Vest|AH||18
+1618|Gearing Redridge|AH|6031|16
 1652|The Tome of Valor|AH||25
 1667|Dead-tooth Jack|AH||10
 1682|Grey Iron Weapons|AH||
@@ -6107,6 +6563,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 1709|Klockmort's Creation|AH||
 1711|Mathiel's Armor|AH||
 1740|The Orb of Soran'ruk|AH||25
+1782|Furen's Armor|AH||28
 1792|Whirlwind Weapon|AH||
 1806|The Test of Righteousness|AH||22
 1822|Heirloom Weapon|AH||
@@ -6139,6 +6596,16 @@ FGT.GEARQUESTS_FOREVER = [==[
 2418|Power Stones|AH|2817|36
 2561|Druid of the Claw|AH|7317|10
 2701|Heroes of Old|AH||
+2751|Barbaric Battlements|AH||
+2752|On Iron Pauldrons|AH||
+2753|Trampled Under Foot|AH||
+2754|Horns of Frenzy|AH||
+2755|Joys of Omosh|AH||
+2756|The Old Ways|AH||40
+2758|The Origins of Smithing|AH||
+2761|Smelt On, Smelt Off|AH||45
+2762|The Great Silver Deceiver|AH||45
+2763|The Art of the Imbue|AH||45
 2767|Rescue OOX-22/FE!|AH|7807|45
 2768|Divino-matic Rod|AH|7407|47
 2770|Gahz'rilla|AH|4453|50
@@ -6147,6 +6614,18 @@ FGT.GEARQUESTS_FOREVER = [==[
 2841|Rig Wars|AH|3412|35
 2845|Wandering Shay|AH||
 2846|Tiara of the Deep|AH|6546|46
+2848|Wild Leather Shoulders|AH||45
+2849|Wild Leather Vest|AH||45
+2850|Wild Leather Helmet|AH||45
+2851|Wild Leather Boots|AH||45
+2852|Wild Leather Leggings|AH||45
+2853|Master of the Wild Leather|AH||
+2855|Wild Leather Shoulders|AH|7854|45
+2856|Wild Leather Vest|AH|7854|45
+2857|Wild Leather Helmet|AH|7854|45
+2858|Wild Leather Boots|AH|7854|45
+2859|Wild Leather Leggings|AH|7854|45
+2860|Master of the Wild Leather|AH|7854|45
 2871|Delivering the Relic|AH||
 2874|Deliver to MacKinley|AH||45
 2903|The Battle Plans|AH||43
@@ -6175,6 +6654,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 3378|Prayer to Elune|AH||50
 3379|Shadoweaver|AH||50
 3385|The Undermarket|AH||
+3402|The Undermarket|AH||
 3461|Return to Tymor|AH||
 3463|Set Them Ablaze!|AH||52
 3514|Horde Presence|AH||29
@@ -6192,6 +6672,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 3907|Disharmony of Fire|AH||56
 3924|Samophlange Manual|AH||19
 3962|It's Dangerous to Go Alone|AH||
+4004|The Princess Saved?|AH||60
 4024|A Taste of Flame|AH||58
 4063|The Rise of the Machines|AH||58
 4126|Hurley Blackbreath|AH||55
@@ -6206,6 +6687,8 @@ FGT.GEARQUESTS_FOREVER = [==[
 4292|The Bait for Lar'korwi|AH|9619|56
 4300|Bone-Bladed Weapons|AH||52
 4301|The Mighty U'cha|AH|9619|55
+4322|Jail Break!|AH||58
+4363|The Princess's Surprise|AH||59
 4450|Ledger from Tanaris|AH||
 4491|A Little Help From My Friends|AH|9999|55
 4501|Beware of Pterrordax|AH||55
@@ -6216,10 +6699,12 @@ FGT.GEARQUESTS_FOREVER = [==[
 4621|Avast Ye, Admiral!|AH||
 4642|Melding of Influences|AH||55
 4681|Washed Ashore|AH|10219|14
+4701|Put Her Down|AH|9562|59
 4724|The Pack Mistress|AH|9081|59
 4740|WANTED: Murkdeep!|AH||18
 4743|Seal of Ascension|AH||60
 4763|The Blackwood Corrupted|AH|3649|18
+4765|Delivery to Ridgewell|AH|9565|60
 4768|The Darkstone Tablet|AH|9078|60
 4771|Dawn's Gambit|AH||60
 4786|The Completed Robe|AH||
@@ -6247,11 +6732,18 @@ FGT.GEARQUESTS_FOREVER = [==[
 5060|Locked Away|AH||
 5061|Aquatic Form|A|11802|16
 5064|Grimtotem Spying|AH|10537|28
+5081|Maxwell's Mission|AH|9560|60
 5088|Arikara|AH|4046|28
 5101|Lee's Ultimate Test Quest... of Doom!|AH||
+5102|General Drakkisath's Demise|AH|9560|60
 5121|High Chief Winterfall|AH||59
+5124|Fiery Plate Gauntlets|AH||60
+5125|Aurius' Reckoning|AH||60
+5127|The Demon Forge|AH||60
 5147|WANTED: Arnak Grimtotem|H||29
 5151|Hypercapacitor Gizmo|AH|10941|30
+5166|Breastplate of the Chromatic Flight|AH||60
+5167|Legplates of the Chromatic Defier|AH||60
 5213|The Active Agent|AH|11035|60
 5214|The Great Ezra Grimm|AH||60
 5237|Mission Accomplished!|AH||
@@ -6260,8 +6752,12 @@ FGT.GEARQUESTS_FOREVER = [==[
 5243|Houses of the Holy|AH||60
 5253|The Crystal of Zin-Malor|AH||
 5282|The Restless Souls|AH||60
+5305|Sweet Serenity|AH||
+5306|Snakestone of the Shadow Huntress|AH||
+5307|Corruption|AH||
 5321|The Sleeper Has Awakened|AH||20
 5342|The Last Barov|AH|11022|60
+5344|The Last Barov|AH||60
 5384|Kirtonos the Herald|AH|11216|60
 5385|The Remains of Trey Lightforge|AH||
 5466|The Lich, Ras Frostwhisper|AH||60
@@ -6279,6 +6775,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 5863|The Dunemaul Compound|AH|11758|49
 5942|Hidden Treasures|AH||
 5943|Gizelton Caravan|AH|11626|38
+5944|In Dreams|AH|1842|60
 6024|Hameya's Plea|AH||60
 6027|Book of the Ancients|AH|11863|38
 6031|Runecloth|AH||55
@@ -6338,6 +6835,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 7342|Arrows Are For Sissies|AH||
 7441|Pusillin and the Elder Azj'Tordin|AH||58
 7486|A Hero's Reward|AH||
+7488|Lethtendris's Web|AH||57
 7489|Lethtendris's Web|AH|7776|57
 7491|For All To See|AH||
 7496|Celebrating Good Times|AH||
@@ -6350,10 +6848,22 @@ FGT.GEARQUESTS_FOREVER = [==[
 7504|Holy Bologna: What the Light Won't Tell You|AH||60
 7505|Frost Shock and You|AH||60
 7506|The Emerald Dream...|AH||60
+7509|The Forging of Quel'Serrar|AH||60
 7541|Service to the Horde|AH||
 7583|Suppression|AH||
 7603|Kroshius' Infernal Core|AH||
+7604|A Binding Contract|AH||60
 7634|Ancient Sinew Wrapped Lamina|AH||
+7649|Enchanted Thorium Platemail: Volume I|AH||60
+7650|Enchanted Thorium Platemail: Volume II|AH||60
+7651|Enchanted Thorium Platemail: Volume III|AH||60
+7653|Imperial Plate Belt|AH||
+7654|Imperial Plate Boots|AH||
+7655|Imperial Plate Bracer|AH||
+7656|Imperial Plate Chest|AH||
+7657|Imperial Plate Helm|AH||
+7658|Imperial Plate Leggings|AH||
+7659|Imperial Plate Shoulders|AH||
 7668|The Darkreaver Menace|AH||60
 7701|WANTED: Overseer Maltorius|AH||50
 7702|Kill 'Em With Sleep Deprivation|AH||
@@ -6380,6 +6890,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 7850|Dark Vessels|AH||50
 7861|WANTED: Vile Priestess Hexx and Her Minions|AH||51
 7862|Job Opening: Guard Captain of Revantusk Village|AH||51
+7877|The Treasure of the Shen'dralar|AH||60
 7907|Darkmoon Beast Deck|AH||
 7927|Darkmoon Portals Deck|AH||
 7928|Darkmoon Warlords Deck|AH||
@@ -6463,6 +6974,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 8271|Hero of the Stormpike|AH||60
 8272|Hero of the Frostwolf|AH||60
 8273|Oran's Gratitude|AH||
+8282|Noggle's Lost Satchel|AH||58
 8283|WANTED: Deathclasp, Terror of the Sands|AH||59
 8306|Into The Maw of Madness|AH||
 8308|Brann Bronzebeard's Lost Letter|AH||60
@@ -6590,6 +7102,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 8790|Imperial Qiraji Regalia|AH||
 8791|The Fall of Ossirian|AH||
 8802|The Savior of Kalimdor|AH||
+8869|Sweet Serenity|AH||
 8905|An Earnest Proposition|AH||60
 8906|An Earnest Proposition|AH||
 8907|An Earnest Proposition|AH||
@@ -6771,6 +7284,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 79536|Greater Friend of the Library|AH||35
 79678|Taste Testing|AH|217300|
 79970|Aeonas the Vindicated|A||
+80241|The Origins of Smithing|AH||
 81570|Jarl Needs a Blade|AH||35
 81919|Brought to Heel|AH||
 82062|Ever After|AH||
@@ -6778,7 +7292,11 @@ FGT.GEARQUESTS_FOREVER = [==[
 82086|A Lesson in Literacy|AH||
 82135|The Price of Hope|A||
 82208|Greater Friend of the Library|AH||45
+82656|Wild Leather Vest|AH||
+82657|Wild Leather Vest|AH||
 84394|Greater Friend of the Library|AH||
+85699|Snakestone of the Shadow Huntress|AH||
+85700|Corruption|AH||
 86574|Stonetalon Supply Run|A|268925|24
 86576|Bloodfury Trinkets|H|11860|26
 86585|Banner of the Fallen|A||17
@@ -6833,6 +7351,9 @@ FGT.GEARQUESTS_FOREVER = [==[
 92645|Breaking the Breaker|AH|252378|11
 92646|Confront Lorthuna|H|253590|12
 92703|Deliver the News|AH|252800|9
+92814|I Need a Tailor|AH|253140|35
+92817|Leather Technique|AH|253166|35
+92818|Big, No, MASSIVE Iron Axes|AH|253163|35
 92834|Avenged Tenfold|A|252475|11
 92840|Catching Wind|A|252475|11
 92858|WANTED: Ohk'zi|A||43
@@ -6848,6 +7369,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 93165|Mercy Falls on Deaf Ears|AH|254151|13
 93172|Free the Hollows|AH|251684|13
 93196|Khan Jehn|AH||
+93269|Top of the Post|AH|11118|58
 93320|Tower Defense|AH|252383|11
 93383|Contents Under Pressure|A||
 93404|Rot and Regret|AH||49
@@ -6872,6 +7394,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 94877|Saving Sunnyglade|A|257558|40
 94890|Bring Me His Head|A|258023|46
 94891|News to Farholde|A|258023|46
+94926|Drop the Hammer|A||45
 94927|Dunston Checks Out|A|259057|44
 94968|Eye of Mugg|H|256418|45
 94972|Tome of Twilight|H|256710|44
@@ -6890,7 +7413,9 @@ FGT.GEARQUESTS_FOREVER = [==[
 95161|Remember That I Love You|AH|14450|22
 95195|Bloodied Insignia|A||22
 95216|The New Plague|H|11835|22
+95217|The Quarry's Smith|AH|1698|10
 95250|Abominable Creatures|A||21
+95264|Shaw Needs To Know|A|260271|53
 95267|The Monster Surfaces|AH|260231|42
 95273|Water of Hyjal|AH|256626|59
 95316|The Experimental Method|AH|257753|57
@@ -6931,6 +7456,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 96009|High Stakes|A|260070|38
 96015|A Miner Problem|A|258023|43
 96016|The Tempest's Weapons|A||
+96026|Step Two: More Rock|H|263440|41
 96060|Tempered Expectations|AH||
 96077|Belle's Ring|A||58
 96078|A Tale Spun Around the Fire|H|2519|40
@@ -6955,6 +7481,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 96676|Unsealing Blackthorne Pact|A||
 96800|Past Due|A|264265|38
 96812|Thicker Than Water|A||
+96874|This Is Spinal Axe|H|10266|10
 96983|Yashiro's Windwalk|AH|267121|60
 96984|Heart of Disruption|H|269127|33
 96986|The Grave Knight|H|2278|33
@@ -6967,8 +7494,10 @@ FGT.GEARQUESTS_FOREVER = [==[
 97010|Blind Vengeance|AH|267097|59
 97048|Returning to Port|AH||38
 97049|Essence of Seeping Slimes|H|10136|60
+97169|The Darkreaver Menace|AH||60
 97235|A Ring of Gems|AH||
 97250|Wrongly Blamed, Justly Corrected|H|5911|23
+97257|Call of Fire|H|268592|10
 97265|Hate the Hatefury|H|268705|33
 97282|Stormy Potential|AH|3293|10
 97290|Unending Torment|H|271613|21
@@ -7014,6 +7543,7 @@ FGT.GEARQUESTS_FOREVER = [==[
 99670|Return to Jereman|AH|40833|60
 ]==]
 FGT.GEARNPCS_FOREVER = [==[
+66|Tharynn Bouden|Trade Supplies|A|1429|41.8|67.1|Elwynn Forest
 151|Brog Hamfist|General Supplies|A|1429|43.9|65.9|Elwynn Forest
 152|Brother Danil|General Supplies|A|1429|47.5|41.6|Elwynn Forest
 222|Nillen Andemar|Macecrafter|A|1432|42.9|10.0|Loch Modan
@@ -7053,7 +7583,7 @@ FGT.GEARNPCS_FOREVER = [==[
 791|Lindsay Ashlock|General Supplies|A|1433|23.9|47.4|Redridge Mountains
 793|Kara Adams|Shield Crafter|A|1433|25.6|46.6|Redridge Mountains
 820|Scout Riell|The People's Militia|A|1436|56.7|47.4|Westfall
-829|Adlin Pridedrift|General Supplies|A|1426|30.0|71.5|Dun Morogh
+843|Gina MacGregor|Trade Supplies|A|1436|57.6|53.9|Westfall
 859|Guard Berton||A|1433|21.2|46.6|Redridge Mountains
 878|Scout Galiaan|The People's Militia|A|1436|54.0|52.9|Westfall
 888|Watcher Dodds|The Night Watch|A|1431|45.1|67.0|Duskwood
@@ -7065,6 +7595,7 @@ FGT.GEARNPCS_FOREVER = [==[
 1075|Rhag Garmason||A|1437|49.8|18.3|Wetlands
 1077|Prospector Whelgar|Explorers' League|A|1437|38.8|52.3|Wetlands
 1078|Ormer Ironbraid||A|1437|38.1|51.1|Wetlands
+1146|Vharr|Superior Weaponsmith|H|1434|32.3|28.0|Stranglethorn Vale
 1149|Uthok|General Supplies|H|1434|31.6|28.0|Stranglethorn Vale
 1154|Marek Ironheart||A|1432|81.8|61.7|Loch Modan
 1187|Daryl the Youngling||A|1432|83.5|65.4|Loch Modan
@@ -7083,21 +7614,28 @@ FGT.GEARNPCS_FOREVER = [==[
 1299|Lisbeth Schneider|Clothier|A|1453|58.1|67.1|Stormwind City
 1343|Mountaineer Stormpike||A|1432|24.8|18.3|Loch Modan
 1345|Magmar Fellhew||A|1432|65.0|66.7|Loch Modan
+1347|Alexandra Bolero|Tailoring Supplies|A|1453|53.3|81.7|Stormwind City
 1377|Pilot Stonegear||A|1426|49.6|48.5|Dun Morogh
 1452|Gruham Rumdnul|General Supplies|A|1437|12.0|57.9|Wetlands
 1454|Jennabink Powerseam|Tailoring Supplies & Specialty Goods|A|1437|8.1|55.9|Wetlands
 1459|Naela Trance|Bowyer|A|1437|11.3|58.4|Wetlands
 1462|Edwina Monzor|Fletcher|A|1437|11.1|58.3|Wetlands
+1469|Vrok Blunderblast|Gunsmith|A|1432|35.9|43.6|Loch Modan
+1471|Jannos Ironwill|Superior Macecrafter|A|1417|46.0|47.6|Arathi Highlands
+1474|Rann Flamespinner|Tailoring Supplies|A|1432|36.0|46.2|Loch Modan
 1495|Deathguard Linnea||H|1420|65.5|60.2|Tirisfal Glades
 1499|Magistrate Sevren||H|1420|61.2|50.8|Tirisfal Glades
 1646|Baros Alexston|City Architect|A|1453|57.5|47.8|Stormwind City
 1668|William MacGregor|Bowyer|A|1436|57.6|54.0|Westfall
 1669|Defias Profiteer|Free Wheeling Merchant|A|1436|43.4|66.9|Westfall
+1682|Yanni Stoutheart|General Supplies|A|1432|34.8|48.6|Loch Modan
 1685|Xandar Goodbeard|General Supplies|A|1432|82.5|63.3|Loch Modan
 1686|Irene Sureshot|Gunsmith|A|1432|83.2|63.1|Loch Modan
 1687|Cliff Hadin|Bowyer|A|1432|83.0|63.1|Loch Modan
 1691|Kreg Bilmn|General Supplies|A|1426|47.2|52.4|Dun Morogh
+1698|Frast Dokner|Apprentice Weaponsmith|A|1426|69.0|55.9|Dun Morogh
 1748|Highlord Bolvar Fordragon||A|1453|80.0|38.4|Stormwind City
+1842|Highlord Taelan Fordring|Highlord of the Scarlet Crusade|H|1422|54.0|24.4|Western Plaguelands
 1937|Apothecary Renferrel|Royal Apothecary Society|H|1421|42.9|40.9|Silverpine Forest
 1938|Dalar Dawnweaver|||1421|44.2|39.9|Silverpine Forest
 1952|High Executor Hadrec|||1421|43.4|40.9|Silverpine Forest
@@ -7108,6 +7646,7 @@ FGT.GEARNPCS_FOREVER = [==[
 2094|James Halloran||A|1437|8.5|55.7|Wetlands
 2115|Joshua Kien|General Supplies|H|1420|32.3|65.5|Tirisfal Glades
 2121|Shadow Priest Allister|||1421|44.0|41.0|Silverpine Forest
+2134|Mrs. Winters|General Supplies|H|1420|61.2|52.6|Tirisfal Glades
 2215|High Executor Darthalia||H|1424|62.3|20.3|Hillsbrad Foothills
 2216|Apothecary Lydon|Royal Apothecary Society|H|1424|61.5|19.2|Hillsbrad Foothills
 2229|Krusk||H|1424|63.1|20.7|Hillsbrad Foothills
@@ -7116,6 +7655,7 @@ FGT.GEARNPCS_FOREVER = [==[
 2277|Loremaster Dibbs||A|1424|50.5|57.0|Hillsbrad Foothills
 2278|Melisara||H|1424|62.6|20.5|Hillsbrad Foothills
 2382|Darren Malvew|Stablehand|A|1424|52.2|55.9|Hillsbrad Foothills
+2394|Mallen Swain|Tailoring Supplies|H|1424|62.0|21.0|Hillsbrad Foothills
 2401|Kayren Soothallow|General Goods|H|1424|62.5|19.9|Hillsbrad Foothills
 2418|Deathguard Samsa||H|1424|62.2|19.9|Hillsbrad Foothills
 2419|Deathguard Humbert||H|1424|62.7|20.3|Hillsbrad Foothills
@@ -7123,6 +7663,8 @@ FGT.GEARNPCS_FOREVER = [==[
 2438|Bartolo Ginsetti||A|1424|49.5|55.6|Hillsbrad Foothills
 2464|Commander Aggro'gosh||H|1434|32.2|29.0|Stranglethorn Vale
 2465|Far Seer Mok'thardin||H|1434|32.2|29.2|Stranglethorn Vale
+2482|Zarena Cromwind|Superior Weaponsmith|H|1434|28.4|75.4|Stranglethorn Vale
+2483|Jaquilina Dramet|Superior Axecrafter|AH|1434|35.7|10.7|Stranglethorn Vale
 2486|Fin Fizracket|Blackwater Raiders|H|1434|27.7|76.7|Stranglethorn Vale
 2487|Fleet Master Seahorn|Blackwater Raiders||1434|27.2|77.0|Stranglethorn Vale
 2493|Dizzy One-Eye|Blackwater Raiders|H|1434|28.5|75.8|Stranglethorn Vale
@@ -7134,6 +7676,8 @@ FGT.GEARNPCS_FOREVER = [==[
 2501|"Sea Wolf" MacKinley|||1434|27.7|77.1|Stranglethorn Vale
 2519|Kin'weelay||H|1434|32.2|27.7|Stranglethorn Vale
 2594|Sprogger||H|1434|26.7|73.6|Stranglethorn Vale
+2668|Danielle Zipstitch|Tailoring Supplies|A|1431|75.8|45.4|Duskwood
+2669|Sheri Zipstitch|Tailoring Supplies|A|1431|75.8|45.4|Duskwood
 2705|Brewmeister Bilger||A|1424|52.1|58.7|Hillsbrad Foothills
 2706|Tor'gan||H|1417|74.6|36.3|Arathi Highlands
 2767|First Mate Nilzlix|Blackwater Raiders||1417|32.7|81.5|Arathi Highlands
@@ -7144,15 +7688,21 @@ FGT.GEARNPCS_FOREVER = [==[
 2785|Theldurin the Lost||H|1418|51.2|76.7|Badlands
 2786|Gerrig Bonegrip||A|1426|59.2|22.0|Dun Morogh
 2790|Grand Mason Marblesten|Royal Stonecutters Union|A|1426|57.3|35.1|Dun Morogh
+2806|Bale|General Goods|H|1448|34.8|53.2|Felwood
+2808|Vikki Lonsav|General Goods|A|1417|46.4|47.4|Arathi Highlands
+2810|Hammon Karwn|Superior Tradesman|A|1417|46.4|47.4|Arathi Highlands
 2817|Rigglefuzz||H|1418|42.4|52.7|Badlands
 2820|Graud|General Goods|H|1417|74.0|32.4|Arathi Highlands
+2821|Keena|Trade Goods|H|1417|73.8|32.7|Arathi Highlands
 2839|Haren Kanmae|Superior Bowyer|H|1434|28.3|74.6|Stranglethorn Vale
+2843|Jutak|Blade Trader|AH|1434|27.4|77.5|Stranglethorn Vale
 2908|Grawl|General Goods|H|1418|3.1|46.2|Badlands
 2934|Keeper Bel'dugur||H|1420|59.3|76.6|Tirisfal Glades
 2997|Jyn Stonehoof|Weapons Merchant|H|1456|41.3|61.9|Thunder Bluff
+3005|Mahu|Leatherworking & Tailoring Supplies|H|1456|43.8|44.7|Thunder Bluff
 3015|Kuna Thunderhorn|Bowyer & Fletching Goods|H|1456|46.7|45.8|Thunder Bluff
 3018|Hogor Thunderhoof|Guns Merchant|H|1456|55.4|56.5|Thunder Bluff
-3053|Synge|Gun Merchant|H|1441|80.4|77.0|Thousand Needles
+3053|Synge|Gun Merchant|AH|1441|80.4|77.0|Thousand Needles
 3076|Moorat Longstride|General Goods|H|1412|45.3|61.4|Mulgore
 3096|Captured Servant of Azora|Specialist Tailoring Supplies|A|1433|69.3|79.3|Redridge Mountains
 3142|Orgnil Soulscar||H|1411|52.3|43.1|Durotar
@@ -7166,6 +7716,8 @@ FGT.GEARNPCS_FOREVER = [==[
 3322|Kaja|Guns and Ammo Merchant|H|1454|52.3|62.3|Orgrimmar
 3339|Captain Thalo'thas Brightsun|||1413|62.3|39.0|The Barrens
 3341|Gann Stonespire||H|1413|46.1|81.3|The Barrens
+3356|Sumi|Blacksmithing Supplier|H|1454|82.4|23.7|Orgrimmar
+3364|Borya|Tailoring Supplies|H|1454|62.8|51.1|Orgrimmar
 3368|Borstan|Meat Vendor|H|1454|57.4|53.4|Orgrimmar
 3387|Jorn Skyseer||H|1413|44.9|59.1|The Barrens
 3388|Mahren Skyseer||H|1413|65.9|43.9|The Barrens
@@ -7189,12 +7741,13 @@ FGT.GEARNPCS_FOREVER = [==[
 3488|Uthrok|Bowyer & Gunsmith|H|1413|51.1|29.1|The Barrens
 3536|Kris Legace|Freewheeling Tradeswoman|H|1424|80.2|39.0|Hillsbrad Foothills
 3539|Ott|Weaponsmith|H|1424|60.5|26.2|Hillsbrad Foothills
+3541|Sarah Raycroft|General Goods|A|1424|49.1|55.1|Hillsbrad Foothills
 3543|Robert Aebischer|Superior Armorsmith|A|1424|51.3|57.0|Hillsbrad Foothills
 3549|Shelene Rhobart|Journeyman Leatherworker|H|1420|65.5|60.1|Tirisfal Glades
+3556|Andrew Hilbert|Trade Goods|H|1421|43.2|40.8|Silverpine Forest
 3583|Barithras Moonshade||A|1439|37.3|43.7|Darkshore
 3587|Lyrai|General Supplies|A|1438|59.5|41.0|Teldrassil
 3589|Keina|Bowyer|A|1438|59.3|41.1|Teldrassil
-3608|Aldia|General Supplies|A|1438|55.5|57.2|Teldrassil
 3610|Jeena Featherbow|Bowyer|A|1438|56.0|59.1|Teldrassil
 3621|Kurll||H|1447|21.8|52.1|Azshara
 3644|Cerellean Whiteclaw||A|1439|35.8|43.7|Darkshore
@@ -7216,21 +7769,28 @@ FGT.GEARNPCS_FOREVER = [==[
 4084|Chylina|General Supplies|A|1442|35.5|6.1|Stonetalon Mountains
 4170|Ellandrieth|General Goods Vendor|A|1457|64.3|52.9|Darnassus
 4182|Dalmond|General Goods|A|1439|37.5|40.4|Darkshore
+4189|Valdaron|Tailoring Supplies|A|1439|38.1|40.6|Darkshore
 4198|Braelyn Firehand||H|1442|46.0|60.4|Stonetalon Mountains
 4203|Ariyell Skyshadow|Weapon Merchant|A|1457|59.2|45.1|Darnassus
+4225|Saenorion|Leatherworking Supplies|A|1457|63.9|22.1|Darnassus
 4453|Wizzle Brassbolts||AH|1441|78.1|77.1|Thousand Needles
 4486|Genavie Callow||H|1420|61.3|75.4|Tirisfal Glades
 4544|Krueg Skullsplitter||H|1444|76.0|42.7|Feralas
 4555|Eleanor Rusk|General Goods Vendor|H|1420|62.4|75.4|Tirisfal Glades
 4558|Lauren Newcomb|Light Armor Merchant|H|1420|61.4|73.2|Tirisfal Glades
+4589|Joseph Moore|Leatherworking Supplies|H|1420|62.8|77.5|Tirisfal Glades
+4604|Abigail Sawyer|Bow Merchant|H|1420|59.4|73.2|Tirisfal Glades
 4631|Wharfmaster Lozgil|||1434|26.4|73.5|Stranglethorn Vale
 4722|Rau Cliffrunner||H|1441|46.1|51.6|Thousand Needles
 4784|Argent Guard Manados|The Argent Dawn||1457|55.3|23.7|Darnassus
 4794|Morgan Stern||A|1445|66.3|45.4|Dustwallow Marsh
+4884|Zulrg|Weaponsmith|H|1445|36.2|31.6|Dustwallow Marsh
+4890|Piter Verance|Weaponsmith & Armorer|A|1445|67.4|47.9|Dustwallow Marsh
+4896|Charity Mipsy|General Goods|A|1445|67.5|51.6|Dustwallow Marsh
 4949|Thrall|Warchief||1454|32.0|37.7|Orgrimmar
 4967|Archmage Tervosh||A|1445|59.7|41.2|Dustwallow Marsh
 5144|Bink|Mage Trainer|A|1426|55.5|22.6|Dun Morogh
-5188|Garyl|Tabard Vendor|H|1454|43.8|74.6|Orgrimmar
+5175|Gearcutter Cogspinner|Engineering Supplies|A|1426|62.0|28.2|Dun Morogh
 5189|Thrumn|Tabard Vendor|H|1456|37.7|62.8|Thunder Bluff
 5191|Shalumon|Tabard Vendor|A|1457|70.0|23.6|Darnassus
 5395|Felgur Twocuts||H|1443|56.2|59.5|Desolace
@@ -7238,6 +7798,7 @@ FGT.GEARNPCS_FOREVER = [==[
 5414|Apothecary Faustin|Royal Apothecary Society|H|1431|87.5|35.4|Duskwood
 5497|Jennea Cannon|Mage Trainer|A|1453|49.5|86.2|Stormwind City
 5502|Shylamiir|Herbalism Trainer|A|1453|31.4|62.9|Stormwind City
+5512|Kaita Deepforge|Blacksmithing Supplies|A|1453|63.3|37.7|Stormwind City
 5641|Takata Steelblade||H|1443|52.6|54.3|Desolace
 5644|Dalinda Malem||A|1443|55.8|28.7|Desolace
 5694|High Sorcerer Andromath||A|1453|48.8|87.8|Stormwind City
@@ -7245,11 +7806,17 @@ FGT.GEARNPCS_FOREVER = [==[
 5767|Nalpak|Disciple of Naralex|AH|1413|46.0|35.7|The Barrens
 5768|Ebru|Disciple of Naralex|AH|1413|46.0|35.8|The Barrens
 5770|Nara Wildmane||H|1456|75.6|31.0|Thunder Bluff
+5783|Kalldan Felmoon|Specialist Leatherworking Supplies|AH|1413|45.9|35.7|The Barrens
 5911|Grunt Logmar||H|1413|44.6|59.2|The Barrens
 6019|Hornizz Brimbuzzle|||1443|47.9|61.8|Desolace
+6031|Tormus Deepforge||A|1426|58.9|28.0|Dun Morogh
 6301|Gorbold Steelhand|General Trade Supplier|A|1439|38.1|41.2|Darkshore
 6546|Tabetha||AH|1445|46.0|57.1|Dustwallow Marsh
+6568|Vizzklick|Tailoring Supplies|H|1446|51.0|27.3|Tanaris
+6574|Jun'ha|Tailoring Supplies|H|1417|72.7|36.6|Arathi Highlands
+6576|Brienna Starglow|Tailoring Supplies|A|1444|89.0|45.9|Feralas
 6579|Shoni the Shilent||A|1453|62.7|34.2|Stormwind City
+6730|Jinky Twizzlefixxit|Engineering Supplies|H|1441|77.7|77.7|Thousand Needles
 6826|Talvash del Kissel||A|1426|56.9|21.7|Dun Morogh
 7010|Zilzibin Drumlore||H|1454|56.4|46.6|Orgrimmar
 7311|Uthel'nay|Mage Trainer|H|1454|39.0|86.0|Orgrimmar
@@ -7268,15 +7835,20 @@ FGT.GEARNPCS_FOREVER = [==[
 8131|Blizrik Buckshot|Gunsmith|H|1446|50.8|27.6|Tanaris
 8139|Jabbey|General Goods|H|1446|67.0|22.0|Tanaris
 8159|Worb Strongstitch|Light Armor Merchant|H|1444|74.7|42.7|Feralas
+8176|Gharash|Blacksmithing Supplies|H|1435|45.4|51.6|Swamp of Sorrows
 8358|Hewa|Cloth Armor Merchant|H|1456|45.2|56.2|Thunder Bluff
 8362|Kuruk|General Goods Vendor|H|1456|39.2|64.1|Thunder Bluff
 8405|Ogtinc||H|1447|42.4|42.7|Azshara
 8418|Falla Sagewind||AH|1413|48.2|32.8|The Barrens
 8579|Yeh'kinya||H|1446|66.9|22.4|Tanaris
+8678|Jubie Gadgetspring|Engineering Supplier|H|1447|45.2|90.9|Azshara
+8681|Outfitter Eric|Speciality Tailoring Supplies|A|1426|58.0|25.7|Dun Morogh
+8878|Muuran|Superior Macecrafter|H|1443|55.6|56.5|Desolace
 8997|Gershala Nightwhisper||A|1439|38.4|43.1|Darkshore
 9078|Shadowmage Vivian Lagrave|Kargath Expeditionary Force|H|1418|3.1|47.8|Badlands
 9081|Galamav the Marksman|Kargath Expeditionary Force|H|1418|5.9|47.5|Badlands
 9087|Bashana Runetotem||H|1456|70.9|33.9|Thunder Bluff
+9179|Jazzrik|Blacksmithing Supplies|H|1418|42.4|52.5|Badlands
 9272|Spark Nilminer||H|1449|43.6|7.5|Un'Goro Crater
 9298|Donova Snowden||H|1452|31.3|45.2|Winterspring
 9544|Yuka Screwspigot||H|1428|66.0|22.1|Burning Steppes
@@ -7285,24 +7857,35 @@ FGT.GEARNPCS_FOREVER = [==[
 9551|Starn|Gunsmith & Bowyer|H|1441|45.0|50.6|Thousand Needles
 9552|Zanara|Bowyer|H|1445|35.5|30.2|Dustwallow Marsh
 9555|Mu'uta|Bowyer|H|1417|72.6|33.4|Arathi Highlands
+9560|Marshal Maxwell||A|1428|84.7|68.9|Burning Steppes
+9562|Helendis Riverhorn||A|1428|85.7|68.9|Burning Steppes
 9563|Ragged John||H|1428|65.1|23.7|Burning Steppes
+9565|Mayara Brightwing||A|1428|84.7|68.9|Burning Steppes
 9619|Torwa Pathfinder||H|1449|71.5|76.0|Un'Goro Crater
 9998|Shizzle||H|1449|44.3|11.6|Un'Goro Crater
 9999|Ringo||H|1449|56.5|39.5|Un'Goro Crater
 10136|Chemist Fuely||H|1420|57.9|80.5|Tirisfal Glades
 10216|Gubber Blump||A|1439|36.1|44.9|Darkshore
 10219|Gwennyth Bly'Leggonde||A|1439|36.6|45.5|Darkshore
+10266|Ug'thok|Journeyman Blacksmith|H|1454|80.5|23.3|Orgrimmar
 10537|Cliffwatcher Longhorn||H|1441|45.7|50.8|Thousand Needles
 10638|Kanati Greycloud|||1441|21.3|32.0|Thousand Needles
 10781|Royal Overseer Bauhaus|Undercity Census|H|1420|62.6|74.3|Tirisfal Glades
 10837|High Executor Derrington||H|1420|83.0|69.0|Tirisfal Glades
+10856|Argent Quartermaster Hasana|The Argent Dawn|H|1420|83.2|68.2|Tirisfal Glades
+10857|Argent Quartermaster Lightspark|The Argent Dawn|A|1422|42.8|83.8|Western Plaguelands
 10941|Wizlo Bearingshiner||H|1441|21.4|32.5|Thousand Needles
 11022|Alexi Barov|House of Barov|H|1420|83.0|71.5|Tirisfal Glades
 11035|Betina Bigglezink|The Argent Dawn|H|1423|71.6|50.0|Eastern Plaguelands
+11038|Caretaker Alen|The Argent Dawn|H|1423|69.9|53.7|Eastern Plaguelands
 11044|Doctor Martin Felben|Journeyman Alchemist Trainer|H|1420|57.7|80.8|Tirisfal Glades
-11184|Wixxrak|Weaponsmith & Gunsmith|H|1452|61.7|38.0|Winterspring
+11118|Innkeeper Vizzie|Innkeeper|AH|1452|61.3|38.8|Winterspring
+11184|Wixxrak|Weaponsmith & Gunsmith|AH|1452|61.7|38.0|Winterspring
+11189|Qia|Trade Goods Supplies|AH|1452|61.2|37.2|Winterspring
 11216|Eva Sarkhoff||H|1422|70.2|73.8|Western Plaguelands
+11278|Magnus Frostwake||H|1422|68.1|77.6|Western Plaguelands
 11438|Bibbly F'utzbuckle|||1443|62.3|38.9|Desolace
+11536|Quartermaster Miranda Breechlock|The Argent Dawn|AH|1423|71.7|50.2|Eastern Plaguelands
 11596|Smeed Scrabblescrew|||1443|60.9|61.8|Desolace
 11624|Taiga Wisemane||H|1443|25.8|68.3|Desolace
 11625|Cork Gizelton||AH|1443|40.5|79.3|Desolace
@@ -7320,7 +7903,8 @@ FGT.GEARNPCS_FOREVER = [==[
 11864|Tammra Windfield||H|1442|47.5|58.4|Stonetalon Mountains
 12027|Tukk|General Goods Vendor|H|1443|25.0|71.9|Desolace
 12031|Mai'Lahii|Fishing Supplies|H|1443|22.7|72.0|Desolace
-12246|Super-Seller 680||H|1443|40.5|79.4|Desolace
+12245|Vendor-Tron 1000||AH|1443|60.3|38.2|Desolace
+12246|Super-Seller 680||AH|1443|40.5|79.4|Desolace
 12696|Senani Thunderheart||H|1440|73.8|61.5|Ashenvale
 12717|Muglash||H|1440|11.9|34.5|Ashenvale
 12718|Gurda Ragescar||H|1440|70.0|71.1|Ashenvale
@@ -7330,6 +7914,11 @@ FGT.GEARNPCS_FOREVER = [==[
 12792|Lady Palanseer|Armor Quartermaster|H|1454|37.0|64.9|Orgrimmar
 12793|Brave Stonehide|Officer Accessories Quartermaster|H|1454|36.7|65.7|Orgrimmar
 12858|Torek|||1440|64.7|75.4|Ashenvale
+12941|Jase Farlane|Trade Supplies|AH|1423|70.8|48.1|Eastern Plaguelands
+12942|Leonard Porter|Leatherworking Supplies|A|1422|43.0|84.3|Western Plaguelands
+12943|Werg Thickblade|Leatherworking Supplies|H|1420|83.3|69.8|Tirisfal Glades
+12957|Blimo Gadgetspring|Trade Supplier|H|1447|45.2|90.9|Azshara
+12959|Nergal|General Goods Vendor|AH|1449|43.3|7.8|Un'Goro Crater
 13155|Deathstalker Agent||H|1437|51.4|59.3|Wetlands
 13656|Willow|Twilight's Hammer|H|1443|62.2|39.6|Desolace
 13699|Selendra|||1443|27.0|77.7|Desolace
@@ -7339,6 +7928,7 @@ FGT.GEARNPCS_FOREVER = [==[
 14450|Orphan Matron Nightingale||A|1453|56.3|54.1|Stormwind City
 14581|Sergeant Thunderhorn|Weapons Quartermaster|H|1454|37.0|67.3|Orgrimmar
 14637|Zorbin Fandazzle||H|1444|44.8|43.4|Feralas
+28989|Aemara|Bowyer|A|1416|17.2|71.5|Alterac Mountains
 32287|Archmage Alvareaux|Quartermaster|A|1416|14.0|63.2|Alterac Mountains
 40833|Tiala Whitemane|||2482|68.8|50.5|Mount Hyjal
 41861|Fayran Elthas|Flight Master|H|2482|68.6|44.2|Mount Hyjal
@@ -7368,6 +7958,10 @@ FGT.GEARNPCS_FOREVER = [==[
 252476|Talaanis Shadowsong|High Elder of Zephras Isle|AH|2521|66.2|76.5|Zephras Isle
 252800|Aamelia Windfield||AH|2521|46.7|81.9|Zephras Isle
 253066|Umarak|Kolkar Clan||1443|43.4|79.0|Desolace
+253139|Gorhak|Magram Clan Quartermaster|H|1443|66.3|79.5|Desolace
+253140|Molkar|Gelkis Clan Quartermaster|A|1443|35.7|92.2|Desolace
+253163|Grolkar||H|1443|69.7|77.9|Desolace
+253166|Talra||A|1443|34.6|87.0|Desolace
 253372|Dead Cultist||AH|2521|56.0|58.8|Zephras Isle
 253590|Valennia Stormfist|Peacekeeper Captain|AH|2521|65.2|50.4|Zephras Isle
 254151|Vayn Moongaze|||2521|63.8|36.1|Zephras Isle
@@ -7375,7 +7969,7 @@ FGT.GEARNPCS_FOREVER = [==[
 255683|Shalla'kal|Wild Demigod|H|2482|31.4|50.4|Mount Hyjal
 255693|Kala'th|Wild Demigod|H|2482|28.7|43.1|Mount Hyjal
 255895|Grizzek|General Goods|H|2548|76.6|53.2|Riverglades
-255897|Friz Frazzlespark|Specialty Goods|H|2548|77.1|52.9|Riverglades
+255897|Friz Frazzlespark|Specialty Goods|AH|2548|77.1|52.9|Riverglades
 256222|Ketharas||H|2482|73.3|81.8|Mount Hyjal
 256418|Krom'rosh||H|2548|59.5|45.8|Riverglades
 256507|Belann Windwood|Staff Merchant|AH|2521|62.9|77.3|Zephras Isle
@@ -7385,12 +7979,12 @@ FGT.GEARNPCS_FOREVER = [==[
 256710|Tran'gul||H|2548|59.5|44.0|Riverglades
 257062|Jezap Jinglesprocket|Fight Promoter|H|2548|65.6|21.2|Riverglades
 257421|Tephri Thriceforged|Weapon Merchant|AH|2521|44.8|44.2|Zephras Isle
-257422|Railee Thriceforged|Weapon Merchant|AH|2521|59.0|75.4|Zephras Isle
 257558|Demar Brant|Knight Commander|A|2548|66.7|81.0|Riverglades
 257591|Ashe Amberhall||A|2548|66.7|81.1|Riverglades
 257753|Curious Crow||H|2482|48.3|85.8|Mount Hyjal
 258023|Sergeant Riftan||A|2548|30.7|49.0|Riverglades
 258031|Neza Bloodsnout||H|2548|60.5|47.8|Riverglades
+258306|Granny Finespindle|Leatherworking Recipes|A|1426|57.4|26.5|Dun Morogh
 258570|Da'grosh||H|2548|33.4|38.0|Riverglades
 258963|Hurley|||2548|46.1|71.0|Riverglades
 259057|Dunston Willis||A|2548|67.0|29.7|Riverglades
@@ -7399,15 +7993,18 @@ FGT.GEARNPCS_FOREVER = [==[
 259353|Cedric Dalton|Watch Captain||2548|39.6|74.7|Riverglades
 260070|Bertrand Ironbrow|Foreman|A|2548|63.3|80.7|Riverglades
 260231|Argo Brinewhistle|||2548|79.9|52.5|Riverglades
+260271|Sully McCleary||A|1445|63.5|42.4|Dustwallow Marsh
 260343|Maka|General Goods|H|2548|58.2|45.9|Riverglades
 260383|Sergeant Ulka|Kor'kron Elite|H|1445|70.3|19.0|Dustwallow Marsh
 260566|Fizzix Boomshot|Gunsmith|H|2548|78.6|53.6|Riverglades
+260570|Stitch Pinwizzle|Tailoring Supplies|H|2548|77.3|51.4|Riverglades
 260825|Phoebe Highfeather||H|2482|54.4|63.9|Mount Hyjal
 260857|Tazzik||H|1446|67.4|23.9|Tanaris
 260993|Crag'rog||H|2548|27.4|36.9|Riverglades
 262031|Sister Rowland||A|2548|61.8|83.2|Riverglades
 263089|Tessa Dawnbright||A|2548|63.8|82.2|Riverglades
 263406|Elaena Moonwhisper|||2482|43.9|32.3|Mount Hyjal
+263440|Hamur||H|2548|67.2|21.7|Riverglades
 263445|Mayena Earthseeker|Earthen Ring|H|1412|34.9|22.0|Mulgore
 263757|Felflick||H|2482|49.4|77.1|Mount Hyjal
 264072|Yorn Grimtotem|Earthen Ring||1412|32.5|20.1|Mulgore
@@ -7418,7 +8015,7 @@ FGT.GEARNPCS_FOREVER = [==[
 265375|Veteran of the Third War||H|2482|27.5|51.0|Mount Hyjal
 265575|Gezzy Gunkgear|Booty Bay Quartermaster|H|1434|28.3|74.8|Stranglethorn Vale
 265576|Rettrick|Gadgetzan Quartermaster|H|1446|51.7|28.7|Tanaris
-265577|Zippie Fizzbolt|Everlook Quartermaster|H|1452|61.4|38.6|Winterspring
+265577|Zippie Fizzbolt|Everlook Quartermaster|AH|1452|61.4|38.6|Winterspring
 265586|Thylaen|||2482|54.9|84.5|Mount Hyjal
 265788|Kal'tinzan||H|2482|13.7|53.0|Mount Hyjal
 266484|Morbin Lightbane||H|1421|74.5|13.0|Silverpine Forest
@@ -7427,6 +8024,7 @@ FGT.GEARNPCS_FOREVER = [==[
 267121|Yashiro||H|2482|51.9|31.4|Mount Hyjal
 267310|Gur'ak||H|1413|52.6|29.0|The Barrens
 268238|Nordun Steadysight|Traveling Ranged Weapon Salesman|A|1429|42.1|66.5|Elwynn Forest
+268592|Olariaan Swiftburn|Windshapers|H|2521|51.2|86.2|Zephras Isle
 268705|Aka'rai||H|1443|25.3|67.1|Desolace
 268925|Night Elf Courier||AH|1442|48.7|39.8|Stonetalon Mountains
 269127|Image of Archmage Modera||AH|1421|68.6|45.2|Silverpine Forest

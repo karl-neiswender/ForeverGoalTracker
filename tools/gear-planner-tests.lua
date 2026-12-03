@@ -676,11 +676,7 @@ do -- a drop the site cannot place, from a boss we know, gets its raid and pin
     F.GEARSOURCES = saved
     Cat.ReleaseSources()
 end
-if F.isForever then
-    assert(coifTip and coifTip:find("Unconfirmed in WoW Forever", 1, true), "Classic sources are Unconfirmed on Forever")
-else
-    assert(coifTip == nil, "no Forever note on Classic Era")
-end
+assert(not (coifTip and coifTip:find("Unconfirmed", 1, true)), "gear set steps carry no Unconfirmed notes")
 print("  imported sources: bosses, raids, world drops, quartermasters ok")
 
 -- Each client its own item: same, updated in Forever, or new in Forever.
@@ -1225,6 +1221,24 @@ do
     click(T.results[1])
     assert(owl.ids[build.bonuses[15]] and not T.picker:IsShown(), "picking a bonus plans it and closes")
     assert((T.slots.BackSlot.itemName:GetText() or ""):find("Ivycloth Cloak of the Owl", 1, true), "the slot names the roll")
+    -- the dice square: shown for an item that rolls one, planned in green, opens the list
+    local dice = T.slots.BackSlot.bonus
+    assert(dice.rolled, "a random-bonus item's dice is marked planned")
+    local lines, savedTip = {}, rawget(_G, "GameTooltip")
+    local function addLine(_, line) lines[#lines + 1] = line end
+    GameTooltip = setmetatable({ AddLine = addLine, AddDoubleLine = addLine }, { __index = function() return function() end end })
+    dice:GetScript("OnEnter")(dice)
+    GameTooltip = savedTip
+    local tip = table.concat(lines, "\n")
+    assert(tip:find("Planned: of the Owl", 1, true) and tip:find("of the Eagle", 1, true), "its tooltip names the planned roll and lists the others")
+    dice:GetScript("OnLeave")(dice)
+    dice:GetScript("OnClick")(dice, "LeftButton")
+    assert(T.picker:IsShown() and T.found()[1] and T.found()[1].bonusEntry, "clicking the dice opens the bonuses")
+    T.clickAway:GetScript("OnEvent")()
+    local kept = build.bonuses[15]
+    dice:GetScript("OnClick")(dice, "RightButton")
+    assert(not (build.bonuses and build.bonuses[15]) and not dice.rolled, "right-click removes the planned roll")
+    build.bonuses = { [15] = kept }
     -- the item's menu changes it
     click(T.slots.BackSlot)
     -- the goal step names the roll; the plain item does not complete it, that roll does
@@ -1239,17 +1253,118 @@ do
     local step = goal.steps[index]
     assert(step.text:find("Ivycloth Cloak of the Owl", 1, true) and step.auto.bonusName == "Ivycloth Cloak of the Owl", "the step names the roll")
     assert(step.tip and step.tip:find("only of the Owl counts", 1, true), "its tip says only that roll counts")
+    -- the whole name is the link, and the link carries the roll
+    local linkRow = { text = { t = step.text, GetText = function(self) return self.t end, SetText = function(self, v) self.t = v end } }
+    F.SetStepLinks(linkRow, step.auto, step)
+    assert(linkRow.text.t:find("|Hitem:9794:0:0:0:0:0:%d+|hIvycloth Cloak of the Owl|h"), "the step links the whole name: " .. linkRow.text.t)
     F.RefreshPlannerGoals()
     assert(not D.progress[goal.id][index], "another roll of the cloak does not complete it")
     D.characters[key].owned["Ivycloth Cloak of the Owl"] = true
     F.RefreshPlannerGoals()
     assert(D.progress[goal.id][index], "owning that roll completes it")
     D.characters[key] = previous
+    -- right-click the set's goal in My Goals: "Open in Gear Planner" comes first and opens the set
+    F.ShowTab("tracker")
+    F.OpenGoalMenu({ goal = goal })
+    local open = F.goalMenu.rows[6]
+    assert(open.label:GetText() == "Open in Gear Planner", "a gear set goal's menu offers the planner")
+    T.store().selected = nil
+    click(open)
+    assert(F.GearPlanner:IsShown() and T.store().selected == build.id, "and that opens its set")
     click(T.duplicate)
     local copy = T.store().builds[#T.store().builds]
     assert(copy.bonuses and copy.bonuses[15] == build.bonuses[15] and copy.bonuses ~= build.bonuses, "duplicate copies bonuses")
     F.ShowTab("tracker")
-    print("  random bonuses: grouped, ranked, picked, named, tracked and copied")
+    print("  random bonuses: grouped, ranked, picked, dice square, named, tracked and copied; goal menu opens the set")
+end
+
+-- Professions: an item that needs one to use (Bloodvine Goggles: Engineering 300), or a
+-- crafted one that binds on pickup (only its crafter can use it), warns in red when the set's
+-- character lacks it; a crafted item that binds on pickup is never "or buy it".
+do
+    local D = ForeverGoalTrackerDB
+    local remote = Cat.Get(19999) -- Bloodvine Goggles: Engineering 300 to wear
+    local needs = Cat.Needs(remote)
+    assert(needs and needs[1].name == "Engineering" and needs[1].rank == 300 and not needs[1].craft, "the goggles need Engineering 300 to use")
+    local key = F.MaterialsUI.charKey()
+    local lines, tag, short = F.GearNeeds(remote, key)
+    assert(lines and lines[1]:find("Requires Engineering (300) to use.", 1, true) and lines[1]:find("has no Engineering.", 1, true)
+        and tag == "Engineering", "a character without it is warned: " .. tostring(lines and lines[1]))
+    assert(short == "Needs Engineering 300", "the step's short label: " .. tostring(short))
+    -- another character, checked at their last login: their rank is named; unchecked says only the need
+    D.characters["Tinker-Realm"] = { name = "Tinker", skills = { Engineering = 80 }, skillsChecked = { Engineering = true } }
+    lines = F.GearNeeds(remote, "Tinker-Realm")
+    assert(lines and lines[1]:find("Tinker has 80.", 1, true), "a rank too low is named: " .. tostring(lines and lines[1]))
+    D.characters["Tinker-Realm"].skills.Engineering = 300
+    assert(F.GearNeeds(remote, "Tinker-Realm") == nil, "enough Engineering: no warning")
+    D.characters["Tinker-Realm"] = { name = "Tinker" }
+    lines, tag = F.GearNeeds(remote, "Tinker-Realm")
+    assert(lines and not lines[1]:find(" has ", 1, true) and tag == nil, "not checked yet: the need alone, no row tag")
+    D.characters["Tinker-Realm"] = nil
+    if not F.isForever then
+        local robe = Cat.Get(7054) -- Robe of Power: Tailoring, binds on pickup
+        local text = Cat.Acquisition(robe)
+        assert(text:find("with Tailoring", 1, true) and not text:find("or buy it", 1, true), "binds on pickup: no buying it: " .. text)
+        needs = Cat.Needs(robe)
+        assert(needs and needs[1].name == "Tailoring" and needs[1].craft, "its crafter must be the one who uses it")
+        lines = F.GearNeeds(robe, key)
+        assert(lines and lines[1]:find("Binds on pickup, so", 1, true) and lines[1]:find("must craft it with Tailoring.", 1, true), tostring(lines and lines[1]))
+        assert(select(3, F.GearNeeds(robe, key)) == "Needs Tailoring", "a craft's label names the profession alone")
+        assert(F.GearNeeds(robe, key, true) == nil, "once it is made, the craft no longer matters")
+    else
+        -- a Library set goal written as steps gives its pieces their sources (Blessing of Kalimdor)
+        local mark = Cat.Get(285331)
+        local markText = mark and Cat.Acquisition(mark)
+        assert(markText and markText:find("Humar the Pridelord", 1, true), "the Mark's source comes from its set goal: " .. tostring(markText))
+        local tenets = Cat.Get(249397) -- Tenets of the Silver Hand: Enchanting, binds on pickup
+        local text = Cat.Acquisition(tenets)
+        assert(not text:find("or buy it", 1, true), "Forever's crafts that bind on pickup: no buying it: " .. text)
+        needs = Cat.Needs(Cat.Get(7506)) -- Gnomish Universal Remote: Forever added Engineering 125 to use
+        assert(needs and needs[1].name == "Engineering" and needs[1].rank == 125, "Forever's remote needs Engineering 125")
+    end
+    -- a crafted item's recipe: a trainer when no item teaches it, else the recipe item, linked, with its rank
+    assert(Cat.RecipeLine(Cat.Get(7054)) == "Recipe: Learn it from a Tailoring trainer", "no recipe item: a trainer: " .. tostring(Cat.RecipeLine(Cat.Get(7054))))
+    local icy = Cat.RecipeLine(Cat.Get(4327)) or ""
+    assert(icy:find("^Recipe %(Tailoring %d+%): ") and icy:find("{item:4355:Pattern: Icy Cloak}", 1, true)
+        and icy:find("|Hfgtbuy:4355|h", 1, true), "a recipe item: named, linked and buyable: " .. icy)
+    assert(Cat.RecipeLine(Cat.Get(19999)) and Cat.RecipeLine({ id = 999003, name = "Nothing" }) == nil, "only crafts have one")
+    print("  professions: needs to use, crafts that bind on pickup, warnings by character, recipes")
+end
+
+-- "Craft X with Tailoring, or buy it": "buy it" is a link to the Auction House price another addon
+-- saved (Auctionator, then TradeSkillMaster), and searches there when it is open.
+do
+    local row = { itemId = 7054, text = { t = "Craft Robe of Power with Tailoring, or buy it",
+        GetText = function(self) return self.t end, SetText = function(self, v) self.t = v end } }
+    F.LinkItemName(row)
+    assert(row.text.t:find("or |cff" .. F.BUY_HEX .. "|Hfgtbuy:7054|hbuy it|h|r", 1, true), "buy it is a link: " .. row.text.t)
+    F.LinkItemName(row)
+    local _, links = row.text.t:gsub("|Hfgtbuy:", "")
+    assert(links == 1, "linked once")
+    local found, installed = F.AuctionPrice(7054)
+    assert(found == nil and installed == false, "no price addon: none")
+    local asked = {}
+    Auctionator = { API = { v1 = {
+        GetAuctionPriceByItemID = function(caller, id) asked.caller = caller; return id == 7054 and 123456 or nil end,
+        GetAuctionAgeByItemID = function() return 2 end,
+        MultiSearchExact = function(caller, names) asked.search = names[1] end } } }
+    found = F.AuctionPrice(7054)
+    assert(found and found.price == 123456 and found.source == "Auctionator" and found.age == 2
+        and asked.caller == "Forever Goal Tracker", "Auctionator's last scan price")
+    assert(F.MoneyText(123456) == "12|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 34|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 56|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+        "money, each number before its coin: " .. F.MoneyText(123456))
+    assert(F.MoneyText(2703) == "27|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 3|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t", "no gold, no gold coin")
+    found, installed = F.AuctionPrice(9999999)
+    assert(found == nil and installed == true, "installed, no price yet")
+    assert(F.BuyClick(7054) == false and asked.search == nil, "the Auction House closed: no search")
+    AuctionFrame = { IsShown = function() return true end }
+    assert(F.BuyClick(7054) == true and asked.search == F.GearCatalog.Get(7054).name, "open: Auctionator searches for it")
+    AuctionFrame, Auctionator = nil, nil
+    TSM_API = { GetCustomPriceValue = function(source, item) return source == "DBMarket" and item == "i:7054" and 5000 or nil end }
+    found = F.AuctionPrice(7054)
+    assert(found and found.price == 5000 and found.source == "TradeSkillMaster" and found.market, "TradeSkillMaster's market value")
+    TSM_API = nil
+    print("  buy it: Auction House link, Auctionator and TradeSkillMaster prices, search")
 end
 
 -- A gear set goal shows the art of what it is built around (weapon, then armor set, then the

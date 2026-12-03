@@ -464,7 +464,46 @@ blocks, forever_blocks = block_lines(items), block_lines(forever_items)
 # Recipes: a profession spell that creates a gear item (SpellEffect 24, CREATE_ITEM), its
 # reagents (SpellReagents) and its profession (SkillLineAbility). Each client has its own,
 # since Forever changes some recipes and adds new ones.
+def recipe_items(client):
+    """craft spell -> ([recipe item ids], required rank): the Patterns, Plans, Schematics and
+    Formulas that teach a craft (an item of class 9 whose spell learns it, SpellEffect 36, or,
+    in Forever's tables, is the craft itself).
+    A craft no item teaches is learned from a trainer. Era leaves out Season of Discovery's
+    recipe items (200000 and up, as the enchants below do); Forever keeps the ones its own
+    item table names."""
+    learns = {}
+    for r in table(client, "SpellEffect").values():
+        if r["Effect"] == "36" and r["EffectTriggerSpell"].isdigit() and r["EffectTriggerSpell"] != "0":
+            learns.setdefault(r["SpellID"], r["EffectTriggerSpell"])
+    sparse, item_tab = (era_sparse, era_item) if client == "era" else (for_sparse, for_item)
+    effects = table(client, "ItemEffect")
+    if any("ParentItemID" in r for r in effects.values()):
+        teaches = [(r["ParentItemID"], r["SpellID"]) for r in effects.values()]
+    else:  # Forever links items to their effects through ItemXItemEffect
+        teaches = [(r["ItemID"], effects[r["ItemEffectID"]]["SpellID"]) for r in table(client, "ItemXItemEffect").values()
+                   if r["ItemEffectID"] in effects]
+    out = {}
+    for item_id, spell in teaches:
+        # (Era's recipe item casts a spell that learns the craft; Forever's names the craft itself)
+        craft = learns.get(spell, spell)
+        row, base = sparse.get(item_id), item_tab.get(item_id)
+        if not craft or not row or not base or base["ClassID"] != "9":
+            continue
+        if client == "era" and int(item_id) >= 200000:
+            continue
+        ids, rank = out.get(craft, ([], 0))
+        if int(item_id) not in ids:
+            ids.append(int(item_id))
+        out[craft] = (sorted(ids)[:4], max(rank, num(row, "RequiredSkillRank")))
+        recipe_names[client][int(item_id)] = "%s|%d" % (clean(row["Display_lang"]), num(row, "OverallQualityID"))
+    return out
+
+
+recipe_names = {"era": {}, "forever": {}}
+
+
 def recipes_for(client):
+    taught = recipe_items(client)
     created = {}
     for row in table(client, "SpellEffect").values():
         if row["Effect"] == "24" and row["EffectItemType"].isdigit() and (int(row["EffectItemType"]) in items or int(row["EffectItemType"]) in forever_items):
@@ -482,6 +521,9 @@ def recipes_for(client):
                  for i in range(8) if num(row, "Reagent_%d" % i) > 0]
         if parts:
             line = "%d|%s" % (skill[spell], ",".join(parts))
+            # the recipe items that teach it and the rank they need ("|4355|185"); none: a trainer
+            if spell in taught:
+                line += "|%s|%d" % (",".join(str(i) for i in taught[spell][0]), taught[spell][1])
             item_id = created[spell]
             # an item made by several spells keeps the first; they are versions of one recipe
             out.setdefault(item_id, line)
@@ -594,7 +636,8 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     for inv in sorted(forever_blocks):
         f.write("        [%d] = [==[\n%s\n]==],\n" % (inv, "\n".join(forever_blocks[inv])))
     f.write("    },\n")
-    # recipes: item id -> "skillLine|reagent:count,..."; Forever lists only where it differs from Era
+    # recipes: item id -> "skillLine|reagent:count,...|recipe item ids|rank" (the last two only
+    # when an item teaches it); Forever lists only where it differs from Era
     f.write("    recipes = {\n")
     for item_id in sorted(recipes["era"]):
         f.write("        [%d] = %r,\n" % (item_id, recipes["era"][item_id]))
@@ -602,6 +645,17 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     for item_id in sorted(recipes["forever"]):
         if recipes["forever"][item_id] != recipes["era"].get(item_id):
             f.write("        [%d] = %r,\n" % (item_id, recipes["forever"][item_id]))
+    f.write("    },\n")
+    # recipeItems: the items that teach a craft, id -> "name|quality"; Forever lists only its differences
+    used = {c: {int(i) for line in recipes[c].values() if line.count("|") >= 3 for i in line.split("|")[2].split(",")}
+            for c in ("era", "forever")}
+    f.write("    recipeItems = {\n")
+    for item_id in sorted(used["era"]):
+        f.write("        [%d] = %r,\n" % (item_id, recipe_names["era"][item_id]))
+    f.write("    },\n    foreverRecipeItems = {\n")
+    for item_id in sorted(used["forever"]):
+        if recipe_names["forever"][item_id] != recipe_names["era"].get(item_id):
+            f.write("        [%d] = %r,\n" % (item_id, recipe_names["forever"][item_id]))
     f.write("    },\n")
     # enchants: spell|enchantId|itemClass|invTypeMask|subclassMask|source (E Enchanting, I item)|
     # itemId|name|effect|reagent:count,...  Each client has its full list.

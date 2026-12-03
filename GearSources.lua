@@ -6861,6 +6861,441 @@ FGT.GEARSOURCES = [==[
 2169|B|Sneed's Shredder|Deadmines|
 1913|N|Narg the Taskmaster||
 18610|N|Threggil||
+2406|W|||
+2407|W|||
+2408|W|||
+2409|W|||
+2598|W|||
+2601|W|||
+2881|W|||
+2882|W|||
+2883|W|||
+3608|W|||
+3609|Q|Supplying the Front|Blacksmithing|
+3610|W|||
+3611|W|||
+3612|W|||
+3866|W|||
+3867|W|||
+3868|W|||
+3869|W|||
+3870|W|||
+3871|W|||
+3872|W|||
+3873|W|||
+3874|W|||
+3875|W|||
+4293|W|||
+4294|W|||
+4296|W|||
+4297|W|||
+4298|W|||
+4299|W|||
+4300|W|||
+4301|W|||
+4345|W|||
+4346|W|||
+4347|W|||
+4348|W|||
+4349|W|||
+4350|W|||
+4351|W|||
+4352|W|||
+4353|W|||
+4354|W|||
+4355|V|||
+4356|W|||
+4410|W|||
+4412|W|||
+4415|W|||
+5543|W|||
+5578|W|||
+5773|N|several creatures||
+5786|N|Theramore Marine or Defias Squallshaper||
+5787|N|Defias Pirate or Theramore Preserver||
+5788|N|Kurzen Commando or Captain Halyndor||
+5789|N|Bloodsail Raider or Blackwater Deckhand||
+5972|W|||
+5973|V|||
+5974|W|||
+6047|V|Krinkle Goodsteel|Tanaris|
+6270|V|||
+6271|W|||
+6272|V|||
+6274|V|||
+6275|V|||
+6390|W|||
+6391|W|||
+6401|V|||
+6474|V|Kalldan Felmoon|The Barrens|
+6475|V|Kalldan Felmoon|The Barrens|
+6476|Q|Deviate Eradication|Wailing Caverns|
+6710|Q|Moonglow Vest|Leatherworking|
+6735|Q|Gearing Redridge|Blacksmithing|
+7084|W|||
+7085|W|||
+7086|W|||
+7087|V|Xizk Goodstitch|Stranglethorn Vale|
+7088|V|Vizzklick|Tanaris|
+7089|V|||
+7090|W|||
+7091|W|||
+7092|W|||
+7114|V|||
+7192|B|Mekgineer Thermaplugg|Gnomeregan|
+7288|W|||
+7289|V|Clyde Ranthal|Redridge Mountains|
+7290|V|Wenna Silkbeard|Wetlands|
+7360|W|||
+7361|V|Harlown Darkweave|Ashenvale|
+7362|V|Zixil|Hillsbrad Foothills|
+7363|W|||
+7364|W|||
+7449|W|||
+7450|W|||
+7451|V|||
+7452|W|||
+7453|W|||
+7560|V|||
+7613|V|||
+7975|W|||
+7978|Q|On Iron Pauldrons|Blacksmithing|
+7979|Q|Barbaric Battlements|Blacksmithing|
+7980|Q|Horns of Frenzy|Blacksmithing|
+7981|Q|Trampled Under Foot|Blacksmithing|
+7982|Q|Joys of Omosh|Blacksmithing|
+7983|Q|Smelt On, Smelt Off|Blacksmithing|
+7984|Q|The Great Silver Deceiver|Blacksmithing|
+7985|Q|The Art of the Imbue|Blacksmithing|
+7990|W|||
+7991|W|||
+7992|W|||
+7993|W|||
+7995|V|||
+8028|W|||
+8029|W|||
+8030|V|Magnus Frostwake|Western Plaguelands|
+8384|W|||
+8385|W|||
+8386|W|||
+8387|W|||
+8389|W|||
+8390|W|||
+8395|N|Wastewander Bandit||
+8397|N|Wastewander Shadow Mage||
+8398|N|Wastewander Thief||
+8399|N|Wastewander Rogue||
+8400|N|several creatures||
+8401|N|Wastewander Rogue||
+8402|N|several creatures||
+8403|Q|Wild Leather Shoulders|Leatherworking|
+8404|Q|Wild Leather Vest|Leatherworking|
+8405|Q|Wild Leather Helmet|Leatherworking|
+8406|Q|Wild Leather Boots|Leatherworking|
+8407|Q|Wild Leather Leggings|Leatherworking|
+8408|Q|Master of the Wild Leather|Leatherworking|
+8409|V|||
+9367|Q|The Origins of Smithing|Blacksmithing|
+10300|W|||
+10301|W|||
+10302|W|||
+10311|V|||
+10312|W|||
+10314|V|||
+10315|W|||
+10316|W|||
+10317|V|||
+10318|V|Cowardly Crosby|Stranglethorn Vale|
+10320|W|||
+10321|V|||
+10424|W|||
+10463|Q|The Undermarket|Tailoring|
+10601|W|||
+10603|W|||
+10604|W|||
+10605|W|||
+10606|W|||
+10607|V|Jubie Gadgetspring|Azshara|
+10728|V|Narkk|Stranglethorn Vale|
+10858|V|||
+11610|B|Grizzle|Blackrock Depths|
+11611|N|Ribbly's Crony or Hammered Patron||
+11612|B|Ribbly Screwspigot|Blackrock Depths|
+11614|O|Blacksmithing Plans||
+11615|O|Blacksmithing Plans||
+11813|B|Lord Roccor|Blackrock Depths|
+12162|V|||
+12163|V|Zarena Cromwind|Stranglethorn Vale|
+12164|V||Stranglethorn Vale|
+12261|W|||
+12682|W|||
+12683|W|||
+12684|W|||
+12685|W|||
+12687|Q|Imperial Plate Shoulders|Blacksmithing|
+12688|Q|Imperial Plate Belt|Blacksmithing|
+12689|W|||
+12690|Q|Imperial Plate Bracer|Blacksmithing|
+12691|W|||
+12693|W|||
+12694|W|||
+12695|W|||
+12696|Q|The Demon Forge|Blackrock Spire|
+12697|W|||
+12698|W|||
+12699|Q|Fiery Plate Gauntlets|Winterspring|
+12700|Q|Imperial Plate Boots|Blacksmithing|
+12701|Q|Imperial Plate Helm|Blacksmithing|
+12702|W|||
+12703|W|||
+12704|W|||
+12705|Q|Imperial Plate Chest|Blacksmithing|
+12706|N|Strashaz Serpent Guard||
+12707|N|Scarlet Cavalier||
+12711|W|||
+12713|W|||
+12714|N|Strashaz Warrior||
+12715|Q|Imperial Plate Leggings|Blacksmithing|
+12716|W|||
+12717|W|||
+12718|N|Strashaz Myrmidon||
+12719|N|Scarlet Smith||
+12720|W|||
+12725|Q|Enchanted Thorium Platemail: Volume III|Blacksmithing|
+12726|Q|Enchanted Thorium Platemail: Volume II|Blacksmithing|
+12727|Q|Enchanted Thorium Platemail: Volume I|Blacksmithing|
+12728|W|||
+12819|V|Magnus Frostwake|Western Plaguelands|
+12821|Q|Snakestone of the Shadow Huntress|Blacksmithing|
+12823|V|Magnus Frostwake|Western Plaguelands|
+12824|Q|Sweet Serenity|Blacksmithing|
+12825|Q|Corruption|Blacksmithing|
+12827|O|Blacksmithing Plans||
+12828|N|Volchan||
+12830|O|Blacksmithing Plans||
+12833|B|Maleki the Pallid|Stratholme|undead side
+12834|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+12835|B|Quartermaster Zigris|Lower Blackrock Spire|
+12836|N|Foreman Marcrid||
+12837|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+12838|B|Bannok Grimaxe|Lower Blackrock Spire|
+12839|B|Cannon Master Willey|Stratholme|living side
+13287|V|Tunkk|Arathi Highlands|
+13288|V|Androd Fadran|Arathi Highlands|
+13309|V|||
+14466|W|||
+14467|W|||
+14469|V|Darnall|Moonglade|
+14470|W|||
+14471|N|Twilight Fire Guard||
+14472|V|Darnall|Moonglade|
+14473|N|Lingering Highborne||
+14474|W|||
+14476|N|Twilight Fire Guard||
+14477|N|Lingering Highborne or Unseen Servant||
+14478|W|||
+14479|W|||
+14480|N|Unseen Servant||
+14481|V|Qia|Winterspring|
+14482|N|Thaurissan Firewalker||
+14483|V|Lorelae Wintersong|Moonglade|
+14484|W|||
+14485|N|Dark Summoner||
+14486|N|Overmaster Pyron||
+14488|V|Darnall|Moonglade|
+14489|W|||
+14490|N|Thaurissan Firewalker||
+14491|W|||
+14492|W|||
+14493|N|Cobalt Mageweaver||
+14494|W|||
+14495|N|Spectral Citizen||
+14496|W|||
+14497|W|||
+14498|W|||
+14500|N|Dark Caster||
+14501|W|||
+14504|W|||
+14505|N|Dark Caster||
+14506|W|||
+14507|W|||
+14508|W|||
+14509|W|||
+14511|W|||
+14512|B|Balnazzar|Stratholme|living side
+14513|N|Firebrand Pyromancer||
+14514|B|Darkmaster Gandling|Scholomance|
+14627|V|Danielle Zipstitch|Duskwood|
+14630|V|Xizk Goodstitch|Stranglethorn Vale|
+14635|V|Rikqiz|Stranglethorn Vale|
+14639|V|||
+15724|V|Zannok Hidepiercer|Silithus|
+15725|V|||
+15726|V|Masat T'andr|Swamp of Sorrows|
+15727|N|Portal Seeker or Shadowsworn Thug||
+15728|N|Legashi Rogue||
+15729|V|Blimo Gadgetspring|Azshara|
+15730|B|General Drakkisath|Upper Blackrock Spire|
+15731|W|||
+15732|N|Firegut Brute||
+15733|N|Murk Worm||
+15734|V||Feralas|
+15735|V|Gigget Zipcoil|The Hinterlands|
+15737|W|||
+15738|N|Blackrock Soldier||
+15739|N|Jaedenar Cultist||
+15740|V|Qia|Winterspring|
+15741|V|||
+15742|W|||
+15743|W|||
+15744|N|Jadefire Trickster||
+15745|W|||
+15746|W|||
+15747|N|Winterfall Den Watcher||
+15748|N|Blackrock Slayer||
+15749|N|Firebrand Grunt||
+15751|V|Blimo Gadgetspring|Azshara|
+15752|N|Deadwood Shaman||
+15753|N|Arkkoran Oracle||
+15754|N|several creatures||
+15755|W|||
+15756|V|Jase Farlane|Eastern Plaguelands|
+15757|W|||
+15758|V|Nergal|Un'Goro Crater|
+15759|V|Plugger Spazzring||
+15760|N|Vilebranch Hideskinner||
+15761|N|Winterfall Totemic||
+15762|V|Zannok Hidepiercer|Silithus|
+15763|N|Cliff Breaker||
+15764|N|Son of Arkkoroc||
+15765|W|||
+15768|N|Ghoul Ravener||
+15770|N|Anvilrage Marshal||
+15771|N|Decaying Horror||
+15772|N|several creatures||
+15773|N|Spectral Researcher||
+15774|N|Blackrock Battlemaster||
+15775|N|Firebrand Legionnaire||
+15776|N|Scholomance Dark Summoner||
+15777|N|Crimson Battle Mage||
+15779|N|Winterfall Ursa||
+15781|N|Anvilrage Captain||
+16043|W|||
+16045|N|Spitelash Siren||
+16048|N|Doomforge Craftsman||
+16051|W|||
+16052|N|Crimson Inquisitor||
+16053|N|Doomforge Arcanasmith||
+16054|N|Cobalt Mageweaver||
+16056|N|Mossflayer Shadowhunter||
+17017|V|Lokhtos Darkbargainer||
+17018|V|Lokhtos Darkbargainer||
+17022|V|Lokhtos Darkbargainer||
+17023|V|Lokhtos Darkbargainer||
+17025|V|Lokhtos Darkbargainer||
+17049|V|Lokhtos Darkbargainer||
+17051|V|Lokhtos Darkbargainer||
+17052|V|Lokhtos Darkbargainer||
+17053|V|Lokhtos Darkbargainer||
+17059|V|Lokhtos Darkbargainer||
+17060|V|Lokhtos Darkbargainer||
+17706|N|Redridge Alpha||
+17722|N|Southsea Freebooter||
+18239|V|Rikqiz|Stranglethorn Vale|
+18265|B|several bosses|Molten Core|
+18291|B|several bosses|Molten Core|
+18292|B|several bosses|Molten Core|
+18414|N|Gordok Reaver or Gordok Warlock||
+18415|N|Gordok Reaver||
+18416|N|Gordok Reaver or Gordok Warlock||
+18417|N|Gordok Bushwacker||
+18418|N|Gordok Reaver or Gordok Warlock||
+18487|V|Shen'dralar Provisioner||
+18514|N|Gordok Warlock||
+18515|O|Knot Thimblejack's Cache||
+18516|N|several creatures||
+18517|O|Knot Thimblejack's Cache||
+18518|N|Gordok Warlock||
+18519|O|Knot Thimblejack's Cache||
+18592|Q|A Binding Contract|Blackrock Depths|
+18652|V|Xizzer Fizzbolt|Winterspring|
+18655|B|Gordok Tribute|Dire Maul North|
+18657|B|Solakar Flamewreath|Upper Blackrock Spire|
+18658|N|Crimson Inquisitor||
+18949|V|||
+19202|V|Meilosh|Felwood|
+19203|V|||
+19204|V|Meilosh|Felwood|
+19205|V|||
+19206|V|Lokhtos Darkbargainer||
+19207|V|Lokhtos Darkbargainer||
+19208|V|Lokhtos Darkbargainer||
+19209|V|Lokhtos Darkbargainer||
+19210|V|Lokhtos Darkbargainer||
+19211|V|Lokhtos Darkbargainer||
+19212|V|Lokhtos Darkbargainer||
+19215|V|Meilosh|Felwood|
+19216|V|||
+19217|V|||
+19218|V|Meilosh|Felwood|
+19219|V|Lokhtos Darkbargainer||
+19220|V|Lokhtos Darkbargainer||
+19326|V|Meilosh|Felwood|
+19327|V|Meilosh|Felwood|
+19328|V|||
+19329|V|||
+19330|V|Lokhtos Darkbargainer||
+19331|V|Lokhtos Darkbargainer||
+19332|V|Lokhtos Darkbargainer||
+19333|V|Lokhtos Darkbargainer||
+19764|V|Rin'wosho the Trader|Stranglethorn Vale|
+19765|V|Rin'wosho the Trader|Stranglethorn Vale|
+19766|V|Rin'wosho the Trader|Stranglethorn Vale|
+19769|V|Rin'wosho the Trader|Stranglethorn Vale|
+19770|V|Rin'wosho the Trader|Stranglethorn Vale|
+19771|V|Rin'wosho the Trader|Stranglethorn Vale|
+19772|V|Rin'wosho the Trader|Stranglethorn Vale|
+19773|V|Rin'wosho the Trader|Stranglethorn Vale|
+19776|V|Rin'wosho the Trader|Stranglethorn Vale|
+19777|V|Rin'wosho the Trader|Stranglethorn Vale|
+19778|V|Rin'wosho the Trader|Stranglethorn Vale|
+19779|V|Rin'wosho the Trader|Stranglethorn Vale|
+19780|V|Rin'wosho the Trader|Stranglethorn Vale|
+19781|V|Rin'wosho the Trader|Stranglethorn Vale|
+20000|V|Rin'wosho the Trader|Stranglethorn Vale|
+20001|V|Rin'wosho the Trader|Stranglethorn Vale|
+20040|V|Lokhtos Darkbargainer||
+20253|V|Meilosh|Felwood|
+20254|V|Meilosh|Felwood|
+20382|V|Aendel Windspear|Silithus|
+20506|V|Aendel Windspear|Silithus|
+20507|V|Aendel Windspear|Silithus|
+20508|V|Aendel Windspear|Silithus|
+20509|V|Aendel Windspear|Silithus|
+20510|V|Aendel Windspear|Silithus|
+20511|V|Aendel Windspear|Silithus|
+20546|N|Twilight Geolord||
+20576|V|Amy Davenport|Redridge Mountains|
+21548|N|The Windreaver or Princess Tempestria||
+22209|V|Vargus|Silithus|
+22214|V|Vargus|Silithus|
+22219|V|Lieutenant General Andorov||
+22220|B|Moam|Ruins of Ahn'Qiraj|
+22221|V|Lieutenant General Andorov||
+22222|B|The Prophet Skeram|Temple of Ahn'Qiraj|
+22388|W|||
+22389|W|||
+22390|W|||
+22683|V|Mishta|Silithus|
+22766|V|Vargus|Silithus|
+22767|V|Vargus|Silithus|
+22768|V|Vargus|Silithus|
+22769|V|Aendel Windspear|Silithus|
+22770|V|Aendel Windspear|Silithus|
+22771|V|Aendel Windspear|Silithus|
+22772|V|Mishta|Silithus|
+22773|V|Mishta|Silithus|
+22774|V|Mishta|Silithus|
 ]==]
 FGT.GEARSOURCES_FOREVER = [==[
 22478|Q|Bonescythe Helmet|Naxxramas|
@@ -6916,8 +7351,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 13216|Q|Houses of the Holy|Stratholme|
 22407|B|Cannon Master Willey|Stratholme|living side
 18490|B|King Gordok|Dire Maul North|
+10226|N|Ramstein the Gorger||beta
 13390|B|Postmaster Malown|Stratholme|living side
 22013|Q|Saving the Best for Last||
+276434|N|Black Guard Swordsmith||beta
 12185|Q|Avast Ye, Admiral!|Stranglethorn Vale|
 18479|B|Gordok Tribute|Dire Maul North|
 22097|Q|Saving the Best for Last|Orgrimmar|
@@ -6969,6 +7406,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 276877|B|Plugger Spazzring|Blackrock Depths|
 11839|B|Fineous Darkvire|Blackrock Depths|
 11913|Q|A Little Help From My Friends|Un'Goro Crater|
+3075|N|Frostsaber Cub||beta
 22223|B|Fineous Darkvire|Blackrock Depths|
 260195|Q|Vek'zol|Blasted Lands|
 11124|Q|Jammal'an the Prophet|Sunken Temple|
@@ -7349,6 +7787,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15784|Q|High Chief Winterfall|Winterspring|
 13257|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
 12557|B|Emperor Dagran Thaurissan|Blackrock Depths|
+10374|N|Chromatic Dragonspawn||beta
 281538|Q|Too Bad to Bear|Winterspring|
 8301|N|Spire Scarab or Thuzadin Acolyte||beta
 275666|Q|Summit Sentries|Mount Hyjal|
@@ -7360,6 +7799,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11782|B|Warder Stilgiss|Blackrock Depths|
 10100|N|Smolderthorn Axe Thrower||beta
 22241|B|Warder Stilgiss|Blackrock Depths|
+14971|N|Hive'Ashi Drone||beta
 277117|B|Grizzle|Blackrock Depths|
 13405|B|The Unforgiven|Stratholme|living side
 10113|N|Scholomance Neophyte||beta
@@ -7393,6 +7833,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9476|B|Chief Ukorz Sandscalp|Zul'Farrak|
 10745|Q|Prayer to Elune|Searing Gorge|
 281275|Q|Mirrorscale|Feralas|
+8133|N|Atal'ai Deathwalker||beta
 281276|Q|Mirrorscale|Feralas|
 281278|Q|Mirrorscale|Feralas|
 281277|Q|Mirrorscale|Feralas|
@@ -7555,6 +7996,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16674|B|General Drakkisath|Upper Blackrock Spire|
 16730|B|General Drakkisath|Upper Blackrock Spire|
 280027|B|Snowtalon or Vitrix|The Shaper's Terrace|
+280013|N|Tor'Rel||beta
 16726|B|General Drakkisath|Upper Blackrock Spire|
 10220|N|Blackhand Dreadweaver||beta
 15413|Q|In Dreams|Western Plaguelands|
@@ -7565,6 +8007,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16706|B|General Drakkisath|Upper Blackrock Spire|
 12895|Q|Breastplate of the Chromatic Flight|Western Plaguelands|
 18373|B|Prince Tortheldrin|Dire Maul West|
+10218|N|Risen Warrior||beta
 8303|N|Blackhand Veteran||beta
 18503|B|Captain Kromcrush|Dire Maul North|
 15669|N|Devilsaur||beta
@@ -7708,6 +8151,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9515|Q|Nether-lace Garment||
 15128|N|Quilguard Champion||beta
 15524|N|Ward Guardian||beta
+7110|N|Leprous Machinesmith||beta
 7133|Q|Brutal Hauberk||
 6603|N|several creatures||beta
 6972|Q|Furen's Armor||
@@ -7916,6 +8360,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14309|N|Deadwood Den Watcher||beta
 15813|Q|A Matter of Time|Western Plaguelands|
 12115|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
+8293|N|Crimson Guardsman||beta
 22242|B|Warder Stilgiss|Blackrock Depths|
 275827|Q|Ewe Wandered Off|Elderwild|
 260196|Q|Vek'zol|Blasted Lands|
@@ -7927,6 +8372,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 279473|Q|Blood Red Bandanas|Alcaz Prison|
 11866|Q|The Love Potion|Blackrock Depths|
 10122|N|Smolderthorn Shadow Priest||beta
+14674|N|Blackmaw Thrall||beta
 11703|B|Grizzle|Blackrock Depths|
 274757|V|Zippie Fizzbolt|Winterspring|
 11662|B|Ok'thor the Breaker|Blackrock Depths|
@@ -8352,6 +8798,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4505|Q|The Thandol Span|Wetlands|
 281310|Q|Carnage|Wetlands|
 6607|N|Seeking Remnant or Thicket Hunter||beta
+6386|N|Scarlet Scryer||beta
 3751|Q|Humbert's Sword|Hillsbrad Foothills|
 281309|Q|Carnage|Wetlands|
 4037|N|Dalaran Shield Guard||beta
@@ -8535,6 +8982,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 22003|Q|Anthion's Parting Words||
 22076|Q|Anthion's Parting Words||
 22107|Q|Anthion's Parting Words||
+8307|N|Blackhand Iron Guard||beta
 15674|N|Gordok Brute||beta
 18476|B|Gordok Tribute|Dire Maul North|
 13210|B|Halycon|Lower Blackrock Spire|
@@ -8562,6 +9010,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12553|B|Emperor Dagran Thaurissan|Blackrock Depths|
 13402|B|Timmy the Cruel|Stratholme|living side
 16715|B|Mother Smolderweb|Lower Blackrock Spire|
+14310|N|Ravasaur Stalker||beta
 10234|N|Spirestone Warlord||beta
 275438|Q|Blight No More|Mount Hyjal|
 10371|N|Spirestone Mystic||beta
@@ -8647,6 +9096,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 20113|V|Samuel Hawke|Arathi Highlands|
 20101|V|Samuel Hawke|Arathi Highlands|
 20128|V|Samuel Hawke|Arathi Highlands|
+6431|N|Skullsplitter Berserker||beta
 9662|Q|The Battle Plans|Feralas|
 4136|Q|Split Bone Necklace|Stranglethorn Vale|
 4137|Q|Split Bone Necklace|Stranglethorn Vale|
@@ -8688,6 +9138,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 274747|V|Gezzy Gunkgear|Stranglethorn Vale|
 4055|N|Unfettered Spirit||beta
 6406|N|Fishing Bobber||beta
+7417|N|Venture Co. Mechanic||beta
 7354|N|Solid Chest or Dalaran Shield Guard||beta
 9450|B|Crowd Pummeler 9-60|Gnomeregan|
 20093|V|Samuel Hawke|Arathi Highlands|
@@ -8943,6 +9394,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14654|N|Rock Worm||beta
 270091|Q|Cracking Maury's Foot|Stranglethorn Vale|
 9925|N|Twilight Grunt||beta
+6426|N|Skullsplitter Spiritchaser||beta
 272186|Q|Rot and Regret|Maraudon|
 9927|N|Boulderfist Lord||beta
 274380|B|Plaguemaw the Rotting|Razorfen Downs|
@@ -8984,6 +9436,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4059|N|Carnivorous Weed||beta
 10358|Q|Power Stones|Uldaman|
 2032|Q|To Steal From Thieves|Undercity|
+7461|N|Lashtail Raptor||beta
 10333|N|Scarlet Protector||beta
 7447|N|Scarlet Monk or Redridge Trapper||beta
 7437|N|Solid Chest or Saltseer Manhunter||beta
@@ -9360,6 +9813,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16978|Q|Warsong Supplies|Ashenvale|
 15334|N|Cenarion Botanist||beta
 9795|N|several creatures||beta
+15520|N|Galak Wrangler||beta
 3058|N|several creatures||beta
 9813|N|several creatures||beta
 15463|Q|Protect Kanati Greycloud|Thousand Needles|
@@ -9892,6 +10346,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 18498|B|Guard Mol'dar or Guard Slip'kik|Dire Maul North|
 13198|B|Ghok Bashguud|Lower Blackrock Spire|
 12582|B|War Master Voone|Lower Blackrock Spire|
+276419|N|Crimson Hammersmith||beta
 18463|B|several bosses|Dire Maul North|
 276398|B|Malor the Zealous|Stratholme|living side
 12062|Q|Jail Break!|Blackrock Depths|
@@ -10178,6 +10633,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6676|Q|Reclaiming the Charred Vale|Stonetalon Mountains|
 16660|Q|Je'neu of the Earthen Ring|Ashenvale|
 1276|Q|Tharil'zun|Redridge Mountains|
+3656|N|Young Riptooth||beta
 5357|Q|Isha Awak|The Barrens|
 9804|N|Bone Chewer||beta
 9607|Q|The Tome of Valor||
@@ -10259,6 +10715,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 273843|N|Lorgus Jett||beta
 8183|N|several creatures||beta
 3078|B|Lady Sarevess|Blackfathom Deeps|
+3021|N|Caverndeep Burrower||beta
 6469|B|Lord Serpentis|Wailing Caverns|
 3039|N|several creatures||beta
 4576|N|several creatures||beta
@@ -10362,6 +10819,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 272076|V|Creeg Bothunk|The Barrens|
 271921|V|Bryanna Embreeze|The Barrens|
 12465|B|Hazzas and Morphaz or Weaver and Dreamscythe|Sunken Temple|
+10108|N|Nightmare Scalebane||beta
 276737|B|Tidemistress Ca'zass|Alcaz Prison|
 19982|Q|The Azure Key||
 17739|B|Celebras the Cursed|Maraudon|
@@ -10384,6 +10842,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4113|Q|Stranglethorn Fever|Stranglethorn Vale|
 274752|V|Rettrick|Tanaris|
 7544|N|Eastsea Raider||beta
+14656|N|Decrepit Pylon Protector||beta
 271810|Q|Corpsefeeder's Carapace|Shen'dralas|
 272077|V|Creeg Bothunk|The Barrens|
 271922|V|Bryanna Embreeze|The Barrens|
@@ -10396,6 +10855,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 10776|B|Tuten'kash|Razorfen Downs|
 279884|Q|The Saltseer Captain|The Drowned City|
 15603|N|Shadowshard Smasher||beta
+9929|N|Twilight Mauler||beta
 277206|Q|Strahnbrad Mystery|Alterac Mountains|
 12253|V|Worb Strongstitch|Feralas|
 4735|N|Farholde Scout or Krol'dok Brute||beta
@@ -11269,6 +11729,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9627|Q|The Hidden Chamber|Uldaman|
 271805|Q|Khan Jehn|Desolace|
 6774|Q|Khan Hratha|Desolace|
+7610|N|Rock Elemental||beta
 10770|B|Mordresh Fire Eye|Razorfen Downs|
 7749|Q|Compendium of the Fallen|Scarlet Monastery|
 4984|Q|Forbidden Knowledge|Badlands|
@@ -11551,4 +12012,633 @@ FGT.GEARSOURCES_FOREVER = [==[
 5187|B|Rhahk'zor|Deadmines|
 16604|Q|Garments of the Moon||
 2169|B|Sneed's Shredder|Deadmines|
+2406|N|Leper Gnome or Theramore Marine||beta
+2407|N|Elder Black Bear or Kobold Miner||beta
+2408|N|several creatures||beta
+2409|N|several creatures||beta
+2598|N|Battered Chest or Bandit Highwayman||beta
+2601|N|Deviate Guardian||beta
+2881|N|Dark Iron Engineer||beta
+2882|N|Stormhide or Druid of the Fang||beta
+2883|N|Kresh or Sunscale Scytheclaw||beta
+3608|N|Hezrul Bloodmark||beta
+3609|Q|Supplying the Front|Blacksmithing|
+3611|N|Fallenroot Hellcaller||beta
+3866|N|several creatures||beta
+3867|N|Kirin Tor Necromancer||beta
+3868|N|Caverndeep Burrower or Twilight Neophyte||beta
+3872|N|several creatures||beta
+3873|N|Scarlet Defender or Snapjaw Crocolisk||beta
+3874|N|Suffused Treant||beta
+4294|N|Evolving Ectoplasm||beta
+4296|N|several creatures||beta
+4299|N|Mana Phantom||beta
+4300|N|Scarlet Myrmidon||beta
+4345|N|Goblin Craftsman or Murloc Flesheater||beta
+4346|N|Zhevra Runner or Druid of the Fang||beta
+4347|N|Galak Scout||beta
+4348|N|Wandering Barrens Giraffe or Searing Blade Cultist||beta
+4349|N|Moonstalker Runt or Deviate Shambler||beta
+4350|N|Arcane Elemental||beta
+4352|N|Bloodscalp Shaman||beta
+4355|N|Shadowforge Surveyor||beta
+4410|N|Forsaken Seeker or Bleak Worg||beta
+4412|N|Blindlight Murloc||beta
+5543|N|Deviate Viper or Skeletal Fiend||beta
+5578|N|several creatures||beta
+5786|N|Theramore Marine||beta
+5787|N|Defias Pirate||beta
+5788|N|Kurzen Commando||beta
+5789|V|Blixrez Goodstitch|Stranglethorn Vale|
+5972|N|Vagash||beta
+5973|V|||
+5974|N|several creatures||beta
+6047|V|Krinkle Goodsteel|Tanaris|
+6270|V|||
+6272|V|||
+6274|V|||
+6275|V|||
+6390|N|Rabid Dire Wolf||beta
+6401|V|||
+6474|V|Kalldan Felmoon|The Barrens|
+6475|V|Kalldan Felmoon|The Barrens|
+6476|Q|Deviate Eradication|Wailing Caverns|
+6710|Q|Moonglow Vest|Leatherworking|
+6735|Q|Gearing Redridge|Blacksmithing|
+7084|N|several creatures||beta
+7085|N|Solid Chest||beta
+7087|V|Super-Seller 680|Desolace|
+7088|V|||
+7089|V|||
+7090|N|Fallen Mage||beta
+7192|B|Mekgineer Thermaplugg|Gnomeregan|
+7288|N|Young Forest Bear||beta
+7362|V|Zixil|Hillsbrad Foothills|
+7363|N|Large Solid Chest or Hecklefang Stalker||beta
+7450|N|Arcane Manaling||beta
+7451|V|||
+7560|V|||
+7613|V|Vendor-Tron 1000|Desolace|
+7978|Q|On Iron Pauldrons|Blacksmithing|
+7979|Q|Barbaric Battlements|Blacksmithing|
+7980|Q|Horns of Frenzy|Blacksmithing|
+7981|Q|Trampled Under Foot|Blacksmithing|
+7982|Q|Joys of Omosh|Blacksmithing|
+7983|Q|Smelt On, Smelt Off|Blacksmithing|
+7984|Q|The Great Silver Deceiver|Blacksmithing|
+7985|Q|The Art of the Imbue|Blacksmithing|
+7990|N|Krol'dok Brute or Sandfury Blood Drinker||beta
+7992|N|Venture Co. Geologist||beta
+7994|Q|The Old Ways|Blacksmithing|
+7995|V|Gharash|Swamp of Sorrows|
+8030|V|Magnus Frostwake|Western Plaguelands|
+8385|N|Twilight Firecaller||beta
+8386|N|Chasm Crawler||beta
+8395|N|Wastewander Bandit||beta
+8397|N|Wastewander Shadow Mage||beta
+8399|N|Wastewander Rogue||beta
+8401|N|Wastewander Rogue||beta
+8403|Q|Wild Leather Shoulders|Leatherworking|
+8404|Q|Wild Leather Vest|Leatherworking|
+8405|Q|Wild Leather Helmet|Leatherworking|
+8406|Q|Wild Leather Boots|Leatherworking|
+8407|Q|Wild Leather Leggings|Leatherworking|
+8408|Q|Master of the Wild Leather|Leatherworking|
+8409|V|||
+9367|Q|The Origins of Smithing|Blacksmithing|
+10300|N|Dalaran Shield Guard||beta
+10311|V|Mahu|Thunder Bluff|
+10312|N|Ridge Stalker or Saltseer Murderer||beta
+10314|V|||
+10316|N|Antlered Courser or Enraged Apparition||beta
+10317|V|||
+10320|N|Brinescale Explorer||beta
+10321|V|Outfitter Eric|Dun Morogh|
+10424|N|Bloodfury Storm Witch||beta
+10463|Q|The Undermarket|Tailoring|
+10603|N|Shadowhide Bully||beta
+10607|V|Jubie Gadgetspring|Azshara|
+10728|V|Narkk|Stranglethorn Vale|
+10858|V|||
+11610|B|Grizzle|Blackrock Depths|
+11611|N|Ribbly's Crony||beta
+11612|B|Ribbly Screwspigot|Blackrock Depths|
+11813|B|Lord Roccor|Blackrock Depths|
+12162|V|||
+12163|V|Zarena Cromwind|Stranglethorn Vale|
+12164|V||Stranglethorn Vale|
+12261|N|Caverndeep Ambusher||beta
+12687|Q|Imperial Plate Shoulders|Blacksmithing|
+12688|Q|Imperial Plate Belt|Blacksmithing|
+12690|Q|Imperial Plate Bracer|Blacksmithing|
+12691|N|several creatures||beta
+12693|N|Blackhand Summoner||beta
+12694|N|Blackhand Veteran or Winterfall Ursa||beta
+12695|N|Scarshield Acolyte or Spirestone Ogre Magus||beta
+12696|Q|The Demon Forge|Blackrock Spire|
+12697|N|Blackhand Summoner||beta
+12699|Q|Fiery Plate Gauntlets|Winterspring|
+12700|Q|Imperial Plate Boots|Blacksmithing|
+12701|Q|Imperial Plate Helm|Blacksmithing|
+12703|V|Magnus Frostwake|Western Plaguelands|
+12705|Q|Imperial Plate Chest|Blacksmithing|
+12713|N|several creatures||beta
+12715|Q|Imperial Plate Leggings|Blacksmithing|
+12725|Q|Enchanted Thorium Platemail: Volume III|Blacksmithing|
+12726|Q|Enchanted Thorium Platemail: Volume II|Blacksmithing|
+12727|Q|Enchanted Thorium Platemail: Volume I|Blacksmithing|
+12819|V|Magnus Frostwake|Western Plaguelands|
+12821|Q|Snakestone of the Shadow Huntress|Blacksmithing|
+12823|V|Magnus Frostwake|Western Plaguelands|
+12824|Q|Sweet Serenity|Blacksmithing|
+12825|Q|Corruption|Blacksmithing|
+12828|N|Volchan||beta
+12833|B|Maleki the Pallid|Stratholme|undead side
+12834|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+12835|B|Quartermaster Zigris|Lower Blackrock Spire|
+12837|B|Goraluk Anvilcrack|Upper Blackrock Spire|
+12838|B|Bannok Grimaxe|Lower Blackrock Spire|
+12839|B|Cannon Master Willey|Stratholme|living side
+13309|V|||
+13517|V|Dala Fairmaw|Mount Hyjal|
+14466|N|Deadwood Gardener||beta
+14473|N|Lingering Highborne||beta
+14481|V|Qia|Winterspring|
+14483|V|Lorelae Wintersong|Moonglade|
+14491|N|Chromatic Dragonspawn||beta
+14496|N|Scarshield Legionnaire||beta
+14498|N|Smolderthorn Mystic||beta
+14504|N|several creatures||beta
+14506|N|Necrofiend or Unstable Corpse||beta
+14508|N|Lord Alexei Barov or Scholomance Acolyte||beta
+14512|B|Balnazzar|Stratholme|living side
+14513|N|Firebrand Pyromancer||beta
+14514|B|Darkmaster Gandling|Scholomance|
+14627|V|Danielle Zipstitch|Duskwood|
+14630|V|Super-Seller 680|Desolace|
+14639|N|Black Ooze||beta
+15725|V|||
+15728|N|Legashi Blackguard or Legashi Rogue||beta
+15729|V|Blimo Gadgetspring|Azshara|
+15730|B|General Drakkisath|Upper Blackrock Spire|
+15731|N|Stone Steward||beta
+15733|N|Murk Worm||beta
+15740|V|Qia|Winterspring|
+15743|N|Rookery Hatcher||beta
+15746|N|Anvilrage Guardsman or Risen Guard||beta
+15747|N|Winterfall Den Watcher||beta
+15749|N|Firebrand Grunt||beta
+15752|N|Deadwood Shaman||beta
+15755|N|Bael'Gar||beta
+15756|V|Jase Farlane|Eastern Plaguelands|
+15763|N|Cliff Breaker||beta
+15765|W|||beta
+15768|N|Ghoul Ravener||beta
+15772|N|Glutinous Ooze||beta
+15775|N|Firebrand Legionnaire||beta
+16043|N|Mosh'Ogg Mauler or Unliving Atal'ai||beta
+16045|N|Spitelash Siren||beta
+16052|N|Crimson Inquisitor||beta
+18592|Q|A Binding Contract|Blackrock Depths|
+18655|B|Gordok Tribute|Dire Maul North|
+18657|B|Solakar Flamewreath|Upper Blackrock Spire|
+18658|N|Crimson Inquisitor||beta
+19203|V|||
+19205|V|||
+19216|V|||
+19217|V|||
+19328|V|||
+19329|V|||
+20576|N|Black Dragon Whelp||beta
+217274|Q|The Origins of Smithing|Blacksmithing|
+249476|V|||
+249477|V|||
+249478|V|||
+249482|V|||
+249483|V|||
+249484|V|||
+249485|V|||
+249493|V|||
+249494|V|||
+249495|V|||
+249506|V|||
+249507|V|||
+249508|V|||
+249509|V|||
+249520|B|Pyroguard Emberseer|Upper Blackrock Spire|
+249521|B|Mother Smolderweb|Lower Blackrock Spire|
+249529|V|||
+249530|V|||
+249532|V|||
+249537|V|||
+251335|N|Syndicate Watchman||beta
+251336|N|Skeletal Warrior||beta
+251338|N|Shadowhide Gnoll||beta
+251340|N|Cookie or Gilnid||beta
+251341|N|Lord Cobrahn||beta
+251342|N|Fel Steed||beta
+251343|N|Lady Anacondra||beta
+251345|N|Archmage Arugal or Lady Sarevess||beta
+251346|N|Razorclaw the Butcher||beta
+251347|N|Baron Silverlaine||beta
+251348|N|Odo the Blindwatcher||beta
+251349|N|Razorclaw the Butcher||beta
+251350|N|Kam Deepfury or Overlord Ramtusk||beta
+251354|N|Roogug||beta
+251355|V|||
+251356|V|||
+251357|V|||
+251358|V|||
+251359|V|||
+251360|V|||
+251361|V|||
+251362|V|||
+251363|V|||
+251364|V|||
+251365|V|||
+251366|V|||
+251367|V|||
+251368|V|||
+251369|V|||
+251370|V|||
+251371|V|||
+251372|V|||
+251373|V|||
+251374|V|||
+251375|V|||
+251376|V|||
+251377|V|||
+251378|V|||
+251379|V|||
+251380|V|||
+251381|V|||
+251382|N|Archmage Arugal||beta
+251383|V|||
+251384|V|||
+251386|N|Syndicate Highwayman||beta
+251390|Q|Big, No, MASSIVE Iron Axes|Desolace|
+251398|N|Scarlet Commander Mograine||beta
+251403|N|Houndmaster Grebmar or Celebras the Cursed||beta
+251404|N|Landslide||beta
+251405|N|Landslide||beta
+251406|N|Theka the Martyr||beta
+251407|N|Plugger Spazzring||beta
+251413|V|||
+251414|V|||
+251415|V|||
+251416|V|||
+251417|V|||
+251418|V|||
+251419|V|||
+251420|V|||
+251421|V|||
+251422|V|||
+251423|V|||
+251424|V|||
+251425|V|||
+251426|V|||
+251427|V|||
+251428|V|||
+251429|V|||
+251430|V|||
+251431|V|||
+251432|V|||
+251433|V|||
+251434|V|||
+251435|V|||
+251436|V|||
+251437|V|||
+251439|N|Dark Iron Taskmaster||beta
+251440|N|Deadwood Pathfinder or Deadwood Gardener||beta
+251444|N|Plaguehound Runt or Plaguebat||beta
+251446|N|Wormwing Ambusher||beta
+251447|V|||
+251448|V|||
+251449|V|||
+251451|N|Bloodaxe Veteran||beta
+251452|N|Gordok Brute||beta
+251456|N|Bleakheart Hellcaller||beta
+251458|Q|Big, No, MASSIVE Iron Axes|Desolace|
+251459|N|Mirefin Coastrunner||beta
+251460|Q|Step Two: More Rock|Riverglades|
+251465|V|||
+251466|V|||
+251468|Q|Back to the Grind|Mount Hyjal|
+251471|V|||
+252761|V|Granny Finespindle|Dun Morogh|
+252762|V|Granny Finespindle|Dun Morogh|
+252763|V|Granny Finespindle|Dun Morogh|
+252764|V|Granny Finespindle|Dun Morogh|
+252765|V|Pawani|The Barrens|
+252766|V|Pawani|The Barrens|
+252767|V|Pawani|The Barrens|
+252768|V|Pawani|The Barrens|
+252769|V|Pawani|The Barrens|
+252770|V|Pawani|The Barrens|
+252773|N|Rhahk'Zor||beta
+252776|N|Cookie or Kresh||beta
+252777|V|Pawani|The Barrens|
+252778|V|Pawani|The Barrens|
+252779|N|Deviate Faerie Dragon||beta
+252780|V|Pawani|The Barrens|
+252781|V|Pawani|The Barrens|
+252782|V|Pawani|The Barrens|
+252786|V|Pawani|The Barrens|
+252787|V|Pawani|The Barrens|
+252788|V|Pawani|The Barrens|
+252789|V|Pawani|The Barrens|
+252790|V|Pawani|The Barrens|
+252791|V|Pawani|The Barrens|
+252793|N|Lord Pythas||beta
+252794|N|Baron Silverlaine||beta
+252795|N|Mutanus the Devourer or Lord Serpentis||beta
+252798|V|Pawani|The Barrens|
+252799|V|Pawani|The Barrens|
+252800|V|Pawani|The Barrens|
+252801|V|Pawani|The Barrens|
+252802|V|Pawani|The Barrens|
+252803|V|Pawani|The Barrens|
+252804|N|Shadowhorn Stag||beta
+252805|V|Pawani|The Barrens|
+252806|V|Pawani|The Barrens|
+252807|V|Pawani|The Barrens|
+252808|V|Pawani|The Barrens|
+252809|V|Pawani|The Barrens|
+252810|V|Pawani|The Barrens|
+252814|N|Baron Aquanis||beta
+252816|N|Viscous Fallout||beta
+252817|N|Old Serra'kis||beta
+252818|N|Lorgus Jett||beta
+252820|V|Pawani|The Barrens|
+252821|V|Pawani|The Barrens|
+252822|V|Pawani|The Barrens|
+252823|N|Dextren Ward||beta
+252824|V|Pawani|The Barrens|
+252825|N|Roogug||beta
+252826|V|Granny Finespindle|Dun Morogh|
+252827|V|Granny Finespindle|Dun Morogh|
+252828|V|Granny Finespindle|Dun Morogh|
+252829|V|Granny Finespindle|Dun Morogh|
+252830|V|Granny Finespindle|Dun Morogh|
+252831|V|Granny Finespindle|Dun Morogh|
+252832|V|Granny Finespindle|Dun Morogh|
+252836|V|Pawani|The Barrens|
+252837|V|Pawani|The Barrens|
+252838|V|Pawani|The Barrens|
+252839|V|Pawani|The Barrens|
+252840|V|Pawani|The Barrens|
+252841|V|Pawani|The Barrens|
+252842|V|Pawani|The Barrens|
+252843|N|Sergeant Bly||beta
+252847|N|Arcanist Doan||beta
+252848|V|Pawani|The Barrens|
+252849|V|Pawani|The Barrens|
+252850|V|Pawani|The Barrens|
+252851|V|Pawani|The Barrens|
+252852|V|Pawani|The Barrens|
+252853|V|Pawani|The Barrens|
+252854|V|Pawani|The Barrens|
+252855|V|Pawani|The Barrens|
+252856|V|Pawani|The Barrens|
+252857|V|Pawani|The Barrens|
+252860|V|Pawani|The Barrens|
+252861|V|Pawani|The Barrens|
+252862|V|Pawani|The Barrens|
+252863|V|Pawani|The Barrens|
+252864|V|Pawani|The Barrens|
+252865|N|Deadwood Shaman||beta
+252866|N|Deadwood Warrior||beta
+252867|N|several creatures||beta
+252868|N|Pyromancer Loregrain or Dreamscythe||beta
+252870|N|Ruuzlu||beta
+252871|N|several creatures||beta
+252872|V|Pawani|The Barrens|
+252873|V|Pawani|The Barrens|
+252874|V|Pawani|The Barrens|
+252875|V|Pawani|The Barrens|
+252876|V|Pawani|The Barrens|
+252877|Q|Leather for Inclement Weather|Mount Hyjal|
+252882|N|Scorching Elemental||beta
+252883|Q|Leather Technique|Desolace|
+252890|N|Winterfall Den Watcher||beta
+252896|N|several creatures||beta
+252897|N|High Inquisitor Whitemane||beta
+252900|V|Pawani|The Barrens|
+252901|V|Pawani|The Barrens|
+252902|V|Pawani|The Barrens|
+252903|V|Pawani|The Barrens|
+252904|V|Pawani|The Barrens|
+252905|V|Pawani|The Barrens|
+252906|V|Pawani|The Barrens|
+252907|V|Pawani|The Barrens|
+252910|V|Pawani|The Barrens|
+252911|V|Pawani|The Barrens|
+252912|V|Pawani|The Barrens|
+252913|V|Pawani|The Barrens|
+252918|N|Rotgrip||beta
+252919|N|several creatures||beta
+252920|N|Princess Theradras or Rotgrip||beta
+252922|V|Pawani|The Barrens|
+252923|V|Pawani|The Barrens|
+252924|V|Pawani|The Barrens|
+252925|V|Pawani|The Barrens|
+252930|N|Skeletal Sorcerer||beta
+252933|Q|Leather for Inclement Weather|Mount Hyjal|
+252937|N|Crimson Battle Mage||beta
+252939|N|Blackhand Assassin||beta
+252940|N|Spectral Researcher||beta
+253890|V|||
+253892|V|||
+253894|V|||
+253896|V|||
+253898|V|||
+253900|V|||
+253902|N|Kresh||beta
+253904|N|Lord Cobrahn||beta
+253908|N|Gilnid||beta
+253910|N|Jergosh the Invoker||beta
+253914|V|||
+253916|V|||
+253918|V|||
+253920|V|||
+253922|V|||
+253924|V|||
+253926|V|||
+253928|V|||
+253930|V|||
+253932|V|||
+253934|V|||
+253936|V|||
+253938|N|Archmage Arugal||beta
+253940|N|Fenrus the Devourer||beta
+253944|N|Wolf Master Nandos||beta
+253946|N|Edwin VanCleef||beta
+253950|V|||
+253952|V|||
+253954|V|||
+253956|V|||
+253958|V|||
+253960|V|||
+253962|V|||
+253964|V|||
+253966|V|||
+253968|V|||
+253970|V|||
+253972|V|||
+253976|N|Interrogator Vishas||beta
+253982|N|Gelihast||beta
+253984|N|Aku'mai||beta
+253986|N|several creatures||beta
+253988|V|||
+253990|V|||
+253992|V|||
+253994|V|||
+253996|V|||
+253998|V|||
+254018|N|Bloodscalp Mystic||beta
+254024|V|||
+254026|V|||
+254028|V|||
+254030|V|||
+254032|V|||
+254038|N|Amnennar the Coldbringer||beta
+254042|N|Ironaya||beta
+254044|N|Scarlet Commander Mograine||beta
+254050|V|||
+254052|V|||
+254054|V|||
+254056|V|||
+254058|V|||
+254060|V|||
+254062|V|||
+254064|V|||
+254066|V|||
+254068|V|||
+254070|V|||
+254072|V|||
+254074|N|Haldarr Trickster||beta
+254076|N|Inferno Elemental||beta
+254082|V|||
+254084|V|||
+254086|V|||
+254088|V|||
+254090|V|||
+254092|V|||
+254096|N|Jammal'an the Prophet||beta
+254098|N|Jammal'an the Prophet or Shade of Eranikus||beta
+254100|N|Celebras the Cursed||beta
+254106|N|Landslide or Morphaz||beta
+254108|V|||
+254110|V|||
+254112|V|||
+254114|V|||
+254116|V|||
+254118|V|||
+254124|Q|Threading a Solution|Mount Hyjal|
+254682|Q|I Need a Tailor|Desolace|
+264234|V|||
+274491|V||Desolace|
+275580|V|Mishta|Silithus|
+275581|V|Mishta|Silithus|
+275582|V|Mishta|Silithus|
+275583|V|Mishta|Silithus|
+275584|V|Mishta|Silithus|
+275585|V|Mishta|Silithus|
+275586|V|Aendel Windspear|Silithus|
+275587|V|Aendel Windspear|Silithus|
+275588|V|Aendel Windspear|Silithus|
+275589|V|Aendel Windspear|Silithus|
+275590|V|Aendel Windspear|Silithus|
+275591|V|Aendel Windspear|Silithus|
+275592|V|Aendel Windspear|Silithus|
+275593|V|Aendel Windspear|Silithus|
+275594|V|Aendel Windspear|Silithus|
+275595|V|Aendel Windspear|Silithus|
+275596|V|Aendel Windspear|Silithus|
+275597|V|Aendel Windspear|Silithus|
+275598|V|Vargus|Silithus|
+275599|V|Vargus|Silithus|
+275600|V|Vargus|Silithus|
+275601|V|Vargus|Silithus|
+275602|V|Vargus|Silithus|
+275603|V|Vargus|Silithus|
+276928|V|Vayn Moongaze|Zephras Isle|
+276929|V|Vayn Moongaze|Zephras Isle|
+276930|V|Vayn Moongaze|Zephras Isle|
+276931|V|Vayn Moongaze|Zephras Isle|
+276932|V|Vayn Moongaze|Zephras Isle|
+276933|V|Vayn Moongaze|Zephras Isle|
+276934|V|Vayn Moongaze|Zephras Isle|
+276935|V|Vayn Moongaze|Zephras Isle|
+276936|V|Vayn Moongaze|Zephras Isle|
+276937|V|Vayn Moongaze|Zephras Isle|
+276938|V|Vayn Moongaze|Zephras Isle|
+276939|V|Vayn Moongaze|Zephras Isle|
+276940|V|Vayn Moongaze|Zephras Isle|
+276941|V|Vayn Moongaze|Zephras Isle|
+276942|V|Vayn Moongaze|Zephras Isle|
+276943|V|Vayn Moongaze|Zephras Isle|
+276944|V|Vayn Moongaze|Zephras Isle|
+276945|V|Vayn Moongaze|Zephras Isle|
+276946|V|Vayn Moongaze|Zephras Isle|
+276947|V|Vayn Moongaze|Zephras Isle|
+276948|V|Vayn Moongaze|Zephras Isle|
+276949|V|Vayn Moongaze|Zephras Isle|
+276950|V|Vayn Moongaze|Zephras Isle|
+276951|V|Vayn Moongaze|Zephras Isle|
+276952|V|Vayn Moongaze|Zephras Isle|
+276953|V|Vayn Moongaze|Zephras Isle|
+276954|V|Vayn Moongaze|Zephras Isle|
+276955|V|Vayn Moongaze|Zephras Isle|
+276956|V|Vayn Moongaze|Zephras Isle|
+276957|V|Vayn Moongaze|Zephras Isle|
+276958|V|Vayn Moongaze|Zephras Isle|
+276959|V|Vayn Moongaze|Zephras Isle|
+276960|V|Vayn Moongaze|Zephras Isle|
+276961|V|Vayn Moongaze|Zephras Isle|
+276962|V|Vayn Moongaze|Zephras Isle|
+276963|V|Vayn Moongaze|Zephras Isle|
+276964|V|Vayn Moongaze|Zephras Isle|
+276965|V|Vayn Moongaze|Zephras Isle|
+276966|V|Vayn Moongaze|Zephras Isle|
+276967|V|Vayn Moongaze|Zephras Isle|
+276968|V|Vayn Moongaze|Zephras Isle|
+276969|V|Vayn Moongaze|Zephras Isle|
+276970|V|Vayn Moongaze|Zephras Isle|
+276971|V|Vayn Moongaze|Zephras Isle|
+276972|V|Vayn Moongaze|Zephras Isle|
+276973|V|Vayn Moongaze|Zephras Isle|
+276974|V|Vayn Moongaze|Zephras Isle|
+276975|V|Vayn Moongaze|Zephras Isle|
+276976|V|Sutara Plainstalker|Mulgore|
+276977|V|Sutara Plainstalker|Mulgore|
+276978|V|Sutara Plainstalker|Mulgore|
+276979|V|Sutara Plainstalker|Mulgore|
+276980|V|Sutara Plainstalker|Mulgore|
+276981|V|Sutara Plainstalker|Mulgore|
+276982|V|Sutara Plainstalker|Mulgore|
+276983|V|Sutara Plainstalker|Mulgore|
+276984|V|Archmage Alvareaux|Alterac Mountains|
+276985|V|Archmage Alvareaux|Alterac Mountains|
+276986|V|Archmage Alvareaux|Alterac Mountains|
+276987|V|Archmage Alvareaux|Alterac Mountains|
+276988|V|Archmage Alvareaux|Alterac Mountains|
+276989|V|Archmage Alvareaux|Alterac Mountains|
+276990|V|Archmage Alvareaux|Alterac Mountains|
+276991|V|Archmage Alvareaux|Alterac Mountains|
+277673|Q|The Quarry's Smith;This Is Spinal Axe||
+280321|V|||
+280322|V|||
+280323|V|||
+280325|V|||
+280326|V|||
+280327|V|||
+280328|V|||
+285285|V|||
+285286|V|||
+285287|V|||
+285288|V|||
+285289|V|||
+285290|V|||
+285291|V|||
 ]==]
