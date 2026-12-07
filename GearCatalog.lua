@@ -526,8 +526,11 @@ end
 -- A source is { step = "format with %s for the item", label = "short line for lists",
 --               advice = "optional tip", place = "instance name" }. Hand-checked entries win,
 -- then the Library's set data, then what the game's tables say (a reputation or PvP rank).
+-- Places that are events, not locations, read "during" in the step instead of "in".
+local EVENT_WORDING = { ["Scourge Invasion"] = "during the Scourge Invasion" }
 local function Loot(who, place, advice)
-    return { step = "Loot %s from " .. who .. " in " .. place, label = who .. " · " .. place, advice = advice, place = place }
+    return { step = "Loot %s from " .. who .. " " .. (EVENT_WORDING[place] or ("in " .. place)),
+        label = who .. " · " .. place, advice = advice, place = place }
 end
 local function Quest(step, label, advice, place)
     return { step = step, label = label, advice = advice, place = place, quest = true }
@@ -815,6 +818,16 @@ BOSS_PLACE["Emogg the Crusher"] = "Loch Modan"
 BOSS_PLACE["Ruul Onestone"] = "Arathi Highlands"
 BOSS_PLACE["Hematos"] = "Burning Steppes"
 BOSS_PLACE["Forgotten Soldier"] = "Mount Hyjal"
+-- Placed by hand (2026-12-06). Tor'Rel is one of the Ravasaur Hunters raptors in The Shaper's
+-- Terrace (his loot, 280012 to 280014, sits among that dungeon's boss items). War Handler Ashka
+-- drops the same gear as Handler Ashka, the Krol'dok Stronghold boss.
+BOSS_PLACE["Tor'Rel"] = "The Shaper's Terrace"
+BOSS_PLACE["War Handler Ashka"] = "Krol'dok Stronghold"
+-- Scourge Invasion rare elites (all three always drop Corruptor's Scourgestone). They spawn
+-- wherever the invasion attacks, so the place has no entrance and no map pin.
+for _, who in ipairs({ "Baron Bloodbane", "Duke Ragereaver", "Death Knight Soulbearer" }) do
+    BOSS_PLACE[who] = "Scourge Invasion"
+end
 
 -- Turn a Library piece's source wording ("Garr", "Gyth (Upper Blackrock Spire)",
 -- "the quest 'X'", "Molten Core trash", "PvP rank 13") into a source.
