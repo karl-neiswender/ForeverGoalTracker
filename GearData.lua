@@ -8,7 +8,7 @@
 -- (only equip bonuses read differently). The Forever client uses them in place of blocks.
 local _, FGT = ...
 FGT.GEARDB = {
-    builds = { era = '1.15.9.70003', forever = '1.60.1.71139' },
+    builds = { era = '1.15.9.70003', forever = '1.60.1.71309' },
     sets = {
         [1] = "The Gladiator",
         [41] = "Dal'Rend's Arms",
@@ -3010,7 +3010,7 @@ FGT.GEARDB = {
 16500|3|60|55|8|402|132495|1|0|H|1|Legionnaire's Leather Girdle|Requires PvP rank 8|a15,s9,t14|1
 17614|3|60|55|16|401|132502|1|0|H|1|Legionnaire's Satin Sash|Requires PvP rank 8|t10,i17,p10|1
 16488|3|60|55|128|401|132502|1|0|H|1|Legionnaire's Silk Belt|Requires PvP rank 8|t10,i17,p10|1
-272393|4|60|60|128|401|236919|2|0||0|Magician's Cord||t12,i24,S19,H19|1
+272393|4|60|60|400|401|236919|2|0||0|Magician's Cord||t12,i24,S19,H19|1
 284158|2|60|55|0|403|132500|2|0||0|Mossflayer Warlord's Girdle||a9,s14,S6,H6|2
 18475|2|60|55|0|401|132496|1|0||0|Oddly Magical Belt||t13,S16,H16|1
 13959|3|60|0|0|404|132502|1|0||0|Omokk's Girth Restrainer||s15,t9,c1|1
@@ -10197,7 +10197,7 @@ FGT.GEARDB = {
 10744|2|51|0|0|200|132403|1|0||0|Axe of the Ebon Drake||s9|1
 9684|2|51|0|0|200|132403|1|0||0|Force of the Hippogryph||a9|1
 9686|2|51|0|0|204|133060|1|0||0|Spirit of the Faerie Dragon||t9|1
-11603|3|51|46|0|213|132369|0|0||0|Vilerend Slicer|||2
+11603|3|51|46|0|213|132369|1|0||0|Vilerend Slicer|||2
 809|4|50|45|0|207|135329|1|0||0|Bloodrazor|||2
 8708|4|50|40|0|204|133061|1|0||1|Hammer of Expertise|||1
 11086|3|50|45|0|207|135353|1|0||1|Jang'thraze the Protector|||1
@@ -12193,8 +12193,8 @@ FGT.GEARDB = {
 18500|3|61|56|0|400|133355|4|0||0|Tarnished Elven Ring||a10,h1|1
 13392|3|61|56|0|400|133365|4|81||0|The Postmaster's Seal||t6,i3,p12,S13,H13|1
 13373|3|60|55|0|400|133721|1|0||0|Band of Flesh||a3,s6,t16|1
-19325|4|60|55|0|400|133377|4|0||1|Don Julio's Band||t10,A14,h1,c1|1
-21563|4|60|60|0|400|133376|4|0||1|Don Rodrigo's Band||t6,c1|1
+19325|4|60|55|0|400|133377|4|0||0|Don Julio's Band||t10,A14,h1,c1|1
+21563|4|60|60|0|400|133376|4|0||0|Don Rodrigo's Band||t6,c1|1
 12545|3|60|0|0|400|133347|4|0||0|Eye of Orgrimmar||i7,S18,H18|1
 18464|2|60|55|0|400|133348|4|0||0|Gordok Nose Ring||s8,t12|1
 18674|2|60|55|0|400|133356|4|0||0|Hardened Stone Band||s9,t9,d3|2
@@ -15316,14 +15316,49 @@ FGT.GEARDB = {
         [22774] = 'Pattern: Sylvan Vest|1|1',
     },
     foreverRecipeItems = {
+        [5786] = 'Pattern: Murloc Scale Belt|1|1',
+        [5787] = 'Pattern: Murloc Scale Breastplate|1|1',
+        [5788] = 'Pattern: Thick Murloc Armor|2|1',
+        [5789] = 'Pattern: Murloc Scale Bracers|2|1',
+        [5973] = 'Pattern: Barbaric Leggings|1|1',
+        [6047] = 'Plans: Golden Scale Coif|1|1',
+        [6401] = 'Pattern: Dark Silk Shirt|1|1',
+        [7087] = 'Pattern: Crimson Silk Cloak|1|1',
+        [7088] = 'Pattern: Crimson Silk Robe|1|1',
+        [7089] = 'Pattern: Azure Silk Cloak|1|1',
+        [7114] = 'Pattern: Azure Silk Gloves|1|1',
+        [7362] = 'Pattern: Earthen Leather Shoulders|1|1',
+        [7451] = 'Pattern: Green Whelp Bracers|2|1',
+        [7560] = 'Schematic: Gnomish Universal Remote|1|1',
+        [7613] = 'Pattern: Green Leather Armor|1|1',
         [7985] = 'Plans: Ornate Mithril Shoulders|2|1',
         [7991] = 'Plans: Mithril Plate Shoulders|3|0',
         [7995] = 'Plans: Mithril Plate Bracers|1|1',
+        [8385] = 'Pattern: Turtle Scale Gloves|1|1',
+        [8409] = 'Pattern: Nightscape Shoulders|2|1',
+        [10607] = 'Schematic: Deepdive Helmet|1|1',
+        [10728] = "Pattern: Black Swashbuckler's Shirt|1|1",
+        [10858] = 'Plans: Solid Iron Maul|1|1',
+        [12163] = 'Plans: Moonsteel Broadsword|1|1',
+        [12164] = 'Plans: Massive Iron Axe|1|1',
         [12691] = 'Pattern: Wildthorn Mail|2|0',
         [12703] = 'Pattern: Storm Gauntlets|3|0',
         [12716] = 'Pattern: Helm of the Great Chief|3|0',
         [12728] = 'Pattern: Invulnerable Mail|4|0',
+        [13309] = 'Schematic: Lovingly Crafted Boomstick|1|1',
         [13517] = "Recipe: Alchemist's Stone|1|1",
+        [14469] = 'Pattern: Runecloth Robe|1|1',
+        [14481] = 'Pattern: Runecloth Gloves|1|1',
+        [14483] = 'Pattern: Felcloth Pants|1|1',
+        [14488] = 'Pattern: Runecloth Boots|1|1',
+        [14627] = 'Pattern: Bright Yellow Shirt|1|1',
+        [14630] = "Pattern: Enchanter's Cowl|1|1",
+        [15724] = 'Pattern: Heavy Scorpid Bracers|1|1',
+        [15725] = 'Pattern: Wicked Leather Gauntlets|1|1',
+        [15729] = 'Pattern: Chimeric Gloves|1|1',
+        [15740] = 'Pattern: Frostsaber Boots|1|1',
+        [15756] = 'Pattern: Runic Leather Headband|1|1',
+        [15762] = 'Pattern: Heavy Scorpid Helm|1|1',
         [19202] = 'Pattern: Heavy Timbermaw Belt|1|1',
         [19204] = 'Pattern: Heavy Timbermaw Boots|1|1',
         [19218] = 'Pattern: Mantle of the Timbermaw|3|1',

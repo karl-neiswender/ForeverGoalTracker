@@ -86,6 +86,7 @@ classic,578,Redridge Mountains
 classic,579,Redridge Mountains
 classic,580,Redridge Mountains
 classic,584,Redridge Mountains
+classic,587,Stranglethorn Vale
 classic,588,Stranglethorn Vale
 classic,589,Westfall
 classic,590,Westfall
@@ -121,6 +122,7 @@ classic,677,Stranglethorn Vale
 classic,678,Stranglethorn Vale
 classic,680,Stranglethorn Vale
 classic,681,Stranglethorn Vale
+classic,682,Stranglethorn Vale
 classic,683,Stranglethorn Vale
 classic,684,Stranglethorn Vale
 classic,685,Stranglethorn Vale
@@ -130,6 +132,7 @@ classic,689,Stranglethorn Vale
 classic,690,Stranglethorn Vale
 classic,691,Stranglethorn Vale
 classic,694,Stranglethorn Vale
+classic,696,Stranglethorn Vale
 classic,697,Stranglethorn Vale
 classic,701,Stranglethorn Vale
 classic,702,Stranglethorn Vale
@@ -233,6 +236,7 @@ classic,1417,Wetlands
 classic,1424,Westfall
 classic,1425,Loch Modan
 classic,1487,Duskwood
+classic,1491,Stranglethorn Vale
 classic,1493,Stranglethorn Vale
 classic,1530,Tirisfal Glades
 classic,1531,Tirisfal Glades
@@ -336,7 +340,9 @@ classic,2476,Loch Modan
 classic,2529,Silverpine Forest
 classic,2541,Stranglethorn Vale
 classic,2553,Arathi Highlands
+classic,2554,Arathi Highlands
 classic,2555,Arathi Highlands
+classic,2558,Arathi Highlands
 classic,2559,Arathi Highlands
 classic,2561,Arathi Highlands
 classic,2562,Arathi Highlands
@@ -347,28 +353,35 @@ classic,2567,Arathi Highlands
 classic,2569,Arathi Highlands
 classic,2570,Arathi Highlands
 classic,2571,Arathi Highlands
+classic,2572,Arathi Highlands
 classic,2573,Arathi Highlands
 classic,2577,Arathi Highlands
 classic,2582,Arathi Highlands
 classic,2584,Arathi Highlands
 classic,2585,Arathi Highlands
 classic,2586,Arathi Highlands
+classic,2587,Arathi Highlands
 classic,2588,Arathi Highlands
 classic,2590,Arathi Highlands
 classic,2591,Arathi Highlands
 classic,2595,Arathi Highlands
+classic,2596,Arathi Highlands
 classic,2600,Arathi Highlands
 classic,2602,Arathi Highlands
 classic,2603,Arathi Highlands
 classic,2606,Arathi Highlands
 classic,2644,The Hinterlands
+classic,2651,The Hinterlands
 classic,2653,The Hinterlands
 classic,2655,The Hinterlands
 classic,2681,The Hinterlands
+classic,2715,Badlands
 classic,2718,Badlands
 classic,2719,Badlands
+classic,2727,Badlands
 classic,2731,Badlands
 classic,2735,Badlands
+classic,2736,Badlands
 classic,2740,Badlands
 classic,2748,Uldaman
 classic,2779,Arathi Highlands
@@ -381,6 +394,7 @@ classic,2852,Teldrassil
 classic,2855,Orgrimmar
 classic,2857,Orgrimmar
 classic,2907,Badlands
+classic,2931,Badlands
 classic,2960,Mulgore
 classic,3068,Mulgore
 classic,3117,Durotar
@@ -446,11 +460,12 @@ classic,3673,Wailing Caverns
 classic,3712,Ashenvale
 classic,3715,Ashenvale
 classic,3732,Ashenvale
-classic,3743,Ashenvale
+classic,3748,Ashenvale
 classic,3749,Ashenvale
 classic,3750,Ashenvale
 classic,3754,Ashenvale
 classic,3755,Ashenvale
+classic,3765,Ashenvale
 classic,3767,Ashenvale
 classic,3771,Ashenvale
 classic,3792,Ashenvale
@@ -466,16 +481,20 @@ classic,3861,Shadowfang Keep
 classic,3862,Shadowfang Keep
 classic,3864,Shadowfang Keep
 classic,3866,Shadowfang Keep
+classic,3872,Shadowfang Keep
 classic,3873,Shadowfang Keep
 classic,3875,Shadowfang Keep
 classic,3877,Shadowfang Keep
 classic,3886,Shadowfang Keep
 classic,3887,Shadowfang Keep
+classic,3914,Shadowfang Keep
 classic,3917,Ashenvale
+classic,3921,Ashenvale
 classic,3924,Ashenvale
 classic,3925,Ashenvale
 classic,3926,Ashenvale
 classic,3927,Shadowfang Keep
+classic,3928,Ashenvale
 classic,3947,The Deadmines
 classic,3974,Scarlet Monastery
 classic,3976,Scarlet Monastery
@@ -501,6 +520,7 @@ classic,4094,Thousand Needles
 classic,4096,Thousand Needles
 classic,4099,Thousand Needles
 classic,4100,Thousand Needles
+classic,4101,Thousand Needles
 classic,4104,Thousand Needles
 classic,4113,Thousand Needles
 classic,4124,Thousand Needles
@@ -512,6 +532,7 @@ classic,4151,Thousand Needles
 classic,4260,Stranglethorn Vale
 classic,4274,Shadowfang Keep
 classic,4275,Shadowfang Keep
+classic,4278,Shadowfang Keep
 classic,4279,Shadowfang Keep
 classic,4287,Scarlet Monastery
 classic,4288,Scarlet Monastery
@@ -520,9 +541,11 @@ classic,4290,Scarlet Monastery
 classic,4291,Scarlet Monastery
 classic,4292,Scarlet Monastery
 classic,4293,Scarlet Monastery
+classic,4294,Scarlet Monastery
 classic,4295,Scarlet Monastery
 classic,4298,Scarlet Monastery
 classic,4299,Scarlet Monastery
+classic,4300,Scarlet Monastery
 classic,4301,Scarlet Monastery
 classic,4302,Scarlet Monastery
 classic,4303,Scarlet Monastery
@@ -562,8 +585,10 @@ classic,4514,Razorfen Kraul
 classic,4517,Razorfen Kraul
 classic,4518,Razorfen Kraul
 classic,4519,Razorfen Kraul
+classic,4522,Razorfen Kraul
 classic,4523,Razorfen Kraul
 classic,4525,Razorfen Kraul
+classic,4531,Razorfen Kraul
 classic,4532,Razorfen Kraul
 classic,4538,Razorfen Kraul
 classic,4540,Scarlet Monastery
@@ -608,21 +633,26 @@ classic,4829,Blackfathom Deeps
 classic,4830,Blackfathom Deeps
 classic,4831,Blackfathom Deeps
 classic,4844,Badlands
+classic,4845,Badlands
 classic,4846,Badlands
 classic,4850,Uldaman
 classic,4851,Badlands
 classic,4852,Uldaman
 classic,4854,Uldaman
 classic,4855,Uldaman
+classic,4857,Uldaman
 classic,4860,Uldaman
 classic,4861,Uldaman
+classic,4863,Uldaman
 classic,4887,Blackfathom Deeps
 classic,5048,Wailing Caverns
 classic,5053,Wailing Caverns
 classic,5056,Wailing Caverns
 classic,5226,The Temple of Atal'Hakkar
 classic,5232,Feralas
+classic,5234,Feralas
 classic,5239,Feralas
+classic,5241,Feralas
 classic,5256,The Temple of Atal'Hakkar
 classic,5259,The Temple of Atal'Hakkar
 classic,5267,The Temple of Atal'Hakkar
@@ -723,6 +753,7 @@ classic,7012,Uldaman
 classic,7016,Darkshore
 classic,7017,Darkshore
 classic,7022,Uldaman
+classic,7023,Uldaman
 classic,7025,Burning Steppes
 classic,7027,Burning Steppes
 classic,7029,Burning Steppes
@@ -742,13 +773,18 @@ classic,7156,Felwood
 classic,7157,Felwood
 classic,7158,Felwood
 classic,7170,Loch Modan
+classic,7206,Uldaman
 classic,7228,Uldaman
 classic,7246,Zul'Farrak
 classic,7247,Zul'Farrak
+classic,7267,Zul'Farrak
+classic,7269,Zul'Farrak
 classic,7272,Zul'Farrak
 classic,7273,Zul'Farrak
+classic,7276,Zul'Farrak
 classic,7291,Uldaman
 classic,7320,Uldaman
+classic,7327,The Barrens
 classic,7328,Razorfen Downs
 classic,7329,Razorfen Downs
 classic,7332,The Barrens
@@ -757,11 +793,14 @@ classic,7335,The Barrens
 classic,7337,Razorfen Downs
 classic,7341,Razorfen Downs
 classic,7342,Razorfen Downs
+classic,7345,Razorfen Downs
+classic,7347,Razorfen Downs
 classic,7348,Razorfen Downs
 classic,7352,Razorfen Downs
 classic,7353,Razorfen Downs
 classic,7357,Razorfen Downs
 classic,7358,Razorfen Downs
+classic,7396,Uldaman
 classic,7405,Uldaman
 classic,7430,Winterspring
 classic,7437,Winterspring
@@ -786,6 +825,7 @@ classic,7800,Gnomeregan
 classic,7805,Tanaris
 classic,7856,Tanaris
 classic,7864,Azshara
+classic,7872,The Barrens
 classic,7873,The Barrens
 classic,7874,The Barrens
 classic,7883,Tanaris
@@ -896,6 +936,7 @@ classic,10158,Darkshore
 classic,10177,Blackrock Spire
 classic,10197,Winterspring
 classic,10258,Blackrock Spire
+classic,10264,Blackrock Spire
 classic,10317,Blackrock Spire
 classic,10318,Blackrock Spire
 classic,10319,Blackrock Spire
@@ -911,6 +952,7 @@ classic,10382,Stratholme
 classic,10384,Stratholme
 classic,10390,Stratholme
 classic,10391,Stratholme
+classic,10394,Stratholme
 classic,10398,Stratholme
 classic,10399,Stratholme
 classic,10400,Stratholme
@@ -933,8 +975,11 @@ classic,10423,Stratholme
 classic,10424,Stratholme
 classic,10425,Stratholme
 classic,10426,Stratholme
+classic,10432,Scholomance
 classic,10433,Scholomance
+classic,10435,Stratholme
 classic,10436,Stratholme
+classic,10438,Stratholme
 classic,10439,Stratholme
 classic,10440,Stratholme
 classic,10447,Blackrock Spire
@@ -955,15 +1000,21 @@ classic,10488,Scholomance
 classic,10489,Scholomance
 classic,10491,Scholomance
 classic,10495,Scholomance
+classic,10498,Scholomance
 classic,10499,Scholomance
 classic,10500,Scholomance
+classic,10502,Scholomance
 classic,10503,Scholomance
 classic,10504,Scholomance
+classic,10505,Scholomance
 classic,10507,Scholomance
 classic,10508,Scholomance
 classic,10678,Scholomance
 classic,10683,Blackrock Spire
+classic,10742,Blackrock Spire
 classic,10760,Thousand Needles
+classic,10761,Thousand Needles
+classic,10809,Stratholme
 classic,10814,Blackrock Spire
 classic,10826,Eastern Plaguelands
 classic,10828,Eastern Plaguelands
@@ -1013,6 +1064,8 @@ classic,11561,Desolace
 classic,11562,Desolace
 classic,11582,Scholomance
 classic,11663,Molten Core
+classic,11687,Desolace
+classic,11688,Desolace
 classic,11735,Silithus
 classic,11738,Silithus
 classic,11777,Desolace
@@ -1021,17 +1074,23 @@ classic,11786,Desolace
 classic,11787,Desolace
 classic,11788,Desolace
 classic,11789,Maraudon
+classic,11790,Maraudon
 classic,11792,Maraudon
 classic,11794,Maraudon
 classic,11858,Stonetalon Mountains
 classic,11881,Silithus
 classic,11911,Stonetalon Mountains
+classic,11949,Alterac Valley
+classic,12127,Alterac Valley
 classic,12128,Western Plaguelands
+classic,12179,Silithus
 classic,12201,Maraudon
 classic,12203,Maraudon
+classic,12207,Maraudon
 classic,12220,Maraudon
 classic,12221,Maraudon
 classic,12222,Maraudon
+classic,12223,Maraudon
 classic,12225,Maraudon
 classic,12347,Desolace
 classic,12396,Blasted Lands
@@ -1056,7 +1115,9 @@ classic,13136,Silithus
 classic,13141,Maraudon
 classic,13196,Dire Maul
 classic,13282,Maraudon
+classic,13297,Alterac Valley
 classic,13323,Maraudon
+classic,13358,Alterac Valley
 classic,13596,Maraudon
 classic,13601,Maraudon
 classic,14267,Loch Modan
@@ -1169,6 +1230,7 @@ forever,568,Redridge Mountains
 forever,578,Redridge Mountains
 forever,579,Redridge Mountains
 forever,580,Redridge Mountains
+forever,587,Stranglethorn Vale
 forever,588,Stranglethorn Vale
 forever,589,Westfall
 forever,590,Westfall
@@ -1197,6 +1259,7 @@ forever,672,Stranglethorn Vale
 forever,678,Stranglethorn Vale
 forever,680,Stranglethorn Vale
 forever,681,Stranglethorn Vale
+forever,682,Stranglethorn Vale
 forever,683,Stranglethorn Vale
 forever,684,Stranglethorn Vale
 forever,685,Stranglethorn Vale
@@ -1205,6 +1268,7 @@ forever,687,Stranglethorn Vale
 forever,689,Stranglethorn Vale
 forever,691,Stranglethorn Vale
 forever,694,Stranglethorn Vale
+forever,696,Stranglethorn Vale
 forever,697,Stranglethorn Vale
 forever,701,Stranglethorn Vale
 forever,702,Stranglethorn Vale
@@ -1260,11 +1324,14 @@ forever,1388,Dun Morogh
 forever,1397,Dun Morogh
 forever,1400,Wetlands
 forever,1417,Wetlands
+forever,1491,Stranglethorn Vale
 forever,1493,Stranglethorn Vale
 forever,1530,Tirisfal Glades
 forever,1532,Tirisfal Glades
+forever,1552,Stranglethorn Vale
 forever,1557,Stranglethorn Vale
 forever,1562,Stranglethorn Vale
+forever,1564,Stranglethorn Vale
 forever,1663,The Stockade
 forever,1666,The Stockade
 forever,1706,The Stockade
@@ -1329,34 +1396,46 @@ forever,2428,Hillsbrad Foothills
 forever,2451,Hillsbrad Foothills
 forever,2529,Silverpine Forest
 forever,2541,Stranglethorn Vale
+forever,2553,Arathi Highlands
+forever,2554,Arathi Highlands
 forever,2555,Arathi Highlands
+forever,2558,Arathi Highlands
 forever,2559,Arathi Highlands
 forever,2561,Arathi Highlands
 forever,2563,Arathi Highlands
 forever,2566,Arathi Highlands
 forever,2569,Arathi Highlands
+forever,2570,Arathi Highlands
 forever,2571,Arathi Highlands
+forever,2572,Arathi Highlands
 forever,2573,Arathi Highlands
 forever,2582,Arathi Highlands
 forever,2585,Arathi Highlands
 forever,2586,Arathi Highlands
+forever,2587,Arathi Highlands
 forever,2588,Arathi Highlands
 forever,2590,Arathi Highlands
 forever,2595,Arathi Highlands
+forever,2596,Arathi Highlands
 forever,2602,Arathi Highlands
 forever,2603,Arathi Highlands
 forever,2644,The Hinterlands
+forever,2651,The Hinterlands
 forever,2653,The Hinterlands
 forever,2655,The Hinterlands
 forever,2681,The Hinterlands
+forever,2715,Badlands
+forever,2727,Badlands
 forever,2731,Badlands
 forever,2735,Badlands
+forever,2736,Badlands
 forever,2748,Uldaman
 forever,2849,Stranglethorn Vale
 forever,2850,Badlands
 forever,2852,Teldrassil
 forever,2855,Orgrimmar
 forever,2857,Orgrimmar
+forever,2931,Badlands
 forever,2960,Mulgore
 forever,3117,Durotar
 forever,3118,Durotar
@@ -1413,11 +1492,12 @@ forever,3673,Wailing Caverns
 forever,3712,Ashenvale
 forever,3715,Ashenvale
 forever,3732,Ashenvale
-forever,3743,Ashenvale
+forever,3748,Ashenvale
 forever,3749,Ashenvale
 forever,3750,Ashenvale
 forever,3754,Ashenvale
 forever,3755,Ashenvale
+forever,3765,Ashenvale
 forever,3767,Ashenvale
 forever,3771,Ashenvale
 forever,3817,Ashenvale
@@ -1431,16 +1511,20 @@ forever,3861,Shadowfang Keep
 forever,3862,Shadowfang Keep
 forever,3864,Shadowfang Keep
 forever,3866,Shadowfang Keep
+forever,3872,Shadowfang Keep
 forever,3873,Shadowfang Keep
 forever,3875,Shadowfang Keep
 forever,3877,Shadowfang Keep
 forever,3886,Shadowfang Keep
 forever,3887,Shadowfang Keep
+forever,3914,Shadowfang Keep
 forever,3917,Ashenvale
+forever,3921,Ashenvale
 forever,3924,Ashenvale
 forever,3925,Ashenvale
 forever,3926,Ashenvale
 forever,3927,Shadowfang Keep
+forever,3928,Ashenvale
 forever,3947,The Deadmines
 forever,3974,Scarlet Monastery
 forever,3976,Scarlet Monastery
@@ -1464,6 +1548,7 @@ forever,4093,Thousand Needles
 forever,4094,Thousand Needles
 forever,4096,Thousand Needles
 forever,4100,Thousand Needles
+forever,4101,Thousand Needles
 forever,4104,Thousand Needles
 forever,4113,Thousand Needles
 forever,4124,Thousand Needles
@@ -1473,6 +1558,7 @@ forever,4143,Thousand Needles
 forever,4151,Thousand Needles
 forever,4274,Shadowfang Keep
 forever,4275,Shadowfang Keep
+forever,4278,Shadowfang Keep
 forever,4279,Shadowfang Keep
 forever,4287,Scarlet Monastery
 forever,4288,Scarlet Monastery
@@ -1481,9 +1567,11 @@ forever,4290,Scarlet Monastery
 forever,4291,Scarlet Monastery
 forever,4292,Scarlet Monastery
 forever,4293,Scarlet Monastery
+forever,4294,Scarlet Monastery
 forever,4295,Scarlet Monastery
 forever,4298,Scarlet Monastery
 forever,4299,Scarlet Monastery
+forever,4300,Scarlet Monastery
 forever,4301,Scarlet Monastery
 forever,4302,Scarlet Monastery
 forever,4303,Scarlet Monastery
@@ -1516,8 +1604,10 @@ forever,4511,Razorfen Kraul
 forever,4514,Razorfen Kraul
 forever,4518,Razorfen Kraul
 forever,4519,Razorfen Kraul
+forever,4522,Razorfen Kraul
 forever,4523,Razorfen Kraul
 forever,4525,Razorfen Kraul
+forever,4531,Razorfen Kraul
 forever,4532,Razorfen Kraul
 forever,4538,Razorfen Kraul
 forever,4540,Scarlet Monastery
@@ -1562,21 +1652,26 @@ forever,4829,Blackfathom Deeps
 forever,4830,Blackfathom Deeps
 forever,4831,Blackfathom Deeps
 forever,4844,Badlands
+forever,4845,Badlands
 forever,4846,Badlands
 forever,4850,Uldaman
 forever,4851,Badlands
 forever,4852,Uldaman
 forever,4854,Uldaman
 forever,4855,Uldaman
+forever,4857,Uldaman
 forever,4860,Uldaman
 forever,4861,Uldaman
+forever,4863,Uldaman
 forever,4887,Blackfathom Deeps
 forever,5048,Wailing Caverns
 forever,5053,Wailing Caverns
 forever,5056,Wailing Caverns
 forever,5226,The Temple of Atal'Hakkar
 forever,5232,Feralas
+forever,5234,Feralas
 forever,5239,Feralas
+forever,5241,Feralas
 forever,5256,The Temple of Atal'Hakkar
 forever,5259,The Temple of Atal'Hakkar
 forever,5267,The Temple of Atal'Hakkar
@@ -1652,10 +1747,12 @@ forever,6500,Un'Goro Crater
 forever,6520,Un'Goro Crater
 forever,6559,Un'Goro Crater
 forever,6575,Scarlet Monastery
+forever,6906,Uldaman
 forever,6910,Uldaman
 forever,7011,Uldaman
 forever,7012,Uldaman
 forever,7022,Uldaman
+forever,7023,Uldaman
 forever,7041,Burning Steppes
 forever,7047,Burning Steppes
 forever,7078,Uldaman
@@ -1666,13 +1763,18 @@ forever,7155,Felwood
 forever,7156,Felwood
 forever,7157,Felwood
 forever,7158,Felwood
+forever,7206,Uldaman
 forever,7228,Uldaman
 forever,7246,Zul'Farrak
 forever,7247,Zul'Farrak
+forever,7267,Zul'Farrak
+forever,7269,Zul'Farrak
 forever,7272,Zul'Farrak
 forever,7273,Zul'Farrak
+forever,7276,Zul'Farrak
 forever,7291,Uldaman
 forever,7320,Uldaman
+forever,7327,The Barrens
 forever,7328,Razorfen Downs
 forever,7329,Razorfen Downs
 forever,7332,The Barrens
@@ -1681,11 +1783,14 @@ forever,7335,The Barrens
 forever,7337,Razorfen Downs
 forever,7341,Razorfen Downs
 forever,7342,Razorfen Downs
+forever,7345,Razorfen Downs
+forever,7347,Razorfen Downs
 forever,7348,Razorfen Downs
 forever,7352,Razorfen Downs
 forever,7353,Razorfen Downs
 forever,7357,Razorfen Downs
 forever,7358,Razorfen Downs
+forever,7396,Uldaman
 forever,7405,Uldaman
 forever,7430,Winterspring
 forever,7438,Winterspring
@@ -1705,6 +1810,7 @@ forever,7726,Feralas
 forever,7797,Zul'Farrak
 forever,7800,Gnomeregan
 forever,7864,Azshara
+forever,7872,The Barrens
 forever,7873,The Barrens
 forever,7874,The Barrens
 forever,8207,Tanaris
@@ -1797,6 +1903,8 @@ forever,10119,Burning Steppes
 forever,10158,Darkshore
 forever,10177,Blackrock Spire
 forever,10197,Winterspring
+forever,10258,Blackrock Spire
+forever,10264,Blackrock Spire
 forever,10317,Blackrock Spire
 forever,10318,Blackrock Spire
 forever,10319,Blackrock Spire
@@ -1811,6 +1919,7 @@ forever,10381,Stratholme
 forever,10382,Stratholme
 forever,10390,Stratholme
 forever,10391,Stratholme
+forever,10394,Stratholme
 forever,10398,Stratholme
 forever,10399,Stratholme
 forever,10400,Stratholme
@@ -1827,11 +1936,15 @@ forever,10417,Stratholme
 forever,10418,Stratholme
 forever,10420,Stratholme
 forever,10421,Stratholme
+forever,10422,Stratholme
 forever,10424,Stratholme
 forever,10425,Stratholme
 forever,10426,Stratholme
+forever,10432,Scholomance
 forever,10433,Scholomance
+forever,10435,Stratholme
 forever,10436,Stratholme
+forever,10438,Stratholme
 forever,10439,Stratholme
 forever,10440,Stratholme
 forever,10447,Blackrock Spire
@@ -1852,14 +1965,20 @@ forever,10488,Scholomance
 forever,10489,Scholomance
 forever,10491,Scholomance
 forever,10495,Scholomance
+forever,10498,Scholomance
 forever,10499,Scholomance
 forever,10500,Scholomance
+forever,10502,Scholomance
 forever,10503,Scholomance
 forever,10504,Scholomance
+forever,10505,Scholomance
 forever,10507,Scholomance
 forever,10508,Scholomance
 forever,10678,Scholomance
 forever,10683,Blackrock Spire
+forever,10742,Blackrock Spire
+forever,10761,Thousand Needles
+forever,10809,Stratholme
 forever,10814,Blackrock Spire
 forever,10828,Eastern Plaguelands
 forever,10901,Scholomance
@@ -1893,6 +2012,8 @@ forever,11559,Desolace
 forever,11561,Desolace
 forever,11562,Desolace
 forever,11582,Scholomance
+forever,11687,Desolace
+forever,11688,Desolace
 forever,11735,Silithus
 forever,11738,Silithus
 forever,11777,Desolace
@@ -1901,15 +2022,21 @@ forever,11786,Desolace
 forever,11787,Desolace
 forever,11788,Desolace
 forever,11789,Maraudon
+forever,11790,Maraudon
 forever,11792,Maraudon
 forever,11794,Maraudon
 forever,11858,Stonetalon Mountains
 forever,11911,Stonetalon Mountains
+forever,11949,Alterac Valley
+forever,12127,Alterac Valley
+forever,12179,Silithus
 forever,12201,Maraudon
 forever,12203,Maraudon
+forever,12207,Maraudon
 forever,12220,Maraudon
 forever,12221,Maraudon
 forever,12222,Maraudon
+forever,12223,Maraudon
 forever,12225,Maraudon
 forever,12347,Desolace
 forever,12856,Ashenvale
@@ -1923,7 +2050,9 @@ forever,13036,Dire Maul
 forever,13136,Silithus
 forever,13141,Maraudon
 forever,13282,Maraudon
+forever,13297,Alterac Valley
 forever,13323,Maraudon
+forever,13358,Alterac Valley
 forever,13596,Maraudon
 forever,13601,Maraudon
 forever,14267,Loch Modan
@@ -1937,6 +2066,8 @@ forever,14519,Scholomance
 forever,14520,Scholomance
 forever,14521,Scholomance
 forever,203138,Searing Gorge
+forever,236867,Azshara
+forever,236874,Azshara
 forever,236876,Azshara
 forever,237733,Azshara
 forever,244525,Mount Hyjal
@@ -1945,11 +2076,13 @@ forever,246664,City of Dalaran
 forever,247001,City of Dalaran
 forever,247003,City of Dalaran
 forever,247198,Blackmaw Hold
+forever,247206,Blackmaw Hold
 forever,247207,Blackmaw Hold
 forever,247209,Blackmaw Hold
 forever,247231,Blackmaw Hold
 forever,247234,Blackmaw Hold
 forever,247235,Blackmaw Hold
+forever,247248,Blackmaw Hold
 forever,248395,Mount Hyjal
 forever,249053,Mount Hyjal
 forever,249220,Mount Hyjal
@@ -1993,6 +2126,7 @@ forever,255772,Riverglades
 forever,255774,Riverglades
 forever,255995,Alcaz Prison
 forever,256092,Zephras Isle
+forever,256433,Riverglades
 forever,256795,Riverglades
 forever,256797,Riverglades
 forever,256798,Riverglades
@@ -2039,6 +2173,7 @@ forever,263307,Riverglades
 forever,263343,Riverglades
 forever,263389,The Hall of Thanes
 forever,263390,The Hall of Thanes
+forever,263899,The Drowned City
 forever,263935,Mount Hyjal
 forever,267314,The Barrens
 forever,268423,Krol'dok Stronghold
@@ -2046,6 +2181,7 @@ forever,268624,The Barrens
 forever,268831,Riverglades
 forever,269175,Stranglethorn Vale
 forever,270201,Zephras Isle
+forever,271348,Wetlands
 forever,271732,Excavation Site: Wetlands
 forever,275044,Excavation Site: Wetlands
 forever,275045,Excavation Site: Wetlands
