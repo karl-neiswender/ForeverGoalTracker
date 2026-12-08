@@ -1408,7 +1408,11 @@ local BN = {}
 function FGT.GearBonusOf(build, slot)
     local id = build and build.bonuses and build.bonuses[slot]
     local item = id and Cat.Get(build.slots[slot])
-    return item and Cat.BonusChance(item, id) and id or nil
+    local entry = item and Cat.BonusEntry(item, id)
+    if not entry then return nil end
+    -- (a Classic roll planned in WoW Forever before it had its own bonuses: now Forever's of that name)
+    if not entry.ids[id] then id = entry.bonus.id; build.bonuses[slot] = id end
+    return id
 end
 function BN.Prune(build)
     if not (build and build.bonuses) then return end
@@ -1422,11 +1426,17 @@ function BN.Odds(chance)
     if not chance then return "" end
     return (chance >= 1 and tostring(math.floor(chance + 0.5)) or "<1") .. "% of drops"
 end
+-- "a · b", leaving out an empty part (WoW Forever's bonuses have no odds).
+function BN.Join(a, b, sep)
+    if a == "" or b == "" then return a .. b end
+    return a .. sep .. b
+end
 -- The goal step's tip: the roll, its stats and odds, and where to look.
 function FGT.GearBonusTip(item, id)
     local entry = Cat.BonusEntry(item, id)
-    return "Random bonus: only " .. entry.name .. " counts (" .. (entry.range ~= "" and (entry.range .. ", ") or "")
-        .. BN.Odds(entry.chance) .. "). The Auction House often has one."
+    local about = BN.Join(entry.range, BN.Odds(entry.chance), ", ")
+    return "Random bonus: only " .. entry.name .. " counts" .. (about ~= "" and (" (" .. about .. ")") or "")
+        .. ". The Auction House often has one."
 end
 -- The dice square on a slot row: the item rolls a random bonus. The "+" square's size and border
 -- until a roll is planned; then the green frame planned enhancements wear, the dice in colour.
@@ -1468,7 +1478,7 @@ function BN.Tooltip(owner, item, plannedId)
             GameTooltip:AddDoubleLine(left, odds, 0.93, 0.9, 0.84, 0.8, 0.75, 0.65)
         end
     end
-    if FGT.isForever then GameTooltip:AddLine("Classic Era odds; Unconfirmed in WoW Forever.", 0.8, 0.75, 0.65, true) end
+    if FGT.isForever then GameTooltip:AddLine("How often each rolls is unknown in WoW Forever.", 0.8, 0.75, 0.65, true) end
     GameTooltip:AddLine(" ")
     GameTooltip:AddLine(planned and "Click: change · Right-click: remove" or "Click: choose a bonus",
         colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
@@ -2058,7 +2068,7 @@ function BN.BindRow(row, entry)
     row.quality = item.q
     local planned = selected and selectedSlot and FGT.GearBonusOf(selected, slotIds[selectedSlot])
     row.chosen = planned and entry.ids[planned] or false
-    row.source:SetText((entry.range ~= "" and (entry.range .. " · ") or "") .. BN.Odds(entry.chance))
+    row.source:SetText(BN.Join(entry.range, BN.Odds(entry.chance), " · "))
     row.tag:SetText(row.chosen and "Selected" or ""); row.worn:SetText("")
     row.tags:SetWidth(math.max(1, row.tag:GetStringWidth() or 0))
     row.entrance = nil; row.pin:Hide(); row.setBtn:Hide(); row.goal = nil; row.goalBtn:Hide()
@@ -2208,8 +2218,7 @@ local function EnsureRows(count)
                 return FGT.ShowItemTip(row.thumb, base.id, nil, Cat.BonusName(base, item.bonus.id), false, function(tip)
                     tip:AddLine(" ")
                     tip:AddLine(item.bonus.name .. ": " .. item.range, 0.12, 1, 0, true)
-                    tip:AddLine("Rolls on " .. BN.Odds(item.chance) .. (FGT.isForever and " in Classic Era; Unconfirmed in WoW Forever" or ""),
-                        0.8, 0.75, 0.65, true)
+                    if item.chance then tip:AddLine("Rolls on " .. BN.Odds(item.chance), 0.8, 0.75, 0.65, true) end
                     tip:AddLine("Click: plan this bonus", colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
                 end, PlaceBesidePicker, Cat.BonusLink(base.id, item.bonus.id))
             end
@@ -2763,7 +2772,7 @@ function band.Paint(build, summary)
         local item = Cat.Get(build.slots[slot])
         if item then for i, st in ipairs(Cat.STATS) do stats[i].value = stats[i].value + Cat.Stat(item, st[1]) end end
         -- the planned random bonus: its stats as the game words them ("+3 Agility, +3 Stamina")
-        local bonus = item and Cat.Bonus(FGT.GearBonusOf(build, slot))
+        local bonus = item and Cat.ItemBonus(item, FGT.GearBonusOf(build, slot))
         for part in ((bonus and bonus.text) or ""):gmatch("[^,]+") do
             for _, e in ipairs(EN.Effects({ text = part })) do
                 local word = e[3]:lower()
@@ -3584,9 +3593,9 @@ fill:SetScript("OnClick", function()
             selected.enchants = selected.enchants or {}
             selected.enchants[slot] = e and e.spell or nil
             -- and its random bonus (item:id:enchant:gem:gem:gem:gem:bonus), when it rolled one this list knows
-            local bonusId = link and tonumber(link:match("item:%-?%d+:%-?%d*:%-?%d*:%-?%d*:%-?%d*:%-?%d*:(%-?%d+)") or "")
+            -- (WoW Forever's links carry it among their bonus ids)
             selected.bonuses = selected.bonuses or {}
-            selected.bonuses[slot] = bonusId and Cat.BonusChance(item, bonusId) and bonusId or nil
+            selected.bonuses[slot] = Cat.BonusFromLink(item, link)
         end
     end
     actions:Hide(); Deselect(); Dress(true); Save(true); Refresh()

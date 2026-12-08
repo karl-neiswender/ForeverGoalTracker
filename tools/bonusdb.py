@@ -7,8 +7,18 @@ lists them per item (its Random Enchantments tab: the bonus's ItemRandomProperti
 stats and chance). Forever's site has no such tab and Forever's own tables no RandomSelect, so
 Forever uses Classic's lists for Classic items (the planner marks them Unconfirmed there).
 
+Forever replaced Classic's random bonuses with the modern game's bonus lists, and its client
+tables hold them all (Karl, 2026-12-08: "Twilight Cape of the Prophet" was missing from the
+planner). ItemXBonusTree gives an item its pool (a bonus tree), ItemBonusTreeNode the tree's
+lists, ItemBonus a list's name (type 5, an ItemNameDescription "of the Prophet") and stats
+(type 2: stat id, share of the item's budget in 1/10000), the way geardb.py reads Forever's
+item stats. Forever's links carry the list id. The server keeps the odds, and Forever's site
+has no Random Enchantments tab, so Forever's pools have none. Checked against Classic's lists
+on the items both have: 95% of the stats land in Classic's range for that bonus.
+
 Responses are cached in tools/.cache/warcraftdb/classic-random (ignored), one JSON file per
-item, so a rerun only fetches what is missing. Delete the folder to refresh.
+item, so a rerun only fetches what is missing. Delete the folder to refresh. Forever's client
+tables are cached in tools/.cache as forever-<table>.csv (geardb.py clears them on a new build).
 
     python3 tools/bonusdb.py            fetch what is missing, then write GearBonuses.lua
     python3 tools/bonusdb.py --offline  write GearBonuses.lua from the cache only
@@ -20,6 +30,7 @@ import re
 import sys
 import threading
 import time
+import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -109,6 +120,114 @@ def clean(text):
     return text.replace("|", "/").replace("\n", " ").strip()
 
 
+# ---- Forever: its own bonus lists, from the client tables ----
+TABLES = os.path.join(ROOT, "tools", ".cache")
+# Forever's stat ids, as the game words them on a bonus and as GearData's stat codes ("" shown, not ranked)
+FOREVER_STATS = {
+    3: ("Agility", "a"), 4: ("Strength", "s"), 5: ("Intellect", "i"), 6: ("Spirit", "p"), 7: ("Stamina", "t"),
+    12: ("Defense", "d"), 38: ("Attack Power", "A"), 41: ("Healing Spells", "H"), 42: ("Spell Damage", "S"),
+    45: ("Damage and Healing Spells", "SH"), 43: ("mana every 5 sec.", ""), 46: ("health every 5 sec.", ""),
+    51: ("Fire Resistance", ""), 52: ("Frost Resistance", ""), 54: ("Shadow Resistance", ""),
+    55: ("Nature Resistance", ""), 56: ("Arcane Resistance", ""),
+    84: ("Holy Spell Damage", ""), 85: ("Fire Spell Damage", ""), 86: ("Nature Spell Damage", ""),
+    87: ("Frost Spell Damage", ""), 88: ("Shadow Spell Damage", ""), 89: ("Arcane Spell Damage", ""),
+}
+# as geardb.py: the budget column by quality, and by the item's InventoryType
+BUDGET_SLOT = {1: 0, 5: 0, 7: 0, 17: 0, 20: 0, 3: 1, 6: 1, 8: 1, 10: 1, 12: 1,
+               2: 2, 9: 2, 11: 2, 14: 2, 16: 2, 23: 2, 13: 3, 21: 3, 22: 3, 15: 4, 25: 4, 26: 4, 28: 4}
+
+
+def table(client, name):
+    """A client table as a list of rows, downloaded once per build like geardb.py's."""
+    path = os.path.join(TABLES, "%s-%s.csv" % (client, name))
+    if not os.path.exists(path):
+        with open(os.path.join(TABLES, "%s-build.txt" % client)) as f:
+            build = f.read().strip()
+        url = "https://wago.tools/db2/%s/csv?build=%s" % (name, build)
+        print("downloading", url, file=sys.stderr)
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (ForeverGoalTracker bonusdb)"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+        if data.startswith(b"{"):
+            raise SystemExit("wago.tools has no %s for build %s: %s" % (name, build, data[:200]))
+        with open(path, "wb") as f:
+            f.write(data)
+        time.sleep(1.5)
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def forever_pools():
+    """{list id: (name, [(stat id, share)])}, {tree id: [list ids]}, {item id: (budget, tree id)}."""
+    names = {r["ID"]: r["Description_lang"] for r in table("forever", "ItemNameDescription")}
+    rows = {}
+    for r in table("forever", "ItemBonus"):
+        rows.setdefault(int(r["ParentItemBonusListID"]), []).append(r)
+    lists = {}
+    for lid, parts in rows.items():
+        name = [names.get(p["Value_0"], "") for p in parts if p["Type"] == "5"]
+        stats = [(int(p["Value_0"]), int(p["Value_1"])) for p in parts if p["Type"] == "2"]
+        if name and name[0].startswith("of ") and stats:
+            lists[lid] = (clean(name[0]), stats)
+    trees = {}
+    for r in table("forever", "ItemBonusTreeNode"):
+        lid = int(r["ChildItemBonusListID"])
+        if lid in lists:
+            trees.setdefault(int(r["ParentItemBonusTreeID"]), []).append(lid)
+    sparse = {r["ID"]: r for r in table("era", "ItemSparse")}
+    sparse.update({r["ID"]: r for r in table("forever", "ItemSparse")})  # Forever's own version first
+    budgets = {r["ID"]: r for r in table("forever", "RandPropPoints")}
+    planner = {i for i, status in sourcedb.items() if status in (1, 2, 3)}
+    items = {}
+    for r in table("forever", "ItemXBonusTree"):
+        item, tree = int(r["ItemID"]), int(r["ItemBonusTreeID"])
+        row = sparse.get(r["ItemID"])
+        if item not in planner or tree not in trees or not row:
+            continue
+        column = {4: "Epic", 5: "Epic", 3: "Superior"}.get(int(row["OverallQualityID"]), "Good")
+        slot, level = BUDGET_SLOT.get(int(row["InventoryType"])), budgets.get(row["ItemLevel"])
+        if slot is None or not level:
+            continue
+        items[item] = (float(level["%sF_%d" % (column, slot)]), tree)
+    used = {t for _, t in items.values()}
+    trees = {t: sorted(set(ls)) for t, ls in trees.items() if t in used}
+    lists = {lid: v for lid, v in lists.items() if any(lid in ls for ls in trees.values())}
+    return lists, trees, items
+
+
+def write_forever(f):
+    lists, trees, items = forever_pools()
+    unknown = set()
+    f.write("-- WoW Forever's own bonuses, from its client tables (no odds: the server keeps them).\n")
+    f.write("-- GEARBONUSES_FOREVER line: bonus list id|name|share:stat:codes,... (share of the item's\n")
+    f.write("-- budget in 1/10000; the stat as the game words it; GearData's stat codes, empty when shown only).\n")
+    f.write("-- GEARBONUSPOOLS_FOREVER line: pool (bonus tree) id|bonus list ids.\n")
+    f.write("-- GEARBONUSITEMS_FOREVER line: item id|budget (its level, quality and slot)|pool id.\n")
+    f.write("FGT.GEARBONUSES_FOREVER = [==[\n")
+    for lid in sorted(lists):
+        name, stats = lists[lid]
+        parts = []
+        for stat, share in stats:
+            if stat not in FOREVER_STATS:
+                unknown.add(stat)
+                continue
+            label, code = FOREVER_STATS[stat]
+            parts.append("%d:%s:%s" % (share, label, code))
+        f.write("%d|%s|%s\n" % (lid, name, ",".join(parts)))
+    f.write("]==]\n")
+    f.write("FGT.GEARBONUSPOOLS_FOREVER = [==[\n")
+    for t in sorted(trees):
+        f.write("%d|%s\n" % (t, ",".join(str(lid) for lid in trees[t])))
+    f.write("]==]\n")
+    f.write("FGT.GEARBONUSITEMS_FOREVER = [==[\n")
+    for item in sorted(items):
+        f.write("%d|%s|%d\n" % (item, ("%.4f" % items[item][0]).rstrip("0").rstrip("."), items[item][1]))
+    f.write("]==]\n")
+    print("Forever: %d items, %d pools, %d bonuses" % (len(items), len(trees), len(lists)))
+    if unknown:
+        print("Forever stat ids left out (add them to FOREVER_STATS): %s" % sorted(unknown))
+
+
 def write(ids):
     bonuses, lines, unknown = {}, [], set()
     for item_id in ids:
@@ -143,6 +262,7 @@ def write(ids):
         f.write("FGT.GEARBONUSITEMS = [==[\n")
         f.write("\n".join(lines) + "\n")
         f.write("]==]\n")
+        write_forever(f)
     print("wrote %s: %d items, %d bonuses" % (os.path.relpath(OUT, ROOT), len(lines), len(bonuses)))
     if unknown:
         print("shown, not ranked: " + "; ".join(sorted(unknown)[:40]))

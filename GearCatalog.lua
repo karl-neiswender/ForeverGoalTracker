@@ -304,15 +304,68 @@ end
 -- Random bonuses ("of the Eagle"): GearBonuses.lua (tools/bonusdb.py), from Classic's site.
 -- An item that rolls one lists its bonuses, 1% or likelier, likeliest first. A set plans one
 -- (build.bonuses[slot] = bonus id, the game's ItemRandomProperties id its links carry).
--- Forever has no lists of its own: Classic items use Classic's there, Unconfirmed.
+-- WoW Forever replaced them with the modern game's bonus lists, all in its client tables
+-- (GEARBONUSES_FOREVER): an item's pool, each bonus's stats a share of the item's budget, no odds
+-- (the server keeps them). There a bonus id is the list id its links carry.
 -- ------------------------------------------------------------
 local bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil
+local foreverText, foreverPools, foreverItems
+-- A WoW Forever bonus: its stats for an item of that budget (none without one: the name alone).
+local function ForeverBonus(id, budget)
+    foreverText = foreverText or ("\n" .. (FGT.GEARBONUSES_FOREVER or ""))
+    local at = foreverText:find("\n" .. id .. "|", 1, true)
+    if not at then return nil end
+    local name, stats = foreverText:match("^\n%d+|([^|\n]*)|([^\n]*)", at)
+    if not name then return nil end
+    local bonus, parts = { id = id, name = name, values = {} }, {}
+    for share, label, codes in stats:gmatch("(%d+):([^:,]+):(%a*)") do
+        local n = budget and math.floor(tonumber(share) * budget / 10000 + 0.5) or 0
+        if n > 0 then
+            parts[#parts + 1] = "+" .. n .. " " .. label
+            for c in codes:gmatch("%a") do bonus.values[c] = (bonus.values[c] or 0) + n end
+        end
+    end
+    bonus.text = table.concat(parts, ", ")
+    return bonus
+end
+-- An item's WoW Forever bonuses, by name: { name, range (its stats), ids, bonus }, no chance.
+local function ForeverBonuses(item)
+    if not foreverItems then
+        foreverPools, foreverItems = {}, {}
+        for id, ids in (FGT.GEARBONUSPOOLS_FOREVER or ""):gmatch("(%d+)|([%d,]+)") do foreverPools[tonumber(id)] = ids end
+        for id, budget, pool in (FGT.GEARBONUSITEMS_FOREVER or ""):gmatch("(%d+)|([%d%.]+)|(%d+)") do
+            foreverItems[tonumber(id)] = { tonumber(budget), tonumber(pool) }
+        end
+    end
+    local row = foreverItems[item.id]
+    if not row then return false end
+    local list, byName = {}, {}
+    for id in (foreverPools[row[2]] or ""):gmatch("%d+") do
+        local bonus = ForeverBonus(tonumber(id), row[1])
+        if bonus and bonus.text ~= "" then
+            local entry = byName[bonus.name]
+            if not entry then
+                entry = { name = bonus.name, ids = {}, bonus = bonus }
+                byName[bonus.name] = entry; list[#list + 1] = entry
+            end
+            entry.ids[bonus.id] = true
+        end
+    end
+    for _, entry in ipairs(list) do entry.range = entry.bonus.text end
+    table.sort(list, function(x, y) return x.name < y.name end)
+    return #list > 0 and list or false
+end
 -- One bonus: { id, name = "of the Monkey", text = "+3 Agility, +3 Stamina", values = { a = 3, t = 3 } }.
+-- (A WoW Forever bonus's stats depend on the item: C.ItemBonus has them.)
 function C.Bonus(id)
     id = tonumber(id)
     if not id then return nil end
     local cached = bonusCache[id]
     if cached ~= nil then return cached or nil end
+    if FGT.isForever then
+        local bonus = ForeverBonus(id)
+        if bonus then bonusCache[id] = bonus; return bonus end
+    end
     bonusText = bonusText or ("\n" .. (FGT.GEARBONUSES or ""))
     local at = bonusText:find("\n" .. id .. "|", 1, true)
     local bonus = false ---@type table|false
@@ -353,9 +406,15 @@ local function Strength(bonus)
     return total
 end
 function C.Bonuses(item)
-    if not item or item.forever >= 2 then return nil end -- (Forever's own items: no lists yet)
+    if not item then return nil end
     local cached = itemBonusCache[item.id]
     if cached ~= nil then return cached or nil end
+    if FGT.isForever then
+        local list = ForeverBonuses(item)
+        itemBonusCache[item.id] = list
+        return list or nil
+    end
+    if item.forever >= 2 then return nil end
     if not bonusItemText then
         -- which items roll one, once: searching the whole list for every item in a slot was slow
         bonusItemText, bonusIndex = "\n" .. (FGT.GEARBONUSITEMS or ""), {}
@@ -396,6 +455,36 @@ function C.BonusEntry(item, id)
     for _, entry in ipairs(C.Bonuses(item) or {}) do
         if entry.ids[id] then return entry end
     end
+    -- WoW Forever: a roll planned by its Classic id (before Forever had its own) is the one of that name
+    local old = FGT.isForever and id and C.Bonus(id)
+    if old then
+        for _, entry in ipairs(C.Bonuses(item) or {}) do
+            if entry.name == old.name then return entry end
+        end
+    end
+end
+-- That bonus with its stats on this item (a WoW Forever bonus's depend on the item).
+function C.ItemBonus(item, id)
+    if FGT.isForever then
+        local entry = item and C.BonusEntry(item, id)
+        return entry and entry.bonus
+    end
+    return C.Bonus(id)
+end
+-- The roll a game link carries that this item rolls: Classic's in the link's seventh field
+-- (item:id:enchant:gem:gem:gem:gem:bonus), WoW Forever's in its bonus ids
+-- (item:id:...:level:spec:modifiers:context:count:id:id).
+function C.BonusFromLink(item, link)
+    local fields = item and link and link:match("item:([%-%d:]+)")
+    if not fields then return nil end
+    local f = {}
+    for v in (fields .. ":"):gmatch("([^:]*):") do f[#f + 1] = v end
+    local ids = { tonumber(f[7] or "") }
+    for i = 1, tonumber(f[13] or "") or 0 do ids[#ids + 1] = tonumber(f[13 + i] or "") end
+    for _, id in ipairs(ids) do
+        local entry = C.BonusEntry(item, id)
+        if entry and entry.ids[id] then return id end
+    end
 end
 -- The roll to plan by default: the most of `stat` (the likelier on a tie), or the likeliest.
 function C.BestBonus(item, stat)
@@ -420,19 +509,24 @@ function C.BonusName(item, id)
     return bonus and (item.name .. " " .. bonus.name) or item.name
 end
 -- The game's link for the item with that bonus (tooltips show its stats).
+-- (WoW Forever's: no Classic bonus field; one bonus id after the eleven fields before the count.)
 function C.BonusLink(itemId, id)
+    if id and FGT.isForever then return "item:" .. itemId .. (":"):rep(12) .. "1:" .. id end
     return "item:" .. itemId .. (id and (":0:0:0:0:0:" .. id) or "")
 end
 -- The item's stat with the planned bonus, or with its best roll for that stat (rankings).
 function C.StatWith(item, code, bonusId)
-    local bonus = bonusId and C.Bonus(bonusId)
+    local bonus = bonusId and C.ItemBonus(item, bonusId)
     return C.Stat(item, code) + (bonus and bonus.values[code] or 0)
 end
 function C.BestStat(item, code)
     local bonus = C.Bonuses(item) and C.BestBonus(item, code)
     return C.Stat(item, code) + (bonus and bonus.values[code] or 0), bonus
 end
-function C.ReleaseBonuses() bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil end
+function C.ReleaseBonuses()
+    bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil
+    foreverText, foreverPools, foreverItems = nil, nil, nil
+end
 
 -- Armor and weapon types, for the type filter.
 C.TYPE_NAMES = { [401] = "Cloth", [402] = "Leather", [403] = "Mail", [404] = "Plate", [406] = "Shield",

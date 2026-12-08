@@ -15085,7 +15085,7 @@ do
         return name or (gear and gear.name) or (recipe and recipe.name)
     end
     function FGT.ShowBuyTip(owner, itemId, bonusId)
-        local link = bonusId and ("item:" .. itemId .. ":0:0:0:0:0:" .. bonusId) or nil
+        local link = bonusId and FGT.GearCatalog and FGT.GearCatalog.BonusLink(itemId, bonusId) or nil
         local found, installed = FGT.AuctionPrice(itemId, link)
         GameTooltip:SetOwner(owner, "ANCHOR_CURSOR")
         GameTooltip:AddLine("Buy " .. (BuyName(itemId, bonusId) or "it") .. " on the Auction House", 1, 1, 1, true)
@@ -15183,8 +15183,8 @@ do
             -- a mount type sold in several colors ("Swift Ram"): its own link,
             -- whose tooltip lists the colors (FGT.ShowVariantsTip)
             local linkType = "item:" .. id
-            -- a planned random bonus rides on the link (item:id:0:0:0:0:0:bonus): its tooltip shows the roll
-            if row.bonusId and id == row.itemId then linkType = linkType .. ":0:0:0:0:0:" .. row.bonusId end
+            -- a planned random bonus rides on the link (Cat.BonusLink, each client's own): its tooltip shows the roll
+            if row.bonusId and id == row.itemId and FGT.GearCatalog then linkType = FGT.GearCatalog.BonusLink(id, row.bonusId) end
             if variants then
                 FGT.variants = FGT.variants or {}
                 FGT.variants[id] = { name = names[1], items = variants.variants, npc = variants.npc, vendor = variants.vendor }

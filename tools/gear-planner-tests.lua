@@ -1199,14 +1199,30 @@ do
     assert(rolls and #rolls > 3, "the cloak rolls random bonuses")
     local owl
     for _, entry in ipairs(rolls) do if entry.name == "of the Owl" then owl = entry end end
-    assert(owl and owl.range == "+3-4 Intellect, +3-4 Spirit" and owl.chance > 20, "a bonus's strengths group under its name, odds added")
-    assert(owl.bonus.values.i == 4 and owl.bonus.values.p == 4, "the strongest of them is the one planned")
-    for i = 2, #rolls do assert(rolls[i - 1].chance >= rolls[i].chance, "likeliest first") end
+    local owlValue = F.isForever and 3 or 4
+    if F.isForever then
+        -- WoW Forever's own bonuses (its client tables): one strength per item, no odds, by name
+        assert(owl and owl.range == "+3 Intellect, +3 Spirit" and owl.chance == nil and owl.bonus.id == 12720, "Forever's own bonus, its stats for this item")
+        for i = 2, #rolls do assert(rolls[i - 1].name < rolls[i].name, "by name: Forever has no odds") end
+        local prophet
+        for _, entry in ipairs(Cat.Bonuses(Cat.Get(7436)) or {}) do if entry.name == "of the Prophet" then prophet = entry end end
+        assert(prophet and prophet.range == "+6 Intellect, +3 Spirit, +6 Healing Spells, +2 Spell Damage", "Forever's new bonuses (Twilight Cape of the Prophet)")
+        assert(prophet.bonus.values.i == 6 and prophet.bonus.values.H == 6 and prophet.bonus.values.S == 2, "ranked by their stats")
+        assert(Cat.BonusLink(cloakId, 12720) == "item:9794::::::::::::1:12720", "Forever's link carries the roll among its bonus ids")
+        assert(Cat.BonusFromLink(cloak, "|cff1eff00|Hitem:9794::::::::22:1488:::1:12720::::::|h[Ivycloth Cloak of the Owl]|h|r") == 12720, "a worn item's roll, from its link")
+        assert(Cat.BonusFromLink(cloak, "item:9794::::::::22:1488:::1:12749") == nil, "a roll this item has not is no roll")
+        assert(Cat.BonusEntry(cloak, 763) == owl and Cat.BonusName(cloak, 763) == "Ivycloth Cloak of the Owl", "a Classic roll planned before is Forever's of that name")
+    else
+        assert(owl and owl.range == "+3-4 Intellect, +3-4 Spirit" and owl.chance > 20, "a bonus's strengths group under its name, odds added")
+        for i = 2, #rolls do assert(rolls[i - 1].chance >= rolls[i].chance, "likeliest first") end
+        assert(Cat.BonusLink(cloakId, 763) == "item:9794:0:0:0:0:0:763", "the game's link carries the roll")
+        assert(Cat.BonusFromLink(cloak, "item:9794:0:0:0:0:0:763:0") == 763 and Cat.BonusFromLink(cloak, "item:9794:0:0:0:0:0:0:0") == nil, "a worn item's roll, from its link")
+    end
+    assert(owl.bonus.values.i == owlValue and owl.bonus.values.p == owlValue, "the strongest of them is the one planned")
     local best, bonus = Cat.BestStat(cloak, "i")
-    assert(best >= 4 and bonus and bonus.values.i == best, "ranking uses the best roll for the stat")
-    assert(Cat.Stat(cloak, "i") == 0 and Cat.StatWith(cloak, "i", owl.bonus.id) == 4, "the planned roll's stats add to the item's")
+    assert(best >= owlValue and bonus and bonus.values.i == best, "ranking uses the best roll for the stat")
+    assert(Cat.Stat(cloak, "i") == 0 and Cat.StatWith(cloak, "i", owl.bonus.id) == owlValue, "the planned roll's stats add to the item's")
     assert(Cat.BonusName(cloak, owl.bonus.id) == "Ivycloth Cloak of the Owl" and Cat.BonusName(cloak, nil) == "Ivycloth Cloak", "full names")
-    assert(Cat.BonusLink(cloakId, 763) == "item:9794:0:0:0:0:0:763", "the game's link carries the roll")
     assert(Cat.Bonuses(Cat.Get(16866)) == nil, "most items roll none")
 
     F.ShowTab("gear")
@@ -1239,6 +1255,10 @@ do
     dice:GetScript("OnClick")(dice, "RightButton")
     assert(not (build.bonuses and build.bonuses[15]) and not dice.rolled, "right-click removes the planned roll")
     build.bonuses = { [15] = kept }
+    if F.isForever then
+        build.bonuses[15] = 763 -- (of the Owl's Classic id, planned before Forever had its own)
+        assert(F.GearBonusOf(build, 15) == kept and build.bonuses[15] == kept, "a Classic roll in a Forever set becomes Forever's")
+    end
     -- the item's menu changes it
     click(T.slots.BackSlot)
     -- the goal step names the roll; the plain item does not complete it, that roll does
@@ -1256,7 +1276,8 @@ do
     -- the whole name is the link, and the link carries the roll
     local linkRow = { text = { t = step.text, GetText = function(self) return self.t end, SetText = function(self, v) self.t = v end } }
     F.SetStepLinks(linkRow, step.auto, step)
-    assert(linkRow.text.t:find("|Hitem:9794:0:0:0:0:0:%d+|hIvycloth Cloak of the Owl|h"), "the step links the whole name: " .. linkRow.text.t)
+    assert(linkRow.text.t:find(F.isForever and "|Hitem:9794::::::::::::1:%d+|hIvycloth Cloak of the Owl|h" or "|Hitem:9794:0:0:0:0:0:%d+|hIvycloth Cloak of the Owl|h"),
+        "the step links the whole name: " .. linkRow.text.t)
     F.RefreshPlannerGoals()
     assert(not D.progress[goal.id][index], "another roll of the cloak does not complete it")
     D.characters[key].owned["Ivycloth Cloak of the Owl"] = true

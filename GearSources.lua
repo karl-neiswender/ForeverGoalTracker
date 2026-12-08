@@ -7382,6 +7382,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11808|B|Ambassador Flamelash|Blackrock Depths|
 18727|B|Magistrate Barthilas|Stratholme|undead side
 10235|N|Stonespine or Blackhand Veteran|Stratholme or Blackrock Spire|beta
+2245|N|Blackmaw Thrall|Blackmaw Hold|beta
 10372|N|Crypt Crawler|Stratholme|beta
 280058|N|Impaan the Imprisoner|Blackmaw Hold|beta
 276071|N|Marduk Blackpool|Scholomance|beta
@@ -7757,6 +7758,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14548|B|Jandice Barov|Scholomance|
 13533|B|Nerub'enkan|Stratholme|undead side
 18681|B|several bosses|Scholomance|
+10383|N|Jandice Barov|Scholomance|beta
 18528|B|Gordok Tribute|Dire Maul North|
 275737|Q|Work Well Done|Mount Hyjal|
 22305|B|Theldren|Blackrock Depths|
@@ -7840,6 +7842,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 287022|N|Strashaz Enchantress|Alcaz Prison|beta
 14669|N|Princess Theradras|Maraudon|beta
 17749|B|Razorlash|Maraudon|
+10075|N|Borer Beetle|Blackrock Depths|beta
 11889|Q|The Mystery of Morrowgrain|Feathermoon Stronghold|
 9476|B|Chief Ukorz Sandscalp|Zul'Farrak|
 10745|Q|Prayer to Elune|Searing Gorge|
@@ -8025,6 +8028,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 18373|B|Prince Tortheldrin|Dire Maul West|
 10218|N|Risen Warrior|Scholomance|beta
 8303|N|Blackhand Veteran|Blackrock Spire|beta
+10368|N|Thuzadin Shadowcaster|Stratholme|beta
 18503|B|Captain Kromcrush|Dire Maul North|
 15669|N|Devilsaur||beta
 18530|B|Gordok Tribute|Dire Maul North|
@@ -8419,6 +8423,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 8315|N|Anvilrage Medic|Blackrock Depths|beta
 10788|B|Troll Mini Bosses|Sunken Temple|
 260179|Q|Ley of the Land|Azshara|
+10197|N|Dark Screecher|Blackrock Depths|beta
 260182|Q|Murloc Thieves|Azshara|
 14927|N|Tinkerer Gizlock|Maraudon|beta
 10180|N|Blazing Fireguard|Blackrock Depths|beta
@@ -8675,6 +8680,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16694|B|Baron Rivendare|Stratholme|undead side
 16699|B|Baron Rivendare|Stratholme|undead side
 18682|B|several bosses|Scholomance|
+10373|N|Venom Belcher|Stratholme|beta
 16668|B|Baron Rivendare|Stratholme|undead side
 16732|B|Baron Rivendare|Stratholme|undead side
 16728|B|Baron Rivendare|Stratholme|undead side
@@ -9072,6 +9078,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11731|B|Anub'shiah|Blackrock Depths|
 18411|Q|Pusillin and the Elder Azj'Tordin|Dire Maul|
 274721|Q|Threading a Solution|Mount Hyjal|
+8294|N|Scholomance Neophyte|Scholomance|beta
 10095|N|Weapon Technician|Blackrock Depths|beta
 22245|B|Panzor the Invincible|Blackrock Depths|
 10106|N|Carrion Grub|Eastern Plaguelands|beta
@@ -9328,6 +9335,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 21184|Q|Stalwart's Battlegear|Silithus|
 18394|B|Immol'thar|Dire Maul West|
 18754|B|Lord Hel'nurath|Dire Maul West|
+10248|N|Jandice Barov|Scholomance|beta
 10265|N|Ras Frostwhisper or General Drakkisath|Scholomance or Blackrock Spire|beta
 21186|Q|Stalwart's Battlegear|Silithus|
 13528|B|Maleki the Pallid|Stratholme|undead side
@@ -9418,6 +9426,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14301|N|Deadwood Den Watcher|Felwood|beta
 10173|N|Nightmare Wyrmkin|Sunken Temple|beta
 10800|B|Atal'alarion|Sunken Temple|
+276736|N|Tidemistress Ca'zass|Alcaz Prison|beta
 17746|B|Noxxion|Maraudon|
 270102|Q|Rescue OOX-17/TN!|Tanaris|
 270103|Q|Rescue OOX-17/TN!|Tanaris|
@@ -9503,6 +9512,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9455|B|Dark Iron Ambassador|Gnomeregan|
 15143|N|Withered Warrior|The Barrens|beta
 271740|Q|Open the Maw|Excavation Site: Wetlands|
+6403|N|Foreman Bonds|Hillsbrad Foothills|beta
 9448|B|Electrocutioner 6000|Gnomeregan|
 270042|Q|A Fine Mess|Gnomeregan|
 273036|B|Atrexis the Grave Knight|City of Dalaran|
@@ -9670,6 +9680,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 272703|V|Captain Dirgehammer|Stormwind City|
 14323|N|Gordok Mastiff|Dire Maul|beta
 18730|B|Baroness Anastari|Stratholme|undead side
+276455|N|Black Guard Swordsmith|Stratholme|beta
 13963|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
 14863|N|Gordok Warlock or Winterfall Ursa|Dire Maul or Winterspring|beta
 16676|B|War Master Voone|Lower Blackrock Spire|
@@ -9754,12 +9765,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 10080|N|Dark Iron Steamsmith|Searing Gorge|beta
 14282|N|Deadwood Warrior|Felwood|beta
 19119|Q|The Final Message to the Wildhammer|The Hinterlands|
+15174|N|Strashaz Soldier|Alcaz Prison|beta
 14792|N|Alcaz Jailer|Alcaz Prison|beta
 11888|Q|The Mystery of Morrowgrain|Feathermoon Stronghold|
 9665|Q|Dark Heart|Feralas|
 14551|N|Blood Elf Surveyor|Azshara|beta
 9656|Q|Wandering Shay|Feralas|
 19126|Q|Curse These Fat Fingers|Searing Gorge|
+14442|N|Renegade Conjurer|Alcaz Prison|beta
 19123|Q|STOLEN: Smithing Tuyere and Lookout's Spyglass|Searing Gorge|
 9640|B|Antu'sul|Zul'Farrak|
 16738|Q|The Dunemaul Compound|Tanaris|
@@ -10095,6 +10108,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11862|Q|Bone-Bladed Weapons|Orgrimmar|
 11989|N|Princess Theradras or Deadwood Gardener|Maraudon or Felwood|beta
 9642|Q|Tooga's Quest|Tanaris|
+12001|N|Defias Mercenary|Alcaz Prison|beta
 9655|Q|The Morrow Stone|Feralas|
 270109|Q|Facing Negolash|Stranglethorn Vale|
 12013|N|Deadwood Warrior|Felwood|beta
@@ -10543,6 +10557,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 2941|B|Bruegal Ironknuckle|The Stockade|
 5752|N|Pridewing Patriarch|Stonetalon Mountains|beta
 15224|N|several creatures||beta
+2236|N|Hillsbrad Farmer|Hillsbrad Foothills|beta
 1292|B|Razorclaw the Butcher|Shadowfang Keep|
 281293|Q|Valuable Vantages|Hillsbrad Foothills|
 1935|N|Tormented Officer|Shadowfang Keep|beta
@@ -10769,6 +10784,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16622|Q|Wildkin of Elune|Winterspring|
 276902|Q|Thicker Than Water|City of Dalaran|
 11628|B|Houndmaster Grebmar|Blackrock Depths|
+15294|N|Fireguard|Blackrock Depths|beta
 17753|Q|Corruption of Earth and Seed|Maraudon|
 15291|N|Deep Stinger or Rotgrip|Blackrock Depths or Maraudon|beta
 19114|Q|Return to Primal Torntusk|The Hinterlands|
@@ -11149,6 +11165,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11931|B|Emperor Dagran Thaurissan|Blackrock Depths|
 280056|B|Impaan the Imprisoner|Blackmaw Hold|
 14531|B|Rattlegore|Scholomance|
+276069|N|Marduk Blackpool|Scholomance|beta
 11932|B|Emperor Dagran Thaurissan|Blackrock Depths|
 15256|N|several creatures||beta
 18725|B|Magistrate Barthilas|Stratholme|undead side
@@ -11166,6 +11183,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 13285|B|Spirestone Battle Lord|Lower Blackrock Spire|
 18324|B|Hydrospawn|Dire Maul East|
 274420|V|Dala Fairmaw|Mount Hyjal|
+280080|N|Moontouched Wanderer|Blackmaw Hold|beta
 13044|N|Smolderthorn Headhunter or Unstable Corpse|Blackrock Spire or Scholomance|beta
 647|N|Wrath Hammer Construct|Blackrock Depths|beta
 15255|N|several creatures||beta
@@ -11794,6 +11812,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15939|N|Crimson Guardsman|Stratholme|beta
 275671|Q|Unsealing Blackthorne Pact|Mount Hyjal|
 13261|B|Spirestone Lord Magus|Lower Blackrock Spire|
+4696|N|Skeletal Berserker|Stratholme|beta
 18536|Q|Shards of the Felvine|Moonglade|
 274417|V|Dala Fairmaw|Mount Hyjal|
 275630|Q|Drawing Down the Malevolent|Mount Hyjal|
@@ -12188,6 +12207,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 7288|N|Young Forest Bear|Elwynn Forest|beta
 7362|V|Zixil|Hillsbrad Foothills|
 7363|N|Large Solid Chest or Hecklefang Stalker|The Barrens|beta
+7364|N|Hillsbrad Miner|Hillsbrad Foothills|beta
 7450|N|Arcane Manaling||beta
 7451|V|||
 7560|V|||
@@ -12260,6 +12280,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12725|Q|Enchanted Thorium Platemail: Volume III|Blacksmithing|
 12726|Q|Enchanted Thorium Platemail: Volume II|Blacksmithing|
 12727|Q|Enchanted Thorium Platemail: Volume I|Blacksmithing|
+12728|N|Ghoul Ravener|Stratholme|beta
 12819|V|Magnus Frostwake|Western Plaguelands|
 12821|Q|Snakestone of the Shadow Huntress|Blacksmithing|
 12823|V|Magnus Frostwake|Western Plaguelands|
@@ -12312,6 +12333,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15772|N|Glutinous Ooze|Un'Goro Crater|beta
 15773|N|Spectral Researcher|Scholomance|beta
 15775|N|Firebrand Legionnaire|Blackrock Spire|beta
+15776|N|Scholomance Dark Summoner|Scholomance|beta
 16043|N|Mosh'Ogg Mauler or Unliving Atal'ai|Stranglethorn Vale or Sunken Temple|beta
 16045|N|Spitelash Siren|Azshara|beta
 16052|N|Crimson Inquisitor|Stratholme|beta
