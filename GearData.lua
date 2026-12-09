@@ -8,7 +8,7 @@
 -- (only equip bonuses read differently). The Forever client uses them in place of blocks.
 local _, FGT = ...
 FGT.GEARDB = {
-    builds = { era = '1.15.9.70003', forever = '1.60.1.71309' },
+    builds = { era = '1.15.9.70003', forever = '1.60.1.71346' },
     sets = {
         [1] = "The Gladiator",
         [41] = "Dal'Rend's Arms",
@@ -455,7 +455,7 @@ FGT.GEARDB = {
 14814|2|63|58|0|403|133078|1|0||0|Warstrike Helmet||a10,t23,i3|2
 16677|3|62|57|0|403|133126|1|186||0|Beaststalker's Cap||a20,t20,i10,p6|1
 14539|3|62|57|0|402|133116|1|0||0|Bone Ring Helm||a5,s6,t30,i6,p6|1
-12752|4|62|0|1488|401|133161|0|0||0|Cap of the Scarlet Savant||t17,i20,c2|1
+12752|4|62|0|1488|401|133161|1|0||0|Cap of the Scarlet Savant||t17,i20,c2|1
 16667|3|62|57|0|403|133072|1|187||0|Coif of Elements||s7,t13,i23,p12|1
 16693|3|62|57|0|401|132767|1|182||0|Devout Crown||t13,i24,p15|1
 16698|3|62|57|0|401|133131|1|183||0|Dreadmist Mask||t15,i23,p12|1
@@ -2191,7 +2191,7 @@ FGT.GEARDB = {
 16666|3|63|58|0|403|132633|1|187||0|Vest of Elements||t13,i20,p20|1
 14862|2|63|58|0|404|132744|1|0||0|Warleader's Breastplate||s8,t25|2
 16706|3|63|58|0|402|132741|1|185||0|Wildheart Vest||t13,i20,p20|1
-12757|4|62|0|0|402|132635|0|0||0|Breastplate of Bloodthirst||s13,t20,c2,d25|1
+12757|4|62|0|0|402|132635|1|0||0|Breastplate of Bloodthirst||s13,t20,c2,d25|1
 12895|4|62|0|0|404|132744|1|0||0|Breastplate of the Chromatic Flight||a10,s20,t30|1
 18373|3|62|57|0|402|132723|1|0||0|Chestplate of Tranquility||t10,i20,p6,S23,H23|1
 13123|3|62|57|0|403|132628|1|0||0|Dreamwalker Armor||t17,i20,p20|2
@@ -3853,7 +3853,7 @@ FGT.GEARDB = {
 14545|3|62|57|0|402|134591|1|0||0|Ghostloom Leggings||t10,i18,p13|1
 14687|2|62|57|0|402|134586|1|0||0|Indomitable Leggings||t15,i18,p7|2
 22303|3|62|57|400|401|134588|1|520||0|Ironweave Pants||t24,i15|1
-12756|4|62|0|0|402|134585|0|0||0|Leggings of Arcana||i20,p30,S18,H18|1
+12756|4|62|0|0|402|134585|1|0||0|Leggings of Arcana||i20,p30,S18,H18|1
 12903|4|62|0|0|403|134583|1|0||0|Legguards of the Chromatic Defier||a33,s9,t15|1
 12945|4|62|0|0|403|134583|1|0||0|Legplates of the Chromatic Defier||t16,i19,p26|1
 14522|3|62|57|0|403|134584|1|0||0|Maelstrom Leggings||t20,i20,p10,H13|1
@@ -11087,6 +11087,7 @@ FGT.GEARDB = {
 22267|3|63|60|0|401|133164|4|0||0|Spellweaver's Turban||p13,S33,H33,h1|1
 16677|3|62|57|0|403|133126|4|186||0|Beaststalker's Cap||a20,t20,i13,p6|1
 14539|3|62|57|0|402|133116|4|0||0|Bone Ring Helm||a5,s6,t30,i6,d4|1
+12752|4|62|0|1488|401|133161|4|0||0|Cap of the Scarlet Savant||t21,i20,c2|1
 16667|3|62|57|0|403|133072|1|187||0|Coif of Elements||s7,t13,i23,p12,S12,H12|1
 16693|3|62|57|0|401|132767|1|182||0|Devout Crown||t13,i24,p15,S7,H20|1
 16698|3|62|57|0|401|133131|1|183||0|Dreadmist Mask||t15,i23,p12,S14,H14|1
@@ -11408,6 +11409,7 @@ FGT.GEARDB = {
 16721|3|63|58|0|402|132722|1|184||0|Shadowcraft Tunic||a26,t13,p12,h1|1
 16666|3|63|58|0|403|132633|4|187||0|Vest of Elements||t13,i20,S23,H23|1
 16706|3|63|58|0|402|132741|1|185||0|Wildheart Vest||t13,i20,p20,S4,H11|1
+12757|4|62|0|0|402|132635|4|0||0|Breastplate of Bloodthirst||a29,s17,t20,h1|1
 12895|4|62|0|0|404|132744|4|0||0|Breastplate of the Chromatic Flight||a15,s20,t27,d6|1
 15068|2|62|57|0|402|132632|4|0||0|Frostsaber Tunic||t12|2
 12613|2|62|57|0|404|132746|4|0||0|Runic Breastplate||t18|2
@@ -11655,6 +11657,7 @@ FGT.GEARDB = {
 18380|3|62|57|0|404|134584|4|0||0|Eldritch Reinforced Legplates||s15,t20,i9,c1|1
 14545|3|62|57|0|402|134591|4|0||0|Ghostloom Leggings||t10,i18,S15,H15|1
 22303|3|62|57|400|401|134588|1|520||0|Ironweave Pants||t24,i15,h1|1
+12756|4|62|0|0|402|134585|4|0||0|Leggings of Arcana||i20,p26,S27,H27|1
 12903|4|62|0|0|403|134583|4|0||0|Legguards of the Chromatic Defier||a31,s9,t15,i7|1
 12945|4|62|0|0|403|134583|4|0||0|Legplates of the Chromatic Defier||t14,i16,p19,S15,H44|1
 14522|3|62|57|0|403|134584|1|0||0|Maelstrom Leggings||t20,i20,p10,S8,H22|1
@@ -15357,8 +15360,10 @@ FGT.GEARDB = {
         [15725] = 'Pattern: Wicked Leather Gauntlets|1|1',
         [15729] = 'Pattern: Chimeric Gloves|1|1',
         [15740] = 'Pattern: Frostsaber Boots|1|1',
+        [15741] = 'Pattern: Stormshroud Pants|1|1',
         [15756] = 'Pattern: Runic Leather Headband|1|1',
         [15762] = 'Pattern: Heavy Scorpid Helm|1|1',
+        [18652] = 'Schematic: Gyrofreeze Ice Reflector|1|1',
         [19202] = 'Pattern: Heavy Timbermaw Belt|1|1',
         [19204] = 'Pattern: Heavy Timbermaw Boots|1|1',
         [19218] = 'Pattern: Mantle of the Timbermaw|3|1',
