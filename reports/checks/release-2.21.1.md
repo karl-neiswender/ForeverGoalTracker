@@ -18,5 +18,8 @@ Karl authorized publishing in chat on 2026-12-09 ("release the version to curse 
   step wording) and the Forever random bonus pools; Karl has not checked Forever's rolls in the planner yet.
 - Performance: no runtime code paths changed beyond the random bonus lookup (same draw-time path as 2.21.0). No native
   measurement.
+- Published: release workflow succeeded; GitHub release has `ForeverGoalTracker-v2.21.1.zip`. CurseForge public
+  files page lists v2.21.1 (Release, Forever and Classic, 60.8 MB, 88 downloads) about an hour after the tag; its
+  Main File box still showed v2.21.0 at that check.
 - Gallery: no UI changed; nothing to retake. Description: its latest releases list still needs 2.21.0 and 2.21.1.
   Not updated.

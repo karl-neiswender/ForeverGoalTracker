@@ -238,7 +238,8 @@ FGT.DUNGEONS = {
     -- Blackrock Mountain 29.94/47.78). Molten Core and Blackwing Lair are reached through Blackrock Mountain.
     { id = "dungeon:mc", name = "Molten Core", manual = true, map = 1428, zone = "Burning Steppes", x = 29.94, y = 47.78, unverifiedInForever = true, where = "Enter Blackrock Mountain, then follow the route down through Blackrock Depths to Molten Core." },
     { id = "dungeon:bwl", name = "Blackwing Lair", manual = true, map = 1428, zone = "Burning Steppes", x = 29.94, y = 47.78, unverifiedInForever = true, where = "Enter Blackrock Mountain, then follow the route up through Blackrock Spire to Blackwing Lair." },
-    { id = "dungeon:ony", name = "Onyxia's Lair", manual = true, map = 1445, zone = "Dustwallow Marsh", x = 52.9, y = 77.7, unverifiedInForever = true, where = "Shows the cave entrance in the Wyrmbog." },
+    -- Onyxia's Lair: Karl's Forever waypoint, 2026-12-09 (52.9, 77.6), so no longer unverified there.
+    { id = "dungeon:ony", name = "Onyxia's Lair", manual = true, map = 1445, zone = "Dustwallow Marsh", x = 52.9, y = 77.6, where = "Shows the cave entrance in the Wyrmbog." },
     { id = "dungeon:naxx", name = "Naxxramas", manual = true, map = 1423, zone = "Eastern Plaguelands", x = 39, y = 26, unverifiedInForever = true, where = "Shows the floating necropolis. Enter at the portal in its base." },
     -- Entrance supplied by Karl during native review, 2026-10-16.
     { id = "dungeon:dalaran", name = "City of Dalaran", forever = true, map = 1421, zone = "Silverpine Forest", x = 69, y = 45.5, where = "Dungeon entrance." },
@@ -259,6 +260,11 @@ FGT.DUNGEONS = {
     { id = "dungeon:drowned_city", name = "The Drowned City", alias = { "Drowned City" }, forever = true, map = 1434, zone = "Stranglethorn Vale", x = 21.4, y = 27.9, where = "An underwater cave past the Vile Reef, with a large tablet beside it." },
     { id = "dungeon:hall_thanes", name = "The Hall of Thanes", alias = { "Hall of Thanes" }, forever = true, map = 1455, zone = "Ironforge", x = 43.5, y = 52, where = "Enter the High Seat and take the corridor on the left down into Old Ironforge, to the bridge over the lava." },
     { id = "dungeon:excavation_wetlands", name = "Excavation Site: Wetlands", forever = true, map = 1437, zone = "Wetlands", x = 48.1, y = 56.5, where = "Up the winding path left of Thelgen Rock. The meeting stone is below the portal." },
+    -- Forever raids opening 2026-12-09, entrances from Karl's waypoints the same day. Mount Hyjal is UiMap
+    -- 2482 in Forever's table (build 71346). The Barrow Deeps has three entrances (Winterspring 49.8, 47.0;
+    -- Mount Hyjal 70.1, 62.0; the end of Blackmaw Hold); a place has one pin, so it shows Winterspring.
+    { id = "dungeon:hyjal_summit", name = "Hyjal Summit", manual = true, forever = true, map = 2482, zone = "Mount Hyjal", x = 85.3, y = 33.1, where = "Shows the raid entrance." },
+    { id = "dungeon:barrow_deeps", name = "The Barrow Deeps", alias = { "Barrow Deeps" }, manual = true, forever = true, map = 1452, zone = "Winterspring", x = 49.8, y = 47, where = "Shows the Winterspring entrance. You can also enter in Mount Hyjal (70.1, 62.0) or at the end of Blackmaw Hold." },
     -- Reuse the existing hub positions for named location links.
     FGT.HUBS.rep_argentdawn,
     FGT.HUBS.raid_zg,
