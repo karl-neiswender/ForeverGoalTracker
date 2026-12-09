@@ -62,6 +62,8 @@ The [release planning notes](reports/Release-plan-2026-10-17.md) describe the pr
 
 ## Recently shipped
 
+- **2.21.1:** Forever's own random bonuses in the Gear Planner, Gear Planner data for Forever's latest patch, places for more Forever drops, more goals confirmed in Forever, and fixed Krol'dok and Defias Enforcer's set steps.
+
 - **2.21.0:** Random bonuses in the Gear Planner, recipe sources under crafted steps, Auction House prices on buy it links, profession warnings, Open in Gear Planner from My Goals, Blessing of Kalimdor on Forever, and named vendors and creature zones in gear set steps.
 
 - **2.20.1:** Map pins for five Forever dungeons, places for more Forever Gear Planner drops, one record per character again on Forever, icons for Forever Gear Planner items, and Gear Planner data for Forever's latest patch.

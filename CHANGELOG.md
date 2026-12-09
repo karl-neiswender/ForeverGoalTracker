@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.21.1
+
+- Changed random bonuses in the Gear Planner on Forever to Forever's own rolls (was Classic Era's).
+- Changed Gear Planner items and sources to Forever's latest patch.
+- Added dungeon names and map pins to more Forever drops in the Gear Planner.
+- Changed Dungeon Set 1, Chain of the Scarlet Crusade and four rare weapons to confirmed in Forever.
+- Fixed Krol'dok Battlegear and Defias Enforcer's Garb steps that named the wrong drop or no drop.
+
 ## 2.21.0
 
 - Added random bonuses to the Gear Planner: pick a green item's roll and see every roll from its dice button.
