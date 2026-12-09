@@ -919,10 +919,16 @@ BOSS_PLACE["Tor'Rel"] = "The Shaper's Terrace"
 BOSS_PLACE["War Handler Ashka"] = "Krol'dok Stronghold"
 -- Placed by hand (2026-12-08) from the Forever QuestieDB zones: Blackmaw Champion (NPC 255394)
 -- and the Moontouched Wanderer rare (NPC 269104) in Blackmaw Hold, Overlord Mugg (NPC 258968) in
--- Krol'dok Stronghold. Eastgrotto Gorilla (262299) and Umbra (264172) have no known zone yet.
+-- Krol'dok Stronghold.
 BOSS_PLACE["Blackmaw Champion"] = "Blackmaw Hold"
 BOSS_PLACE["Moontouched Wanderer"] = "Blackmaw Hold"
 BOSS_PLACE["Overlord Mugg"] = "Krol'dok Stronghold"
+-- Placed by hand (2026-12-09); neither has a zone on the Forever site or in QuestieDB. Umbra
+-- (NPC 264172) is a rare elite murloc in The Drowned City, near the stairs up to Var'Taka
+-- (Wowhead and dungeon guides). The Eastgrotto Gorilla (NPC 262299) is an elite listed in The
+-- Shaper's Terrace on Wowhead's drop tables.
+BOSS_PLACE["Umbra"] = "The Drowned City"
+BOSS_PLACE["Eastgrotto Gorilla"] = "The Shaper's Terrace"
 -- Scourge Invasion rare elites (all three always drop Corruptor's Scourgestone). They spawn
 -- wherever the invasion attacks, so the place has no entrance and no map pin.
 for _, who in ipairs({ "Baron Bloodbane", "Duke Ragereaver", "Death Knight Soulbearer" }) do
