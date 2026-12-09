@@ -258,6 +258,7 @@ classic,1707,The Stockade
 classic,1708,The Stockade
 classic,1711,The Stockade
 classic,1715,The Stockade
+classic,1717,The Stockade
 classic,1725,Westfall
 classic,1726,Westfall
 classic,1729,The Deadmines
@@ -268,9 +269,11 @@ classic,1769,Silverpine Forest
 classic,1779,Silverpine Forest
 classic,1780,Silverpine Forest
 classic,1782,Silverpine Forest
+classic,1783,Western Plaguelands
 classic,1784,Western Plaguelands
 classic,1787,Western Plaguelands
 classic,1789,Western Plaguelands
+classic,1791,Western Plaguelands
 classic,1813,Western Plaguelands
 classic,1836,Western Plaguelands
 classic,1844,Western Plaguelands
@@ -388,6 +391,7 @@ classic,2779,Arathi Highlands
 classic,2780,Arathi Highlands
 classic,2781,Arathi Highlands
 classic,2782,Arathi Highlands
+classic,2831,Badlands
 classic,2849,Stranglethorn Vale
 classic,2850,Badlands
 classic,2852,Teldrassil
@@ -534,6 +538,7 @@ classic,4274,Shadowfang Keep
 classic,4275,Shadowfang Keep
 classic,4278,Shadowfang Keep
 classic,4279,Shadowfang Keep
+classic,4281,Tirisfal Glades
 classic,4287,Scarlet Monastery
 classic,4288,Scarlet Monastery
 classic,4289,Scarlet Monastery
@@ -871,6 +876,7 @@ classic,8907,Blackrock Depths
 classic,8909,Blackrock Depths
 classic,8910,Blackrock Depths
 classic,8912,Blackrock Depths
+classic,8913,Blackrock Depths
 classic,8915,Blackrock Depths
 classic,8920,Blackrock Depths
 classic,8921,Blackrock Depths
@@ -909,7 +915,6 @@ classic,9241,Blackrock Spire
 classic,9259,Blackrock Spire
 classic,9260,Blackrock Spire
 classic,9262,Blackrock Spire
-classic,9263,Blackrock Spire
 classic,9264,Blackrock Spire
 classic,9267,Blackrock Spire
 classic,9268,Blackrock Spire
@@ -982,7 +987,6 @@ classic,10425,Stratholme
 classic,10426,Stratholme
 classic,10432,Scholomance
 classic,10433,Scholomance
-classic,10435,Stratholme
 classic,10436,Stratholme
 classic,10438,Stratholme
 classic,10439,Stratholme
@@ -1012,6 +1016,7 @@ classic,10502,Scholomance
 classic,10503,Scholomance
 classic,10504,Scholomance
 classic,10505,Scholomance
+classic,10506,Scholomance
 classic,10507,Scholomance
 classic,10508,Scholomance
 classic,10678,Scholomance
@@ -1346,6 +1351,7 @@ forever,1707,The Stockade
 forever,1708,The Stockade
 forever,1711,The Stockade
 forever,1715,The Stockade
+forever,1717,The Stockade
 forever,1729,The Deadmines
 forever,1731,The Deadmines
 forever,1732,The Deadmines
@@ -1354,9 +1360,11 @@ forever,1769,Silverpine Forest
 forever,1779,Silverpine Forest
 forever,1780,Silverpine Forest
 forever,1782,Silverpine Forest
+forever,1783,Western Plaguelands
 forever,1784,Western Plaguelands
 forever,1787,Western Plaguelands
 forever,1789,Western Plaguelands
+forever,1791,Western Plaguelands
 forever,1853,Scholomance
 forever,1888,Silverpine Forest
 forever,1907,Stranglethorn Vale
@@ -1437,6 +1445,7 @@ forever,2731,Badlands
 forever,2735,Badlands
 forever,2736,Badlands
 forever,2748,Uldaman
+forever,2831,Badlands
 forever,2849,Stranglethorn Vale
 forever,2850,Badlands
 forever,2852,Teldrassil
@@ -1567,6 +1576,7 @@ forever,4274,Shadowfang Keep
 forever,4275,Shadowfang Keep
 forever,4278,Shadowfang Keep
 forever,4279,Shadowfang Keep
+forever,4281,Tirisfal Glades
 forever,4287,Scarlet Monastery
 forever,4288,Scarlet Monastery
 forever,4289,Scarlet Monastery
@@ -1849,6 +1859,7 @@ forever,8907,Blackrock Depths
 forever,8909,Blackrock Depths
 forever,8910,Blackrock Depths
 forever,8912,Blackrock Depths
+forever,8913,Blackrock Depths
 forever,8915,Blackrock Depths
 forever,8920,Blackrock Depths
 forever,8921,Blackrock Depths
@@ -1885,7 +1896,6 @@ forever,9241,Blackrock Spire
 forever,9259,Blackrock Spire
 forever,9260,Blackrock Spire
 forever,9262,Blackrock Spire
-forever,9263,Blackrock Spire
 forever,9264,Blackrock Spire
 forever,9267,Blackrock Spire
 forever,9268,Blackrock Spire
@@ -1954,7 +1964,6 @@ forever,10425,Stratholme
 forever,10426,Stratholme
 forever,10432,Scholomance
 forever,10433,Scholomance
-forever,10435,Stratholme
 forever,10436,Stratholme
 forever,10438,Stratholme
 forever,10439,Stratholme
@@ -1984,6 +1993,7 @@ forever,10502,Scholomance
 forever,10503,Scholomance
 forever,10504,Scholomance
 forever,10505,Scholomance
+forever,10506,Scholomance
 forever,10507,Scholomance
 forever,10508,Scholomance
 forever,10678,Scholomance
@@ -2137,8 +2147,11 @@ forever,255364,Alcaz Prison
 forever,255373,Alcaz Prison
 forever,255377,Alcaz Prison
 forever,255394,Blackmaw Hold
+forever,255702,Alcaz Prison
+forever,255770,Riverglades
 forever,255772,Riverglades
 forever,255774,Riverglades
+forever,255851,Riverglades
 forever,255995,Alcaz Prison
 forever,255997,Alcaz Prison
 forever,256092,Zephras Isle
@@ -2154,6 +2167,7 @@ forever,257901,Riverglades
 forever,257915,Riverglades
 forever,257926,Riverglades
 forever,258042,Krol'dok Stronghold
+forever,258100,Krol'dok Stronghold
 forever,258102,Krol'dok Stronghold
 forever,258104,Krol'dok Stronghold
 forever,258331,Riverglades
