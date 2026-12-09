@@ -1,6 +1,6 @@
 local F, D = STUB_NS, ForeverGoalTrackerDB
 local g = F.GoalById("fishing_extravaganza")
-assert(g and F.LibraryVisible(g) and #g.steps == 4 and not g.forever)
+assert(g and F.LibraryVisible(g) and #g.steps == 4 and g.forever == "listed")
 local oldActive, oldCharacters, oldProgress = D.active, D.characters, D.progress
 D.active, D.characters, D.progress = { [g.id] = true }, {}, { [g.id] = {} }
 local angler = { name="Angler", faction="Horde", skills={ Fishing=149 }, items={ [19807]=39 }, quests={} }

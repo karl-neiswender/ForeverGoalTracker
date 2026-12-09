@@ -344,7 +344,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, the staff and its quest are in Forever's data; steps unchecked.
         id = "atiesh",
+        forever = "listed",
         completeWith = { item = { 22589, 22630, 22631, 22632 }, quest = { 9257, 9269, 9270, 9271 } },
         icon = "inv_staff_medivh",
         name = "Atiesh, Greatstaff of the Guardian",
@@ -374,7 +376,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, the bow is in Forever's database; steps unchecked.
         id = "rhokdelar",
+        forever = "listed",
         icon = "inv_weapon_bow_01",
         name = "Rhok'delar, Longbow of the Ancient Keepers",
         short = "Rhok'delar",
@@ -397,7 +401,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, the stave is in Forever's database; steps unchecked.
         id = "lokdelar",
+        forever = "listed",
         completeWith = { item = { 18715, 20487 } },
         icon = "inv_staff_21",
         name = "Lok'delar, Stave of the Ancient Keepers",
@@ -424,7 +430,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, the blade and 'Rise, Thunderfury!' are in Forever's data; steps unchecked.
         id = "thunderfury",
+        forever = "listed",
         completeWith = { item = 19019, quest = 7787 },
         icon = "inv_sword_39",
         name = "Thunderfury, Blessed Blade of the Windseeker",
@@ -477,7 +485,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, both staves are in Forever's database; steps unchecked.
         id = "benediction",
+        forever = "listed",
         completeWith = { item = { 18608, 18609 } },
         icon = "inv_staff_30",
         name = "Benediction / Anathema",
@@ -589,7 +599,9 @@ FGT.goals = {
     },
 
     {
+        -- Forever 2026-12-09: listed, in Forever's database; steps unchecked.
         id = "sulfuras",
+        forever = "listed",
         completeWith = { item = 17182 },
         icon = "inv_hammer_unique_sulfuras",
         name = "Sulfuras, Hand of Ragnaros",

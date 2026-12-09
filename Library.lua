@@ -508,7 +508,8 @@ local library = {
         },
     },
     {
-        id = "quelserrar", library = true,
+        -- Forever 2026-12-09: listed, in Forever's database (changed there) with its forging quest; steps unchecked.
+        id = "quelserrar", library = true, forever = "listed",
         icon = "inv_sword_01",
         name = "Quel'Serrar",
         category = "Epic Weapon", difficulty = "Very Hard",
@@ -643,7 +644,8 @@ local library = {
         -- listed; his sightings span x 44 to 50, y 30 to 42). Reagents are in GearData: 18 Arcanite Bar, 8 Blue
         -- Sapphire, 8 Azerothian Diamond, 4 Essence of Water, 2 Dense Grinding Stone, 4 Enchanted Leather.
         -- The Forever item page exists (also Unique-Equipped there); its plans' source is unchecked.
-        id = "frostguard", library = true, forever = "confirmed", itemQuality = 3,
+        -- Forever 2026-12-09: back to listed: Forever has no record of it dropping or being crafted yet.
+        id = "frostguard", library = true, forever = "listed", itemQuality = 3,
         icon = "inv_sword_11",
         name = "Frostguard",
         short = "Frostguard",
@@ -737,8 +739,9 @@ local library = {
         -- the Frostwolf Supply Officers, Jekyll Flandring (outside Alterac Valley, in Alterac Mountains) and
         -- Grunnda Wolfheart (inside the battleground); both are Horde vendors. Wowhead's price is 31 gold
         -- 53 silver. The standing is not on the item page; a 2006 Wowhead comment says Revered with the
-        -- Frostwolf Clan, which matches the Frostwolf gear, so verify in game. Not in Forever's tables yet.
-        id = "glacial_blade", library = true, itemQuality = 3, faction = "Horde",
+        -- Frostwolf Clan, which matches the Frostwolf gear, so verify in game.
+        -- Forever 2026-12-09: listed, Forever's item page lists Jekyll Flandring in Alterac Mountains as its vendor; steps unchecked.
+        id = "glacial_blade", library = true, forever = "listed", itemQuality = 3, faction = "Horde",
         icon = "inv_weapon_shortblade_06",
         name = "Glacial Blade",
         short = "Glacial Blade",
@@ -896,7 +899,8 @@ local library = {
         -- requires level 60, +10 Stamina, +10 Intellect, +2% spell hit, 14 mana per 5 sec, 27 spell power.
         -- Dropped by Jin'do the Hexxer in Zul'Gurub (GearSources agrees; the sample is 16 kills, so no rate
         -- is given). The Forever item page exists with different numbers (94 spell power, lower damage).
-        id = "jindos_judgement", library = true, forever = "confirmed", itemQuality = 4, instance = { 309, "Zul'Gurub" },
+        -- Forever 2026-12-09: back to listed: Forever has no record of it dropping, and Zul'Gurub's loot is not in Forever's data yet.
+        id = "jindos_judgement", library = true, forever = "listed", itemQuality = 4, instance = { 309, "Zul'Gurub" },
         icon = "inv_staff_33",
         name = "Jin'do's Judgement",
         short = "Jin'do's Judgement",
@@ -1405,7 +1409,8 @@ local library = {
         -- (kills seen on Wowhead: Onyxia 975 of 37,824, about 2.6%; Nefarian about 2.9%; Lord Kazzak about 4.3%;
         -- Azuregos about 1.8%), many Molten Core creatures, and the Sack and Chest of Spoils. The Forever item
         -- page exists with the same numbers.
-        id = "sword_of_zeal", library = true, forever = "confirmed", itemQuality = 3,
+        -- Forever 2026-12-09: back to listed: Forever has no record of it dropping yet.
+        id = "sword_of_zeal", library = true, forever = "listed", itemQuality = 3,
         icon = "inv_sword_39",
         name = "Sword of Zeal",
         short = "Sword of Zeal",
@@ -1428,8 +1433,9 @@ local library = {
         -- Wowhead Classic item 647, checked 2026-10-25: epic Bind on Equip two-hand sword, item level 57,
         -- requires level 52, chance on hit +200 Strength for 10 sec. No boss drops it: 108 ordinary
         -- creatures of level 52 to 60 are listed, each at a handful of drops (most in Stratholme,
-        -- Scholomance, Blackrock Spire and Dire Maul). Not in Forever's tables yet, so not marked confirmed.
-        id = "destiny", library = true, forever = "listed", itemQuality = 4,
+        -- Scholomance, Blackrock Spire and Dire Maul).
+        -- Forever 2026-12-09: confirmed, forever.warcraftdb.com loot shows it as a random drop (Wrath Hammer Construct in Blackrock Depths).
+        id = "destiny", library = true, forever = "confirmed", itemQuality = 4,
         icon = "inv_sword_19",
         name = "Destiny",
         short = "Destiny",
@@ -1496,7 +1502,8 @@ local library = {
     {
         -- Wowhead Forever item 1728, checked 2026-10-15. The item page does
         -- not list a source, so leave its acquisition source unknown.
-        id = "teebus", library = true, forever = "confirmed", itemQuality = 4,
+        -- Forever 2026-12-09: back to listed: now in Forever's database, but no source is reported.
+        id = "teebus", library = true, forever = "listed", itemQuality = 4,
         icon = "inv_sword_22",
         name = "Teebu's Blazing Longsword",
         short = "Teebu's Longsword",
@@ -1728,7 +1735,8 @@ local library = {
         -- officers (79 gold 53 silver): Thanthaldis Snowgleam and Gaelden Hammersmith (Alliance), Jekyll
         -- Flandring and Grunnda Wolfheart (Horde). The standing is not in the source data; Exalted is from
         -- memory, so verify in game. Forever's tables list an updated version (item level 60, +14 Stamina).
-        id = "immovable_object", library = true, itemQuality = 4,
+        -- Forever 2026-12-09: listed, Forever's item page lists Jekyll Flandring in Alterac Mountains as its vendor; steps unchecked.
+        id = "immovable_object", library = true, forever = "listed", itemQuality = 4,
         icon = "spell_frost_chillingarmor",
         name = "The Immovable Object",
         short = "Immovable Object",
@@ -1753,7 +1761,8 @@ local library = {
         -- hit wounds for 200 to 300 damage and lowers Intellect by 25 for 30 sec. Sold by the same four Alterac
         -- Valley supply officers (125 gold 66 silver). Exalted is from memory, so verify in game. Forever's
         -- tables list an updated version (item level 60, requires level 55).
-        id = "lobotomizer", library = true, itemQuality = 4,
+        -- Forever 2026-12-09: listed, Forever's item page lists Jekyll Flandring in Alterac Mountains as its vendor; steps unchecked.
+        id = "lobotomizer", library = true, forever = "listed", itemQuality = 4,
         icon = "inv_sword_29",
         name = "The Lobotomizer",
         short = "Lobotomizer",
@@ -1779,7 +1788,8 @@ local library = {
         -- chance on hit: stuns for 1 sec. Sold by the same four Alterac Valley supply officers (156 gold 49
         -- silver). Exalted is from memory, so verify in game. Forever's tables list an updated version (item
         -- level 60, requires level 55, +18 Strength, +17 Stamina).
-        id = "unstoppable_force", library = true, itemQuality = 4,
+        -- Forever 2026-12-09: listed, Forever's item page lists Jekyll Flandring in Alterac Mountains as its vendor; steps unchecked.
+        id = "unstoppable_force", library = true, forever = "listed", itemQuality = 4,
         icon = "inv_hammer_13",
         name = "The Unstoppable Force",
         short = "Unstoppable Force",
@@ -1824,7 +1834,8 @@ local library = {
     {
         -- Item 13047: rare (blue) Bind on Equip two-hand mace, item level 58, requires level 53, +14 Strength,
         -- +21 Stamina, +12 Spirit. A world drop: 675 creatures listed, no boss (warcraftdb).
-        id = "twig_of_the_world_tree", library = true, forever = "listed", itemQuality = 3,
+        -- Forever 2026-12-09: confirmed, forever.warcraftdb.com loot shows it as a random drop (Risen Guard in Scholomance).
+        id = "twig_of_the_world_tree", library = true, forever = "confirmed", itemQuality = 3,
         icon = "inv_mace_13",
         name = "Twig of the World Tree",
         short = "World Tree Twig",
@@ -2327,9 +2338,9 @@ local library = {
         -- Spire; Wowhead gives no drop chance and GearSources agrees. Summon and fight hints are Wowhead item
         -- comments (several agree, checked 2026-10-29): he is summoned in the Beast's Room with a brazier
         -- earned at the end of the Dungeon Set 2 (Tier 0.5) quests, and the fight is hard. The brazier's exact
-        -- name and the quest that gives it are not on the page. Not in Forever's tables yet, so not marked
-        -- confirmed.
-        id = "lord_valthalaks_staff_of_command", library = true, itemQuality = 3, instance = { 229, "Blackrock Spire" },
+        -- name and the quest that gives it are not on the page.
+        -- Forever 2026-12-09: confirmed, forever.warcraftdb.com loot shows Lord Valthalak dropping it (6 of 11 kills), so the summon works.
+        id = "lord_valthalaks_staff_of_command", library = true, forever = "confirmed", itemQuality = 3, instance = { 229, "Blackrock Spire" },
         icon = "inv_staff_07",
         name = "Lord Valthalak's Staff of Command",
         short = "Staff of Command",
@@ -2398,9 +2409,9 @@ local library = {
         -- Item 3475: epic Bind on Equip cloak, item level 65, requires level 60, 50 armor, +15 Fire
         -- resistance, equip: deals 5 Fire damage to melee attackers. A world drop with no single source: 68
         -- creatures are listed, no drop chances (warcraftdb), mostly level 60 elites and bosses in Molten
-        -- Core, Blackwing Lair and Ahn'Qiraj plus Azuregos. Not in Forever's tables yet, so not marked
-        -- confirmed.
-        id = "cloak_of_flames", library = true, itemQuality = 4,
+        -- Core, Blackwing Lair and Ahn'Qiraj plus Azuregos.
+        -- Forever 2026-12-09: listed, in Forever's database; no drop reported.
+        id = "cloak_of_flames", library = true, forever = "listed", itemQuality = 4,
         icon = "inv_misc_cape_08",
         name = "Cloak of Flames",
         short = "Cloak of Flames",
@@ -2490,7 +2501,8 @@ local library = {
         -- not in the source data; Revered with the Stormpike Guard is from memory (the same pattern as Glacial
         -- Blade), so verify in game. Forever's tables list an updated version (+25 Intellect, 25 spell power,
         -- 25 healing, no Stamina).
-        id = "crackling_staff", library = true, itemQuality = 3, faction = "Alliance",
+        -- Forever 2026-12-09: listed, in Forever's database; steps unchecked.
+        id = "crackling_staff", library = true, forever = "listed", itemQuality = 3, faction = "Alliance",
         icon = "inv_staff_20",
         name = "Crackling Staff",
         short = "Crackling Staff",
@@ -2601,7 +2613,8 @@ local library = {
         -- attack power against Demons. A world drop: 711 creatures are listed, no boss, the best chance 0.1%
         -- from Darkmaster Gandling in Scholomance, plus three chests at 0.01% (warcraftdb). Not in Forever's
         -- tables yet, so not marked confirmed.
-        id = "demonslayer", library = true, forever = "listed", itemQuality = 3,
+        -- Forever 2026-12-09: confirmed, forever.warcraftdb.com loot shows it as a random drop (Smolderthorn Headhunter, Unstable Corpse).
+        id = "demonslayer", library = true, forever = "confirmed", itemQuality = 3,
         icon = "inv_sword_03",
         name = "Demonslayer",
         short = "Demonslayer",
@@ -2716,7 +2729,8 @@ local library = {
         -- Mountains) and Gaelden Hammersmith (inside the battleground), 31 gold 65 silver (warcraftdb). The
         -- standing is not in the source data; Revered with the Stormpike Guard is from memory (the same
         -- pattern as Glacial Blade), so verify in game. Named in Forever's tables, not confirmed.
-        id = "electrified_dagger", library = true, itemQuality = 3, faction = "Alliance",
+        -- Forever 2026-12-09: listed, in Forever's database; steps unchecked.
+        id = "electrified_dagger", library = true, forever = "listed", itemQuality = 3, faction = "Alliance",
         icon = "inv_weapon_shortblade_15",
         name = "Electrified Dagger",
         short = "Electrified Dagger",
@@ -3122,7 +3136,8 @@ local library = {
         },
     },
     {
-        id = "att_ony_ally", library = true, faction = "Alliance",
+        -- Forever 2026-12-09: listed, the Drakefire Amulet and its quests are in Forever's data; steps unchecked.
+        id = "att_ony_ally", library = true, forever = "listed", faction = "Alliance",
         icon = "inv_jewelry_talisman_11",
         name = "Attunement: Onyxia's Lair (Alliance)",
         short = "Onyxia Attunement",
@@ -3145,7 +3160,8 @@ local library = {
         completeWith = { item = 16309, quest = 6502 },
     },
     {
-        id = "att_ony_horde", library = true, faction = "Horde",
+        -- Forever 2026-12-09: listed, the Drakefire Amulet and its quests are in Forever's data; steps unchecked.
+        id = "att_ony_horde", library = true, forever = "listed", faction = "Horde",
         icon = "inv_jewelry_talisman_11",
         name = "Attunement: Onyxia's Lair (Horde)",
         short = "Onyxia Attunement",
@@ -3202,7 +3218,8 @@ local library = {
         },
     },
     {
-        id = "key_ubrs", library = true,
+        -- Forever 2026-12-09: listed, the Seal of Ascension and its quest are in Forever's data; steps unchecked.
+        id = "key_ubrs", library = true, forever = "listed",
         icon = "inv_jewelry_ring_01",
         name = "Key: Seal of Ascension (Upper Blackrock Spire)",
         short = "UBRS Key",
@@ -3291,7 +3308,8 @@ local library = {
     -- Classic tournament rules, items and quest checked on Wowhead,
     -- 2026-10-10: /classic/guide/wow-classic-stranglethorn-vale-fishing-extravaganza
     {
-        id = "fishing_extravaganza", library = true,
+        -- Forever 2026-12-09: listed, both prizes are in Forever's database; the tournament is unchecked.
+        id = "fishing_extravaganza", library = true, forever = "listed",
         name = "Win the Stranglethorn Fishing Extravaganza", short = "Fishing Extravaganza",
         icon = "trade_fishing", category = "Profession", difficulty = "Very Hard",
         -- Suggested only to an angler; tips put Fishing 225+ as the practical level
@@ -3320,7 +3338,8 @@ local library = {
     -- Barrens, Silverpine and Darkshore. Karl's request. Counts the fish caught since the goal was added
     -- (Tallies.lua). Not marked confirmed in Forever.
     {
-        id = "collect_the_1_ring", library = true,
+        -- Forever 2026-12-09: listed, in Forever's database; steps unchecked.
+        id = "collect_the_1_ring", library = true, forever = "listed",
         icon = "inv_jewelry_ring_03",
         name = "The 1 Ring", short = "The 1 Ring",
         category = "Collectible", difficulty = "Extreme",
@@ -3970,7 +3989,8 @@ local sets = {
         sections = BuildSetSections(TIER2),
     },
     {
-        id = "set_dungeon1", library = true, group = true,
+        -- Forever 2026-12-09: confirmed, 69 of 72 class pieces seen dropping from the named bosses on forever.warcraftdb.com; the other three are on the right boss's loot table.
+        id = "set_dungeon1", library = true, forever = "confirmed", group = true,
         itemQuality = 3, -- piece names' color when the game doesn't know the item
         icon = "inv_helmet_02",
         name = "Dungeon Set 1 (Tier 0)",
@@ -3985,7 +4005,8 @@ local sets = {
         },
     },
     {
-        id = "set_dungeon2", library = true, group = true,
+        -- Forever 2026-12-09: listed, the upgrade quests and every piece are in Forever's data; nobody has reported finishing them.
+        id = "set_dungeon2", library = true, forever = "listed", group = true,
         itemQuality = 3, -- piece names' color when the game doesn't know the item
         icon = "inv_helmet_08",
         name = "Dungeon Set 2 (Tier 0.5)",
@@ -4026,8 +4047,9 @@ local sets = {
         -- Gauntlets 2% from Scarlet Centurions, Boots a rare drop from about 40 Scarlet Monastery creatures,
         -- Wristguards 2% from Scarlet Guardsmen and Protectors. Herod's Shoulder (7718) and Raging Berserker's
         -- Helm (7719) are not in the set; both are Bind on Pickup mail from Herod, listed in tips only because
-        -- steps cannot be optional. Not in Forever's tables yet, so not marked confirmed.
-        id = "set_scarlet_crusade", library = true, itemQuality = 3, instance = { 189, "Scarlet Monastery" },
+        -- steps cannot be optional.
+        -- Forever 2026-12-09: confirmed, forever.warcraftdb.com loot shows five of the six pieces from the named Scarlet Monastery creatures; the Boots are not reported yet.
+        id = "set_scarlet_crusade", library = true, forever = "confirmed", itemQuality = 3, instance = { 189, "Scarlet Monastery" },
         icon = "inv_chest_chain_07",
         name = "Chain of the Scarlet Crusade",
         short = "Scarlet Crusade",
@@ -4103,7 +4125,7 @@ local sets = {
               auto = { item = 273044, owned = { "Violet Sorcerer's Robes" } } },
             { text = "Collect Violet Sorcerer's Leggings  |cff888888Source unknown|r", icon = "inv_pants_06",
               auto = { item = 286988, owned = { "Violet Sorcerer's Leggings" } } },
-            -- forever.warcraftdb.com, 2026-11-11: Sandals seen from Fallen Mage (NPC 255066), 1 of 24 kills; its zone is not listed.
+            -- forever.warcraftdb.com, 2026-12-09: Sandals seen from Fallen Mage (NPC 255066), 1 of 30 kills; its zone is not listed.
             { text = "Loot Violet Sorcerer's Sandals from a Fallen Mage.", icon = "inv_boots_05",
               auto = { item = 286987, owned = { "Violet Sorcerer's Sandals" } } },
             { text = "Collect Violet Sorcerer's Wraps  |cff888888Source unknown|r", icon = "inv_gauntlets_06",
@@ -4111,7 +4133,7 @@ local sets = {
         },
         tips = {
             "{item:273051:Violet Sorcerer's Mantle} and {item:273044:Violet Sorcerer's Robes} bind on pickup. The other three pieces are tradable until equipped.",
-            "Players have seen {item:286987:Violet Sorcerer's Sandals} drop from a Fallen Mage about 1 time in 24. Where Fallen Mages are is Unconfirmed.",
+            "Players have seen {item:286987:Violet Sorcerer's Sandals} drop from a Fallen Mage about 1 time in 30. Where Fallen Mages are is Unconfirmed.",
             "Full set requires level 30. No class restriction listed.",
         },
     },
@@ -4144,8 +4166,8 @@ local sets = {
             "The entrance is in the ruined capital of Lordaeron in Tirisfal Glades.",
             "The Abandoned drops {item:271207:Rotmender's Leggings} about 37% of the time and Rath'mael drops {item:271214:Rotmender's Treads} about 30%. Both bind on pickup.",
             "{item:286978:Rotmender's Garb}, {item:286980:Rotmender's Sash} and {item:286979:Rotmender's Gloves} are tradable until equipped, so check the Auction House.",
-            -- forever.warcraftdb.com loot samples, 2026-11-11 (small: 2 to 25 kills each).
-            "Players have seen {item:286978:Rotmender's Garb} drop from Ghostly Citizens, Plague Ghouls, Skeletons and Skeletal Soldiers, and {item:286979:Rotmender's Gloves} from Ragged Ghouls. Where {item:286980:Rotmender's Sash} drops is Unconfirmed; expect repeat runs.",
+            -- forever.warcraftdb.com loot samples, 2026-11-11, Sash added 2026-12-09 (small: 2 to 78 kills each).
+            "Players have seen {item:286978:Rotmender's Garb} drop from Ghostly Citizens, Plague Ghouls, Skeletons and Skeletal Soldiers, {item:286979:Rotmender's Gloves} from Ragged Ghouls, and {item:286980:Rotmender's Sash} from a Stone Watcher and a Ghoul. Expect repeat runs.",
             "Full set requires level 19. No class restriction listed.",
         },
     },
@@ -4153,6 +4175,8 @@ local sets = {
         -- Krol'dok Battlegear: client ItemSet 2135; names and levels from forever.warcraftdb.com; binding from
         -- foreverchanges.pro; icons from maxdps.com; drops and entrance from the conquestcapped.com Krol'dok
         -- Stronghold guide, 2026-11-08 (Chest "seen dropping" from Nar'gurk; the other four only "probable" trash).
+        -- forever.warcraftdb.com loot, 2026-12-09, disagrees: Nar'gurk drops the Helmet (3 of 10 kills, also on his
+        -- loot table); the Chest and Legplates have no reported drop; Pauldrons and Gauntlets come from trash.
         id = "set_kroldok_battlegear", library = true, forever = "new", needs = "forever",
         itemQuality = 3,
         icon = "inv_chest_plate01",
@@ -4163,11 +4187,11 @@ local sets = {
         note = "New five-piece plate tank set from Krol'dok Stronghold, a level 40 to 45 dungeon. Owned pieces complete automatically.",
         foreverNote = "A new five-piece tank set that can heal you on a block and builds Stamina as you take damage.",
         steps = {
-            { text = "Loot {item:275006:Krol'dok Warplate Helmet} from enemies in Krol'dok Stronghold.", icon = "inv_helmet_20",
+            { text = "Loot {item:275006:Krol'dok Warplate Helmet} from Nar'gurk in Krol'dok Stronghold.", icon = "inv_helmet_20",
               auto = { item = 275006, owned = { "Krol'dok Warplate Helmet" } } },
             { text = "Loot {item:287014:Krol'dok Warplate Pauldrons} from enemies in Krol'dok Stronghold.", icon = "inv_shoulder_22",
               auto = { item = 287014, owned = { "Krol'dok Warplate Pauldrons" } } },
-            { text = "Loot {item:275005:Krol'dok Warplate Chest} from Nar'gurk in Krol'dok Stronghold.", icon = "inv_chest_plate01",
+            { text = "Collect {item:275005:Krol'dok Warplate Chest}  |cff888888Source unknown|r", icon = "inv_chest_plate01",
               auto = { item = 275005, owned = { "Krol'dok Warplate Chest" } } },
             { text = "Loot {item:287013:Krol'dok Warplate Legplates} from enemies in Krol'dok Stronghold.", icon = "inv_pants_04",
               auto = { item = 287013, owned = { "Krol'dok Warplate Legplates" } } },
@@ -4177,7 +4201,7 @@ local sets = {
         tips = {
             "The entrance is a small cave near the fortress gates in the Riverglades, around 37.5, 37.2. The gates themselves stay closed.",
             "{item:275006:Krol'dok Warplate Helmet} and {item:275005:Krol'dok Warplate Chest} bind on pickup. {item:287014:Krol'dok Warplate Pauldrons}, {item:287013:Krol'dok Warplate Legplates} and {item:287012:Krol'dok Warplate Gauntlets} are tradable until equipped, so check the Auction House.",
-            "Only the {item:275005:Krol'dok Warplate Chest} has been seen dropping, from Nar'gurk. Where the other four drop is Unconfirmed.",
+            "Players have seen {item:275006:Krol'dok Warplate Helmet} drop from Nar'gurk, {item:287014:Krol'dok Warplate Pauldrons} from Twilight Peons, Krol'dok Brutes and Twilight Grunts, and {item:287012:Krol'dok Warplate Gauntlets} from Shadowhide Bullies and Twilight Grunts. Where {item:275005:Krol'dok Warplate Chest} and {item:287013:Krol'dok Warplate Legplates} drop is Unconfirmed.",
             "Full set requires level 41. No class restriction listed.",
         },
     },
@@ -4185,7 +4209,9 @@ local sets = {
         -- Defias Enforcer's Garb: client ItemSet 2136; names and levels from forever.warcraftdb.com; binding from
         -- foreverchanges.pro; icons from maxdps.com; drops and entrance from the conquestcapped.com Alcaz Prison
         -- guide, 2026-11-08 (Shoulderpads and Prowlers "seen dropping"; Mask and Chest "probable" trash; Legguards
-        -- not known). Other sites still guess the Deadmines from the name.
+        -- not known). Other sites still guess the Deadmines from the name. forever.warcraftdb.com loot, 2026-12-09:
+        -- Legguards from Blazeroar (2 of 8 kills, also on his loot table); Chest from Defias Bounty Hunters and
+        -- Alcaz Jailers; Mask and Prowlers have no reported drop.
         id = "set_defias_enforcer", library = true, forever = "new", needs = "forever",
         itemQuality = 3,
         icon = "inv_chest_leather_08",
@@ -4202,7 +4228,7 @@ local sets = {
               auto = { item = 276741, owned = { "Defias Enforcer's Shoulderpads" } } },
             { text = "Loot {item:287020:Defias Enforcer's Chest} from enemies in Alcaz Prison.", icon = "inv_chest_leather_08",
               auto = { item = 287020, owned = { "Defias Enforcer's Chest" } } },
-            { text = "Collect {item:276746:Defias Enforcer's Legguards}  |cff888888Source unknown|r", icon = "inv_pants_06",
+            { text = "Loot {item:276746:Defias Enforcer's Legguards} from Blazeroar in Alcaz Prison.", icon = "inv_pants_06",
               auto = { item = 276746, owned = { "Defias Enforcer's Legguards" } } },
             { text = "Loot {item:287021:Defias Enforcer's Prowlers} from enemies in Alcaz Prison.", icon = "inv_boots_05",
               auto = { item = 287021, owned = { "Defias Enforcer's Prowlers" } } },
@@ -4210,7 +4236,7 @@ local sets = {
         tips = {
             "The entrance is in the basement of the old tower on Alcaz Island, off the coast of Dustwallow Marsh, around 75.3, 14.1.",
             "{item:276741:Defias Enforcer's Shoulderpads} and {item:276746:Defias Enforcer's Legguards} bind on pickup. {item:287019:Defias Enforcer's Mask}, {item:287020:Defias Enforcer's Chest} and {item:287021:Defias Enforcer's Prowlers} are tradable until equipped, so check the Auction House.",
-            "Where {item:287019:Defias Enforcer's Mask} and {item:287020:Defias Enforcer's Chest} drop is Unconfirmed.",
+            "Players have seen {item:287020:Defias Enforcer's Chest} drop from Defias Bounty Hunters and Alcaz Jailers. Where {item:287019:Defias Enforcer's Mask} drops is Unconfirmed.",
             "Full set requires level 50. No class restriction listed.",
         },
     },
