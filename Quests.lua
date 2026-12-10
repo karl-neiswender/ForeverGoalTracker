@@ -148,5 +148,12 @@ FGT.QUESTS = {
       startName = "your race's riding trainer" },
     { "An Epic Ride", { 99210, 99211, 99212, 99213, 99214, 99215, 99216, 99217, 99218 },
       startName = "your race's mount vendor" },
+    -- Eluvi'tor the Dawn Waker (warcraft-secrets.com guide, 2026-12-10). The Name of the Beast has two parts.
+    { "Coming of Age", { 92460 }, start = 251362, startName = "Ailee Farheart" },
+    { "The Ancient Hilt", { 93161 }, startName = "the Ancient Hilt in the Ruins of Ban'aethal" },
+    { "Fall From Grace", { 2784 } },
+    { "The Name of the Beast", { 3509, 3510 } },
+    { "Elven Legends", { 7481, 7482 }, startName = "Sage Korolusk at Camp Mojache (Horde) or Scholar Runethorn at Feathermoon Stronghold (Alliance)" },
+    { "Libram of Binding", { 98685 }, start = 14368, startName = "Lorekeeper Lydros" },
 
 }

@@ -173,6 +173,17 @@ FGT.NPCS = {
       map = 1424, zone = "Hillsbrad Foothills", x = 87.3, y = 49.6, where = "On a platform on top of Thoradin's Wall" },
     { id = 424006, name = "Hastily Rolled-Up Satchel", object = true, forever = true, tag = "Note",
       map = 1424, zone = "Hillsbrad Foothills", x = 87.3, y = 49.6, where = "Under the Messenger Bag on Thoradin's Wall" },
+    -- Eluvi'tor the Dawn Waker: ids and spots from the warcraft-secrets.com guide's Wowhead links and /way
+    -- lines, 2026-12-10. Not checked in game. Map 2521 is Zephras Isle; 2652 is Shen'dralas (the guide's map id).
+    { id = 251362, name = "Ailee Farheart", forever = true, map = 2521, zone = "Zephras Isle", x = 42.8, y = 23.4, where = "In Thendal Village" },
+    { id = 259012, name = "Ealaane Nimbuswalker", forever = true, map = 2521, zone = "Zephras Isle", x = 66.0, y = 74.3 },
+    { id = 251461, name = "Altairus", forever = true, map = 2521, zone = "Zephras Isle", x = 58.0, y = 24.0 },
+    { id = 12736, name = "Je'neu Sancrea", map = 1440, zone = "Ashenvale", x = 11.6, y = 34.2, where = "At Zoram'gar Outpost" },
+    { id = 270294, name = "Baron Marinous", forever = true, map = 1439, zone = "Darkshore", x = 59.1, y = 22.8 },
+    { id = 3616, name = "Onu", map = 1439, zone = "Darkshore", x = 43.6, y = 76.4, where = "At the Grove of the Ancients" },
+    { id = 273642, name = "Highborne Spirit", forever = true, map = 1440, zone = "Ashenvale", x = 15.6, y = 19.3 },
+    { id = 3660, name = "Athrikus Narassin", map = 1439, zone = "Darkshore", x = 56.0, y = 26.3, where = "At the top of the Tower of Althalaxx" },
+    { id = 253471, name = "Mordent Evenshade", forever = true, map = 2652, zone = "Shen'dralas", x = 35.0, y = 46.4 },
 }
 
 -- Where a reputation's goal page points its "Show on map" link: the faction's main hub, for the

@@ -56,6 +56,7 @@ FGT.GOAL_CLASSES = {
     staff_of_the_ruins = { "WARRIOR", "HUNTER", "PRIEST", "SHAMAN", "DRUID", "MAGE", "WARLOCK" },
     taldramir = { "WARRIOR", "HUNTER", "PRIEST", "SHAMAN", "DRUID", "MAGE", "WARLOCK" },
     sulthraze = { "WARRIOR", "PALADIN", "HUNTER" },
+    eluvitor = ONE_HAND_SWORD,
     sword_of_zeal = ONE_HAND_SWORD,
     destiny = { "WARRIOR", "PALADIN", "HUNTER" },
     cruel_hand_of_timmy = ONE_HAND_MACE,
