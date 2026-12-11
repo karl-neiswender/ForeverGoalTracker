@@ -3096,7 +3096,8 @@ local library = {
              "Golemagg the Incinerator", "Sulfuron Harbinger", "Majordomo Executus", "Ragnaros" }),
     },
     {
-        id = "raid_ony", library = true, instance = { 249, "Onyxia's Lair" },
+        -- Forever 2026-12-11: confirmed, open since December 9 with no changes (Wowhead; Karl's entrance waypoint).
+        id = "raid_ony", library = true, forever = "confirmed", instance = { 249, "Onyxia's Lair" },
         icon = "inv_misc_head_dragon_01",
         name = "Slay Onyxia",
         short = "Onyxia",
@@ -3212,7 +3213,6 @@ local library = {
         category = "Raid", difficulty = "Hard",
         timeEstimate = "1-2 Weeks",
         note = "The 20-player raid at the summit of Mount Hyjal. Thirteen bosses, ending with The Wild King.",
-        foreverNote = "Unconfirmed: the boss order. You can take several bosses in any order.",
         steps = BossSteps({}, { "Bandalar", "Time-Lost Battalion", { "Old Gloomlurker", "Gloomlurker" },
             { "Kathris the Haunted", "Kathris" }, { "Elder Minderel", "Minderel" }, "Council of Thorns",
             "Ancient of Decay", { "Sylvestris Dusksong", "Sylvestris" }, { "Gharalis the Abyssal", "Gharalis" },
@@ -3222,6 +3222,7 @@ local library = {
               auto = { boss = { "The Wild King", "Wild King" }, stat = { id = 63580, value = 1, what = "Wild King kills" } } },
         }),
         tips = {
+            "You can take several bosses in any order. The Wild King comes last.",
             "Nythus the Dreambound drops Twisted Bough of the World Tree, which starts the Taldramir legendary for healers.",
         },
     },
@@ -3233,7 +3234,6 @@ local library = {
         category = "Raid", difficulty = "Hard",
         timeEstimate = "2-4 Weeks",
         note = "The 10-player prison raid of The Watchers. Enter in Winterspring, Mount Hyjal or at the end of Blackmaw Hold. Eight bosses, ending with Sonya Darkhallow.",
-        foreverNote = "Unconfirmed: the boss order and how the locked door opens.",
         steps = BossSteps({}, { "Chillhowl", { "Khalith the Dreadspinner", "Khalith" }, "Amethrax",
             { "Ravus and Darlissa", "Ravus", "Darlissa" }, { "Elder Tangleclaw", "Tangleclaw" }, "Well of Sorrow",
             { "Del'lynar Songwood", "Del'lynar" } }, {
@@ -3265,8 +3265,8 @@ local library = {
         },
     },
     {
-        -- Forever 2026-12-09: listed, the Drakefire Amulet and its quests are in Forever's data; steps unchecked.
-        id = "att_ony_ally", library = true, forever = "listed", faction = "Alliance",
+        -- Forever 2026-12-11: confirmed (Karl), Onyxia's Lair is open and needs the Drakefire Amulet as in Classic.
+        id = "att_ony_ally", library = true, forever = "confirmed", faction = "Alliance",
         icon = "inv_jewelry_talisman_11",
         name = "Attunement: Onyxia's Lair (Alliance)",
         short = "Onyxia Attunement",
@@ -3289,8 +3289,8 @@ local library = {
         completeWith = { item = 16309, quest = 6502 },
     },
     {
-        -- Forever 2026-12-09: listed, the Drakefire Amulet and its quests are in Forever's data; steps unchecked.
-        id = "att_ony_horde", library = true, forever = "listed", faction = "Horde",
+        -- Forever 2026-12-11: confirmed (Karl), Onyxia's Lair is open and needs the Drakefire Amulet as in Classic.
+        id = "att_ony_horde", library = true, forever = "confirmed", faction = "Horde",
         icon = "inv_jewelry_talisman_11",
         name = "Attunement: Onyxia's Lair (Horde)",
         short = "Onyxia Attunement",

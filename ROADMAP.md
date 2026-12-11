@@ -62,6 +62,8 @@ The [release planning notes](reports/Release-plan-2026-10-17.md) describe the pr
 
 ## Recently shipped
 
+- **2.22.0:** Every boss as a step in Hyjal Summit and the Barrow Deeps, the full Taldramir quest line, Eluvi'tor the Dawn Waker, Forever raid entrance pins, collapsible gear sets in My Goals, a you-are-here arrow on goal maps, Onyxia confirmed in Forever, and Gear Planner data from Forever's latest hotfixes.
+
 - **2.21.1:** Forever's own random bonuses in the Gear Planner, Gear Planner data for Forever's latest patch, places for more Forever drops, more goals confirmed in Forever, and fixed Krol'dok and Defias Enforcer's set steps.
 
 - **2.21.0:** Random bonuses in the Gear Planner, recipe sources under crafted steps, Auction House prices on buy it links, profession warnings, Open in Gear Planner from My Goals, Blessing of Kalimdor on Forever, and named vendors and creature zones in gear set steps.

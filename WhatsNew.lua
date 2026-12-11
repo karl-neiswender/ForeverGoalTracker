@@ -12,6 +12,16 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.22.0", date = "Dec 11, 2026", items = {
+        "Added every boss to Clear Hyjal Summit (13) and Clear the Barrow Deeps (8) on Forever, each ticked when you defeat it",
+        "Added the full Taldramir, the Whispering Wood quest line on Forever, with linked items, quests, NPCs and places, and new art",
+        "Added Eluvi'tor the Dawn Waker to the Goal Library on Forever",
+        "Added map pins for the Hyjal Summit, Barrow Deeps and Onyxia's Lair entrances on Forever",
+        "Added a Gear sets header in My Goals: click it to collapse or show your gear sets",
+        "Added an arrow on goal maps that shows where you are",
+        "Changed Onyxia's Lair and its attunement to confirmed in Forever",
+        "Changed Gear Planner items and sources to Forever's latest hotfixes, including Hyjal Summit loot",
+    } },
     { version = "2.21.1", date = "Dec 9, 2026", items = {
         "Changed random bonuses in the Gear Planner on Forever to Forever's own rolls (was Classic Era's)",
         "Changed Gear Planner items and sources to Forever's latest patch",

@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 2.22.0
 
 - Added every boss to Clear Hyjal Summit (13) and Clear the Barrow Deeps (8) on Forever, each ticked when you defeat it.
-- Added the full Taldramir, the Whispering Wood quest line on Forever: the three staff stages, six crafted vessels, Archimonde's Fall and The Wild King.
+- Added the full Taldramir, the Whispering Wood quest line on Forever, with linked items, quests, NPCs and places, and new art.
+- Added Eluvi'tor the Dawn Waker to the Goal Library on Forever.
+- Added map pins for the Hyjal Summit, Barrow Deeps and Onyxia's Lair entrances on Forever.
 - Added a Gear sets header in My Goals: click it to collapse or show your gear sets.
+- Added an arrow on goal maps that shows where you are.
+- Changed Onyxia's Lair and its attunement to confirmed in Forever.
+- Changed Gear Planner items and sources to Forever's latest hotfixes, including Hyjal Summit loot.
 
 ## 2.21.1
 
