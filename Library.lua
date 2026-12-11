@@ -58,8 +58,9 @@ local function CartelSteps()
     return steps
 end
 
--- One step per boss, each auto-ticked when the kill is seen.
-local function BossSteps(prefix, bosses)
+-- One step per boss, each auto-ticked when the kill is seen. Optional
+-- suffix lines (a last boss with its own rule) follow the bosses.
+local function BossSteps(prefix, bosses, suffix)
     local steps = {}
     for _, line in ipairs(prefix) do table.insert(steps, line) end
     for _, b in ipairs(bosses) do
@@ -67,6 +68,7 @@ local function BossSteps(prefix, bosses)
         local label = type(b) == "table" and b[1] or b
         table.insert(steps, { text = "Defeat " .. label .. ".", auto = { boss = b } })
     end
+    for _, line in ipairs(suffix or {}) do table.insert(steps, line) end
     return steps
 end
 
@@ -1933,25 +1935,61 @@ local library = {
     },
 
     {
-        -- Reported by Karl 2026-11-04: a new legendary staff in WoW Forever, acquisition unknown. No item id,
-        -- level requirement or stats are confirmed, so the goal tracks ownership by name only and the staff
-        -- classes are assumed from the weapon type. Add the source, id and level when they are confirmed.
+        -- Forever's healer legendary. Steps from Wowhead's walkthrough (guide updated 2026-12-11, sent by
+        -- Karl); every item, NPC and quest id below comes from the guide's own Wowhead links. Stage items:
+        -- 266151 Twisted Bough of the World Tree (Nythus the Dreambound, Hyjal Summit), 266152 Bough of the
+        -- World Tree, 266153 Taldramir. Parts 1 to 3 and the vessels are confirmed in game; Archimonde's
+        -- Fall, the ritual and The Wild King step are datamined. Quest steps tick from the quest or from the
+        -- item it gives. The old single "Collect" step is now the last step (Core.lua remaps its saved
+        -- tick, bossSteps20261211). Stage 2's name is inside stage 1's, so it is matched by item id only.
+        -- The NPCs and the two places are in Npcs.lua.
         id = "taldramir", library = true, forever = "new", needs = "forever", itemQuality = 5,
         icon = "inv_staff_13",
         name = "Taldramir, the Whispering Wood",
         short = "Taldramir",
         category = "Legendary Weapon", difficulty = "Very Hard",
-        timeEstimate = "Varies",
-        note = "A new legendary staff in Forever. Source unknown.",
-        foreverNote = "A new legendary staff in Forever. How to get it is not known yet.",
+        timeEstimate = "1-2 Months",
+        note = "A healer legendary staff for Priests, Shamans and Druids. It starts with a staff from Nythus the Dreambound in Hyjal Summit and needs six crafted vessels and a raid.",
+        foreverNote = "Unconfirmed: the steps after the six vessels come from datamining and may change.",
         steps = {
-            { text = "Collect Taldramir, the Whispering Wood  |cff888888Source unknown|r",
-              auto = { owned = { "Taldramir, the Whispering Wood" } } },
+            { text = "Loot {item:266151:Twisted Bough of the World Tree} from Nythus the Dreambound in {map:hyjal_summit:Hyjal Summit}, then equip it.",
+              auto = { item = 266151, owned = { "Twisted Bough of the World Tree" } } },
+            { text = "Complete {quest:94859:Saturated Power} from the inn in Mount Hyjal: find the {item:266217:Seed of the World Tree} in the {map:well_of_eternity:Well of Eternity}, under Nordrassil.",
+              auto = { quest = 94859, item = 266217 } },
+            { text = "Complete {quest:94874:Communing with Dreamers}: use Commune on the Slumbering Druids in the {map:barrow_dens:Stormrage Barrow Dens}, Moonglade.",
+              auto = { quest = 94874 } },
+            { text = "Complete {quest:95013:The Book Thief} to recover {item:267307:Wisp Rituals and You}.",
+              auto = { quest = 95013, item = 267307 } },
+            { text = "Complete {quest:95249:Make a Deal} with {npc:258912:Elaren Stargrove} for {item:267309:Elaren's Ritual Notes}.",
+              auto = { quest = 95249, item = 267309 } },
+            { text = "Fill the staff with moonlight and cleanse it to get {item:266152:Bough of the World Tree}.",
+              auto = { item = 266152 } },
+            { text = "Get {item:266144:Blessed Moonwell Water} from an Alchemist (300): {item:266138:Peculiar Fungus}, 12 {item:13468:Black Lotus} and 32 {item:13463:Dreamfoil}. Its quest starts with {npc:259585:Master Mycologist Shurome} in Felwood.",
+              auto = { item = 266144, owned = { "Blessed Moonwell Water" } } },
+            { text = "Get a {item:266145:Dark Iron Brazier} from a Blacksmith (300): {item:266139:Incendius' Fury}, 12 {item:12360:Arcanite Bar} and 8 {item:11371:Dark Iron Bar}. Its quest starts with {npc:259901:Igthar Forgefury} in the Burning Steppes.",
+              auto = { item = 266145, owned = { "Dark Iron Brazier" } } },
+            { text = "Get a {item:266146:Wisplight Lantern} from an Enchanter (300): {item:266140:Scholomance Ritual Candle}, 12 {item:20725:Nexus Crystal} and 8 {item:16203:Greater Eternal Essence}. Its quest starts with {npc:259908:Naia Moonsong} in Winterspring.",
+              auto = { item = 266146, owned = { "Wisplight Lantern" } } },
+            { text = "Get a {item:266147:Moongazer's Lens} from an Engineer (300): {item:266141:Radiant Power Crystal}, 12 {item:16006:Delicate Arcanite Converter}, 4 {item:16000:Thorium Tube} and 5 {item:7191:Fused Wiring}. Its quest starts with {npc:249235:Kaylaena Springwhisper} in Mount Hyjal.",
+              auto = { item = 266147, owned = { "Moongazer's Lens" } } },
+            { text = "Get {item:266149:Drums of Glory} from a Leatherworker (300): {item:266142:Smoldering Hide of the Beast}, 12 {item:15407:Cured Rugged Hide} and 48 {item:8170:Rugged Leather}. Its quest starts with {npc:259909:Or'kug} in the Burning Steppes.",
+              auto = { item = 266149, owned = { "Drums of Glory" } } },
+            { text = "Get a {item:266150:Shroud of Stars} from a Tailor (300): {item:266143:Hexxed Cloth}, 12 {item:14342:Mooncloth} and 32 {item:14048:Bolt of Runecloth}, sewn at any moonwell.",
+              auto = { item = 266150, owned = { "Shroud of Stars" } } },
+            { text = "Defeat Archimonde in Archimonde's Fall, a solo battle in Mount Hyjal.",
+              auto = { boss = "Archimonde" } },
+            { text = "Perform the ritual with {npc:258912:Elaren Stargrove} in the {map:barrow_dens:Stormrage Barrow Dens} to get {item:271789:Nordrassil's Hope}.",
+              auto = { item = 271789, owned = { "Nordrassil's Hope" } } },
+            { text = "Defeat The Wild King in {map:hyjal_summit:Hyjal Summit} with {item:271789:Nordrassil's Hope} in your bags." },
+            { text = "Awaken {item:266153:Taldramir, the Whispering Wood}.",
+              auto = { item = 266153, owned = { "Taldramir, the Whispering Wood" } } },
         },
-        completeWith = { owned = { "Taldramir, the Whispering Wood" } },
+        completeWith = { item = 266153, owned = { "Taldramir, the Whispering Wood" } },
         tips = {
-            "Unconfirmed: nobody has reported how it drops or what it requires. This goal will be updated when its source is known.",
-            "Warriors, Hunters, Priests, Shamans, Druids, Mages and Warlocks can use a staff. Learn Staves before equipping it.",
+            "Requires level 60. Only Priests, Shamans and Druids can earn it so far.",
+            "Bring water breathing for the Well of Eternity.",
+            "The six vessels need crafters with 300 skill. Pick up their Letters of Recommendation from the profession vendors at the Azeroth Commerce Authority camp in Redridge Mountains (Alliance) or Durotar Supply and Logistics outside the Crossroads (Horde).",
+            "Each crafter also finishes a short quest for the vessel's rare reagent, such as a dungeon drop or a puzzle.",
         },
     },
 
@@ -3159,25 +3197,32 @@ local library = {
              "Loatheb", "Instructor Razuvious", "Gothik the Harvester", { "Four Horsemen" }, "Patchwerk",
              "Grobbulus", "Gluth", "Thaddius", "Sapphiron", "Kel'Thuzad" }),
     },
-    -- New in WoW Forever (Wowhead's Forever raids guide, 2026-09-13): both
-    -- open December 9, 2026; bosses, entrances, attunements and loot are
-    -- still hidden. One boss each is known from the game's Statistics
-    -- window ("<boss> kills (<raid>)"), so that step ticks from the kill
-    -- statistic or from a kill seen while the addon runs. Add the other
-    -- bosses at the END of the steps as they're revealed (steps are saved
-    -- by position). No `instance` yet: their map IDs are unknown.
+    -- New in WoW Forever, open since December 9, 2026. Boss lists from Wowhead's raid guides (updated
+    -- 2026-12-10; Karl asked for every boss as a step, 2026-12-11): Hyjal Summit 13 encounters, the Barrow
+    -- Deeps 8. The guides' order is not confirmed, but each ends with its last boss. Kills tick from the
+    -- encounter name, matched as a substring, so each boss also lists a short name in case the game's
+    -- encounter name is shorter. The last boss also ticks from its kill statistic. Until 2026-12-11 that
+    -- last boss was the only step; Core.lua moves its saved tick to the end (bossSteps20261211).
+    -- No `instance` yet: their map IDs are unknown.
     {
         id = "raid_hyjal", library = true, forever = "new",
         icon = { "spell_nature_starfall", "ability_druid_starfall" },
         name = "Clear Hyjal Summit",
         short = "Hyjal Summit",
         category = "Raid", difficulty = "Hard",
-        timeEstimate = "Varies",
-        note = "New 20-player raid in Mount Hyjal. Opens December 9, 2026.",
-        foreverNote = "Full boss list, entrance and loot are unconfirmed.",
-        steps = {
-            { text = "Defeat The Wild King in Hyjal Summit.", hideProgressBar = true,
-              auto = { boss = "The Wild King", stat = { id = 63580, value = 1, what = "Wild King kills" } } },
+        timeEstimate = "1-2 Weeks",
+        note = "The 20-player raid at the summit of Mount Hyjal. Thirteen bosses, ending with The Wild King.",
+        foreverNote = "Unconfirmed: the boss order. You can take several bosses in any order.",
+        steps = BossSteps({}, { "Bandalar", "Time-Lost Battalion", { "Old Gloomlurker", "Gloomlurker" },
+            { "Kathris the Haunted", "Kathris" }, { "Elder Minderel", "Minderel" }, "Council of Thorns",
+            "Ancient of Decay", { "Sylvestris Dusksong", "Sylvestris" }, { "Gharalis the Abyssal", "Gharalis" },
+            { "Anara Chillwind", "Anara" }, { "Tracker Stillwind", "Stillwind" },
+            { "Nythus the Dreambound", "Nythus" } }, {
+            { text = "Defeat The Wild King.", hideProgressBar = true,
+              auto = { boss = { "The Wild King", "Wild King" }, stat = { id = 63580, value = 1, what = "Wild King kills" } } },
+        }),
+        tips = {
+            "Nythus the Dreambound drops Twisted Bough of the World Tree, which starts the Taldramir legendary for healers.",
         },
     },
     {
@@ -3186,12 +3231,18 @@ local library = {
         name = "Clear the Barrow Deeps",
         short = "Barrow Deeps",
         category = "Raid", difficulty = "Hard",
-        timeEstimate = "Varies",
-        note = "New 10-player prison raid with three entrances, including Mount Hyjal. Opens December 9, 2026.",
-        foreverNote = "Full boss list, entrance locations and loot are unconfirmed.",
-        steps = {
-            { text = "Defeat Sonya Darkhallow in the Barrow Deeps.", hideProgressBar = true,
-              auto = { boss = "Sonya Darkhallow", stat = { id = 63581, value = 1, what = "Sonya Darkhallow kills" } } },
+        timeEstimate = "2-4 Weeks",
+        note = "The 10-player prison raid of The Watchers. Enter in Winterspring, Mount Hyjal or at the end of Blackmaw Hold. Eight bosses, ending with Sonya Darkhallow.",
+        foreverNote = "Unconfirmed: the boss order and how the locked door opens.",
+        steps = BossSteps({}, { "Chillhowl", { "Khalith the Dreadspinner", "Khalith" }, "Amethrax",
+            { "Ravus and Darlissa", "Ravus", "Darlissa" }, { "Elder Tangleclaw", "Tangleclaw" }, "Well of Sorrow",
+            { "Del'lynar Songwood", "Del'lynar" } }, {
+            { text = "Defeat Sonya Darkhallow.", hideProgressBar = true,
+              auto = { boss = { "Sonya Darkhallow", "Sonya" }, stat = { id = 63581, value = 1, what = "Sonya Darkhallow kills" } } },
+        }),
+        tips = {
+            "The last three bosses wait behind a locked door. The first five bosses drop shards of the Brooch of the Wardens, the key you forge once you reach Honored with The Watchers.",
+            "Unsullied Owl Statuettes found inside give a large amount of reputation with The Watchers.",
         },
     },
     -- ---------------- Attunements and keys ----------------

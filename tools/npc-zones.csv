@@ -746,8 +746,10 @@ classic,6427,Scarlet Monastery
 classic,6487,Scarlet Monastery
 classic,6498,Un'Goro Crater
 classic,6500,Un'Goro Crater
+classic,6510,Un'Goro Crater
 classic,6520,Un'Goro Crater
 classic,6523,Wetlands
+classic,6555,Un'Goro Crater
 classic,6556,Un'Goro Crater
 classic,6557,Un'Goro Crater
 classic,6559,Un'Goro Crater
@@ -1080,6 +1082,7 @@ classic,11687,Desolace
 classic,11688,Desolace
 classic,11735,Silithus
 classic,11738,Silithus
+classic,11744,Silithus
 classic,11777,Desolace
 classic,11778,Desolace
 classic,11786,Desolace
@@ -1763,7 +1766,9 @@ forever,6427,Scarlet Monastery
 forever,6487,Scarlet Monastery
 forever,6498,Un'Goro Crater
 forever,6500,Un'Goro Crater
+forever,6510,Un'Goro Crater
 forever,6520,Un'Goro Crater
+forever,6555,Un'Goro Crater
 forever,6559,Un'Goro Crater
 forever,6575,Scarlet Monastery
 forever,6906,Uldaman
@@ -1772,6 +1777,7 @@ forever,7011,Uldaman
 forever,7012,Uldaman
 forever,7022,Uldaman
 forever,7023,Uldaman
+forever,7035,Burning Steppes
 forever,7041,Burning Steppes
 forever,7047,Burning Steppes
 forever,7078,Uldaman
@@ -2040,6 +2046,7 @@ forever,11687,Desolace
 forever,11688,Desolace
 forever,11735,Silithus
 forever,11738,Silithus
+forever,11744,Silithus
 forever,11777,Desolace
 forever,11778,Desolace
 forever,11786,Desolace
@@ -2134,6 +2141,7 @@ forever,252763,Zephras Isle
 forever,252765,Zephras Isle
 forever,252767,Zephras Isle
 forever,252820,Zephras Isle
+forever,253214,The Shaper's Terrace
 forever,253282,Zephras Isle
 forever,254560,Riverglades
 forever,254588,Zephras Isle
@@ -2152,6 +2160,7 @@ forever,255770,Riverglades
 forever,255772,Riverglades
 forever,255774,Riverglades
 forever,255851,Riverglades
+forever,255898,Riverglades
 forever,255995,Alcaz Prison
 forever,255997,Alcaz Prison
 forever,256092,Zephras Isle

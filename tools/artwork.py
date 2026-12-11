@@ -53,6 +53,7 @@ FINAL_BANNERS = {
     "wand_of_biting_cold": "wand-of-biting-cold-master.png",
     "mass_of_mcgowan": "mass-of-mcgowan-master.png",
     "twig_of_the_world_tree": "twig-of-the-world-tree-master.png",
+    "taldramir": "taldramir-master.png",
     "black_amnesty": "black_amnesty-master.png",
     "brain_hacker": "brain_hacker-master.png",
     "cloak_of_flames": "cloak_of_flames-master.png",

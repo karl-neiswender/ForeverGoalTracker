@@ -228,7 +228,7 @@ function R:UpdateFilter()
     for _, g in ipairs(FGT.ActiveGoals()) do
         total = total + 1
         local row = rows[g.id]
-        if row and row:IsShown() then shown = shown + 1 end
+        if row and (row:IsShown() or row.foldedAway) then shown = shown + 1 end -- folded gear sets are not filtered out
     end
     local on = FilterOn(shown, total)
     -- always shown while folded (Karl, 2026-10-14): grey, gold while a filter is on
@@ -489,6 +489,9 @@ function R:Apply()
         b.text:SetAlpha(1 - Smooth(f / 0.4))
         b.plus:SetAlpha(railA)
     end
+    -- the gear sets header keeps only its chevron on the rail (Core's layout settles it)
+    local gh = FGT.gearSetsHeader
+    if gh then gh.body:SetAlpha(textA) end
     -- the goal page and the Materials drawer follow the list's new edge
     if FGT.materialsPanel then FGT.materialsPanel:Place() end
 end

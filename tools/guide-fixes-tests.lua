@@ -21,8 +21,23 @@ for _, row in ipairs(F.stepRows) do watch(row.miniBar) end
 for _, id in ipairs({"raid_hyjal", "raid_barrow"}) do
     D.active[id], D.progress[id] = true, {}
     F.SelectGoal(id)
-    assert(not F.stepRows[1].miniBar.visible, "binary boss objective has no redundant bar")
-    assert(F.stepRows[1].ruleEntry.stat, "automatic statistics tracking stays intact")
+    local last = #F.GoalById(id).steps
+    assert(last >= 8 and F.GoalById(id).steps[1].auto.boss, "every boss is its own step")
+    assert(not F.stepRows[last].miniBar.visible, "binary boss objective has no redundant bar")
+    assert(F.stepRows[last].ruleEntry.stat, "automatic statistics tracking stays intact")
+end
+-- Taldramir links its items, NPCs and places; an item named after a dungeon is not a dungeon pin
+do
+    local tal = F.GoalById("taldramir")
+    local lantern = F.LinkText(tal.steps[9].text)
+    assert(not lantern:find("fgtentrance:scholo", 1, true), "Scholomance Ritual Candle is an item, not a dungeon pin")
+    if F.isForever then
+        assert(lantern:find("|Hfgtnpc:259908", 1, true), "the vessel's quest giver links")
+        assert(F.LinkText(tal.steps[3].text):find("|Hfgtentrance:barrow_dens", 1, true), "the Barrow Dens link to the map")
+    end
+    for i, step in ipairs(tal.steps) do
+        assert(not step.text:find("Seed of the World Tree") or step.text:find("{item:266217:", 1, true), "step " .. i .. " links the seed")
+    end
 end
 for _, c in pairs(D.characters) do c.skills = c.skills or {}; c.skills.Blacksmithing = 100 end -- bars appear once a climb has started
 F.SelectGoal(reaper.id)
@@ -31,7 +46,7 @@ if F.isForever then
     assert(F.Popout:Open(reaper.id))
     for _, row in ipairs(F.Popout.rows) do watch(row.miniBar) end
     assert(F.Popout:Open("raid_hyjal"))
-    assert(not F.Popout.rows[1].miniBar.visible, "pop-out uses the same bar visibility")
+    assert(not F.Popout.rows[#F.GoalById("raid_hyjal").steps].miniBar.visible, "pop-out uses the same bar visibility")
     F.Popout:Close()
 end
 local oldMap = C_Map

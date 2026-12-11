@@ -184,6 +184,14 @@ FGT.NPCS = {
     { id = 273642, name = "Highborne Spirit", forever = true, map = 1440, zone = "Ashenvale", x = 15.6, y = 19.3 },
     { id = 3660, name = "Athrikus Narassin", map = 1439, zone = "Darkshore", x = 56.0, y = 26.3, where = "At the top of the Tower of Althalaxx" },
     { id = 253471, name = "Mordent Evenshade", forever = true, map = 2652, zone = "Shen'dralas", x = 35.0, y = 46.4 },
+    -- Taldramir, the Whispering Wood: ids from Wowhead's walkthrough links, spots from each NPC's Wowhead
+    -- Forever page, 2026-12-11. Not checked in game. Map 2482 is Mount Hyjal.
+    { id = 258912, name = "Elaren Stargrove", forever = true, map = 1450, zone = "Moonglade", x = 66.8, y = 59.4, where = "In the Stormrage Barrow Dens" },
+    { id = 259585, name = "Master Mycologist Shurome", alias = { "Shurome" }, forever = true, map = 1448, zone = "Felwood", x = 51.4, y = 82.0 },
+    { id = 259901, name = "Igthar Forgefury", forever = true, map = 1428, zone = "Burning Steppes", x = 26.4, y = 23.4 },
+    { id = 259908, name = "Naia Moonsong", forever = true, map = 1452, zone = "Winterspring", x = 65.4, y = 19.4, where = "In the Hidden Grove" },
+    { id = 249235, name = "Kaylaena Springwhisper", forever = true, map = 2482, zone = "Mount Hyjal", x = 60.2, y = 61.4 },
+    { id = 259909, name = "Or'kug", forever = true, map = 1428, zone = "Burning Steppes", x = 29.6, y = 43.6 },
 }
 
 -- Where a reputation's goal page points its "Show on map" link: the faction's main hub, for the
@@ -276,6 +284,10 @@ FGT.DUNGEONS = {
     -- Mount Hyjal 70.1, 62.0; the end of Blackmaw Hold); a place has one pin, so it shows Winterspring.
     { id = "dungeon:hyjal_summit", name = "Hyjal Summit", manual = true, forever = true, map = 2482, zone = "Mount Hyjal", x = 85.3, y = 33.1, where = "Shows the raid entrance." },
     { id = "dungeon:barrow_deeps", name = "The Barrow Deeps", alias = { "Barrow Deeps" }, manual = true, forever = true, map = 1452, zone = "Winterspring", x = 49.8, y = 47, where = "Shows the Winterspring entrance. You can also enter in Mount Hyjal (70.1, 62.0) or at the end of Blackmaw Hold." },
+    -- Taldramir places (Wowhead walkthrough, 2026-12-11): the seed's /way in the Well of Eternity, and the
+    -- Barrow Dens at Elaren Stargrove's spot (her Wowhead page). Not checked in game.
+    { id = "dungeon:well_of_eternity", name = "Well of Eternity", manual = true, forever = true, map = 2482, zone = "Mount Hyjal", x = 74.4, y = 36.4, where = "Shows where the Seed of the World Tree lies, in the lake under Nordrassil." },
+    { id = "dungeon:barrow_dens", name = "Stormrage Barrow Dens", manual = true, forever = true, map = 1450, zone = "Moonglade", x = 66.8, y = 59.4, where = "Shows Elaren Stargrove inside the Barrow Dens." },
     -- Reuse the existing hub positions for named location links.
     FGT.HUBS.rep_argentdawn,
     FGT.HUBS.raid_zg,

@@ -139,7 +139,7 @@ end
 function M:Layout()
     local n, info, ids = self.npc, self.info, self.ids
     local aw, ah = B.art:GetWidth(), B.shownArtHeight
-    if not (n and info and ids and ah and aw > 20 and ah > 20) then self:HideTiles(); return end
+    if not (n and info and ids and ah and aw > 20 and ah > 20) then self.viewScale = nil; self:HideTiles(); return end
     local tw, th = info.tileWidth, info.tileHeight or info.tileWidth
     local lw, lh = info.layerWidth, info.layerHeight
     local cols = math.ceil(lw / tw)
@@ -156,6 +156,10 @@ function M:Layout()
     local left = math.max(0, math.min(lw - winW, px - winW * self.dotU))
     local top = math.max(0, math.min(lh - winH, py - winH * self.dotV))
     self.pinX, self.pinY = (px - left) * scale, (py - top) * scale
+    -- kept for the player's marker (PlaceSelf), which moves between layouts
+    self.viewLeft, self.viewTop, self.viewW, self.viewH = left, top, winW, winH
+    self.viewScale, self.viewLW, self.viewLH = scale, lw, lh
+    self.selfT = nil -- (places the marker on the next frame)
     if self.mask then
         self.mask:ClearAllPoints()
         self.mask:SetPoint("TOPLEFT", B.art, "TOPLEFT", 0, 0)
@@ -294,9 +298,69 @@ dot:SetScript("OnMouseUp", function(_, button)
     end
 end)
 
+-- ------------------------------------------------------------
+-- You: the player's own spot on the map, when they are in the zone it shows
+-- ------------------------------------------------------------
+-- The game's own minimap arrow, turned to where the player faces and painted silver so it never
+-- reads as the gold destination pin. It sits just under the pin and hides when the player is
+-- elsewhere, in an instance, or off the part of the map that shows.
+local me = CreateFrame("Frame", nil, panel)
+M.me = me
+me:SetSize(22, 22)
+me:SetFrameLevel(dot:GetFrameLevel() - 1)
+me:EnableMouse(true)
+me:Hide()
+me.arrow = me:CreateTexture(nil, "OVERLAY")
+me.arrow:SetTexture("Interface\\Minimap\\MinimapArrow")
+me.arrow:SetPoint("CENTER")
+me.arrow:SetSize(22, 22)
+me.arrow:SetDesaturated(true)
+me.arrow:SetVertexColor(0.95, 0.96, 0.98)
+me:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+    GameTooltip:AddLine("You", 0.95, 0.96, 0.98)
+    if self.x then GameTooltip:AddLine(string.format("%.1f, %.1f", self.x, self.y), 1, 0.9, 0.55) end
+    GameTooltip:Show()
+end)
+me:SetScript("OnLeave", function() GameTooltip:Hide() end)
+
+-- the spot is read five times a second (the game's position call makes a small table); the
+-- arrow turns every frame, which costs nothing
+function M:PlaceSelf(dt, appear)
+    local n = self.npc
+    if not (n and n.map and self.viewScale and appear > 0) then me:Hide(); return end
+    self.selfT = (self.selfT or 1) + dt
+    if self.selfT >= 0.2 then
+        self.selfT = 0
+        local pos = C_Map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(n.map, "player")
+        local x, y
+        if pos then x, y = pos:GetXY() end
+        if x and y and (x > 0 or y > 0) and x <= 1 and y <= 1 then
+            local mx, my = x * self.viewLW, y * self.viewLH
+            local s = self.viewScale
+            if mx >= self.viewLeft and mx <= self.viewLeft + self.viewW
+                and my >= self.viewTop and my <= self.viewTop + self.viewH then
+                me.x, me.y = x * 100, y * 100
+                me:ClearAllPoints()
+                me:SetPoint("CENTER", B.art, "TOPLEFT", (mx - self.viewLeft) * s, -(my - self.viewTop) * s)
+            else
+                me.x = nil
+            end
+        else
+            me.x = nil
+        end
+    end
+    if not me.x then me:Hide(); return end
+    local facing = GetPlayerFacing and GetPlayerFacing()
+    if facing then me.arrow:SetRotation(facing) end
+    me:SetAlpha(appear)
+    me:Show()
+end
+
 -- the ping: a ring grows out of the dot and fades, then a pause
 function M:Ping(dt)
     local appear = Smooth((Smooth(self.mix) - 0.8) / 0.2) -- the pin comes after the map is mostly in
+    self:PlaceSelf(dt, appear)
     dot:SetAlpha(appear)
     dot:SetShown(appear > 0)
     if appear <= 0 then return end
@@ -584,6 +648,8 @@ function M:Release()
     self.used, self.usedOver = 0, 0
     self:HideTiles()
     dot:Hide()
+    self.me:Hide()
+    self.me.x, self.viewScale = nil, nil
     slider:Hide()
     self.zoomIn, self.zoomTarget = 0, 0
     driver:Hide()

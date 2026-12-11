@@ -5142,10 +5142,78 @@ LayoutGoalList = function()
     end
     FGT.favDivider = dividers[1]
 
+    -- The gear sets group opens with a header that folds it (Karl, 2026-12-11), saved as
+    -- DB.gearSetsFolded. A favorited set stays with the favorites and never folds. Folded
+    -- cards still count as listed for the Filters count: folding is not a filter.
+    local header = FGT.gearSetsHeader
+    if not header then
+        header = CreateFrame("Button", nil, listContent)
+        header:SetHeight(22)
+        header.caret = header:CreateTexture(nil, "OVERLAY")
+        header.caret:SetTexture(FGT.Icon("chevron"))
+        header.caret:SetSize(12, 12)
+        header.body = CreateFrame("Frame", nil, header)
+        header.body:SetAllPoints()
+        header.label = NewFontString(header.body, 10, "", C.INK2[1], C.INK2[2], C.INK2[3])
+        header.label:SetText("Gear sets")
+        header.label:SetPoint("LEFT", header, "LEFT", 30, 0)
+        header.count = NewFontString(header.body, 10, "", C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3])
+        header.count:SetPoint("LEFT", header.label, "RIGHT", 0, 0)
+        header.line = header.body:CreateTexture(nil, "ARTWORK")
+        header.line:SetTexture(SOLID); header.line:SetHeight(1)
+        header.line:SetPoint("LEFT", header.count, "RIGHT", 8, 0)
+        header.line:SetPoint("RIGHT", header, "RIGHT", -10, 0)
+        ApplyHGradient(header.line, C.GOLD2, C.GOLD2, 0.45, 0)
+        local function Paint(self)
+            local c = self:IsMouseOver() and C.TITLE or C.INK2
+            self.label:SetTextColor(c[1], c[2], c[3])
+            self.caret:SetVertexColor(c[1], c[2], c[3])
+        end
+        header:SetScript("OnEnter", function(self)
+            Paint(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:AddLine("Gear sets", C.TITLE[1], C.TITLE[2], C.TITLE[3])
+            GameTooltip:AddLine(ForeverGoalTrackerDB.gearSetsFolded and "Click: Show your gear sets" or "Click: Collapse your gear sets",
+                C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3])
+            GameTooltip:Show()
+        end)
+        header:SetScript("OnLeave", function(self) Paint(self); GameTooltip:Hide() end)
+        header:SetScript("OnClick", function(self)
+            if not ForeverGoalTrackerDB then return end
+            ForeverGoalTrackerDB.gearSetsFolded = not ForeverGoalTrackerDB.gearSetsFolded or nil
+            GameTooltip:Hide()
+            LayoutGoalList()
+            RefreshGoalList()
+            if self:IsMouseOver() then self:GetScript("OnEnter")(self) end
+        end)
+        FGT.gearSetsHeader = header
+    end
+    local folded = ForeverGoalTrackerDB and ForeverGoalTrackerDB.gearSetsFolded or false
+    local sets = 0
+    for _, g in ipairs(sorted) do if Group(g) == 2 then sets = sets + 1 end end
+    header:Hide()
+    local rail = FGT.ListIsRail and FGT.ListIsRail()
+    header.body:SetShown(not rail)
+    header.caret:ClearAllPoints()
+    if rail then header.caret:SetPoint("CENTER") else header.caret:SetPoint("LEFT", header, "LEFT", 12, 0) end
+    -- the chevron art points down: down while open, right while folded
+    header.caret:SetRotation(folded and math.pi / 2 or 0)
+    header.count:SetText(folded and ("  ·  " .. sets) or "")
+
     local y = yStart
+    local prev -- the group of the last thing placed
     for i, g in ipairs(sorted) do
         local row = goalRows[g.id]
-        if i > 1 and Group(sorted[i - 1]) ~= Group(g) then
+        local group = Group(g)
+        if group == 2 and prev ~= 2 then
+            if i > 1 then y = y - 6 end
+            header:ClearAllPoints()
+            header:SetPoint("TOPLEFT", listContent, "TOPLEFT", 6, y)
+            header:SetPoint("RIGHT", listContent, "RIGHT", -2, 0)
+            header:Show()
+            y = y - 26
+            prev = 2
+        elseif prev and prev ~= group then
             y = y - 6
             local divider = NextDivider()
             divider:ClearAllPoints()
@@ -5154,13 +5222,17 @@ LayoutGoalList = function()
             divider:Show()
             y = y - 11
         end
-        if row then
+        prev = group
+        if row then row.foldedAway = nil end
+        if group == 2 and folded then
+            if row then row:Hide(); row.foldedAway = true end
+        elseif row then
             if g.group then row.icon.tex:SetTexture(ResolveIcon(FGT.GoalIcon(g))) end -- race-matched thumbnail
             row:ClearAllPoints()
             row:SetPoint("TOPLEFT", listContent, "TOPLEFT", 6, y)
             row:SetPoint("RIGHT", listContent, "RIGHT", -2, 0) -- 12 from the list's edge each side, like the left
         end
-        y = y - (RowH() + 4)
+        if not (group == 2 and folded) then y = y - (RowH() + 4) end
     end
 
     -- "Find your next goal" after the last card (built after this runs at load)
@@ -6941,7 +7013,7 @@ do -- Banner art lives behind the real widgets; no duplicate UI renderer.
     B.artPaths.tier3_warrior = "tier3_warrior_koringar-banner.blp"
     B.artAspects.tier3_warrior, B.preprocessed.tier3_warrior = 4/3, true
     for _, id in ipairs({"aegis_of_the_blood_god", "elemental_mage_staff", "elementium_reinforced_bulwark",
-            "blastershot_launcher", "the_shatterer", "cruel_barb"}) do
+            "blastershot_launcher", "the_shatterer", "cruel_barb", "taldramir"}) do
         B.artPaths[id] = id .. "-banner.blp"
         B.artAspects[id], B.preprocessed[id] = 4/3, true
     end
@@ -14513,6 +14585,21 @@ initFrame:SetScript("OnEvent", function(self, event, name)
             ForeverGoalTrackerDB.progress.fishing_extravaganza = new
         end
         ForeverGoalTrackerDB.fishingLearnFix = true
+    end
+    -- 2026-12-11: the Forever raids gained every boss as a step and Taldramir its full quest line.
+    -- Each goal's old single step is now its last, so a saved tick (and its auto log reason) moves there.
+    if not ForeverGoalTrackerDB.bossSteps20261211 then
+        local log = ForeverGoalTrackerDB.autoLog
+        for id, last in pairs({ raid_hyjal = 13, raid_barrow = 8, taldramir = 16 }) do
+            local old = ForeverGoalTrackerDB.progress[id]
+            if old and old[1] ~= nil then
+                old[last], old[1] = old[last] or old[1], nil
+            end
+            if log and log[id .. ":1"] then
+                log[id .. ":" .. last], log[id .. ":1"] = log[id .. ":" .. last] or log[id .. ":1"], nil
+            end
+        end
+        ForeverGoalTrackerDB.bossSteps20261211 = true
     end
     -- v2.2.0 one-time fix: Tier 3 materials were a placeholder list and are
     -- now each piece's real recipe. The token and scraps lines kept their

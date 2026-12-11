@@ -1296,7 +1296,38 @@ do
     local copy = T.store().builds[#T.store().builds]
     assert(copy.bonuses and copy.bonuses[15] == build.bonuses[15] and copy.bonuses ~= build.bonuses, "duplicate copies bonuses")
     F.ShowTab("tracker")
-    print("  random bonuses: grouped, ranked, picked, dice square, named, tracked and copied; goal menu opens the set")
+    -- the gear sets group folds under its header in My Goals, and folding is not a filter
+    D.active[goal.id], D.favorites[goal.id], D.gearSetsFolded = true, nil, nil
+    local hideDone = D.settings.hideCompletedGoals
+    D.settings.hideCompletedGoals = false -- (the set is complete by now)
+    F.LayoutGoalList() -- (makes the header)
+    local setRow, header = F.RailUI.rows[goal.id], F.gearSetsHeader
+    local frameMethods, frames = {}, { header }
+    for _, row in pairs(F.RailUI.rows) do frames[#frames + 1] = row end
+    for _, frame in ipairs(frames) do
+        frameMethods[frame] = { frame.Show, frame.Hide, frame.SetShown, frame.IsShown }
+        frame.Show = function(self) self.shownForTest = true end
+        frame.Hide = function(self) self.shownForTest = false end
+        frame.SetShown = function(self, on) self.shownForTest = on and true or false end
+        frame.IsShown = function(self) return self.shownForTest == true end
+    end
+    F.LayoutGoalList()
+    assert(setRow:IsShown() and header:IsShown(), "a listed gear set comes under the Gear sets header")
+    local listedBefore = F.Rail and F.Rail.bar and F.Rail.bar.count:GetText()
+    click(header)
+    assert(D.gearSetsFolded and not setRow:IsShown() and setRow.foldedAway and header:IsShown(), "the header folds the gear sets away")
+    assert(header.count:GetText():find("·", 1, true), "a folded header says how many sets it holds")
+    if listedBefore then assert(F.Rail.bar.count:GetText() == listedBefore, "folded sets still count as listed") end
+    D.favorites[goal.id] = true
+    F.LayoutGoalList()
+    assert(setRow:IsShown(), "a favorited gear set stays with the favorites")
+    D.favorites[goal.id] = nil
+    click(header)
+    assert(not D.gearSetsFolded and setRow:IsShown() and not setRow.foldedAway, "and opens them again")
+    D.settings.hideCompletedGoals = hideDone
+    for frame, m in pairs(frameMethods) do frame.Show, frame.Hide, frame.SetShown, frame.IsShown = m[1], m[2], m[3], m[4] end
+    F.LayoutGoalList()
+    print("  random bonuses: grouped, ranked, picked, dice square, named, tracked and copied; goal menu opens the set; gear sets fold")
 end
 
 -- Professions: an item that needs one to use (Bloodvine Goggles: Engineering 300), or a

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added every boss to Clear Hyjal Summit (13) and Clear the Barrow Deeps (8) on Forever, each ticked when you defeat it.
+- Added the full Taldramir, the Whispering Wood quest line on Forever: the three staff stages, six crafted vessels, Archimonde's Fall and The Wild King.
+- Added a Gear sets header in My Goals: click it to collapse or show your gear sets.
+
 ## 2.21.1
 
 - Changed random bonuses in the Gear Planner on Forever to Forever's own rolls (was Classic Era's).
