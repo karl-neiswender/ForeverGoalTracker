@@ -12,7 +12,7 @@ local function Track(frame)
     end
     frame.SetShown = function(self, on) if on then self:Show() else self:Hide() end end
 end
-Track(F.GearPlanner); Track(F.libraryPanel); Track(T.picker); Track(T.filters.showAll); Track(T.filters.kind)
+Track(F.GearPlanner); Track(F.libraryPanel); Track(T.picker); Track(T.filters.showAll); Track(T.filters.kind); Track(T.filters.source)
 -- Pick a dropdown choice by its value, the way a player clicks it in the popup.
 local function Choose(drop, value)
     drop:GetScript("OnClick")(drop)
@@ -618,6 +618,27 @@ assert(#Cat.Search("FeetSlot", { text = "#16866" }) == 0, "slot filter wins over
 for _, item in ipairs(Cat.Search("HeadSlot", { revealedOnly = true })) do assert(item.forever ~= 0, "revealed filter") end
 print("  search: tokens, set names, ids, quality, sort and revealed filter ok")
 
+-- Source filter: each item's kind of source, read from the same source its step uses.
+local kindOf = {}
+for _, c in ipairs(Cat.SOURCE_KINDS) do kindOf[#kindOf + 1] = c[1] end
+assert(kindOf[1] == false and #kindOf == 7, "Any source first, then six kinds")
+assert(Cat.SourceKind(Cat.Get(22418)) == "quest", "Dreadnaught Helmet is a Naxxramas turn-in")
+assert(Cat.SourceKind(Cat.Get(16908)) == "instance", "Onyxia's drops are dungeon or raid")
+assert(Cat.SourceKind(Cat.Get(15062)) == "craft", "Devilsaur Leggings are crafted")
+assert(Cat.SourceKind(Cat.Get(2512)) == "vendor", "arrows come from a vendor")
+assert(Cat.SourceKind(Cat.Get(18421)) == "quest", "curated quest rewards are quests")
+local andorgos = Cat.Source(Cat.Get(21387))
+if andorgos and not andorgos.quest then
+    assert(Cat.SourceKind(Cat.Get(21387)) == "instance", "a place named only in the source line still counts")
+end
+for _, kind in ipairs({ "instance", "quest", "craft", "vendor", "pvp", "drop" }) do
+    local list = Cat.Search(kind == "craft" and "LegsSlot" or "ChestSlot", { source = kind })
+    assert(#list > 0, "chest or legs pieces exist for " .. kind)
+    for _, item in ipairs(list) do assert(Cat.SourceKind(item) == kind, "the source filter keeps only " .. kind) end
+end
+assert(#Cat.Search("ChestSlot", { source = "pvp" }) < #Cat.Search("ChestSlot", {}), "a source narrows the list")
+print("  source filter: dungeon or raid, quest, crafted, vendor, PvP and open world ok")
+
 -- Sources: hand-checked, from the Library, from the game's own requirements, or honestly unknown.
 local garr = Cat.Get(16866)
 local text1, advice1 = Cat.Acquisition(garr)
@@ -725,6 +746,13 @@ T.list.scroll.GetVerticalScroll = nil
 Choose(T.filters.quality, 4)
 for _, entry in ipairs(T.found()) do assert(entry.q >= 4, "Epic+ shows epics and legendaries") end
 Choose(T.filters.quality, 0)
+-- source: one dropdown beside the level range, remembered with the other filters
+assert(T.filters.source:IsShown(), "items show the source filter")
+Choose(T.filters.source, "instance")
+for _, entry in ipairs(T.found()) do assert(Cat.SourceKind(entry) == "instance", "Dungeon or raid lists only instance drops") end
+assert(D.gearPlanner.prefs.source == "instance", "the source choice persists")
+Choose(T.filters.source, false)
+assert(D.gearPlanner.prefs.source == nil, "Any source clears it")
 -- stat: only items with it, best first, and the row says how much
 Choose(T.filters.stat, "s")
 local strong = T.found()

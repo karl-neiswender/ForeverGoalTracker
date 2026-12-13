@@ -1709,7 +1709,9 @@ end
 FL.stat = FL.Dropdown("Only items with this stat, best first")
 FL.kind = FL.Dropdown("Armor or weapon type")
 FL.quality = FL.Dropdown("Lowest item quality shown")
-FL.stat.choices, FL.quality.choices = FL.STAT, FL.QUALITY
+-- Source sits at the end of the level range's line (its row has room; the first row does not).
+FL.source = FL.Dropdown("Where items come from")
+FL.stat.choices, FL.quality.choices, FL.source.choices = FL.STAT, FL.QUALITY, Cat.SOURCE_KINDS
 -- Footer: Forever's Revealed only on the left; the count or Show all on the right.
 FL.revealed = Button(picker, "Revealed only", 104, 18, 9)
 FL.revealed:SetPoint("BOTTOMLEFT", 12, 8)
@@ -1763,9 +1765,13 @@ function FL.Layout()
     if #shown > 0 then y = y + 22 + 8 end
     local level = not EN.mode
     for _, part in ipairs({ LV.label, LV.min, LV.dash, LV.box }) do part:SetShown(level) end
+    FL.source:SetShown(level)
     if level then
         LV.label:ClearAllPoints(); LV.label:SetPoint("TOPLEFT", picker, "TOPLEFT", 14, -(y + 4))
-        y = y + 20 + 8
+        local room = (picker:GetRight() and LV.box:GetRight()) and (picker:GetRight() - 12 - LV.box:GetRight() - 10) or 130
+        FL.source:SetWidth(math.max(70, math.min(140, room)))
+        FL.source:ClearAllPoints(); FL.source:SetPoint("TOPRIGHT", picker, "TOPRIGHT", -12, -y)
+        y = y + 22 + 8
     end
     pickerList.scroll:ClearAllPoints()
     pickerList.scroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 12, -y)
@@ -2280,6 +2286,7 @@ local function PaintFilters()
     local pref = Prefs()
     FL.stat.value = pref.stat or false; FL.Paint(FL.stat)
     FL.quality.value = pref.quality or 0; FL.Paint(FL.quality)
+    FL.source.value = pref.source or false; FL.Paint(FL.source)
     FL.Paint(FL.kind)
     FL.revealed.text:SetText((pref.revealed and "|T" .. FGT.Icon("check") .. ":10:10|t " or "") .. "Revealed only")
     FL.revealed.chosen = pref.revealed and true or false; PaintButton(FL.revealed)
@@ -2354,6 +2361,7 @@ Results = function(keepScroll)
     local pref, text = Prefs(), search:GetText() or ""
     local opts = FL.Options()
     opts.stat, opts.kind, opts.text, opts.first = pref.stat or nil, FL.kind.value or nil, text, FL.First()
+    opts.source = pref.source or nil
     local _, count = Cat.Search(selectedSlot, opts, found)
     -- An unsearched slot starts with its best few; Show all and search reach everything.
     local limited = text == "" and not FL.expanded and count > FL.LIMIT
@@ -2363,9 +2371,9 @@ Results = function(keepScroll)
     if not keepScroll then pickerList.scroll:SetVerticalScroll(0) end
     EnsureRows(POOL_ROWS)
     pickerList:Finalize(); pickerList:Update(); Rebind()
-    local filtered = pref.stat or FL.kind.value or (pref.quality or 0) > 0 or (FGT.isForever and pref.revealed)
+    local filtered = pref.stat or FL.kind.value or (pref.quality or 0) > 0 or pref.source or (FGT.isForever and pref.revealed)
     noResults:SetText(count == 0 and ((text == "" and ("Nothing for this slot " .. LV.RangeText() .. ".")
-        or "No matching items.") .. (filtered and "\nTry Any stat, Any type or Any quality." or "")) or "")
+        or "No matching items.") .. (filtered and "\nTry Any stat, Any type, Any quality or Any source." or "")) or "")
     FL.showAll.text:SetText("Show all " .. count)
     FL.showAll:SetShown(limited)
     pickerNote:SetText((limited or count == 0) and "" or (count .. (count == 1 and " item" or " items")))
@@ -2385,6 +2393,7 @@ search:SetScript("OnEscapePressed", Deselect)
 search:SetScript("OnEnterPressed", function() if found[1] then PickItem(found[1]) end end)
 FL.stat.onPick = function(value) Prefs().stat = value or nil; FL.expanded = false; PaintFilters(); Results() end
 FL.quality.onPick = function(value) Prefs().quality = value; FL.expanded = false; FL.SetupKind(); PaintFilters(); Results() end
+FL.source.onPick = function(value) Prefs().source = value or nil; FL.expanded = false; PaintFilters(); Results() end
 FL.kind.onPick = function(value)
     local pref = Prefs()
     pref.kinds = pref.kinds or {}
@@ -3883,7 +3892,7 @@ FGT.GearPlannerTest = { store = Store, new = function() new:GetScript("OnClick")
     name = name, setTitle = setTitle, editName = editName, add = add, viewGoal = viewGoal, options = options, actions = actions,
     clear = clear, remove = remove, rename = rename, fill = fill, duplicate = duplicate, delete = delete,
     camera = camera, turn = turn, appearance = appearance, menu = menu, replace = replace, rows = rows, head = head,
-    picker = picker, results = resultRows, unequip = unequip, search = search, filters = { stat = FL.stat,
+    picker = picker, results = resultRows, unequip = unequip, search = search, filters = { source = FL.source, stat = FL.stat,
         kind = FL.kind, quality = FL.quality, revealed = FL.revealed, showAll = FL.showAll, popup = FL.popup, rows = FL.rows },
     list = pickerList, found = function() return found, foundCount end,
     modelArea = modelArea, background = background, model = model, sheathButton = sheathButton, bindSheath = BindSheath, clickAway = clickAway, slots = slotButtons, status = status, level = LV.box, minLevel = LV.min,

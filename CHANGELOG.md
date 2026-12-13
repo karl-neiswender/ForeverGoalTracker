@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world.
+
 ## 2.22.1
 
 - Changed the last Eluvi'tor the Dawn Waker step on Forever to the 40-player fight with Altairus that players found.

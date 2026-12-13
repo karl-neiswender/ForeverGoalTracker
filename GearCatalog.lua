@@ -578,7 +578,8 @@ function C.Search(slot, opts, out)
                 and (not opts.ammo or item.sub == opts.ammo)
                 and (not opts.kind or item.sub == opts.kind)
                 and (not opts.minLevel or C.PlanLevel(item) >= opts.minLevel)
-                and (not opts.stat or C.BestStat(item, opts.stat) > 0) then
+                and (not opts.stat or C.BestStat(item, opts.stat) > 0)
+                and (not opts.source or C.SourceKind(item) == opts.source) then
                 local ok = true
                 if wantId then ok = item.id == wantId
                 elseif tokens then
@@ -1006,15 +1007,26 @@ end
 -- Sources from warcraftdb (GearSources.lua, tools/sourcedb.py): "id|kind|who|place|detail".
 -- Classic Era's list, and Forever's for the items it has revealed. Looked up one item at a
 -- time; results are kept until Release.
-local texts, imported = {}, {}
+local texts, imported, lineAt = {}, {}, {}
 local function Quoted(list)
     local out = {}
     for name in list:gmatch("[^;]+") do out[#out + 1] = "'" .. name .. "'" end
     return table.concat(out, " or ")
 end
+-- Each list is indexed once (id to the start of its first line): the Source filter looks up
+-- every item in a slot, and a plain find per item scanned the whole list each time.
 local function Line(key, id)
     texts[key] = texts[key] or ("\n" .. (FGT[key] or ""))
-    local first = texts[key]:find("\n" .. id .. "|", 1, true)
+    local index = lineAt[key]
+    if not index then
+        index = {}
+        for at, digits in texts[key]:gmatch("()\n(%d+)|") do
+            local n = tonumber(digits)
+            if n and not index[n] then index[n] = at end
+        end
+        lineAt[key] = index
+    end
+    local first = index[id]
     if first then return texts[key]:match("^\n%d+|(%a)|([^|\n]*)|([^|\n]*)|([^|\n]*)", first) end
 end
 -- A creature's dungeon or raid when a list names it as a boss there (Cookie, Deadmines), for
@@ -1094,7 +1106,8 @@ local function Imported(id)
     imported[id] = source or false
     return source
 end
-function C.ReleaseSources() imported, texts, bossPlaces = {}, {}, {} end
+local sourceKinds = {}
+function C.ReleaseSources() imported, texts, bossPlaces, lineAt, sourceKinds = {}, {}, {}, {}, {} end
 
 function C.Source(item)
     if not item then return nil end
@@ -1114,6 +1127,41 @@ function C.Source(item)
             advice = found and found.vendor and ("Sold by " .. found.vendor .. ".") or nil }
     end
     return found
+end
+
+-- The picker's Source filter: the kind of place an item comes from, read from the same source
+-- its gear set step uses. nil when the source is unknown (only Any source lists those).
+C.SOURCE_KINDS = { { false, "Any source" }, { "instance", "Dungeon or raid" }, { "quest", "Quest" },
+    { "craft", "Crafted" }, { "vendor", "Vendor" }, { "pvp", "PvP" }, { "drop", "Open world" } }
+-- A place counts as a dungeon or raid when it names one of FGT.DUNGEONS (a creature's drop in
+-- Dire Maul does; a world boss in Azshara or the Scourge Invasion does not). Choosing a source
+-- reads every item in the slot once (about 0.2 s for a Forever slot); kinds are kept until Release.
+local instancePlaces = {}
+local function InstancePlace(place)
+    if not place then return false end
+    local known = instancePlaces[place]
+    if known == nil then known = C.EntranceFor(place) and true or false; instancePlaces[place] = known end
+    return known
+end
+function C.SourceKind(item)
+    if not item then return nil end
+    local cached = sourceKinds[item.id]
+    if cached ~= nil then return cached or nil end
+    local s = C.Source(item)
+    local kind ---@type string|false
+    kind = false
+    if s then
+        local step = s.step or ""
+        if s.pvp or (s.label or ""):match("^PvP rank") then kind = "pvp"
+        elseif s.skill then kind = "craft"
+        elseif s.quest or step:match("turn%-in") then kind = "quest"
+        elseif step:match("^Buy ") then kind = "vendor"
+        -- (a Library source can name its place only in the line: "Andorgos in Temple of Ahn'Qiraj")
+        elseif InstancePlace(s.place or s.where or s.label) then kind = "instance"
+        else kind = "drop" end -- world drops, world bosses, events, creatures out in the world, containers
+    end
+    sourceKinds[item.id] = kind
+    return kind or nil
 end
 
 -- Dungeon and raid names the planner tags itself (the ones the guides do not auto-link).
