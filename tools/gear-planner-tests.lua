@@ -763,6 +763,11 @@ for i, entry in ipairs(strong) do
     if i > 1 then assert(Cat.BestStat(strong[i - 1], "s") >= Cat.BestStat(entry, "s"), "best first by the chosen stat") end
 end
 assert((T.results[1].source:GetText() or ""):find("Strength", 1, true), "rows show the stat value")
+do
+    local first = T.results[1]
+    local detail = (first.source:GetText() or ""):gsub("^|cff66a6ff%a+|r · ", "")
+    assert(detail:sub(1, #Cat.SourceLabel(first.item)) == Cat.SourceLabel(first.item), "rows lead with the source")
+end
 -- type: the slot's armor types, remembered per slot
 local kinds = {}
 for _, c in ipairs(T.filters.kind.choices) do kinds[c[1]] = c[2] end

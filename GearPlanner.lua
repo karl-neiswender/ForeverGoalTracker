@@ -2111,8 +2111,10 @@ local function BindRow(row, item, index)
         .. (item.forever == 3 and "" or ("iLvl " .. item.ilvl .. " · ")) .. LG.ReqText(item)
     local sourceLine = Cat.SourceLabel(item)
     if state == "hidden" or item.forever == 3 then sourceLine = sourceLine .. " · Not revealed yet" end
-    row.source:SetText((state == "new" and "|cff66a6ffNew in Forever|r · " or state == "updated" and "|cff66a6ffUpdated in Forever|r · " or "")
-        .. line .. " · " .. sourceLine)
+    -- the source leads (Karl, 2026-12-13: with the Source filter it was the part cut off at the end);
+    -- Forever's blue badge stays first, short
+    row.source:SetText((state == "new" and "|cff66a6ffNew|r · " or state == "updated" and "|cff66a6ffUpdated|r · " or "")
+        .. sourceLine .. " · " .. line)
     -- gold "Selected" for the set's item; grey "EQUIPPED" for what the character wears
     row.tag:SetText(row.chosen and "Selected" or "")
     row.worn:SetText(LG.Wears(item.id) and "EQUIPPED" or "")
