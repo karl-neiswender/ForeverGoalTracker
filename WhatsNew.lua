@@ -12,6 +12,10 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.22.1", date = "Dec 13, 2026", items = {
+        "Changed the last Eluvi'tor the Dawn Waker step on Forever to the 40-player fight with Altairus that players found",
+        "Changed Gear Planner items and sources to Forever's latest hotfixes",
+    } },
     { version = "2.22.0", date = "Dec 11, 2026", items = {
         "Added every boss to Clear Hyjal Summit (13) and Clear the Barrow Deeps (8) on Forever, each ticked when you defeat it",
         "Added the full Taldramir, the Whispering Wood quest line on Forever, with linked items, quests, NPCs and places, and new art",

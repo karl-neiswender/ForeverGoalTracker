@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.22.1
+
+- Changed the last Eluvi'tor the Dawn Waker step on Forever to the 40-player fight with Altairus that players found.
+- Changed Gear Planner items and sources to Forever's latest hotfixes.
+
 ## 2.22.0
 
 - Added every boss to Clear Hyjal Summit (13) and Clear the Barrow Deeps (8) on Forever, each ticked when you defeat it.
