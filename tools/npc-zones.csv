@@ -302,6 +302,7 @@ classic,2185,Darkshore
 classic,2189,Darkshore
 classic,2244,Hillsbrad Foothills
 classic,2246,Alterac Mountains
+classic,2249,Hillsbrad Foothills
 classic,2254,Alterac Mountains
 classic,2255,Alterac Mountains
 classic,2260,Hillsbrad Foothills
@@ -327,6 +328,7 @@ classic,2359,Alterac Mountains
 classic,2360,Hillsbrad Foothills
 classic,2368,Hillsbrad Foothills
 classic,2370,Hillsbrad Foothills
+classic,2371,Hillsbrad Foothills
 classic,2372,Hillsbrad Foothills
 classic,2374,Hillsbrad Foothills
 classic,2377,Hillsbrad Foothills
@@ -698,6 +700,7 @@ classic,5785,Mulgore
 classic,5807,Mulgore
 classic,5824,Durotar
 classic,5830,The Barrens
+classic,5832,The Barrens
 classic,5837,The Barrens
 classic,5838,The Barrens
 classic,5840,Searing Gorge
@@ -1052,6 +1055,7 @@ classic,11448,Dire Maul
 classic,11450,Dire Maul
 classic,11451,Dire Maul
 classic,11452,Dire Maul
+classic,11453,Dire Maul
 classic,11454,Dire Maul
 classic,11455,Dire Maul
 classic,11456,Dire Maul
@@ -1071,6 +1075,7 @@ classic,11480,Dire Maul
 classic,11483,Dire Maul
 classic,11484,Dire Maul
 classic,11489,Dire Maul
+classic,11517,Ragefire Chasm
 classic,11518,Ragefire Chasm
 classic,11551,Scholomance
 classic,11559,Desolace
@@ -1135,6 +1140,7 @@ classic,13323,Maraudon
 classic,13358,Alterac Valley
 classic,13596,Maraudon
 classic,13601,Maraudon
+classic,14236,Dustwallow Marsh
 classic,14267,Loch Modan
 classic,14270,Redridge Mountains
 classic,14271,Redridge Mountains
@@ -1384,6 +1390,7 @@ forever,2169,Darkshore
 forever,2185,Darkshore
 forever,2189,Darkshore
 forever,2244,Hillsbrad Foothills
+forever,2249,Hillsbrad Foothills
 forever,2254,Alterac Mountains
 forever,2260,Hillsbrad Foothills
 forever,2261,Hillsbrad Foothills
@@ -1403,6 +1410,7 @@ forever,2354,Hillsbrad Foothills
 forever,2358,Alterac Mountains
 forever,2359,Alterac Mountains
 forever,2360,Hillsbrad Foothills
+forever,2371,Hillsbrad Foothills
 forever,2372,Hillsbrad Foothills
 forever,2374,Hillsbrad Foothills
 forever,2377,Hillsbrad Foothills
@@ -1730,10 +1738,12 @@ forever,5762,Wailing Caverns
 forever,5763,Wailing Caverns
 forever,5824,Durotar
 forever,5830,The Barrens
+forever,5832,The Barrens
 forever,5840,Searing Gorge
 forever,5844,Searing Gorge
 forever,5846,Searing Gorge
 forever,5852,Searing Gorge
+forever,5863,The Barrens
 forever,5912,Wailing Caverns
 forever,6035,Razorfen Kraul
 forever,6123,Dun Morogh
@@ -2027,6 +2037,7 @@ forever,11324,Ragefire Chasm
 forever,11441,Dire Maul
 forever,11448,Dire Maul
 forever,11450,Dire Maul
+forever,11453,Dire Maul
 forever,11455,Dire Maul
 forever,11459,Dire Maul
 forever,11462,Dire Maul
@@ -2036,6 +2047,7 @@ forever,11476,Dire Maul
 forever,11480,Dire Maul
 forever,11483,Dire Maul
 forever,11489,Dire Maul
+forever,11517,Ragefire Chasm
 forever,11518,Ragefire Chasm
 forever,11551,Scholomance
 forever,11559,Desolace
@@ -2086,6 +2098,7 @@ forever,13323,Maraudon
 forever,13358,Alterac Valley
 forever,13596,Maraudon
 forever,13601,Maraudon
+forever,14236,Dustwallow Marsh
 forever,14267,Loch Modan
 forever,14271,Redridge Mountains
 forever,14276,Hillsbrad Foothills
@@ -2144,6 +2157,7 @@ forever,252820,Zephras Isle
 forever,253214,The Shaper's Terrace
 forever,253282,Zephras Isle
 forever,254560,Riverglades
+forever,254566,Shen'dralas
 forever,254588,Zephras Isle
 forever,254596,Zephras Isle
 forever,254626,Zephras Isle
