@@ -1659,7 +1659,8 @@ FL.STAT = { { false, "Any stat" } }
 for _, st in ipairs(Cat.STATS) do FL.STAT[#FL.STAT + 1] = { st[1], st[2] } end
 -- One shared popup lists a dropdown's choices under it.
 FL.popup = CreateFrame("Frame", nil, picker, "BackdropTemplate")
-FL.popup:SetFrameLevel(picker:GetFrameLevel() + 20); FL.popup:EnableMouse(true)
+-- (over the list's scroll bar, which sits 20 to 22 levels above its scroll frame: CreateScrollArea)
+FL.popup:SetFrameLevel(picker:GetFrameLevel() + 60); FL.popup:EnableMouse(true)
 U.etch(FL.popup, styles.panel); FL.popup:Hide()
 picker:HookScript("OnHide", function() FL.popup:Hide() end)
 function FL.Paint(b)
@@ -1768,10 +1769,12 @@ function FL.Layout()
     FL.source:SetShown(level)
     if level then
         LV.label:ClearAllPoints(); LV.label:SetPoint("TOPLEFT", picker, "TOPLEFT", 14, -(y + 4))
-        local room = (picker:GetRight() and LV.box:GetRight()) and (picker:GetRight() - 12 - LV.box:GetRight() - 10) or 130
-        FL.source:SetWidth(math.max(70, math.min(140, room)))
-        FL.source:ClearAllPoints(); FL.source:SetPoint("TOPRIGHT", picker, "TOPRIGHT", -12, -y)
-        y = y + 22 + 8
+        -- the level boxes' height, centered on them, out to the picker's right margin (as the
+        -- first row's dropdowns end): the row's width is known before the game places it
+        local used = 14 + (LV.label:GetStringWidth() or 80) + 6 + 34 + 6 + (LV.dash:GetStringWidth() or 6) + 6 + 34
+        FL.source:SetSize(math.max(70, w - 12 - used - 10), 20)
+        FL.source:ClearAllPoints(); FL.source:SetPoint("LEFT", LV.box, "RIGHT", 10, 0)
+        y = y + 20 + 8
     end
     pickerList.scroll:ClearAllPoints()
     pickerList.scroll:SetPoint("TOPLEFT", picker, "TOPLEFT", 12, -y)
