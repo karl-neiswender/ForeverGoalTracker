@@ -12,5 +12,7 @@ Karl authorized publishing in chat on 2026-12-13 ("Ship 2.22.1").
 - Package: no new runtime files since `v2.22.0`; `.pkgmeta` unchanged. The ZIP is built only by the tag workflow.
 - Native: not reviewed in game for this candidate. The changes are step wording and data only.
 - Performance: no runtime code paths changed. No native measurement.
+- Published: release workflow succeeded; GitHub release has `ForeverGoalTracker-v2.22.1.zip` (63.9 MB). CurseForge
+  listing not checked yet (it usually appears within the hour).
 - Gallery: no UI changed; nothing to retake. Description: its latest releases list still needs 2.21.0 to 2.22.1.
   Not updated.
