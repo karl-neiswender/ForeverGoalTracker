@@ -294,6 +294,32 @@ function FGT.GearNeeds(item, key, done)
     if not lines[1] then return nil end
     return lines, tag, "Needs " .. table.concat(short, ", ")
 end
+-- True when the set's character can't have the item: a profession it knows (from a profession
+-- window it has opened) is short of what equipping the item, or crafting one that binds on pickup,
+-- needs. Buying doesn't help: Gnomish Universal Remote needs Engineering 125 to equip.
+function FGT.GearBlocked(item, key, done)
+    local needs = Cat.Needs(item)
+    if not needs then return false end
+    for _, need in ipairs(needs) do
+        if (need.craft and not done) or need.rank > 1 or not need.craft then
+            local have, known = SK.SkillOf(key, need.name)
+            if known and have < need.rank then return true end
+        end
+    end
+    return false
+end
+
+-- The gear set goal's Show menu (Core.lua): whether a step's item comes from that kind of place
+-- (Cat.FOCUS_KINDS). An item the character can't have never counts. nil for a step with no item.
+function FGT.GearFocusMatch(goal, entry, kind, done)
+    local rule = type(entry) == "table" and entry.auto
+    if not (goal and goal.plannerOwner and rule and type(rule.item) == "number") then return nil end
+    local item = Cat.Get(rule.item)
+    if not item then return nil end
+    if FGT.GearBlocked(item, rule.forCharacter or goal.plannerOwner, done) then return false end
+    return kind == "usable" or Cat.SourceKinds(item)[kind] and true or false
+end
+
 -- The goal step's warning: the set's character lacks a profession its item needs. Returns the
 -- short label for the step ("Needs Tailoring") and the lines its tooltip explains it with.
 function FGT.PlannerNeeds(goal, step, done)

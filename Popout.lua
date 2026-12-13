@@ -630,7 +630,7 @@ function P:PaintPlaceholder()
     -- docking back: the guide's controls (the pop-out arrow, Hide completed,
     -- Expand all) fade in with the steps instead of popping in at the end (Karl)
     if self.closing then
-        for _, control in ipairs({ P.launch, FGT.completedStepsBtn, FGT.expandAllBtn }) do
+        for _, control in ipairs({ P.launch, FGT.completedStepsBtn, FGT.expandAllBtn, FGT.gearFocusBtn }) do
             control:SetAlpha(1 - self.fraction)
         end
     end
@@ -665,8 +665,8 @@ function FGT.UpdatePopoutPlaceholder(goal, height, width)
     local active = (P.open or P.closing) and goal.id == P.slotId
     -- (while docking back they show, faded by PaintPlaceholder; otherwise full)
     local docking = active and P.closing
-    for _, control in ipairs({ P.launch, FGT.completedStepsBtn, FGT.expandAllBtn }) do control:SetAlpha(1) end
-    if active and not docking then FGT.completedStepsBtn:Hide(); FGT.expandAllBtn:Hide() end
+    for _, control in ipairs({ P.launch, FGT.completedStepsBtn, FGT.expandAllBtn, FGT.gearFocusBtn }) do control:SetAlpha(1) end
+    if active and not docking then FGT.completedStepsBtn:Hide(); FGT.expandAllBtn:Hide(); FGT.gearFocusBtn:Hide() end
     P.launch:SetShown(U.active(goal) and (not active or docking))
     if not active or docking then FGT.LayoutStepControls() end
     P:PaintPlaceholder()

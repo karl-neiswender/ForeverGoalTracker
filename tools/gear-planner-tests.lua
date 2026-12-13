@@ -915,6 +915,39 @@ assert(F.OpenGearSet(setGoal) == true and T.setTitle:GetText() == "Dragonstalker
 assert(not T.fill:IsShown(), "Fill from equipped is only for the logged-in character")
 F.GearPlannerFor(nil)
 assert(F.OpenGearSet({ id = "x", plannerOwner = "Nobody-Nowhere" }) == false, "a character not on the roster cannot be opened")
+-- The gear set goal's Show menu: a kind dims the other items' rows; All items brings them back.
+do
+    local dd = F.gearFocusBtn
+    Track(dd)
+    F.ShowTab("tracker")
+    F.SelectGoal(setGoal.id)
+    assert(dd:IsShown(), "a gear set goal gets the Show menu")
+    -- (rows dim through F.DimStepRow; the harness's frames don't list their children)
+    local dimCalls = {}
+    local dimRow = F.DimStepRow
+    F.DimStepRow = function(row, dim) dimCalls[#dimCalls + 1] = dim and true or false; return dimRow(row, dim) end
+    local function Rows()
+        local dim, bright = 0, 0
+        for _, d in ipairs(dimCalls) do if d then dim = dim + 1 else bright = bright + 1 end end
+        dimCalls = {}
+        return dim, bright
+    end
+    local kind
+    for _, option in ipairs(dd.options) do if option.key and option.key ~= "all" and not kind then kind = option.key end end
+    assert(kind, "the menu lists the kinds this set's items come from")
+    Rows()
+    dd:SetValue(kind); dd.onChange(kind)
+    local dim, bright = Rows()
+    assert(bright > 0, "the chosen kind's items stay bright")
+    assert(dd.label:GetText():find("Show:", 1, true), "the menu names what it shows")
+    dd:SetValue("all"); dd.onChange("all")
+    dim = Rows()
+    assert(dim == 0 and F.gearFocus[setGoal.id] == nil, "All items brings every row back")
+    F.DimStepRow = dimRow
+    F.SelectGoal("raid_mc")
+    assert(not dd:IsShown(), "other goals have no Show menu")
+    print("  Show menu: listed kinds, dimmed rows and All items ok")
+end
 F.UpdateEditButton(F.GoalById("raid_mc"))
 assert(not F.detailEditBtn:IsShown(), "ordinary goals are unaffected")
 UnitName = oldName
@@ -1385,7 +1418,37 @@ do
     D.characters["Tinker-Realm"] = { name = "Tinker" }
     lines, tag = F.GearNeeds(remote, "Tinker-Realm")
     assert(lines and not lines[1]:find(" has ", 1, true) and tag == nil, "not checked yet: the need alone, no row tag")
+    -- the gear goal's Show menu: an item the character can't have (a known rank too low) matches no
+    -- kind; unchecked or enough, it counts as usual
+    local goggleGoal = { id = "gear:test", plannerOwner = "Tinker-Realm" }
+    local goggleStep = { auto = { item = 19999, forCharacter = "Tinker-Realm" } }
+    D.characters["Tinker-Realm"] = { name = "Tinker", skills = { Engineering = 80 }, skillsChecked = { Engineering = true } }
+    assert(F.GearBlocked(remote, "Tinker-Realm") == true, "Engineering 80 can't wear the goggles")
+    assert(F.GearFocusMatch(goggleGoal, goggleStep, "usable") == false, "not an item Tinker can use")
+    for _, kind in ipairs(Cat.FOCUS_KINDS) do
+        assert(F.GearFocusMatch(goggleGoal, goggleStep, kind[1]) == false, "a blocked item matches no kind: " .. kind[1])
+    end
+    D.characters["Tinker-Realm"].skills.Engineering = 300
+    assert(F.GearFocusMatch(goggleGoal, goggleStep, "usable") == true, "with enough Engineering it is usable")
+    local kinds = Cat.SourceKinds(remote)
+    local anyKind
+    for _, kind in ipairs(Cat.FOCUS_KINDS) do if kinds[kind[1]] then anyKind = kind[1] end end
+    if anyKind then assert(F.GearFocusMatch(goggleGoal, goggleStep, anyKind) == true, "it matches its own kind again") end
+    D.characters["Tinker-Realm"] = { name = "Tinker" }
+    assert(F.GearBlocked(remote, "Tinker-Realm") == false, "an unchecked profession doesn't dim anything")
+    assert(F.GearFocusMatch(goggleGoal, { auto = { enchant = 1 } }, "craft") == nil, "a step with no item has no say")
     D.characters["Tinker-Realm"] = nil
+    -- Auction House: exactly the steps that say "or buy it"
+    for _, id in ipairs({ 19999, 7054, 7506, 15062, 16908, 2512, 22418 }) do
+        local item = Cat.Get(id)
+        if item then
+            local buy = Cat.Acquisition(item):find(", or buy it", 1, true) and true or false
+            assert((Cat.SourceKinds(item).ah or false) == buy, "Auction House follows the step's words for " .. item.name)
+            local kind = Cat.SourceKind(item)
+            if kind then assert(Cat.SourceKinds(item)[kind], "an item keeps its own kind too: " .. item.name) end
+        end
+    end
+    print("  Show menu: kinds, Auction House from 'or buy it', can't-use items match nothing ok")
     if not F.isForever then
         local robe = Cat.Get(7054) -- Robe of Power: Tailoring, binds on pickup
         local text = Cat.Acquisition(robe)

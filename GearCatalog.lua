@@ -1106,8 +1106,8 @@ local function Imported(id)
     imported[id] = source or false
     return source
 end
-local sourceKinds = {}
-function C.ReleaseSources() imported, texts, bossPlaces, lineAt, sourceKinds = {}, {}, {}, {}, {} end
+local sourceKinds, focusKinds = {}, {}
+function C.ReleaseSources() imported, texts, bossPlaces, lineAt, sourceKinds, focusKinds = {}, {}, {}, {}, {}, {} end
 
 function C.Source(item)
     if not item then return nil end
@@ -1162,6 +1162,24 @@ function C.SourceKind(item)
     end
     sourceKinds[item.id] = kind
     return kind or nil
+end
+
+-- A gear set goal's Show menu: every way an item can be had, so one item can count twice. A crafted
+-- or dropped item that binds on equip also sells at the Auction House: exactly the steps that end
+-- "or buy it" (C.Acquisition), so the menu and the step's own words never disagree.
+C.FOCUS_KINDS = { { "instance", "Dungeon or raid" }, { "quest", "Quest" }, { "craft", "Crafted" },
+    { "vendor", "Vendor" }, { "ah", "Auction House" }, { "drop", "Open world" }, { "pvp", "PvP" } }
+function C.SourceKinds(item)
+    if not item then return {} end
+    local kinds = focusKinds[item.id]
+    if kinds then return kinds end
+    kinds = {}
+    local kind = C.SourceKind(item)
+    if kind then kinds[kind] = true end
+    local text = C.Acquisition(item)
+    if type(text) == "string" and text:find(", or buy it", 1, true) then kinds.ah = true end
+    focusKinds[item.id] = kinds
+    return kinds
 end
 
 -- Dungeon and raid names the planner tags itself (the ones the guides do not auto-link).

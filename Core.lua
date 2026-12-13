@@ -8955,6 +8955,87 @@ do
     b.count:SetPoint("LEFT", b.text, "RIGHT", 8, 0)
 end
 
+-- A gear set goal's Show menu (Karl, 2026-12-13): "Show: Dungeon or raid" keeps those items bright
+-- and dims the rest, further than a finished step, so the list keeps its slot order. One item can
+-- match several kinds (crafted and Auction House); an item the set's character can't have (it
+-- lacks the profession to equip it, or to craft one that binds on pickup) matches none. A view only,
+-- chosen per goal for the session; progress never changes.
+FGT.gearFocus = {}
+FGT.FOCUS_DIM = 0.28 -- a dimmed row's alpha; a finished one only greys its text
+do
+    local dd = FGT.NewDropdown(FGT.detailBody, "Show:")
+    -- quiet, like Hide completed beside it: no box, only its words and the chevron
+    dd:SetBackdrop(nil); dd.etchBg:Hide(); dd.etchHi:Hide()
+    dd:SetHeight(16)
+    dd.label:ClearAllPoints(); dd.label:SetPoint("LEFT", dd, "LEFT", 0, 0)
+    dd.label:SetTextColor(C.INK2[1], C.INK2[2], C.INK2[3])
+    dd.caret:SetSize(10, 10); dd.caret:ClearAllPoints(); dd.caret:SetPoint("LEFT", dd.label, "RIGHT", 4, 0)
+    dd.menu:ClearAllPoints(); dd.menu:SetPoint("TOPLEFT", dd, "BOTTOMLEFT", -4, -4); dd.menu:SetWidth(190)
+    function dd:SetEtch(st)
+        local c = st == STYLE.btnHover and C.TITLE or C.INK2
+        self.label:SetTextColor(c[1], c[2], c[3])
+    end
+    function dd:Fit()
+        self:SetWidth(math.ceil(self.label:GetStringWidth()) + 16)
+    end
+    dd.onChange = function(key)
+        if not selectedId then return end
+        FGT.gearFocus[selectedId] = key ~= "all" and key or nil
+        SelectGoal(selectedId, true)
+    end
+    dd:Hide()
+    FGT.gearFocusBtn = dd
+end
+
+-- Fills the Show menu for a gear set goal, each kind with how many of its items match.
+function FGT.UpdateGearFocus(goal)
+    local dd = FGT.gearFocusBtn
+    local Cat = FGT.GearCatalog
+    if not (goal and goal.plannerOwner and FGT.GearFocusMatch and Cat and Cat.FOCUS_KINDS) then
+        dd:Hide(); dd.Close()
+        return
+    end
+    local counts, total = {}, 0
+    for i, entry in ipairs(goal.steps or FGT.EMPTY) do
+        if PartSelected(goal, i) and FGT.GearFocusMatch(goal, entry, "usable") ~= nil then
+            total = total + 1
+            local done = IsStepDone(goal.id, i)
+            for _, kind in ipairs(Cat.FOCUS_KINDS) do
+                if FGT.GearFocusMatch(goal, entry, kind[1], done) then counts[kind[1]] = (counts[kind[1]] or 0) + 1 end
+            end
+            if FGT.GearFocusMatch(goal, entry, "usable", done) then counts.usable = (counts.usable or 0) + 1 end
+        end
+    end
+    local options = { { key = "all", label = "All items", count = tostring(total) }, { divider = true } }
+    for _, kind in ipairs(Cat.FOCUS_KINDS) do
+        local n = counts[kind[1]]
+        -- (a kind with nothing in this set stays out, except the one already chosen)
+        if n or FGT.gearFocus[goal.id] == kind[1] then
+            options[#options + 1] = { key = kind[1], label = kind[2], count = tostring(n or 0) }
+        end
+    end
+    if (counts.usable or 0) < total or FGT.gearFocus[goal.id] == "usable" then
+        options[#options + 1] = { divider = true }
+        options[#options + 1] = { key = "usable", label = "Items I can use", count = tostring(counts.usable or 0) }
+    end
+    dd:SetOptions(options)
+    dd:SetValue(FGT.gearFocus[goal.id] or "all")
+    dd:Fit()
+    dd:Show()
+end
+
+-- Dims a step row the Show menu leaves out (or brings it back): its words, checkbox and icon.
+function FGT.DimStepRow(row, dim)
+    local a = dim and FGT.FOCUS_DIM or 1
+    row.focusDim = dim and true or nil
+    row.text:SetAlpha(a); row.num:SetAlpha(a); row.box:SetAlpha(a)
+    if row.levelText then row.levelText:SetAlpha(a) end
+    if row.icon then
+        row.icon:SetAlpha((row.isDone and 0.5 or 1) * a)
+        if dim and row.icon.tex then row.icon.tex:SetDesaturated(true) end
+    end
+end
+
 function FGT.ShowStepSection(goal, si, section, view)
     if not PartSelected(goal, si) or not FGT.PartForMe(goal, si) then return false end
     local done, total = SectionProgress(goal, si, section)
@@ -9141,8 +9222,10 @@ function FGT.LayoutStepControls(view)
     local launch = FGT.popoutLaunch
     local expandWidth = FGT.expandAllBtn:IsShown() and (FGT.expandAllBtn:GetWidth() + 20) or 0
     local countWidth = b.count:IsShown() and (b.count:GetStringWidth() + 8) or 0
+    local focus = FGT.gearFocusBtn
+    local focusWidth = focus:IsShown() and (focus:GetWidth() + 14) or 0
     local room = FGT.detailBody:GetWidth() - 44
-    local rowWidth = stepsHeader:GetStringWidth() + 14 + b:GetWidth() + countWidth + expandWidth
+    local rowWidth = stepsHeader:GetStringWidth() + 14 + b:GetWidth() + countWidth + focusWidth + expandWidth
     -- When the whole row doesn't fit with its word, Pop out keeps only its icon first;
     -- only if that still doesn't fit does Show completed drop below the heading (2026-10-26).
     if launch and launch.SetCompact then
@@ -9156,6 +9239,9 @@ function FGT.LayoutStepControls(view)
     else
         b:SetPoint("LEFT", stepsHeader, "RIGHT", 14, FGT.STEPS_ROW_DROP)
     end
+    -- a gear set's Show menu follows Hide completed (and its count)
+    focus:ClearAllPoints()
+    focus:SetPoint("LEFT", b.count:IsShown() and b.count or b.text, "RIGHT", 14, 0)
     FGT.expandAllBtn:ClearAllPoints()
     FGT.expandAllBtn:SetPoint("RIGHT", FGT.stepsRow, "RIGHT", -launchWidth, FGT.STEPS_ROW_DROP)
     stepsScrollObj.scroll:ClearAllPoints()
@@ -10306,7 +10392,9 @@ RefreshSteps = function(goal, view)
     local filter = FGT.completedStepsBtn
     if not view then filter.text:SetText(FGT.Setting("hideCompletedSteps") and "Show completed" or "Hide completed")
     filter:SetSize(math.ceil(filter.text:GetStringWidth()) + 4, 16) end
-    if not view then filter:Show() end
+    if not view then filter:Show(); FGT.UpdateGearFocus(goal) end
+    -- (a pooled row a gear set's Show menu dimmed comes back for whatever it shows next)
+    for _, pooled in ipairs(stepRowPool) do if pooled.focusDim then FGT.DimStepRow(pooled, false) end end
     -- icon frames on this goal's steps: blue on Forever-new goals
     FGT.stepRim = FGT.ForeverWord(goal) and C.FOREVER or C.GOLD2
     FGT.stepQuality = goal.itemQuality -- item name color when the game doesn't know
@@ -10320,6 +10408,9 @@ RefreshSteps = function(goal, view)
     local width = stepsContainer:GetWidth()
     local yOffset = 0
     local shown = 0
+    -- the gear set's Show menu: rows whose item comes from elsewhere dim (an enchant follows its item)
+    local focus = goal.plannerOwner and FGT.gearFocus[goal.id] or nil
+    local focusMatch = true
     for i, entry in ipairs(goal.steps) do
         local stepText = FGT.StepText(type(entry) == "table" and entry.text or entry)
         local stepIcon = not view and type(entry) == "table" and entry.icon or nil
@@ -10498,6 +10589,11 @@ RefreshSteps = function(goal, view)
             end)
         end
 
+        if focus and FGT.GearFocusMatch then
+            local match = FGT.GearFocusMatch(goal, entry, focus, IsStepDone(goal.id, i))
+            if match ~= nil then focusMatch = match end
+            FGT.DimStepRow(row, not focusMatch)
+        end
         row:Show()
         FGT.PlaceGuideEntry(row, "step:" .. i, yOffset, complete, nil, view)
         yOffset = yOffset + rowHeight2 + 6
