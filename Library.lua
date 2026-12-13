@@ -511,11 +511,12 @@ local library = {
     },
     {
         -- Eluvi'tor the Dawn Waker: Karl's request, 2026-12-10, from the warcraft-secrets.com guide of that name
-        -- (read 2026-12-10). Eluvi'tor 284042 (one-hand sword) is not in the client tables or hotfixes yet, so its
-        -- quality and level are Unconfirmed. Item, quest and NPC ids are the guide's Wowhead links; the client
+        -- (read 2026-12-10). Eluvi'tor 284042 (one-hand sword) is now in GearData. Item, quest and NPC ids are the
+        -- guide's Wowhead links; the client
         -- hotfixes list the secret items (282315, 282337, 282404, 282431, 282547, 282548, 282699, 282707, 282712).
         -- Quest 98642 is a hidden flag the guide says marks handing Narassin's Tome to Mordent Evenshade; it ticks
-        -- the steps up to that point. The Altairus ritual is time-gated and untested by the guide's authors.
+        -- the steps up to that point. The Altairus ritual was solved by players (Icy Veins, read 2026-12-13): a
+        -- 40-player fight, his breath strikes the bound hilt while the Eluvi'ana and Quel'Serrar holders channel.
         -- Steps are saved by position: insert new steps only with a progress remap.
         id = "eluvitor", library = true, forever = "new", needs = "forever",
         icon = "inv_sword_11",
@@ -523,7 +524,7 @@ local library = {
         category = "Epic Weapon", difficulty = "Extreme",
         timeEstimate = "Weeks",
         note = "A secret Highborne sword reforged from an ancient hilt, a lost blade and a cleansed water globe, across Zephras Isle, Kalimdor and Dire Maul.",
-        foreverNote = "A secret chase in Forever. The last step needs a raid and a Quel'Serrar wielder, and is not confirmed yet.",
+        foreverNote = "A secret chase in Forever. The last step is a 40-player fight with Altairus and needs a Quel'Serrar wielder.",
         steps = {
             { text = "Complete 'Coming of Age' from Ailee Farheart in Thendal Village on Zephras Isle to get {item:264908:Ancient Heirloom}.",
               auto = { quest = 92460, item = 264908 } },
@@ -565,8 +566,8 @@ local library = {
             { text = "Complete 'Libram of Binding' with Lorekeeper Lydros to get {item:282707:Arcanum of Binding}.",
               auto = { quest = 98685, item = 282707 } },
             { text = "Use the {item:282707:Arcanum of Binding} on the Ancient Hilt, then speak with Prince Tortheldrin in Dire Maul for his Scrawled Note." },
-            { text = "Gather a raid of 10 to 20 players with a Warrior or Paladin who carries {quelserrar:Quel'Serrar}." },
-            { text = "Lay the Ancient Hilt before Altairus on Zephras Isle. Once his breath strikes it, the Eluvi'ana and Quel'Serrar holders click the hilt. Loot {item:284042:Eluvi'tor}.",
+            { text = "Gather a 40-player raid with a Warrior or Paladin who carries {quelserrar:Quel'Serrar}." },
+            { text = "Fight Altairus on Zephras Isle with the bound Ancient Hilt laid before him. Once his fire breath strikes it, the Eluvi'ana and Quel'Serrar holders channel their blades onto the hilt. Loot {item:284042:Eluvi'tor}.",
               auto = { item = 284042 } },
         },
         completeWith = { item = 284042 },
@@ -583,8 +584,9 @@ local library = {
             "Prince Tortheldrin only talks about the blades if you carry a Royal Seal of Eldre'Thalas, a Dire Maul class quest reward.",
             "Source unknown: the {item:282712:Libram of Binding}. Farm it or buy it on the Auction House.",
             "The {item:18249:Crescent Key} from Pusillin in Dire Maul East opens the way to the library through Dire Maul North.",
-            "Unconfirmed: the last step is time-gated and untested. Datamining suggests Quel'Shalla from the Barrow Deeps raid can stand in for Quel'Serrar. Altairus melees for a few seconds, breathes once, then flies away. Everyone in the group who finished the earlier steps can loot Eluvi'tor.",
-            "The ritual can also reward the {item:282291:Shen'dorei Wisp} pet. The steps for it are not known yet.",
+            "Unconfirmed: datamining suggests Quel'Shalla from the Barrow Deeps raid can stand in for Quel'Serrar.",
+            "Finishing the whole chain also rewards the {item:282291:Shen'dorei Wisp} pet.",
+            "Unconfirmed: some players think the story continues past Eluvi'tor.",
         },
     },
     {
