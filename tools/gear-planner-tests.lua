@@ -1418,6 +1418,11 @@ do
         assert(ally:find("{npc:256730:Stondry Darkhammer} in Redridge Mountains for 30 Merchant's Favor", 1, true)
             and not ally:find("buy it", 1, true), "the Alliance vendor and its price, no Auction House: " .. ally)
         assert(horde:find("{npc:248197:Gor'mak} in The Barrens", 1, true), "the Horde one: " .. horde)
+        -- the site lists only Pawani for leatherworking patterns; Daniel Stitchsong sells them to
+        -- the Alliance (tools/linkdb.py COUNTERPARTS, Karl 2026-12-13)
+        local hood = Cat.RecipeLine(Cat.Get(252504), "Alliance") or "" -- Brawler's Leather Hood
+        assert(hood:find("{npc:256734:Daniel Stitchsong} in Redridge Mountains for 30 Merchant's Favor", 1, true)
+            and not hood:find("Horde only", 1, true), "the Alliance leatherworker: " .. hood)
         -- Forever's site lists only Alliance vendors for this pattern; Classic's has Millie Gregorian
         local robe = Cat.RecipeLine(Cat.Get(6264), "Horde") or "" -- Greater Adept's Robe
         assert(robe:find("{npc:", 1, true) and not robe:find("Alliance only", 1, true), "a Horde vendor from Classic's list: " .. robe)

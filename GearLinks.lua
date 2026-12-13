@@ -4241,6 +4241,7 @@ FGT.GEARLINKS_FOREVER = [==[
 4777|V|3658,222
 4778|V|3658,222
 4781|V|1214,3486
+4782|V|3486
 4786|V|1214
 4788|V|954
 4789|V|1669,954
@@ -4817,6 +4818,9 @@ FGT.GEARLINKS_FOREVER = [==[
 12725|Q|7651
 12726|Q|7650
 12727|Q|7649
+12752|Q|5063
+12756|Q|5067
+12757|Q|5068
 12819|V|11278
 12821|Q|5306,85699
 12823|V|11278
@@ -5770,42 +5774,42 @@ FGT.GEARLINKS_FOREVER = [==[
 252762|V|258306
 252763|V|258306
 252764|V|258306
-252765|V|248201|30 Merchant's Favor
-252766|V|248201|30 Merchant's Favor
-252767|V|248201|30 Merchant's Favor
-252768|V|248201|30 Merchant's Favor
-252769|V|248201|30 Merchant's Favor
-252770|V|248201|30 Merchant's Favor
-252777|V|248201|30 Merchant's Favor
-252778|V|248201|30 Merchant's Favor
-252779|V|248201|30 Merchant's Favor
-252780|V|248201|30 Merchant's Favor
-252781|V|248201|30 Merchant's Favor
-252782|V|248201|30 Merchant's Favor
-252786|V|248201|30 Merchant's Favor
-252787|V|248201|30 Merchant's Favor
-252788|V|248201|30 Merchant's Favor
-252789|V|248201|30 Merchant's Favor
-252790|V|248201|30 Merchant's Favor
-252791|V|248201|30 Merchant's Favor
-252798|V|248201|30 Merchant's Favor
-252799|V|248201|30 Merchant's Favor
-252800|V|248201|30 Merchant's Favor
-252801|V|248201|30 Merchant's Favor
-252802|V|248201|30 Merchant's Favor
-252803|V|248201|30 Merchant's Favor
-252805|V|248201|30 Merchant's Favor
-252806|V|248201|30 Merchant's Favor
-252807|V|248201|30 Merchant's Favor
-252808|V|248201|30 Merchant's Favor
-252809|V|248201|30 Merchant's Favor
-252810|V|248201|30 Merchant's Favor
-252820|V|248201|30 Merchant's Favor
-252821|V|248201|30 Merchant's Favor
-252822|V|248201|30 Merchant's Favor
-252823|V|248201|30 Merchant's Favor
-252824|V|248201|30 Merchant's Favor
-252825|V|248201|30 Merchant's Favor
+252765|V|248201,256734|30 Merchant's Favor
+252766|V|248201,256734|30 Merchant's Favor
+252767|V|248201,256734|30 Merchant's Favor
+252768|V|248201,256734|30 Merchant's Favor
+252769|V|248201,256734|30 Merchant's Favor
+252770|V|248201,256734|30 Merchant's Favor
+252777|V|248201,256734|30 Merchant's Favor
+252778|V|248201,256734|30 Merchant's Favor
+252779|V|248201,256734|30 Merchant's Favor
+252780|V|248201,256734|30 Merchant's Favor
+252781|V|248201,256734|30 Merchant's Favor
+252782|V|248201,256734|30 Merchant's Favor
+252786|V|248201,256734|30 Merchant's Favor
+252787|V|248201,256734|30 Merchant's Favor
+252788|V|248201,256734|30 Merchant's Favor
+252789|V|248201,256734|30 Merchant's Favor
+252790|V|248201,256734|30 Merchant's Favor
+252791|V|248201,256734|30 Merchant's Favor
+252798|V|248201,256734|30 Merchant's Favor
+252799|V|248201,256734|30 Merchant's Favor
+252800|V|248201,256734|30 Merchant's Favor
+252801|V|248201,256734|30 Merchant's Favor
+252802|V|248201,256734|30 Merchant's Favor
+252803|V|248201,256734|30 Merchant's Favor
+252805|V|248201,256734|30 Merchant's Favor
+252806|V|248201,256734|30 Merchant's Favor
+252807|V|248201,256734|30 Merchant's Favor
+252808|V|248201,256734|30 Merchant's Favor
+252809|V|248201,256734|30 Merchant's Favor
+252810|V|248201,256734|30 Merchant's Favor
+252820|V|248201,256734|30 Merchant's Favor
+252821|V|248201,256734|30 Merchant's Favor
+252822|V|248201,256734|30 Merchant's Favor
+252823|V|248201,256734|30 Merchant's Favor
+252824|V|248201,256734|30 Merchant's Favor
+252825|V|248201,256734|30 Merchant's Favor
 252826|V|258306
 252827|V|258306
 252828|V|258306
@@ -5813,51 +5817,51 @@ FGT.GEARLINKS_FOREVER = [==[
 252830|V|258306
 252831|V|258306
 252832|V|258306
-252836|V|248201|60 Merchant's Favor
-252837|V|248201|60 Merchant's Favor
-252838|V|248201|60 Merchant's Favor
-252839|V|248201|60 Merchant's Favor
-252840|V|248201|60 Merchant's Favor
-252841|V|248201|60 Merchant's Favor
-252842|V|248201|60 Merchant's Favor
-252848|V|248201|60 Merchant's Favor
-252849|V|248201|60 Merchant's Favor
-252850|V|248201|60 Merchant's Favor
-252851|V|248201|60 Merchant's Favor
-252852|V|248201|60 Merchant's Favor
-252853|V|248201|90 Merchant's Favor
-252854|V|248201|90 Merchant's Favor
-252855|V|248201|90 Merchant's Favor
-252856|V|248201|90 Merchant's Favor
-252857|V|248201|90 Merchant's Favor
-252860|V|248201|90 Merchant's Favor
-252861|V|248201|90 Merchant's Favor
-252862|V|248201|90 Merchant's Favor
-252863|V|248201|90 Merchant's Favor
-252864|V|248201|90 Merchant's Favor
-252872|V|248201|90 Merchant's Favor
-252873|V|248201|90 Merchant's Favor
-252874|V|248201|90 Merchant's Favor
-252875|V|248201|90 Merchant's Favor
-252876|V|248201|90 Merchant's Favor
+252836|V|248201,256734|60 Merchant's Favor
+252837|V|248201,256734|60 Merchant's Favor
+252838|V|248201,256734|60 Merchant's Favor
+252839|V|248201,256734|60 Merchant's Favor
+252840|V|248201,256734|60 Merchant's Favor
+252841|V|248201,256734|60 Merchant's Favor
+252842|V|248201,256734|60 Merchant's Favor
+252848|V|248201,256734|60 Merchant's Favor
+252849|V|248201,256734|60 Merchant's Favor
+252850|V|248201,256734|60 Merchant's Favor
+252851|V|248201,256734|60 Merchant's Favor
+252852|V|248201,256734|60 Merchant's Favor
+252853|V|248201,256734|90 Merchant's Favor
+252854|V|248201,256734|90 Merchant's Favor
+252855|V|248201,256734|90 Merchant's Favor
+252856|V|248201,256734|90 Merchant's Favor
+252857|V|248201,256734|90 Merchant's Favor
+252860|V|248201,256734|90 Merchant's Favor
+252861|V|248201,256734|90 Merchant's Favor
+252862|V|248201,256734|90 Merchant's Favor
+252863|V|248201,256734|90 Merchant's Favor
+252864|V|248201,256734|90 Merchant's Favor
+252872|V|248201,256734|90 Merchant's Favor
+252873|V|248201,256734|90 Merchant's Favor
+252874|V|248201,256734|90 Merchant's Favor
+252875|V|248201,256734|90 Merchant's Favor
+252876|V|248201,256734|90 Merchant's Favor
 252877|Q|90854
 252883|Q|92817
-252900|V|248201|60 Merchant's Favor
-252901|V|248201|60 Merchant's Favor
-252902|V|248201|60 Merchant's Favor
-252903|V|248201|60 Merchant's Favor
-252904|V|248201|90 Merchant's Favor
-252905|V|248201|90 Merchant's Favor
-252906|V|248201|90 Merchant's Favor
-252907|V|248201|90 Merchant's Favor
-252910|V|248201|90 Merchant's Favor
-252911|V|248201|90 Merchant's Favor
-252912|V|248201|90 Merchant's Favor
-252913|V|248201|90 Merchant's Favor
-252922|V|248201|90 Merchant's Favor
-252923|V|248201|90 Merchant's Favor
-252924|V|248201|90 Merchant's Favor
-252925|V|248201|90 Merchant's Favor
+252900|V|248201,256734|60 Merchant's Favor
+252901|V|248201,256734|60 Merchant's Favor
+252902|V|248201,256734|60 Merchant's Favor
+252903|V|248201,256734|60 Merchant's Favor
+252904|V|248201,256734|90 Merchant's Favor
+252905|V|248201,256734|90 Merchant's Favor
+252906|V|248201,256734|90 Merchant's Favor
+252907|V|248201,256734|90 Merchant's Favor
+252910|V|248201,256734|90 Merchant's Favor
+252911|V|248201,256734|90 Merchant's Favor
+252912|V|248201,256734|90 Merchant's Favor
+252913|V|248201,256734|90 Merchant's Favor
+252922|V|248201,256734|90 Merchant's Favor
+252923|V|248201,256734|90 Merchant's Favor
+252924|V|248201,256734|90 Merchant's Favor
+252925|V|248201,256734|90 Merchant's Favor
 252933|Q|90854
 253890|V|248202,256735|30 Merchant's Favor
 253892|V|248202,256735|30 Merchant's Favor
@@ -7332,7 +7336,10 @@ FGT.GEARQUESTS_FOREVER = [==[
 5057|Past Endeavors|AH||
 5060|Locked Away|AH||
 5061|Aquatic Form|A|11802|16
+5063|Cap of the Scarlet Savant|AH||60
 5064|Grimtotem Spying|AH|10537|28
+5067|Leggings of Arcana|AH||60
+5068|Breastplate of Bloodthirst|AH||60
 5081|Maxwell's Mission|AH|9560|60
 5088|Arikara|AH|4046|28
 5101|Lee's Ultimate Test Quest... of Doom!|AH||
@@ -8610,6 +8617,7 @@ FGT.GEARNPCS_FOREVER = [==[
 256730|Stondry Darkhammer|Blacksmith|A|1433|10.4|74.6|Redridge Mountains
 256732|Alynsia|Enchanter|A|1433|11.2|71.6|Redridge Mountains
 256733|Fritz Fizzle|Engineer|A|1433|10.4|74.3|Redridge Mountains
+256734|Daniel Stitchsong|Leatherworker|A|1433|10.0|72.9|Redridge Mountains
 256735|Mivin Shadowweave|Tailor|A|1433|10.0|72.9|Redridge Mountains
 257062|Jezap Jinglesprocket|Fight Promoter|H|2548|65.6|21.2|Riverglades
 257421|Tephri Thriceforged|Weapon Merchant|AH|2521|44.8|44.2|Zephras Isle

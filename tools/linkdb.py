@@ -30,6 +30,11 @@ HOSTS = {"classic": "https://classic.warcraftdb.com/api/data/node/",
          "forever": "https://forever.warcraftdb.com/api/data/node/"}
 CACHE = os.path.join(ROOT, "tools", ".cache", "warcraftdb")
 MAX_VENDORS = 12  # per item; the game picks one for the set's faction
+# Forever's site lists only the vendors players have seen: the Azeroth Commerce Authority's
+# Alliance leatherworker in Redridge (Daniel Stitchsong) has no wares there, so every
+# pattern Pawani sells read "(Horde only)" (Karl 2026-12-13: Pattern: Brawler's Leather Hood).
+# Horde vendor -> its Alliance counterpart, added wherever the Horde one sells.
+COUNTERPARTS = {"forever": {248201: 256734}}
 
 
 def clean(s):
@@ -126,6 +131,11 @@ def gather(site):
                     picked.append(npc)
                     vendors[npc] = side
                     costs.add(token_cost(r))
+            for npc in list(picked):
+                twin = COUNTERPARTS.get(site, {}).get(npc)
+                if twin and twin not in picked:
+                    picked.append(twin)
+                    vendors.setdefault(twin, "A" if vendors.get(npc) == "H" else "H")
             if picked:
                 # a price in a currency or token ("30 Merchant's Favor") when every vendor asks the same
                 cost = costs.pop() if len(costs) == 1 else ""
