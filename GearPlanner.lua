@@ -3341,14 +3341,16 @@ function WI.Read()
     WI.result = result
     local lines = {}
     if result then
-        local items, enchants = 0, 0
+        local items, enchants, bonuses = 0, 0, 0
         for _ in pairs(result.slots) do items = items + 1 end
         for _ in pairs(result.enchants) do enchants = enchants + 1 end
+        for _ in pairs(result.bonuses) do bonuses = bonuses + 1 end
         local head = {}
         if result.class then head[#head + 1] = ClassName(result.class) end
         if result.level then head[#head + 1] = "Level " .. result.level end
         head[#head + 1] = items .. (items == 1 and " item" or " items")
         if enchants > 0 then head[#head + 1] = enchants .. (enchants == 1 and " enchant" or " enchants") end
+        if bonuses > 0 then head[#head + 1] = bonuses .. (bonuses == 1 and " random bonus" or " random bonuses") end
         lines[1] = table.concat(head, " · ")
         if #result.missing > 0 then
             local names = {}
@@ -3360,6 +3362,10 @@ function WI.Read()
         end
         if result.skipped > 0 then
             lines[#lines + 1] = "|cffd9b38c" .. result.skipped .. (result.skipped == 1 and " enchant" or " enchants")
+                .. " the planner doesn't know will be left out.|r"
+        end
+        if result.skippedBonuses > 0 then
+            lines[#lines + 1] = "|cffd9b38c" .. result.skippedBonuses .. (result.skippedBonuses == 1 and " random bonus" or " random bonuses")
                 .. " the planner doesn't know will be left out.|r"
         end
         local who = Who()
@@ -3440,6 +3446,10 @@ function WI.Import()
     if next(result.enchants) then
         build.enchants = {}
         for slot, spell in pairs(result.enchants) do build.enchants[slot] = spell end
+    end
+    if next(result.bonuses) then
+        build.bonuses = {}
+        for slot, bonus in pairs(result.bonuses) do build.bonuses[slot] = bonus end
     end
     store.builds[#store.builds + 1] = build; store.selected = build.id
     WI.Close(true); Choose(build)

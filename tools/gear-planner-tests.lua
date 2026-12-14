@@ -2351,6 +2351,11 @@ do
     assert(select(2, Cat.ReadWowheadLink(PACKED:sub(1, -3))) == Cat.WOWHEAD_UNKNOWN, "a cut-off packed link is refused")
     assert(select(2, Cat.ReadWowheadLink(PACKED .. "AA")) == Cat.WOWHEAD_UNKNOWN, "a packed link with letters left over is refused")
     assert(select(2, Cat.ReadWowheadLink(CODE:sub(1, -5))) == Cat.WOWHEAD_UNKNOWN, "a cut-off link is refused")
+    -- random bonuses: Ivycloth Cloak of Arcane Wrath (1803) comes across; a bonus Shimmering Armor never rolls doesn't
+    local BONUS = "EAAUAAAAChgPyIiwLrhgFxWH4QJ_"
+    local rb = assert(Cat.ReadWowheadLink(BONUS))
+    assert(rb.bonuses[15] == 1803 and rb.records[1].bonus == 1803, "a packed link's random bonus is kept")
+    assert(rb.slots[5] == 6567 and not rb.bonuses[5] and rb.skippedBonuses == 1, "a bonus the item doesn't roll is left out")
     assert(select(2, Cat.ReadWowheadLink("https://www.wowhead.com/classic/gear-planner/rogue/human")) == "This link has no gear in it.",
         "an empty planner link says so")
     -- items the planner doesn't know are listed, and their enchants left out
@@ -2388,13 +2393,24 @@ do
     assert(#store.builds == before + 1 and made.name == "Wowhead Rogue" and made.level == 60, "a new set named for the class")
     assert(made.slots[16] == 12590 and made.enchants and made.enchants[16] == 20034, "items and enchants are in the new set")
     assert(store.selected == made.id, "the new set opens")
+    assert(made.bonuses == nil, "a link without random bonuses plans none")
+    text(WI.box, BONUS)
+    preview = WI.preview:GetText() or ""
+    assert(preview:find("1 random bonus", 1, true) and preview:find("1 random bonus the planner doesn't know", 1, true),
+        "the preview counts random bonuses, and the ones left out: " .. preview)
+    click(WI.import)
+    local rolled = store.builds[#store.builds]
+    -- (WoW Forever plans its own bonus of that name in place of Classic's 1803)
+    local planned = rolled.bonuses and rolled.bonuses[15] and Cat.BonusEntry(Cat.Get(9794), rolled.bonuses[15])
+    assert(rolled ~= made and planned and planned.name == "of Arcane Wrath" and not rolled.bonuses[5], "the random bonus is planned")
+    for i, b in ipairs(store.builds) do if b == rolled then table.remove(store.builds, i) end end
     for _ = 1, 60 do local fn = WI.driver:GetScript("OnUpdate"); if not fn then break end; fn(WI.driver, 0.05) end
     assert(not WI.frame:IsShown(), "the window fades away")
     if openBuild then assert(openBuild.slots[1] == openSlots, "the set that was open is untouched") end
     for i, b in ipairs(store.builds) do if b == made then table.remove(store.builds, i) end end
     store.selected = open
     F.ShowTab("tracker")
-    print("  Wowhead import: reads the link, refuses what it can't, previews and makes a new set")
+    print("  Wowhead import: reads the link with its random bonuses, refuses what it can't, previews and makes a new set")
 end
 
 -- Vendor and quest steps link who to see and where (GearLinks.lua, tools/linkdb.py)

@@ -1492,13 +1492,15 @@ C.WOWHEAD_UNKNOWN = "This Wowhead link uses a format the planner can't read yet.
 local function NewLinkResult(classPart, level)
     return { class = classPart and C.WOWHEAD_CLASSES[classPart:lower()],
         level = (level and level >= 1 and level <= 60) and level or nil,
-        records = {}, slots = {}, enchants = {}, missing = {}, skipped = 0, seen = {} }
+        records = {}, slots = {}, enchants = {}, bonuses = {}, missing = {}, skipped = 0, skippedBonuses = 0, seen = {} }
 end
--- One item from the link; false when the slot is impossible or repeated.
-local function AddLinkRecord(result, slot, itemId, spell)
+-- One item from the link; false when the slot is impossible or repeated. bonus: the random bonus
+-- ("of Arcane Wrath") the packed links carry, kept only when the item rolls it in this client.
+local function AddLinkRecord(result, slot, itemId, spell, bonus)
     if slot < 1 or slot > 19 or result.seen[slot] then return false end
     result.seen[slot] = true
-    local record = { slot = slot, item = itemId, spell = spell }
+    if bonus == 0 then bonus = nil end
+    local record = { slot = slot, item = itemId, spell = spell, bonus = bonus }
     result.records[#result.records + 1] = record
     local item = C.Get(itemId)
     if item then
@@ -1507,9 +1509,14 @@ local function AddLinkRecord(result, slot, itemId, spell)
             if C.EnchantFits(spell, item) then result.enchants[slot] = spell
             else result.skipped = result.skipped + 1 end
         end
+        if bonus then
+            if C.BonusEntry(item, bonus) then result.bonuses[slot] = bonus
+            else result.skippedBonuses = result.skippedBonuses + 1 end
+        end
     else
         result.missing[#result.missing + 1] = itemId
         if spell then result.skipped = result.skipped + 1 end
+        if bonus then result.skippedBonuses = result.skippedBonuses + 1 end
     end
     return true
 end
@@ -1526,6 +1533,8 @@ end
 -- code's length and letters, from version 5 the legacy calculator's length and letters, then the
 -- item count and per item: flags, slot, item, the random enchant, upgrade and reforge when flagged,
 -- gems and enchants by count, and finally the shapeshift form. Every letter must be used up.
+-- The random enchant is read as the planner's bonus id (Classic's ItemRandomProperties id, Forever's
+-- bonus list id). Unverified against a link Wowhead made; a value the item doesn't roll is left out.
 local PACKED_VERSION_MAX = 5
 local function ReadPackedCode(code, classPart, version)
     if version > PACKED_VERSION_MAX then return nil, C.WOWHEAD_UNKNOWN end
@@ -1571,7 +1580,7 @@ local function ReadPackedCode(code, classPart, version)
     local count = Num()
     for _ = 1, count do
         local flags = Num()
-        local random, upgrade, reforge
+        local random, upgrade, reforge, bonus
         if version >= 3 then
             random, upgrade, reforge = flags % 256 >= 128, flags % 128 >= 64, flags % 64 >= 32
         else
@@ -1579,7 +1588,7 @@ local function ReadPackedCode(code, classPart, version)
         end
         local gems, enchants = math.floor(flags / 4) % 8, flags % 4
         local slot, itemId = Num(), Num()
-        if random then Num() end
+        if random then bonus = Num() end
         if upgrade then Num() end
         if reforge then Num() end
         for _ = 1, gems do Num() end
@@ -1588,17 +1597,17 @@ local function ReadPackedCode(code, classPart, version)
             local e = Num()
             if not spell and e > 0 then spell = e end
         end
-        if overrun or not AddLinkRecord(result, slot, itemId, spell) then return nil, C.WOWHEAD_UNKNOWN end
+        if overrun or not AddLinkRecord(result, slot, itemId, spell, bonus) then return nil, C.WOWHEAD_UNKNOWN end
     end
     if pos <= #o then Num() end -- shapeshift form, left off when there is none
     if overrun or pos <= #o then return nil, C.WOWHEAD_UNKNOWN end
     return FinishLinkResult(result)
 end
 -- Read a pasted planner link, or just its code. Returns nil for empty text; nil and a message for
--- text it can't read; otherwise { class, level, records, slots, enchants, missing, skipped }:
--- records is every item the link holds ({ slot, item, spell }), slots and enchants only what the
--- planner knows (enchants that fit their item), missing the item ids it doesn't, skipped the
--- number of enchants left out.
+-- text it can't read; otherwise { class, level, records, slots, enchants, bonuses, missing, skipped,
+-- skippedBonuses }: records is every item the link holds ({ slot, item, spell, bonus }), slots,
+-- enchants and bonuses only what the planner knows (enchants that fit their item, bonuses it rolls),
+-- missing the item ids it doesn't, skipped and skippedBonuses the enchants and bonuses left out.
 function C.ReadWowheadLink(text)
     text = (text or ""):match("^%s*(.-)%s*$")
     if text == "" then return nil end

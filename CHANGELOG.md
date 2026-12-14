@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world.
+- Changed Import from Wowhead to keep random bonuses ("of Arcane Wrath") along with items and enchants.
 
 ## 2.22.1
 
