@@ -9024,15 +9024,62 @@ function FGT.UpdateGearFocus(goal)
     dd:Show()
 end
 
--- Dims a step row the Show menu leaves out (or brings it back): its words, checkbox and icon.
-function FGT.DimStepRow(row, dim)
+-- The Show menu's mark on a step row. A row it leaves out goes grey and faint: its words
+-- (item links lose their quality colors), checkbox and icon. A row it keeps has its slot name
+-- lit in gold with a faint glow behind it (Karl, 2026-12-14). Neither, with lit unset, resets it.
+function FGT.DimStepRow(row, dim, lit)
     local a = dim and FGT.FOCUS_DIM or 1
-    row.focusDim = dim and true or nil
+    row.focusDim = (dim or lit) and true or nil
     row.text:SetAlpha(a); row.num:SetAlpha(a); row.box:SetAlpha(a)
     if row.levelText then row.levelText:SetAlpha(a) end
     if row.icon then
         row.icon:SetAlpha((row.isDone and 0.5 or 1) * a)
-        if dim and row.icon.tex then row.icon.tex:SetDesaturated(true) end
+        if row.icon.tex then row.icon.tex:SetDesaturated((dim or row.isDone) and true or false) end
+    end
+    if dim then
+        local text = row.text:GetText()
+        if type(text) == "string" then
+            -- the icons inside the words grey too: the map pin swaps to its grey copy, the red
+            -- warning (white art, tinted) takes a grey tint, the quest "!" its dimmed copy
+            local pin = FGT.Icon("map-location") .. ":"
+            local swaps = { { pin, FGT.Icon("map-location-grey") .. ":" }, { ":255:90:74|t", ":150:150:150|t" } }
+            for _, pair in ipairs(FGT.LINK_ICONS or FGT.EMPTY) do swaps[#swaps + 1] = pair end
+            for _, pair in ipairs(swaps) do
+                local plain, grey = pair[1], pair[2]
+                local s, e = text:find(plain, 1, true)
+                while s do
+                    text = text:sub(1, s - 1) .. grey .. text:sub(e + 1)
+                    s, e = text:find(plain, s + #grey, true)
+                end
+            end
+            row.text:SetText((text:gsub("|cff(%x%x)(%x%x)(%x%x)", function(r, g, b)
+                local v = (tonumber(r, 16) * 0.3 + tonumber(g, 16) * 0.59 + tonumber(b, 16) * 0.11)
+                v = math.floor(v + 0.5)
+                return string.format("|cff%02x%02x%02x", v, v, v)
+            end)))
+        end
+        row.text:SetTextColor(C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3])
+        row.num:SetTextColor(C.SUBTEXT[1], C.SUBTEXT[2], C.SUBTEXT[3])
+    elseif lit then
+        row.num:SetTextColor(C.TITLE[1], C.TITLE[2], C.TITLE[3])
+    end
+    if lit and not row.slotGlow then
+        row.slotGlow = row:CreateTexture(nil, "BACKGROUND", nil, 1)
+        row.slotGlow:SetTexture("Interface\\AddOns\\" .. ADDON .. "\\Media\\glow")
+        row.slotGlow:SetBlendMode("ADD")
+        row.slotGlow:SetVertexColor(C.ACCENT[1], C.ACCENT[2], C.ACCENT[3], 0.16)
+    end
+    if row.slotGlow then
+        if lit then
+            -- sized to the word, a little wider and taller, so it reads as light around it
+            local w = math.max(24, (row.num:GetStringWidth() or 30) + 26)
+            row.slotGlow:ClearAllPoints()
+            row.slotGlow:SetPoint("CENTER", row.num, "LEFT", w / 2 - 13, 0)
+            row.slotGlow:SetSize(w, 26)
+            row.slotGlow:Show()
+        else
+            row.slotGlow:Hide()
+        end
     end
 end
 
@@ -10592,7 +10639,7 @@ RefreshSteps = function(goal, view)
         if focus and FGT.GearFocusMatch then
             local match = FGT.GearFocusMatch(goal, entry, focus, IsStepDone(goal.id, i))
             if match ~= nil then focusMatch = match end
-            FGT.DimStepRow(row, not focusMatch)
+            FGT.DimStepRow(row, not focusMatch, focusMatch)
         end
         row:Show()
         FGT.PlaceGuideEntry(row, "step:" .. i, yOffset, complete, nil, view)

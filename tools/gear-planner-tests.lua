@@ -925,7 +925,20 @@ do
     -- (rows dim through F.DimStepRow; the harness's frames don't list their children)
     local dimCalls = {}
     local dimRow = F.DimStepRow
-    F.DimStepRow = function(row, dim) dimCalls[#dimCalls + 1] = dim and true or false; return dimRow(row, dim) end
+    local lit, grey = 0, 0
+    F.DimStepRow = function(row, dim, on)
+        dimCalls[#dimCalls + 1] = dim and true or false
+        dimRow(row, dim, on)
+        if on and row.slotGlow then lit = lit + 1 end
+        local text = dim and row.text:GetText()
+        if type(text) == "string" then
+            for r, g, b in text:gmatch("|cff(%x%x)(%x%x)(%x%x)") do
+                if r ~= g or g ~= b then grey = -1000 end
+            end
+            if text:find("map-location:", 1, true) or text:find(":255:90:74|t", 1, true) then grey = -1000 end
+            grey = grey + 1
+        end
+    end
     local function Rows()
         local dim, bright = 0, 0
         for _, d in ipairs(dimCalls) do if d then dim = dim + 1 else bright = bright + 1 end end
@@ -939,6 +952,8 @@ do
     dd:SetValue(kind); dd.onChange(kind)
     local dim, bright = Rows()
     assert(bright > 0, "the chosen kind's items stay bright")
+    assert(lit == bright, "the chosen kind's rows light their slot names")
+    assert(grey == dim, "the other rows go grey, links included")
     assert(dd.label:GetText():find("Show:", 1, true), "the menu names what it shows")
     dd:SetValue("all"); dd.onChange("all")
     dim = Rows()
