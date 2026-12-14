@@ -1449,6 +1449,7 @@ FGT.GEARDB = {
 280929|4|65|60|2|404|Interface\Icons\inv_shoulder_plate_raidpaladinhyjalc60_d_01|3|100003||0|Justice Spaulders|||1
 280454|4|65|60|128|401|Interface\Icons\inv_shoulder_cloth_raidmagehyjalc60_d_01|3|100012||0|Manaflare Mantle|||1
 280923|4|65|60|16|401|Interface\Icons\inv_shoulder_r_cloth_raidpriesthyjalc60_d_01|3|100008||0|Mantle of Conviction|||1
+279482|4|65|60|0|402|135035|2|0||0|Mantle of Malignant Ascension||t15,i11,S25,H25,c1|1
 278212|4|65|60|0|402|135050|2|0||0|Mantle of the Greatstag||a11,t24,p16,d7|1
 278425|4|65|60|0|404|135053|2|0||0|Patient Terror Pauldrons||t19,i14,p16,S8,H24|1
 280917|4|65|60|16|401|Interface\Icons\inv_shoulder_r_cloth_raidpriesthyjalc60_d_01|3|100007||0|Pauldrons of Conviction|||1
@@ -2214,6 +2215,7 @@ FGT.GEARDB = {
 272528|4|65|60|8|402|132638|2|393|H|0|Premier Warlord's Shadowhide Breastplate||t37,A32,c1|1
 273405|4|65|60|1024|402|132638|2|2079|H|0|Premier Warlord's Wyrmhide Hauberk||t34,i15,S14,H14,c1|1
 19685|3|65|60|0|402|132718|1|441||0|Primal Batskin Jerkin||a32,t6,h1|2
+280210|4|65|60|0|403|132723|2|0||0|Ritualforged Breastplate||a19,s20,t20,S22,H22|1
 19904|4|65|60|0|403|132743|0|0||0|Runed Bloodstained Hauberk||t19,i15,A58,c1|1
 278935|4|65|60|0|402|132715|2|0||0|Scarletfang Vest||a33,h2|1
 280955|4|65|60|64|403|Interface\Icons\inv_chest_mail_raidshamanhyjalc60_d_01|3|100010||0|Spiritcaller Armor|||1
@@ -4736,6 +4738,7 @@ FGT.GEARDB = {
 279492|4|65|60|0|403|132535|2|0||0|Boots of Gentle Rain||t15,i16,S11,H33|1
 280889|4|65|60|256|401|Interface\Icons\inv_boot_cloth_raidwarlockhyjalc60_d_01|3|100013||0|Demonheart Boots|||1
 279263|4|65|60|0|404|132583|2|0||0|Depleted Thorium Sabatons||s14,t21,S21|2
+278459|4|65|60|0|404|132587|2|0||0|Direclaw Greaves||s24,i8,c1|1
 278961|4|65|60|0|404|132585|2|0||0|Earthshaker Sabatons||s18,t19|1
 278253|4|65|60|0|404|132586|2|0||0|Fallen Grove Sabatons||t21,p13,S10,H29|1
 278522|4|65|60|0|402|132542|2|0||0|Footpads of the Sisterhood||t15,i11,p21,S11,H33|1
