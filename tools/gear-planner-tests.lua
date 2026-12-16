@@ -2352,10 +2352,19 @@ do
     assert(select(2, Cat.ReadWowheadLink(PACKED .. "AA")) == Cat.WOWHEAD_UNKNOWN, "a packed link with letters left over is refused")
     assert(select(2, Cat.ReadWowheadLink(CODE:sub(1, -5))) == Cat.WOWHEAD_UNKNOWN, "a cut-off link is refused")
     -- random bonuses: Ivycloth Cloak of Arcane Wrath (1803) comes across; a bonus Shimmering Armor never rolls doesn't
-    local BONUS = "EAAUAAAAChgPyIiwLrhgFxWH4QJ_"
+    local BONUS = "EAAUAAAAChgPyIiwn2hgFxWH4oke"
     local rb = assert(Cat.ReadWowheadLink(BONUS))
     assert(rb.bonuses[15] == 1803 and rb.records[1].bonus == 1803, "a packed link's random bonus is kept")
     assert(rb.slots[5] == 6567 and not rb.bonuses[5] and rb.skippedBonuses == 1, "a bonus the item doesn't roll is left out")
+    -- a Forever bonus, as Wowhead's Forever planner reads it: Coral Band of Agility (12728, packed as 25457)
+    local CORAL = "https://www.wowhead.com/forever/gear-planner/hunter/night-elf/FQCUAAAAAQAB41Y4BC47a08AosDADxD8BFwPZzFkAGySDBHySK8AqE0BIwBBzElBJwhixpDBKxMyzHXAL49ZyhgMyq619RAN46dyAOxkyBPxURzBLBQ407LxpRBSwetwtn"
+    local fb = assert(Cat.ReadWowheadLink(CORAL))
+    assert(#fb.records == 16 and fb.level == 20 and fb.records[11].item == 11994 and fb.records[11].bonus == 12728,
+        "a Forever bonus is read by its bonus list id")
+    if F.isForever then
+        assert(fb.bonuses[12] == 12728 and Cat.BonusName(Cat.Get(11994), 12728) == "Coral Band of Agility"
+            and fb.skippedBonuses == 0, "Coral Band of Agility comes across on Forever")
+    end
     assert(select(2, Cat.ReadWowheadLink("https://www.wowhead.com/classic/gear-planner/rogue/human")) == "This link has no gear in it.",
         "an empty planner link says so")
     -- items the planner doesn't know are listed, and their enchants left out

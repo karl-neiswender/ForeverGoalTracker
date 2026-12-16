@@ -1533,8 +1533,10 @@ end
 -- code's length and letters, from version 5 the legacy calculator's length and letters, then the
 -- item count and per item: flags, slot, item, the random enchant, upgrade and reforge when flagged,
 -- gems and enchants by count, and finally the shapeshift form. Every letter must be used up.
--- The random enchant is read as the planner's bonus id (Classic's ItemRandomProperties id, Forever's
--- bonus list id). Unverified against a link Wowhead made; a value the item doesn't roll is left out.
+-- The random enchant is a signed number, its sign in the lowest bit: twice a Classic ItemRandomProperties
+-- id, or twice a Forever bonus list id plus one (Wowhead keeps those as negative ids). Checked on
+-- Wowhead's Forever planner, 2026-12-15: 25457 is bonus 12728, "of Agility". The two kinds of id don't
+-- overlap, so the planner needs no sign; a bonus the item doesn't roll is left out.
 local PACKED_VERSION_MAX = 5
 local function ReadPackedCode(code, classPart, version)
     if version > PACKED_VERSION_MAX then return nil, C.WOWHEAD_UNKNOWN end
@@ -1588,7 +1590,7 @@ local function ReadPackedCode(code, classPart, version)
         end
         local gems, enchants = math.floor(flags / 4) % 8, flags % 4
         local slot, itemId = Num(), Num()
-        if random then bonus = Num() end
+        if random then bonus = math.floor(Num() / 2) end
         if upgrade then Num() end
         if reforge then Num() end
         for _ = 1, gems do Num() end
