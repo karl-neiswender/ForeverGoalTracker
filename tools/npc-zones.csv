@@ -196,6 +196,7 @@ classic,1069,Wetlands
 classic,1094,Stranglethorn Vale
 classic,1096,Stranglethorn Vale
 classic,1097,Stranglethorn Vale
+classic,1108,Stranglethorn Vale
 classic,1109,Westfall
 classic,1110,Duskwood
 classic,1112,Wetlands
@@ -362,6 +363,7 @@ classic,2570,Arathi Highlands
 classic,2571,Arathi Highlands
 classic,2572,Arathi Highlands
 classic,2573,Arathi Highlands
+classic,2574,Arathi Highlands
 classic,2577,Arathi Highlands
 classic,2582,Arathi Highlands
 classic,2584,Arathi Highlands
@@ -403,6 +405,7 @@ classic,2855,Orgrimmar
 classic,2857,Orgrimmar
 classic,2907,Badlands
 classic,2931,Badlands
+classic,2932,Badlands
 classic,2960,Mulgore
 classic,3068,Mulgore
 classic,3117,Durotar
@@ -506,6 +509,7 @@ classic,3927,Shadowfang Keep
 classic,3928,Ashenvale
 classic,3947,The Deadmines
 classic,3974,Scarlet Monastery
+classic,3975,Scarlet Monastery
 classic,3976,Scarlet Monastery
 classic,3977,Scarlet Monastery
 classic,3983,Scarlet Monastery
@@ -615,6 +619,8 @@ classic,4635,Desolace
 classic,4639,Desolace
 classic,4640,Desolace
 classic,4641,Desolace
+classic,4646,Desolace
+classic,4647,Desolace
 classic,4649,Desolace
 classic,4651,Desolace
 classic,4665,Desolace
@@ -846,6 +852,8 @@ classic,7795,Zul'Farrak
 classic,7797,Zul'Farrak
 classic,7800,Gnomeregan
 classic,7805,Tanaris
+classic,7847,Tanaris
+classic,7855,Tanaris
 classic,7856,Tanaris
 classic,7864,Azshara
 classic,7872,The Barrens
@@ -958,6 +966,7 @@ classic,9817,Blackrock Spire
 classic,9818,Blackrock Spire
 classic,9819,Blackrock Spire
 classic,10043,Blackrock Depths
+classic,10080,Zul'Farrak
 classic,10081,Zul'Farrak
 classic,10082,Zul'Farrak
 classic,10083,Blackrock Spire
@@ -1121,6 +1130,7 @@ classic,11794,Maraudon
 classic,11858,Stonetalon Mountains
 classic,11881,Silithus
 classic,11911,Stonetalon Mountains
+classic,11937,Desolace
 classic,11949,Alterac Valley
 classic,12127,Alterac Valley
 classic,12128,Western Plaguelands
@@ -1343,6 +1353,7 @@ forever,1020,Wetlands
 forever,1021,Wetlands
 forever,1023,Wetlands
 forever,1024,Wetlands
+forever,1025,Wetlands
 forever,1027,Wetlands
 forever,1031,Wetlands
 forever,1032,Wetlands
@@ -1353,6 +1364,7 @@ forever,1051,Wetlands
 forever,1053,Wetlands
 forever,1096,Stranglethorn Vale
 forever,1097,Stranglethorn Vale
+forever,1108,Stranglethorn Vale
 forever,1109,Westfall
 forever,1117,Dun Morogh
 forever,1152,Stranglethorn Vale
@@ -1458,6 +1470,7 @@ forever,2570,Arathi Highlands
 forever,2571,Arathi Highlands
 forever,2572,Arathi Highlands
 forever,2573,Arathi Highlands
+forever,2574,Arathi Highlands
 forever,2582,Arathi Highlands
 forever,2585,Arathi Highlands
 forever,2586,Arathi Highlands
@@ -1486,6 +1499,7 @@ forever,2852,Teldrassil
 forever,2855,Orgrimmar
 forever,2857,Orgrimmar
 forever,2931,Badlands
+forever,2932,Badlands
 forever,2960,Mulgore
 forever,3117,Durotar
 forever,3118,Durotar
@@ -1578,6 +1592,7 @@ forever,3927,Shadowfang Keep
 forever,3928,Ashenvale
 forever,3947,The Deadmines
 forever,3974,Scarlet Monastery
+forever,3975,Scarlet Monastery
 forever,3976,Scarlet Monastery
 forever,3977,Scarlet Monastery
 forever,3983,Scarlet Monastery
@@ -1677,6 +1692,8 @@ forever,4635,Desolace
 forever,4639,Desolace
 forever,4640,Desolace
 forever,4641,Desolace
+forever,4646,Desolace
+forever,4647,Desolace
 forever,4649,Desolace
 forever,4651,Desolace
 forever,4665,Desolace
@@ -1877,6 +1894,9 @@ forever,7726,Feralas
 forever,7795,Zul'Farrak
 forever,7797,Zul'Farrak
 forever,7800,Gnomeregan
+forever,7847,Tanaris
+forever,7855,Tanaris
+forever,7856,Tanaris
 forever,7864,Azshara
 forever,7872,The Barrens
 forever,7873,The Barrens
@@ -1972,6 +1992,7 @@ forever,9817,Blackrock Spire
 forever,9818,Blackrock Spire
 forever,9819,Blackrock Spire
 forever,10043,Blackrock Depths
+forever,10080,Zul'Farrak
 forever,10081,Zul'Farrak
 forever,10082,Zul'Farrak
 forever,10083,Blackrock Spire
@@ -2115,6 +2136,7 @@ forever,11792,Maraudon
 forever,11794,Maraudon
 forever,11858,Stonetalon Mountains
 forever,11911,Stonetalon Mountains
+forever,11937,Desolace
 forever,11949,Alterac Valley
 forever,12127,Alterac Valley
 forever,12179,Silithus
@@ -2244,6 +2266,7 @@ forever,258573,Riverglades
 forever,258574,Riverglades
 forever,258588,Riverglades
 forever,258792,The Drowned City
+forever,258964,Krol'dok Stronghold
 forever,258968,Krol'dok Stronghold
 forever,259052,Riverglades
 forever,259054,Riverglades
@@ -2265,6 +2288,7 @@ forever,260808,Excavation Site: Wetlands
 forever,260968,Riverglades
 forever,261497,Riverglades
 forever,261711,Riverglades
+forever,261813,The Shaper's Terrace
 forever,262169,Riverglades
 forever,263196,The Drowned City
 forever,263307,Riverglades
@@ -2288,3 +2312,4 @@ forever,275044,Excavation Site: Wetlands
 forever,275045,Excavation Site: Wetlands
 forever,275046,Excavation Site: Wetlands
 forever,276198,Durotar
+forever,280422,Azshara
