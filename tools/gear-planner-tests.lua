@@ -708,6 +708,14 @@ for _, item in ipairs(Cat.Search("HandsSlot", { text = "gloves of the dawn" })) 
 end
 local helm = Cat.Get(16465)
 if F.isForever then
+    -- raid drops the Forever site lists with no zone (BOSS_PLACE, 2026-12-15) name their raid and its pin
+    for raid, ids in pairs({ ["dungeon:barrow_deeps"] = { 278607, 278616, 278929, 278931, 278938, 278958, 278963 },
+        ["dungeon:hyjal_summit"] = { 279515, 279518 } }) do
+        for _, id in ipairs(ids) do
+            local source = Cat.Source(Cat.Get(id))
+            assert(source and source.place and Cat.EntranceFor(source.place).id == raid, "raid drop has its raid's pin: " .. id)
+        end
+    end
     assert(dawn.ilvl == 61 and dawn.req == 56 and dawn.updated and Cat.ForeverStatus(dawn) == "updated", "Forever's version of an updated item")
     assert(helm.set == 0 and Cat.ForeverStatus(helm) == "updated", "Forever's PvP pieces leave the old set")
     local ring = Cat.Get(272409)

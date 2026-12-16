@@ -930,6 +930,14 @@ BOSS_PLACE["Overlord Mugg"] = "Krol'dok Stronghold"
 -- Shaper's Terrace on Wowhead's drop tables.
 BOSS_PLACE["Umbra"] = "The Drowned City"
 BOSS_PLACE["Eastgrotto Gorilla"] = "The Shaper's Terrace"
+-- Placed by hand (2026-12-15); the Forever site gives them no zone. The first four are Barrow Deeps
+-- bosses (Method's raid loot and Warcraft Tavern's boss list). Druid of the Claw (NPC 256478) and
+-- Seeping Wretch (NPC 265016) are Hyjal Summit trash (Wowhead's NPC pages, Method's trash loot).
+for _, who in ipairs({ "Chillhowl", "Elder Tangleclaw", "Khalith the Dreadspinner", "Well of Sorrow" }) do
+    BOSS_PLACE[who] = "The Barrow Deeps"
+end
+BOSS_PLACE["Druid of the Claw"] = "Hyjal Summit"
+BOSS_PLACE["Seeping Wretch"] = "Hyjal Summit"
 -- Scourge Invasion rare elites (all three always drop Corruptor's Scourgestone). They spawn
 -- wherever the invasion attacks, so the place has no entrance and no map pin.
 for _, who in ipairs({ "Baron Bloodbane", "Duke Ragereaver", "Death Knight Soulbearer" }) do

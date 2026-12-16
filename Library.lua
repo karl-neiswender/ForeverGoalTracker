@@ -3245,6 +3245,8 @@ local library = {
         tips = {
             "The last three bosses wait behind a locked door. The first five bosses drop shards of the Brooch of the Wardens, the key you forge once you reach Honored with The Watchers.",
             "Unsullied Owl Statuettes found inside give a large amount of reputation with The Watchers.",
+            -- Wowhead news 384247 (2026-12-15), NPC 259913. The raid achievement still counts eight bosses.
+            "A hidden ninth boss, Umbrinoth, comes after Sonya Darkhallow. Unconfirmed: players report that resurrecting Sonya after you defeat her starts the fight.",
         },
     },
     -- ---------------- Attunements and keys ----------------
