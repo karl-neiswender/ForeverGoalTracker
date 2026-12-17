@@ -4506,9 +4506,11 @@ main:HookScript("OnHide", CloseSortMenu)
 -- Library "For"). options: { { key, label, color = {r,g,b} }, ... };
 -- a { divider = true } entry draws a faint rule. dd.onChange(key) runs
 -- on a pick; dd:SetValue(key) shows a choice without calling it.
+-- host: the window its menu opens over (the main window unless given; the pop-out passes its own).
 do
     local ROW = 24
-    function FGT.NewDropdown(parent, prefix, edge)
+    function FGT.NewDropdown(parent, prefix, edge, host)
+        host = host or main
         local dd = CreateFrame("Button", nil, parent, "BackdropTemplate")
         dd:SetHeight(22)
         Etch(dd, STYLE.button, edge or 10)
@@ -4522,19 +4524,19 @@ do
         dd.caret:SetTexture(FGT.Icon("chevron"))
         dd.prefix, dd.options, dd.rows = prefix, {}, {}
 
-        local menu = CreateFrame("Frame", nil, main, "BackdropTemplate")
+        local menu = CreateFrame("Frame", nil, host, "BackdropTemplate")
         menu:SetPoint("TOPLEFT", dd, "BOTTOMLEFT", 0, -2)
         menu:SetPoint("TOPRIGHT", dd, "BOTTOMRIGHT", 0, -2)
-        menu:SetFrameLevel(main:GetFrameLevel() + 60)
+        menu:SetFrameLevel(host:GetFrameLevel() + 60)
         Etch(menu, { top = { 0.10, 0.09, 0.08 }, bottom = { 0.03, 0.03, 0.03 }, edge = { 0.78, 0.61, 0.10, 1 } }, 12)
         menu:EnableMouse(true)
         menu:Hide()
         FGT.AddDropShadow(menu)
-        local catcher = CreateFrame("Button", nil, main)
-        catcher:SetAllPoints(main)
-        catcher:SetFrameLevel(main:GetFrameLevel() + 55)
+        local catcher = CreateFrame("Button", nil, host)
+        catcher:SetAllPoints(host)
+        catcher:SetFrameLevel(host:GetFrameLevel() + 55)
         catcher:Hide()
-        dd.menu = menu
+        dd.menu, dd.catcher = menu, catcher
 
         local function Close()
             menu:Hide(); catcher:Hide()
@@ -4620,7 +4622,7 @@ do
         dd:SetScript("OnEnter", function(self) self:SetEtch(STYLE.btnHover) end)
         dd:SetScript("OnLeave", function(self) if not menu:IsShown() then self:SetEtch(STYLE.button) end end)
         catcher:SetScript("OnClick", Close)
-        main:HookScript("OnHide", Close)
+        host:HookScript("OnHide", Close)
         return dd
     end
 end
@@ -8962,8 +8964,10 @@ end
 -- chosen per goal for the session; progress never changes.
 FGT.gearFocus = {}
 FGT.FOCUS_DIM = 0.28 -- a dimmed row's alpha; a finished one only greys its text
-do
-    local dd = FGT.NewDropdown(FGT.detailBody, "Show:")
+-- The goal page and the pop-out each have one, sharing the choice in FGT.gearFocus.
+-- goalId() names the goal it filters; redraw(id) runs after a pick.
+function FGT.NewGearFocus(parent, host, goalId, redraw)
+    local dd = FGT.NewDropdown(parent, "Show:", nil, host)
     -- quiet, like Hide completed beside it: no box, only its words and the chevron
     dd:SetBackdrop(nil); dd.etchBg:Hide(); dd.etchHi:Hide()
     dd:SetHeight(16)
@@ -8979,17 +8983,20 @@ do
         self:SetWidth(math.ceil(self.label:GetStringWidth()) + 16)
     end
     dd.onChange = function(key)
-        if not selectedId then return end
-        FGT.gearFocus[selectedId] = key ~= "all" and key or nil
-        SelectGoal(selectedId, true)
+        local id = goalId()
+        if not id then return end
+        FGT.gearFocus[id] = key ~= "all" and key or nil
+        redraw(id)
     end
     dd:Hide()
-    FGT.gearFocusBtn = dd
+    return dd
 end
+FGT.gearFocusBtn = FGT.NewGearFocus(FGT.detailBody, nil, function() return selectedId end,
+    function(id) SelectGoal(id, true) end)
 
 -- Fills the Show menu for a gear set goal, each kind with how many of its items match.
-function FGT.UpdateGearFocus(goal)
-    local dd = FGT.gearFocusBtn
+function FGT.UpdateGearFocus(goal, view)
+    local dd = view and view.focus or FGT.gearFocusBtn
     local Cat = FGT.GearCatalog
     if not (goal and goal.plannerOwner and FGT.GearFocusMatch and Cat and Cat.FOCUS_KINDS) then
         dd:Hide(); dd.Close()
@@ -10439,7 +10446,8 @@ RefreshSteps = function(goal, view)
     local filter = FGT.completedStepsBtn
     if not view then filter.text:SetText(FGT.Setting("hideCompletedSteps") and "Show completed" or "Hide completed")
     filter:SetSize(math.ceil(filter.text:GetStringWidth()) + 4, 16) end
-    if not view then filter:Show(); FGT.UpdateGearFocus(goal) end
+    if not view then filter:Show() end
+    if not view or view.focus then FGT.UpdateGearFocus(goal, view) end
     -- (a pooled row a gear set's Show menu dimmed comes back for whatever it shows next)
     for _, pooled in ipairs(stepRowPool) do if pooled.focusDim then FGT.DimStepRow(pooled, false) end end
     -- icon frames on this goal's steps: blue on Forever-new goals

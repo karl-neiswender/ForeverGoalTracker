@@ -960,6 +960,7 @@ do
     Rows()
     dd:SetValue(kind); dd.onChange(kind)
     local dim, bright = Rows()
+    local firstDim = dim
     assert(bright > 0, "the chosen kind's items stay bright")
     assert(lit == bright, "the chosen kind's rows light their slot names")
     assert(grey == dim, "the other rows go grey, links included")
@@ -967,6 +968,32 @@ do
     dd:SetValue("all"); dd.onChange("all")
     dim = Rows()
     assert(dim == 0 and F.gearFocus[setGoal.id] == nil, "All items brings every row back")
+    -- the pop-out has its own Show menu, sharing the goal page's choice
+    local P = F.Popout
+    local pop = P.focus
+    Track(pop)
+    pop.SetShown = function(self, on) if on then self:Show() else self:Hide() end end
+    local progress = STUB_SERIALIZE(ForeverGoalTrackerDB.progress)
+    assert(P:Open(setGoal.id), "a gear set pops out")
+    assert(pop:IsShown() and P.strip == 22, "a popped-out gear set gets the Show menu, with room for it")
+    assert(#pop.options == #dd.options, "with the goal page's choices")
+    local fitted = P:FitTarget()
+    Rows()
+    pop:SetValue(kind); pop.onChange(kind)
+    local popDim, popBright = Rows()
+    assert(popBright == bright and popDim == firstDim, "the pop-out keeps the same items bright, and dims the same others")
+    assert(F.gearFocus[setGoal.id] == kind and pop.value == kind, "the choice is the goal's, not the window's")
+    assert(P:FitTarget() == fitted, "a choice never resizes the window")
+    P:Close(true)
+    assert(dd.value == kind, "bringing it back keeps the choice on the goal page")
+    P:Open(setGoal.id)
+    pop:SetValue("all"); pop.onChange("all")
+    assert(F.gearFocus[setGoal.id] == nil, "All items clears it")
+    assert(STUB_SERIALIZE(ForeverGoalTrackerDB.progress) == progress, "Show never changes progress")
+    ForeverGoalTrackerDB.active.raid_mc = true
+    P:Open("raid_mc")
+    assert(not pop:IsShown() and P.strip == 0, "other goals have no Show menu in the pop-out, nor its space")
+    P:Close(false)
     F.DimStepRow = dimRow
     F.SelectGoal("raid_mc")
     assert(not dd:IsShown(), "other goals have no Show menu")

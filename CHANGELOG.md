@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world.
+- Added the Show menu to the pop-out window for gear set goals.
 - Changed Import from Wowhead to keep random bonuses ("of Arcane Wrath") along with items and enchants.
 - Added a hint about Umbrinoth, the hidden ninth boss, to Clear the Barrow Deeps on Forever.
 

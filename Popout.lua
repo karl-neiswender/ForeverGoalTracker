@@ -3,7 +3,7 @@ local U, S = FGT.PopoutUI, FGT.MaterialsUI
 local C = S.colors
 local P = { open = false, rows = {}, headers = {}, fraction = 1, width = 360, height = 300,
     autoFit = true, closeMain = false, shadowOpacity = 0.3, mainLevel = S.main:GetFrameLevel(),
-    unfold = 1, bodyTarget = 1, rise = 0, wash = 0, lift = 0 }
+    unfold = 1, bodyTarget = 1, rise = 0, wash = 0, lift = 0, strip = 0 }
 FGT.Popout = P
 
 -- Window geometry (UI units). The header and its progress bar stay put;
@@ -13,6 +13,7 @@ local BAR_Y = -32     -- top of the progress bar under the title (8 tall, Karl 2
 local BODY_TOP = 46   -- where the steps start
 local CHROME_H = 62   -- header plus bottom margin around the steps
 local COLLAPSED = 46  -- header and bar only
+local STRIP_H = 22    -- a gear set's Show menu, between the bar and the steps
 P.COLLAPSED = COLLAPSED
 
 local function Label(parent, size, text, r, g, b)
@@ -64,6 +65,18 @@ function P:Stack()
     self.segs:SetFrameLevel(level + 4)
     self.grip:SetFrameLevel(level + 6)
     self.options:SetFrameLevel(level + 60)
+    self.focus.catcher:SetFrameLevel(level + 55)
+    self.focus.menu.shadow:SetFrameLevel(level + 59)
+    self.focus.menu:SetFrameLevel(level + 60)
+end
+
+-- Room for a gear set's Show menu: the steps start under it. It sits in the clipped body, so it
+-- folds away with the steps, and it stays put while they scroll.
+function P:SetStrip(height)
+    if self.strip == height then return end
+    self.strip = height
+    self.scroll.scroll:SetPoint("TOPLEFT", 9, -4 - height)
+    self.complete:SetPoint("TOPLEFT", 11, -6 - height)
 end
 
 function P:Raise()
@@ -120,7 +133,8 @@ function P:Place(offset)
     if screenH <= 0 then screenH = GetScreenHeight() end
     screenW, screenH = screenW / scale, screenH / scale
     self.width = Clamp(self.width, math.min(280, screenW - 16), math.max(100, screenW - 16))
-    self.height = Clamp(self.height, math.min(80, screenH - 16), math.max(80, screenH - 16))
+    local least = 80 + self.strip
+    self.height = Clamp(self.height, math.min(least, screenH - 16), math.max(least, screenH - 16))
     self.left = Clamp(self.left or (screenW - self.width - 40), 8, math.max(8, screenW - self.width - 8))
     self.top = Clamp(self.top or (screenH * 0.25), 8, math.max(8, screenH - self.height - 8))
     self.frame:SetScale(scale)
@@ -129,7 +143,7 @@ function P:Place(offset)
     self.frame:SetSize(self.width, COLLAPSED + (self.height - COLLAPSED) * self.unfold)
     -- The steps keep their full size while the body slides; the clip frame
     -- trims them, so rows never re-wrap or jump mid-motion.
-    self.scroll.scroll:SetSize(math.max(50, self.width - 34), math.max(1, self.height - CHROME_H))
+    self.scroll.scroll:SetSize(math.max(50, self.width - 34), math.max(1, self.height - CHROME_H - self.strip))
     self.content:SetWidth(math.max(50, self.width - 34))
     self.scroll:Update()
     self.shadow:SetScale(scale)
@@ -178,7 +192,8 @@ function P:FitTarget()
     local screenH = UIParent:GetHeight()
     if screenH <= 0 then screenH = GetScreenHeight() end
     screenH = screenH / (FGT.windowScale or 1)
-    return Clamp(math.ceil(self.layout.height + CHROME_H), 80, math.max(80, screenH * 0.7))
+    local least = 80 + self.strip
+    return Clamp(math.ceil(self.layout.height + CHROME_H + self.strip), least, math.max(least, screenH * 0.7))
 end
 
 -- While "Fit to steps" is on, the height follows the list as it changes
@@ -350,6 +365,9 @@ function P:Refresh()
     end
     local ok, err = pcall(U.render, goal, self)
     if not ok then self.refreshing = nil; error(err) end
+    -- (goals with groups return before the flat list's Show menu: only gear sets have one)
+    if not goal.plannerOwner then self.focus:Hide() end
+    self:SetStrip(self.focus:IsShown() and STRIP_H or 0)
     local done, total = U.progress(goal)
     local finished = total > 0 and done >= total
     local section = self.singleSection and goal.sections[self.singleSection]
@@ -408,6 +426,8 @@ function P:Open(id, collapsed)
     self.bodyDriver:SetScript("OnUpdate", nil)
     self.options:Hide()
     self.options.drop:Hide() -- (no OnHide while the window itself is hidden)
+    self.focus.Close()
+    self.focus.menu.shadow:Hide()
     self.settings.lit = nil; self.settings:RefreshIcon()
     self.slotHeight, self.slotWidth, self.layout, self.hidePending = nil, nil, nil, nil
     self.skipPrevious = nil
@@ -439,6 +459,7 @@ end
 function P:ToggleCollapsed()
     if not self.open then return end
     self.options:Hide()
+    self.focus.Close()
     local goal = FGT.GoalById(self.goalId)
     if not goal then return end
     if self.singleSection then
@@ -479,6 +500,7 @@ function P:Close(dock)
     self.header:SetScript("OnUpdate", nil)
     self.grip:SetScript("OnUpdate", nil)
     self.options:Hide()
+    self.focus.Close()
     self.dragging = nil
     self:StopFollowing()
     if FGT.linkCard and FGT.linkCard:GetParent() == self.frame then FGT.CloseLinkCard() end
@@ -859,6 +881,11 @@ FGT.EnableGoalLinks(P.content)
 P.complete = Label(P.clip, 12, "Complete", C.DONE[1], C.DONE[2], C.DONE[3])
 P.complete:SetPoint("TOPLEFT", 11, -6)
 P.complete:Hide()
+-- A gear set's Show menu, as on the goal page (the choice is shared). Its menu opens over this
+-- window, so it works with the main window closed, and stays on screen near the bottom edge.
+P.focus = FGT.NewGearFocus(P.clip, frame, function() return P.goalId end, function() P:Refresh() end)
+P.focus:SetPoint("TOPLEFT", 11, -6)
+P.focus.menu:SetClampedToScreen(true)
 P.measure = Label(frame, 12, "", C.TEXT[1], C.TEXT[2], C.TEXT[3])
 P.measure:SetWidth(10000)
 P.measure:SetWordWrap(false)
@@ -1308,6 +1335,7 @@ events:SetScript("OnEvent", function(_, event)
         if open and goal then P:Open(goal, collapsed or false) end
     elseif event == "GLOBAL_MOUSE_DOWN" then
         if P.options:IsShown() and not P.options:IsMouseOver() and not P.settings:IsMouseOver() then P.options:Hide() end
+        if P.focus.menu:IsShown() and not P.focus.menu:IsMouseOver() and not P.focus:IsMouseOver() then P.focus.Close() end
         P:FocusClick()
     elseif event == "PLAYER_LOGOUT" then
         P:Save()
