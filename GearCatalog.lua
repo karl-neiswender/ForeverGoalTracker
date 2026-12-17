@@ -1454,7 +1454,8 @@ end
 -- ------------------------------------------------------------
 -- What the planner's Ready-made sets window offers. An entry: class, level (the level it plans for),
 -- name (the set's name once tracked), slots = { [slot number] = item id }, and optionally faction (nil:
--- both), spec (the window's label, one row per spec with its levels; the name without one), forever
+-- both), spec (the window's label, one row per spec with its levels; the name without one), specId (its entry
+-- in C.SPECS, for the tracked goal's icon; the class icon without one), forever
 -- (true: only there), enchants = { [slot] = spell }, bonuses = { [slot] = random bonus id }, credit
 -- (who chose the items, shown in the window) and note (a tip on the goal). Only lists we may use.
 -- swaps = { [slot] = item id }: the next best item for a character without the profession the slot's
@@ -1471,6 +1472,7 @@ C.PRESETS = {
     -- drop chance), read 2026-10-24: the 17 items, not its enchants. Also the gallery's Gear Planner shot.
     rogue_preraid_wowhead = {
         class = "ROGUE", level = 60, name = "Rogue Pre-Raid BiS", credit = "Wowhead",
+        specId = "combat", -- (its icon is Backstab, which suits a dagger list)
         slots = { [1] = 13404, [2] = 15411, [3] = 12927, [5] = 14637, [6] = 13252, [7] = 15062, [8] = 12553,
             [9] = 13120, [10] = 15063, [11] = 17713, [12] = 13098, [13] = 13965, [14] = 11815, [15] = 13340,
             [16] = 12590, [17] = 12783, [18] = 12651 },
@@ -1481,6 +1483,7 @@ C.PRESETS = {
     -- needs Leatherworking. Horde only: the best Alliance chest and bracers come from Alliance quests.
     druid_feral_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Feral DPS", level = 20, name = "Feral DPS Druid, level 20",
+        specId = "feraldps",
         slots = { [1] = 252447, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
             [9] = 4794, [10] = 10413, [11] = 20429, [12] = 284715, [13] = 21566, [15] = 6449, [16] = 7230 },
         swaps = { [1] = false }, -- (the only other helms before level 24 have no stats or can't be worn)
@@ -1489,11 +1492,62 @@ C.PRESETS = {
     -- wherever it can be, since bear form multiplies the armor of what is worn.
     druid_feral_tank_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Feral Tank", level = 20, name = "Feral Tank Druid, level 20",
+        specId = "feraltank",
         slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
             [9] = 4795, [10] = 7285, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193, [16] = 6505 },
         swaps = { [1] = false },
     },
+    -- The casters (Karl approved both lists 2026-12-17): spell damage then Intellect for Balance, healing then
+    -- Spirit and Intellect for Restoration. The best leather binds to its Leatherworker, so each has swaps.
+    druid_balance_20_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Balance", level = 20, name = "Balance Druid, level 20",
+        specId = "balance",
+        slots = { [1] = 252448, [2] = 285331, [3] = 4315, [5] = 252492, [6] = 271210, [7] = 252502, [8] = 4320,
+            [9] = 271202, [10] = 252498, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311, [16] = 5187 },
+        swaps = { [1] = false, [5] = 3461, [7] = 273289, [10] = 5970 },
+    },
+    druid_restoration_20_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Restoration", level = 20, name = "Restoration Druid, level 20",
+        specId = "restoration",
+        slots = { [1] = 252507, [2] = 285331, [3] = 5404, [5] = 252493, [6] = 271210, [7] = 252503, [8] = 271214,
+            [9] = 4796, [10] = 252499, [11] = 6332, [12] = 5313, [13] = 21566, [14] = 21568, [15] = 20427,
+            [16] = 272996, [17] = 274743 },
+        swaps = { [1] = false, [5] = 5202, [7] = 273289, [10] = 286979 },
+    },
 }
+-- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
+-- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.
+C.SPECS = {
+    WARRIOR = { { "arms", "Arms", "Ability_Warrior_SavageBlow" }, { "fury", "Fury", "Ability_Warrior_InnerRage" },
+        { "protection", "Protection", "Ability_Warrior_DefensiveStance" } },
+    PALADIN = { { "holy", "Holy", "Spell_Holy_HolyBolt" }, { "protection", "Protection", "Spell_Holy_DevotionAura" },
+        { "retribution", "Retribution", "Spell_Holy_AuraOfLight" } },
+    HUNTER = { { "beastmastery", "Beast Mastery", "Ability_Hunter_BeastTaming" }, { "marksmanship", "Marksmanship", "Ability_Marksmanship" },
+        { "survival", "Survival", "Ability_Hunter_SwiftStrike" } },
+    ROGUE = { { "assassination", "Assassination", "Ability_Rogue_Eviscerate" }, { "combat", "Combat", "Ability_BackStab" },
+        { "subtlety", "Subtlety", "Ability_Stealth" } },
+    PRIEST = { { "discipline", "Discipline", "Spell_Holy_WordFortitude" }, { "holy", "Holy", "Spell_Holy_HolyBolt" },
+        { "shadow", "Shadow", "Spell_Shadow_ShadowWordPain" } },
+    SHAMAN = { { "elemental", "Elemental", "Spell_Nature_Lightning" }, { "enhancement", "Enhancement", "Spell_Nature_LightningShield" },
+        { "restoration", "Restoration", "Spell_Nature_MagicImmunity" } },
+    MAGE = { { "arcane", "Arcane", "Spell_Holy_MagicalSentry" }, { "fire", "Fire", "Spell_Fire_FireBolt02" },
+        { "frost", "Frost", "Spell_Frost_FrostBolt02" } },
+    WARLOCK = { { "affliction", "Affliction", "Spell_Shadow_DeathCoil" }, { "demonology", "Demonology", "Spell_Shadow_Metamorphosis" },
+        { "destruction", "Destruction", "Spell_Shadow_RainOfFire" } },
+    DRUID = { { "balance", "Balance", "Spell_Nature_StarFall" }, { "feraldps", "Feral DPS", "Ability_Druid_CatForm" },
+        { "feraltank", "Feral Tank", "Ability_Racial_BearForm" }, { "restoration", "Restoration", "Spell_Nature_HealingTouch" } },
+}
+-- A set's spec entry: the player's choice (build.spec; false is "Any spec"), else its ready-made list's.
+function C.SpecOf(build, class)
+    local id = build.spec
+    if id == nil then
+        local preset = build.preset and C.PRESETS[build.preset]
+        id = preset and preset.specId
+    end
+    for _, spec in ipairs(id and class and C.SPECS[class] or {}) do
+        if spec[1] == id then return spec end
+    end
+end
 -- The ready-made sets a character can use, as { { label, levels = { { level, id }, ... } }, ... }: labels
 -- by name, each one's levels from low to high.
 function C.PresetsFor(class, faction)

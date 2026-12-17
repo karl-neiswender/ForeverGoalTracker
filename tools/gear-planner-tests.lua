@@ -537,7 +537,15 @@ for _, parent in pairs(F.armorCollections) do
     end
 end
 assert(missing == 0, missing .. " Library set pieces are missing from the database")
+for class, specs in pairs(Cat.SPECS) do
+    local seen = {}
+    for _, spec in ipairs(specs) do
+        assert(#spec == 3 and not seen[spec[1]] and not seen[spec[3]], class .. " " .. spec[1] .. " has its own id and icon")
+        seen[spec[1]], seen[spec[3]] = true, true
+    end
+end
 for presetId, preset in pairs(Cat.PRESETS) do
+    assert(not preset.specId or Cat.SpecOf({ preset = presetId }, preset.class), presetId .. " names a spec of its class")
     assert(preset.class and preset.name and preset.level and preset.level >= 1 and preset.level <= 60, presetId .. " has a class, name and level")
     local faction = preset.faction or "Alliance"
     for slot, spell in pairs(preset.enchants or {}) do
@@ -2112,7 +2120,22 @@ do
         assert(without == 1 and not feral.slots[1] and feral.slots[6] == 6468 and feral.slots[16] == 7230, "only its hood waits for Leatherworking")
         assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
         local specs = Cat.PresetsFor("DRUID", "Horde")
-        assert(#specs == 2 and specs[1].label == "Feral DPS" and specs[2].label == "Feral Tank", "cat and bear have a set each")
+        local icons, count = {}, 0
+        for _, group in ipairs(specs) do
+            local spec = Cat.SpecOf({ preset = group.levels[1].id }, "DRUID")
+            local icon = spec and spec[3]
+            assert(icon and not icons[icon], group.label .. " has an icon of its own")
+            icons[icon] = true; count = count + 1
+        end
+        assert(count == 4, "four Druid sets have icons")
+        assert(#specs == 4 and specs[1].label == "Balance" and specs[2].label == "Feral DPS" and specs[3].label == "Feral Tank"
+            and specs[4].label == "Restoration", "every Druid spec has a set, cat and bear one each")
+        for id, swaps in pairs({ druid_balance_20_horde = { [5] = 3461, [7] = 273289, [10] = 5970 },
+            druid_restoration_20_horde = { [5] = 5202, [7] = 273289, [10] = 286979 } }) do
+            local caster, missing = R.Build(id)
+            assert(not caster.slots[1], id .. " leaves out only its hood without Leatherworking, got " .. tostring(missing))
+            for slot, item in pairs(swaps) do assert(caster.slots[slot] == item, id .. " swaps slot " .. slot) end
+        end
         local tank, left = R.Build("druid_feral_tank_20_horde")
         assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 6505, "the Tank set only waits on its hood too")
         -- each set's banner: the cat for DPS, the bear for Tank
@@ -2124,6 +2147,8 @@ do
         end
         assert(Art("druid_feral_20_horde") == "planner_druid_feral_20_horde-banner.blp", "the DPS set shows the cat")
         assert(Art("druid_feral_tank_20_horde") == "planner_druid_feral_tank_20_horde-banner.blp", "the Tank set shows the bear")
+        assert(Art("druid_balance_20_horde") == "allclasses_tauren_druid_male-banner.blp"
+            and Art("druid_restoration_20_horde") == "allclasses_tauren_druid_male-banner.blp", "the caster sets show the leveling Tauren Druid")
     end
     D.gearPlanner.prefs.setsClosed = true
     F.ShowTab("gear")
@@ -2160,7 +2185,7 @@ do
     assert(build ~= R.preview and build.slots ~= Cat.PRESETS.test_mid.slots and not build.slots[7], "the player's own copy, as previewed")
     assert(R.doneText:IsShown() and R.undo:IsShown() and not R.track:IsShown(), "it says so and offers Undo")
     local goalId = build.goalId
-    assert(F.GoalById(goalId).icon == "Interface\\Icons\\ClassIcon_Rogue", "the goal wears the class icon")
+    assert(F.GoalById(goalId).icon == "Interface\\Icons\\ClassIcon_Rogue", "a set without a spec icon wears the class icon")
     click(R.undo)
     assert(#store.builds == 0 and not D.active[goalId] and store.selected == nil and R.track:IsShown(), "Undo takes it all back")
     click(R.backBtn)
@@ -2169,6 +2194,38 @@ do
     assert(R.credit:IsShown(), "a list with a source names it")
     click(R.track); click(R.backBtn)
     assert(store.builds[1].preset == "rogue_preraid_wowhead" and T.setTitle:GetText() == store.builds[1].name and not W.card:IsShown(), "Back opens the set just tracked")
+    assert(F.GoalById(store.builds[1].goalId).icon == "Interface\\Icons\\Ability_BackStab", "a ready-made set wears its spec's icon")
+    -- the player's own choice: any spec of the class, or none
+    do
+        local function Pick(label)
+            T.drawer.SpecMenu(store.builds[1])
+            local checked
+            for i = 1, F.listMenu.count do
+                local row = F.listMenu.rows[i]
+                if row.item.checked then assert(not checked, "one current choice"); checked = row.item.label end
+            end
+            for i = 1, F.listMenu.count do
+                local row = F.listMenu.rows[i]
+                if row.item.label == label then row:GetScript("OnClick")(row); break end
+            end
+            return checked, F.GoalById(store.builds[1].goalId).icon
+        end
+        -- the My Goals card follows, not only the goal behind it
+        local cardIcon, shown = F.RailUI.rows[store.builds[1].goalId].icon, nil
+        local realSet = cardIcon.SetIcon
+        cardIcon.SetIcon = function(self, spec, rim) shown = spec; return realSet(self, spec, rim) end
+        local was, icon = Pick("Subtlety")
+        assert(was == "Combat" and icon == "Interface\\Icons\\Ability_Stealth" and store.builds[1].spec == "subtlety", "a picked spec changes the goal's icon at once")
+        Track(T.drawer.specBtn)
+        assert(shown == icon, "and the My Goals card's")
+        cardIcon.SetIcon = realSet
+        T.drawer.PaintMenu()
+        assert(T.drawer.specBtn:IsShown() and T.drawer.specBtn.text:GetText() == "Spec: Subtlety", "the set's menu names it")
+        was, icon = Pick("Any spec")
+        assert(was == "Subtlety" and icon == "Interface\\Icons\\ClassIcon_Rogue" and store.builds[1].spec == false, "Any spec is the class icon, even on a ready-made set")
+        assert(Pick("Combat") == "Any spec", "and is the current choice after")
+        assert(not Cat.SpecOf({ spec = "arms" }, "ROGUE") and not T.drawer.CanSpec({ id = 1, single = 13404 }), "only the class's own specs; not for a single item's goal")
+    end
     -- a set already there is opened, not doubled, and the player's changes stay
     store.builds[1].slots[1] = nil
     click(T.usePreset)
@@ -2330,8 +2387,8 @@ do
         return labels, rowsByLabel
     end
     local labels, items = Menu(card)
-    assert(labels[1] == "Edit" and labels[2] == "Add to favorites" and labels[3] == "Duplicate" and labels[4] == "Delete",
-        "the menu: Edit, Add to favorites, Duplicate, Delete")
+    assert(labels[1] == "Edit" and labels[2] == "Add to favorites" and labels[3] == "Duplicate" and labels[4] == "Spec: Any" and labels[5] == "Delete",
+        "the menu: Edit, Add to favorites, Duplicate, Spec, Delete")
     items["Add to favorites"]:GetScript("OnClick")(items["Add to favorites"])
     assert(T.isFavorite(two), "Add to favorites stars the set")
     local favId

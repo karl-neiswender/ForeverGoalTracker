@@ -23,11 +23,14 @@ do not accumulate history here.
   `Cat.PresetsFor(class, faction)`. Opened from the welcome card's gold button and the "..." menu.
   The set shown is an unsaved preview; Track this set saves the player's own copy.
 - Karl approved the third welcome button, which replaces his 2026-10-27 "only Create and Import".
-- Lists so far: Rogue and Alliance Hunter level 60, and our own Horde Feral DPS and Feral Tank Druid level 20
-  (Forever, approved 2026-12-17).
-- Art (Karl, 2026-12-17): the DPS set has a cat banner and the Tank set a bear (`B:GearSetArt`); the bear's artist is
-  not verified, so it has no credit yet. Tauren Balance and Restoration
-  sets, when added, use the Tauren leveling art, which a set without its own art already falls back to. More need permission from foreverchanges.pro or our own approved lists: do not copy theirs, or Wowhead's in bulk.
+- Lists so far: Rogue and Alliance Hunter level 60, and our own level 20 Horde Druid sets (Forever): Feral DPS,
+  Feral Tank, Balance and Restoration, approved 2026-12-17. More need permission from foreverchanges.pro or our
+  own approved lists: do not copy theirs, or Wowhead's in bulk.
+- Spec (Karl, 2026-12-17): `Cat.SPECS` and `Cat.SpecOf`; a goal wears its set's spec icon, else the class icon. The
+  player's choice is `build.spec` (an id, or false for Any), set from the set card's menu or the "..." menu.
+- Art (Karl, 2026-12-17): the DPS set has a cat banner and the Tank set a bear (`B:GearSetArt`); the bear's artist
+  is not verified, so it has no credit yet. Tauren Balance and Restoration sets use the Tauren leveling art, which
+  a set without its own art already falls back to.
 
 ## Gear Planner (unreleased, awaiting in-game review)
 

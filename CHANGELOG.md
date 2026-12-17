@@ -4,8 +4,8 @@
 
 - Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world.
 - Added the Show menu to the pop-out window for gear set goals.
-- Added ready-made sets to the Gear Planner: see a set on your character, then track it with one click. Rogues and Alliance Hunters have a level 60 set to start, and Horde Feral Druids level 20 DPS and Tank sets on Forever.
-- Changed gear set goals to show your class icon.
+- Added ready-made sets to the Gear Planner: see a set on your character, then track it with one click. Rogues and Alliance Hunters have a level 60 set to start, and Horde Druids a level 20 set for each spec on Forever, with Feral DPS and Tank apart.
+- Added a Spec choice to gear sets, in the set's menu. Its goal shows the spec's icon, or your class icon when no spec is picked.
 - Changed Import from Wowhead to keep random bonuses ("of Arcane Wrath") along with items and enchants.
 - Added a hint about Umbrinoth, the hidden ninth boss, to Clear the Barrow Deeps on Forever.
 

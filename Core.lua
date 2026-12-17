@@ -12364,7 +12364,8 @@ function FGT.OpenGoalMenu(card)
 end
 
 -- A right-click menu like the goal cards' for other lists (the Gear Planner's set cards):
--- items are { label, icon, color, onClick, confirm }. An item with `confirm` asks once ("Click
+-- items are { label, icon, color, onClick, confirm }, or texture (a game icon) in place of icon and
+-- checked (a gold check: the current choice). An item with `confirm` asks once ("Click
 -- again to delete") before it runs. Any click outside closes it.
 function FGT.CloseListMenu()
     local M = FGT.listMenu
@@ -12402,6 +12403,11 @@ function FGT.OpenListMenu(items)
             row.icon:SetPoint("LEFT", row, "LEFT", 7, 0)
             row.label = NewFontString(row, 11, "", C.TEXT[1], C.TEXT[2], C.TEXT[3])
             row.label:SetPoint("LEFT", row, "LEFT", 27, 0)
+            row.check = row:CreateTexture(nil, "ARTWORK")
+            row.check:SetTexture(FGT.Icon("check"))
+            row.check:SetSize(11, 11)
+            row.check:SetPoint("RIGHT", row, "RIGHT", -8, 0)
+            row.check:SetVertexColor(C.ACCENT[1], C.ACCENT[2], C.ACCENT[3])
             row:SetScript("OnEnter", function(self) self.hl:Show() end)
             row:SetScript("OnLeave", function(self) self.hl:Hide() end)
             row:SetScript("OnClick", function(self)
@@ -12420,7 +12426,9 @@ function FGT.OpenListMenu(items)
         row.label:SetText(item.label)
         local c = item.color or C.TEXT
         row.label:SetTextColor(c[1], c[2], c[3])
-        row.icon:SetTexture(FGT.Icon(item.icon))
+        row.icon:SetTexture(item.texture or FGT.Icon(item.icon))
+        if item.texture then row.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93) else row.icon:SetTexCoord(0, 1, 0, 1) end
+        row.check:SetShown(item.checked and true or false)
         row:ClearAllPoints()
         row:SetPoint("TOPLEFT", M, "TOPLEFT", 4, -4 - (i - 1) * MENU_ROW)
         row:SetPoint("TOPRIGHT", M, "TOPRIGHT", -4, -4 - (i - 1) * MENU_ROW)
@@ -14899,6 +14907,8 @@ function FGT.RefreshPlannerGoals(goal)
     -- list cards set their name once when built: a renamed gear set renames its card too
     local row = goal and goalRows[goal.id]
     if row then row.name:SetText(goal.short or goal.name) end
+    -- and its icon, which follows the set's spec
+    if row then row.icon:SetIcon(FGT.GoalIcon(goal), FGT.categoryColors[goal.category] or C.ACCENT) end
     ApplyAutoRules(goal)
     FGT.CheckGoalCompletions()
     LayoutGoalList()

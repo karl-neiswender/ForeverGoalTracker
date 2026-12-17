@@ -198,10 +198,12 @@ local function SyncGoal(build, ownerKey)
         if unrevealed then goal.tips[#goal.tips + 1] = "Some of these items are not revealed in Forever yet." end
     end
     DB.progress[id] = nextProgress
-    -- a set wears its character's class icon (Karl, 2026-12-17: the first item's said nothing about the
-    -- set); an item tracked on its own keeps the item's
+    -- a set wears its spec's icon (its ready-made list's, or the player's choice), else its character's
+    -- class icon (Karl, 2026-12-17); an item tracked on its own keeps the item's
     local class = not build.single and Who(ownerKey).class
-    goal.icon = class and ("Interface\\Icons\\ClassIcon_" .. class:sub(1, 1) .. class:sub(2):lower())
+    local spec = class and Cat.SpecOf(build, class)
+    goal.icon = spec and ("Interface\\Icons\\" .. spec[3])
+        or class and ("Interface\\Icons\\ClassIcon_" .. class:sub(1, 1) .. class:sub(2):lower())
         or firstIcon or "Interface\\Icons\\INV_Misc_QuestionMark"
     build.goalId = id
     FGT.EnsureGoalRow(goal)
@@ -810,6 +812,7 @@ local WI = { menu = Button(actions, "Import from Wowhead", MENU_W) } -- the Wowh
 local rename = Button(actions, "Rename", MENU_W)
 local fill = Button(actions, "Fill from equipped", MENU_W)
 local duplicate = Button(actions, "Duplicate selected set", MENU_W)
+SD.specBtn = Button(actions, "", MENU_W) -- "Spec: Feral Tank", opens the list of specs
 local clear = Button(actions, "Clear selected set", MENU_W)
 local usePreset = Button(actions, "Ready-made sets", MENU_W)
 local remove = Button(actions, "Remove from My Goals", MENU_W)
@@ -819,7 +822,7 @@ local deleteAll = Button(actions, "Delete all sets...", MENU_W)
 deleteAll.text:SetTextColor(1, 0.48, 0.40)
 actions.rule = actions:CreateTexture(nil, "ARTWORK")
 actions.rule:SetColorTexture(styles.row.edge[1], styles.row.edge[2], styles.row.edge[3], 0.8); actions.rule:SetHeight(1)
-for _, b in ipairs({ newSet, usePreset, newWorn, WI.menu, rename, fill, duplicate, clear, remove, removeAll, delete, deleteAll }) do
+for _, b in ipairs({ newSet, usePreset, newWorn, WI.menu, rename, fill, duplicate, SD.specBtn, clear, remove, removeAll, delete, deleteAll }) do
     b.text:ClearAllPoints(); b.text:SetPoint("LEFT", 10, 0); b.text:SetPoint("RIGHT", -8, 0)
     b.text:SetJustifyH("LEFT"); b.text:SetWordWrap(false)
 end
@@ -2694,6 +2697,8 @@ function SD.PaintMenu()
     Place(WI.menu, true)
     Place(fill, (who.me and selected ~= nil) and true or false)
     Place(duplicate, selected ~= nil and selected.id ~= nil)
+    SD.specBtn.text:SetText(SD.SpecLabel(selected))
+    Place(SD.specBtn, SD.CanSpec(selected))
     clear.text:SetText(clearedBuild == selected and "Undo clear" or "Clear selected set")
     Place(clear, selected ~= nil)
     Place(remove, tracked and true or false)
@@ -2706,11 +2711,35 @@ function SD.PaintMenu()
     Place(deleteAll, #store.builds > 0)
     actions:SetHeight(menuY + 6)
 end
+-- A set's spec, which picks its goal's icon (Karl, 2026-12-17): the class's specs, "Any spec" first.
+function SD.CanSpec(build) return build and build.id and not build.single and Cat.SPECS[Who().class] and true or false end
+function SD.SpecLabel(build)
+    local spec = build and Cat.SpecOf(build, Who().class)
+    return "Spec: " .. (spec and spec[2] or "Any")
+end
+function SD.ClassIcon(class) return "Interface\\Icons\\ClassIcon_" .. class:sub(1, 1) .. class:sub(2):lower() end
+function SD.SetSpec(build, id)
+    build.spec = id
+    if build.tracked then FGT.RefreshPlannerGoals(SyncGoal(build, PlanKey())) end
+    Refresh()
+end
+function SD.SpecMenu(build)
+    if not SD.CanSpec(build) then return end
+    local class = Who().class
+    local now = Cat.SpecOf(build, class)
+    local items = { { label = "Any spec", texture = SD.ClassIcon(class), checked = not now, onClick = function() SD.SetSpec(build, false) end } }
+    for _, spec in ipairs(Cat.SPECS[class]) do
+        items[#items + 1] = { label = spec[2], texture = "Interface\\Icons\\" .. spec[3], checked = now == spec,
+            onClick = function() SD.SetSpec(build, spec[1]) end }
+    end
+    FGT.OpenListMenu(items)
+end
+SD.specBtn:SetScript("OnClick", function() actions:Hide(); SD.SpecMenu(selected) end)
 -- A set card: its name and how far along it is, a gold star when it is a favorite. Its actions
 -- are in a right-click menu like the My Goals cards' (Karl, 2026-10-28: they were hover icons).
 function SD.Menu(build)
     local fav = SD.IsFavorite(build)
-    FGT.OpenListMenu({
+    local items = {
         { label = "Edit", icon = "pencil", onClick = function()
             Store().selected = build.id
             if build ~= selected then Choose(build) end
@@ -2721,7 +2750,14 @@ function SD.Menu(build)
         { label = "Duplicate", icon = "plus", onClick = function() SD.Duplicate(build) end },
         -- one click, as Remove from My Goals (Karl, 2026-10-28: asking twice was clunky)
         { label = "Delete", icon = "trash", color = FGT.MENU_DANGER, onClick = function() SD.Delete(build) end },
-    })
+    }
+    if SD.CanSpec(build) then
+        local class = Who().class
+        local spec = Cat.SpecOf(build, class)
+        table.insert(items, #items, { label = SD.SpecLabel(build), texture = spec and ("Interface\\Icons\\" .. spec[3]) or SD.ClassIcon(class),
+            onClick = function() SD.SpecMenu(build) end })
+    end
+    FGT.OpenListMenu(items)
 end
 function SD.Card(i)
     if rows[i] then return rows[i] end
@@ -3666,6 +3702,8 @@ function SD.Duplicate(build)
     if not (build and build.id) then return end
     local store = Store()
     local copy = { id = store.nextId, name = build.name .. " copy", slots = {}, level = build.level }
+    local spec = Cat.SpecOf(build, Who().class)
+    copy.spec = spec and spec[1] or nil
     store.nextId = store.nextId + 1
     for slot, id in pairs(build.slots) do copy.slots[slot] = id end
     if build.enchants then
