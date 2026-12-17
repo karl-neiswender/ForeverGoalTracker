@@ -220,7 +220,7 @@ def main():
         return '"%s"' % s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
     setup = ("CLASS, SPEC, LEVEL, CLIENT, FACTION = %s, %s, %d, %s, %s\nROLLS, PROF, TOP, COMPARE = %s, %s, %d, %s\nPROFILES = %s\n"
              % (q(a.cls.upper()), q(a.spec), a.level, q(a.client), q(a.faction), str(a.rolls).lower(), str(a.prof).lower(),
-                a.top, q(a.compare) if a.compare else "nil", q(profiles)))
+                a.top, q(a.compare) if a.compare else "false", q(profiles)))
     os.chdir(os.path.join(HERE, ".."))
     src = open("tools/check.py", encoding="utf-8").read()
     src = src[:src.index("ok_all = True")]

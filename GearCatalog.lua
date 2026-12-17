@@ -1607,6 +1607,39 @@ C.PRESETS = {
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
         swapBonuses = { [5] = 12756, [7] = 12756, [10] = 12756 }, -- of Arcane Wrath
     },
+    -- Priests (Karl approved the three lists 2026-12-17), Tailoring with swaps. Holy and Discipline share a list:
+    -- healing then Intellect. Shadow takes Staff of the Blessed Seer over a one-hander and a random off hand (one
+    -- item, Spirit for Spirit Tap); Sizzle Stick over Torchlight Wand, whose Westfall quest is Alliance.
+    priest_discipline_20_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Discipline", level = 20, name = "Discipline Priest, level 20",
+        specId = "discipline",
+        slots = { [1] = 253949, [2] = 285331, [3] = 12998, [5] = 286978, [6] = 253925, [7] = 253937, [8] = 271214,
+            [9] = 9793, [10] = 253913, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 20427,
+            [16] = 6631, [18] = 8071 },
+        bonuses = { [9] = 12735 }, -- of Healing
+        swaps = { [1] = false, [6] = 9766, [7] = 273289, [10] = 9771 },
+        swapBonuses = { [6] = 12735, [10] = 12735 }, -- of Healing
+    },
+    priest_holy_20_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Holy", level = 20, name = "Holy Priest, level 20",
+        specId = "holy",
+        slots = { [1] = 253949, [2] = 285331, [3] = 12998, [5] = 286978, [6] = 253925, [7] = 253937, [8] = 271214,
+            [9] = 9793, [10] = 253913, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 20427,
+            [16] = 6631, [18] = 8071 },
+        bonuses = { [9] = 12735 }, -- of Healing
+        swaps = { [1] = false, [6] = 9766, [7] = 273289, [10] = 9771 },
+        swapBonuses = { [6] = 12735, [10] = 12735 }, -- of Healing
+    },
+    priest_shadow_20_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Shadow", level = 20, name = "Shadow Priest, level 20",
+        specId = "shadow",
+        slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 6669, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 2271, [18] = 8071 },
+        bonuses = { [9] = 12761, [15] = 12761 }, -- of Shadow Wrath
+        swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 9771 },
+        swapBonuses = { [7] = 12761, [10] = 12761 }, -- of Shadow Wrath
+    },
 }
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
 -- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.

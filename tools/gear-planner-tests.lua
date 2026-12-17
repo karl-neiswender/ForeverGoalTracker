@@ -2184,6 +2184,21 @@ do
             local item = Cat.Get(id)
             assert(Cat.Stat(item, "S") == want[1] and Cat.Stat(item, "H") == want[2], item.name .. " has its spellcaster bonus")
         end
+        -- the Priest sets: one per spec, healers sharing a list, swaps for every Tailoring piece
+        local priestSpecs = Cat.PresetsFor("PRIEST", "Horde")
+        assert(#priestSpecs == 3 and priestSpecs[1].label == "Discipline" and priestSpecs[3].label == "Shadow",
+            "every Priest spec has a level 20 set")
+        local disc, holy, shadow = Cat.PRESETS.priest_discipline_20_horde, Cat.PRESETS.priest_holy_20_horde,
+            Cat.PRESETS.priest_shadow_20_horde
+        for slot, id in pairs(holy.slots) do assert(disc.slots[slot] == id, "Holy and Discipline share a list") end
+        assert(shadow.slots[16] == 2271 and not shadow.slots[17] and shadow.bonuses[15] == 12761
+            and holy.slots[16] == 6631 and holy.slots[18] == 8071, "Priest weapons, wand and Shadow Wrath cloak")
+        for _, preset in ipairs({ holy, shadow }) do
+            for _, slot in ipairs({ 1, 6, 7, 10 }) do
+                assert(Cat.Acquisition(Cat.Get(preset.slots[slot]), "Horde"):find("with Tailoring", 1, true)
+                    and preset.swaps[slot] ~= nil, "a swap for every Tailoring piece")
+            end
+        end
         -- a quest Forever's site left sideless keeps Classic's side: no Alliance quest step for the Horde
         assert(Cat.LinkQuest(166).side == "A", "The Defias Brotherhood is Alliance on Forever too")
         assert(not Cat.Acquisition(Cat.Get(2042), "Horde"):find("{quest:166", 1, true)

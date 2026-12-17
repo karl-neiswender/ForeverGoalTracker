@@ -65,8 +65,9 @@ P.SPECS = {
         subtlety = { role = "physical", hands = "dual", dagger = true, stamina = 0.2 },
     },
     PRIEST = {
-        discipline = { role = "heal", hands = "any", int = 0.6, spirit = 0.35 },
-        holy = { role = "heal", hands = "any", int = 0.5, spirit = 0.45 },
+        discipline = { role = "heal", hands = "any", int = 0.85, spirit = 0.25 },
+        holy = { role = "heal", hands = "any", int = 0.75, spirit = 0.25,
+            note = "healing, then Intellect, then regen: a dungeon empties mana first (ForeverChanges agrees)" },
         shadow = { role = "spell", hands = "any", schools = { D = 1 }, int = 0.3, spirit = 0.3, stamina = 0.2 },
     },
     SHAMAN = {
