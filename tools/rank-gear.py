@@ -137,6 +137,7 @@ end
 local function OffOk(e)
     if e.item.twoHand then return false end
     if spec.hands == "shield" then return e.item.sub == 406 end
+    if spec.hands == "single" then return e.item.sub == 406 or e.item.inv == 23 end
     if spec.hands == "dual" then return e.item.sub < 300 end
     return true
 end

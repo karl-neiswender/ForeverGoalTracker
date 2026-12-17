@@ -2184,19 +2184,31 @@ do
             local item = Cat.Get(id)
             assert(Cat.Stat(item, "S") == want[1] and Cat.Stat(item, "H") == want[2], item.name .. " has its spellcaster bonus")
         end
-        -- the Priest sets: one per spec, healers sharing a list, swaps for every Tailoring piece
-        local priestSpecs = Cat.PresetsFor("PRIEST", "Horde")
-        assert(#priestSpecs == 3 and priestSpecs[1].label == "Discipline" and priestSpecs[3].label == "Shadow",
-            "every Priest spec has a level 20 set")
-        local disc, holy, shadow = Cat.PRESETS.priest_discipline_20_horde, Cat.PRESETS.priest_holy_20_horde,
-            Cat.PRESETS.priest_shadow_20_horde
-        for slot, id in pairs(holy.slots) do assert(disc.slots[slot] == id, "Holy and Discipline share a list") end
-        assert(shadow.slots[16] == 2271 and not shadow.slots[17] and shadow.bonuses[15] == 12761
-            and holy.slots[16] == 6631 and holy.slots[18] == 8071, "Priest weapons, wand and Shadow Wrath cloak")
-        for _, preset in ipairs({ holy, shadow }) do
-            for _, slot in ipairs({ 1, 6, 7, 10 }) do
-                assert(Cat.Acquisition(Cat.Get(preset.slots[slot]), "Horde"):find("with Tailoring", 1, true)
-                    and preset.swaps[slot] ~= nil, "a swap for every Tailoring piece")
+        do
+            -- the Priest sets: one per spec, healers sharing a list, swaps for every Tailoring piece
+            local priestSpecs = Cat.PresetsFor("PRIEST", "Horde")
+            assert(#priestSpecs == 3 and priestSpecs[1].label == "Discipline" and priestSpecs[3].label == "Shadow",
+                "every Priest spec has a level 20 set")
+            local disc, holy, shadow = Cat.PRESETS.priest_discipline_20_horde, Cat.PRESETS.priest_holy_20_horde,
+                Cat.PRESETS.priest_shadow_20_horde
+            for slot, id in pairs(holy.slots) do assert(disc.slots[slot] == id, "Holy and Discipline share a list") end
+            assert(shadow.slots[16] == 2271 and not shadow.slots[17] and shadow.bonuses[15] == 12761
+                and holy.slots[16] == 6631 and holy.slots[18] == 8071, "Priest weapons, wand and Shadow Wrath cloak")
+            for _, preset in ipairs({ holy, shadow }) do
+                for _, slot in ipairs({ 1, 6, 7, 10 }) do
+                    assert(Cat.Acquisition(Cat.Get(preset.slots[slot]), "Horde"):find("with Tailoring", 1, true)
+                        and preset.swaps[slot] ~= nil, "a swap for every Tailoring piece")
+                end
+            end
+            -- the Shaman sets: one weapon or a two-hander, the healer's list the Restoration Druid's
+            local shamanSpecs = Cat.PresetsFor("SHAMAN", "Horde")
+            assert(#shamanSpecs == 3 and shamanSpecs[1].label == "Elemental", "every Shaman spec has a level 20 set")
+            local ele, enh, rsham = Cat.PRESETS.shaman_elemental_20_horde, Cat.PRESETS.shaman_enhancement_20_horde,
+                Cat.PRESETS.shaman_restoration_20_horde
+            assert(ele.slots[16] == 2567 and ele.slots[17] == 6630 and enh.slots[16] == 7230 and not enh.slots[17]
+                and rsham.slots[16] == 5194 and not rsham.slots[17], "Shaman weapons: never two")
+            for slot, id in pairs(Cat.PRESETS.druid_restoration_20_horde.slots) do
+                if slot ~= 16 then assert(rsham.slots[slot] == id, "Restoration Shaman wears the Restoration Druid's list") end
             end
         end
         -- a quest Forever's site left sideless keeps Classic's side: no Alliance quest step for the Horde

@@ -1640,6 +1640,40 @@ C.PRESETS = {
         swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 9771 },
         swapBonuses = { [7] = 12761, [10] = 12761 }, -- of Shadow Wrath
     },
+    -- Shamans (Karl approved the three lists 2026-12-17), Leatherworking with swaps, one weapon or a two-hander
+    -- (no Forever list holds two). Elemental: Evocator's Blade and Seedcloud Buckler beat Staff of the Blessed
+    -- Seer by a fifth. Enhancement: Smite's Mighty Hammer, the slowest of three near-equal two-handers.
+    -- Restoration: the Restoration Druid's list with Taskmaster Axe.
+    shaman_elemental_20_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Elemental", level = 20, name = "Elemental Shaman, level 20",
+        specId = "elemental",
+        slots = { [1] = 252448, [2] = 285331, [3] = 12998, [5] = 252492, [6] = 9801, [7] = 252502, [8] = 4320,
+            [9] = 15122, [10] = 252498, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 2567, [17] = 6630 },
+        bonuses = { [6] = 12760, [9] = 12734, [15] = 12734 }, -- of Nature's Wrath; of Magic
+        swaps = { [1] = false, [5] = 6584, [7] = 14165, [10] = 5970 },
+        swapBonuses = { [5] = 12760, [7] = 12734 }, -- of Nature's Wrath; of Magic
+    },
+    shaman_enhancement_20_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Enhancement", level = 20, name = "Enhancement Shaman, level 20",
+        specId = "enhancement",
+        slots = { [1] = 252447, [2] = 285331, [3] = 5404, [5] = 6584, [6] = 10403, [7] = 252445, [8] = 252439,
+            [9] = 15122, [10] = 5195, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 7230 },
+        bonuses = { [5] = 12733, [9] = 12733, [12] = 12733, [15] = 12733 }, -- of Power
+        swaps = { [1] = false, [7] = 10410, [8] = 15330 },
+        swapBonuses = { [8] = 12733 }, -- of Power
+    },
+    shaman_restoration_20_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Restoration", level = 20, name = "Restoration Shaman, level 20",
+        specId = "restoration",
+        slots = { [1] = 252507, [2] = 285331, [3] = 12998, [5] = 252493, [6] = 252433, [7] = 252503, [8] = 271214,
+            [9] = 15122, [10] = 252499, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 20427,
+            [16] = 5194 },
+        bonuses = { [9] = 12735 }, -- of Healing
+        swaps = { [1] = false, [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 },
+        swapBonuses = { [6] = 12735 }, -- of Healing
+    },
 }
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
 -- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.

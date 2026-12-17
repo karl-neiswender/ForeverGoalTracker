@@ -38,7 +38,7 @@ local AP = { WARRIOR = { 2, 0, 2 }, PALADIN = { 2, 0, 0 }, HUNTER = { 1, 1, 2 },
 
 -- The specs. role: physical, spell, heal or tank. Fields, all optional:
 --   ranged (physical: the damage comes from the ranged weapon), cat (Cat Form), hands ("two", "dual",
---   "shield", "any": what the weapon slots hold), dagger (main hand daggers only), schools (spell damage
+--   "shield", "single" (a shield or held item, never a second weapon), "any": what the weapon slots hold), dagger (main hand daggers only), schools (spell damage
 --   of one school, by code, as a share of the main unit), critBonus (extra damage of a crit, 1 = double),
 --   int / spirit / stamina (sustain, in the unit), forever / classic (fields that differ on that client),
 --   note (why, for the people reading this).
@@ -71,10 +71,11 @@ P.SPECS = {
         shadow = { role = "spell", hands = "any", schools = { D = 1 }, int = 0.3, spirit = 0.3, stamina = 0.2 },
     },
     SHAMAN = {
-        elemental = { role = "spell", hands = "any", schools = { N = 0.85, F = 0.15 }, int = 0.4, spirit = 0.1 },
-        enhancement = { role = "physical", hands = "any", int = 0.15, spell = 0.2, schools = { N = 0.1, F = 0.1 },
+        -- no second weapon: Shamans have the skill in the data, but no Forever list holds two
+        elemental = { role = "spell", hands = "single", schools = { N = 0.85, F = 0.15 }, int = 0.4, spirit = 0.1 },
+        enhancement = { role = "physical", hands = "single", int = 0.15, spell = 0.2, schools = { N = 0.1, F = 0.1 },
             forever = { intAp = { 0, 0.5, 1.5 } }, note = "Forever: Mental Dexterity turns Intellect into attack power late" },
-        restoration = { role = "heal", hands = "shield", int = 0.55, spirit = 0.25, schools = { N = 0.05 } },
+        restoration = { role = "heal", hands = "single", int = 0.55, spirit = 0.25, schools = { N = 0.05 } },
     },
     MAGE = {
         arcane = { role = "spell", hands = "any", schools = { M = 1 }, int = 0.45, spirit = 0.15 },
