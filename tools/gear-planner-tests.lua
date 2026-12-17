@@ -2138,6 +2138,11 @@ do
         end
         local tank, left = R.Build("druid_feral_tank_20_horde")
         assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 6505, "the Tank set only waits on its hood too")
+        local hunters = Cat.PresetsFor("HUNTER", "Horde")
+        assert(#hunters == 3 and hunters[1].label == "Beast Mastery" and hunters[2].label == "Marksmanship" and hunters[3].label == "Survival",
+            "Horde Hunters have a set per spec")
+        local survival = R.Build("hunter_survival_20_horde")
+        assert(survival.slots[16] == 6504 and survival.slots[17] == 5191 and survival.slots[7] == 10410, "Survival wields two weapons, its legs swapped")
         -- each set's banner: the cat for DPS, the bear for Tank
         local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
         local function Art(id)

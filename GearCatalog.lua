@@ -1514,6 +1514,33 @@ C.PRESETS = {
             [16] = 272996, [17] = 274743 },
         swaps = { [1] = false, [5] = 5202, [7] = 273289, [10] = 286979 },
     },
+    -- Hunters (Karl approved the three lists 2026-12-17): Marksmanship for Agility and attack power, Beast Mastery
+    -- gives up the attack power for Intellect, Survival takes Stamina and Strength and two weapons (Wingblade is
+    -- main hand only). Venomstrike is picked by item level: the database has no weapon damage.
+    hunter_marksmanship_20_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Marksmanship", level = 20, name = "Marksmanship Hunter, level 20",
+        specId = "marksmanship",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 10403, [7] = 10410, [8] = 10411,
+            [9] = 4794, [10] = 10413, [11] = 285330, [12] = 20429, [13] = 21566, [14] = 21568, [15] = 6449,
+            [16] = 250603, [18] = 6469 },
+        swaps = { [1] = false, [5] = 271212 },
+    },
+    hunter_beastmastery_20_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Beast Mastery", level = 20, name = "Beast Mastery Hunter, level 20",
+        specId = "beastmastery",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 6468, [7] = 252501, [8] = 252440,
+            [9] = 274742, [10] = 252495, [11] = 285330, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 5193,
+            [16] = 5200, [18] = 6469 },
+        swaps = { [1] = false, [5] = 271212, [7] = 10410, [8] = 10411, [10] = 7285 },
+    },
+    hunter_survival_20_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Survival", level = 20, name = "Survival Hunter, level 20",
+        specId = "survival",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 252500, [8] = 10411,
+            [9] = 4794, [10] = 10413, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193,
+            [16] = 6504, [17] = 5191, [18] = 6469 },
+        swaps = { [1] = false, [7] = 10410 },
+    },
 }
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
 -- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.
