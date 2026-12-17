@@ -339,6 +339,20 @@ def forever_stats(item_id, row, game_inv):
     if ranged and not st.get("A"):
         st["A"] = ranged  # ranged attack power counts when the item has no melee attack power
     out = {c: int(v + 0.5) for c, v in st.items() if int(v + 0.5) > 0}
+    # Spellcaster weapons: the server adds spell damage the tables do not list, from the item level's
+    # top budget (Flags_4 0x200: damage and healing, twice it; 0x400: healing, 3.72 times it, with a
+    # third as much damage). Fitted to 10 weapons seen in game (foreverchanges.pro item pages,
+    # 2026-12-17), green and blue only: the one epic seen (Twisted Bough) shows none. 0x100 alone
+    # marks one school's damage, already a stat.
+    caster = num(row, "Flags_4") & 0x600
+    top = float(level["%sF_0" % column]) if level else 0
+    if caster and quality in (2, 3) and top:
+        if caster & 0x200:
+            gain = int(2 * top + 0.5)
+            out["S"], out["H"] = out.get("S", 0) + gain, out.get("H", 0) + gain
+        else:
+            heal = int(3.72 * top + 0.5)
+            out["S"], out["H"] = out.get("S", 0) + int(heal / 3.0 + 0.5), out.get("H", 0) + heal
     # equip spells Forever kept (rare) add to the stats
     spells, effects = equip["forever"]
     for spell in spells.get(item_id, []):

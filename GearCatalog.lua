@@ -1527,8 +1527,7 @@ C.PRESETS = {
         specId = "balance",
         slots = { [1] = 252448, [2] = 285331, [3] = 4315, [5] = 252492, [6] = 271210, [7] = 252502, [8] = 4320,
             [9] = 271202, [10] = 252498, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
-            [16] = 15224, [17] = 274743 },
-        bonuses = { [16] = 12917 }, -- of Magic
+            [16] = 6505 },
         swaps = { [1] = false, [5] = 6584, [7] = 14165, [10] = 5970 },
         swapBonuses = { [5] = 12734, [7] = 12734 }, -- of Magic
     },
@@ -1568,15 +1567,14 @@ C.PRESETS = {
         swaps = { [1] = false, [7] = 10410 },
     },
     -- Mages (Karl approved the three lists 2026-12-17): Tailoring's own set of clothes for each school (Flame is
-    -- fire, Silky frost, Pearly arcane), the rest shared. Fire and Arcane hold a one-hander "of Magic" (picked
-    -- with tools/rank-gear.py, Karl approved 2026-12-17); off hands stay items without a random roll.
+    -- fire, Silky frost, Pearly arcane), the rest shared. Fire and Arcane hold Crescent Staff: on Forever the
+    -- server gives caster weapons spell damage the client tables lack (Crescent Staff 26, seen in game).
     mage_fire_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Fire", level = 20, name = "Fire Mage, level 20",
         specId = "fire",
         slots = { [1] = 253953, [2] = 285331, [3] = 4315, [5] = 253905, [6] = 253929, [7] = 253941, [8] = 4320,
             [9] = 251486, [10] = 253917, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
-            [16] = 15211, [17] = 5183, [18] = 8071 },
-        bonuses = { [16] = 12917 }, -- of Magic
+            [16] = 6505, [18] = 8071 },
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 4331 },
         swapBonuses = { [5] = 12757, [7] = 12757 }, -- of Fiery Wrath
     },
@@ -1594,8 +1592,7 @@ C.PRESETS = {
         specId = "arcane",
         slots = { [1] = 253957, [2] = 285331, [3] = 4315, [5] = 253909, [6] = 253933, [7] = 253945, [8] = 4320,
             [9] = 251486, [10] = 253921, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
-            [16] = 15211, [17] = 274743, [18] = 8071 },
-        bonuses = { [16] = 12917 }, -- of Magic
+            [16] = 6505, [18] = 8071 },
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
         swapBonuses = { [5] = 12756, [7] = 12756, [10] = 12756 }, -- of Arcane Wrath
     },

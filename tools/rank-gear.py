@@ -11,7 +11,8 @@ Options: --client forever|classic, --faction Alliance|Horde, --rolls (count rand
 
 Weapon DPS and armor are not in GearData.lua: they come from the client tables in tools/.cache
 (Classic's ItemSparse has them; Forever works them out from its ItemDamage and ItemArmor tables, which
-match Classic on 98% of shared items). Trinket effects ("Use:", "Chance on hit:") are not scored.
+match Classic on 98% of shared items). Trinket effects ("Use:", "Chance on hit:") are not scored. Spellcaster
+weapons' spell damage comes from GearData.lua (geardb.py's Flags_4 rule).
 """
 import argparse, csv, os, sys
 
@@ -36,6 +37,11 @@ def weapon_and_armor(client):
     if client != "forever":
         return out
     sparse, item = table("forever-ItemSparse"), table("forever-Item")
+    for name, rows in (("ItemSparse", sparse), ("Item", item)):  # Forever's hotfixes replace whole rows
+        path = os.path.join(HERE, "forever-hotfixes", name + ".csv")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8", newline="") as f:
+                rows.update({r["ID"]: r for r in csv.DictReader(f)})
     damage = {n: {r["ItemLevel"]: r for r in table("forever-ItemDamage" + n).values()}
               for n in ("OneHand", "TwoHand", "OneHandCaster", "TwoHandCaster", "Ranged", "Thrown", "Wand")}
     total = {r["ItemLevel"]: r for r in table("forever-ItemArmorTotal").values()}
@@ -59,6 +65,10 @@ def weapon_and_armor(client):
                 armor = float(total[level][name]) * float(quality[level]["Qualitymod_" + r["OverallQualityID"]]) * float(location[inv][mod])
             elif sub == "6" and level in shield:
                 armor = float(shield[level].get(q) or 0)
+        if int(r.get("Flags_4") or 0) & 0x600:
+            # spellcaster weapons hit softer in game than the tables say (their spell damage is in
+            # GearData.lua): about 74% for two-handers, 66% for one-handers, from 12 seen in game
+            dps *= 0.742 if inv == "17" else 0.665
         out[i] = (round(dps, 1), round(armor))
     return out
 

@@ -8143,7 +8143,7 @@ FGT.GEARDB = {
 10697|2|60|0|0|215|135341|1|0||0|Enchanted Azsharite Felbane Dagger|||1
 260213|2|60|0|0|213|134297|2|0||0|Great Bear Claw||a4,s8,t5|1
 281587|3|60|1|0|207|135346|2|0||0|Greatflank Flayer||s5,t11,d3|1
-287034|3|60|55|0|215|135661|2|0||0|Grove Subjugator's Blade||t6,c1|2
+287034|3|60|55|0|215|135661|2|0||0|Grove Subjugator's Blade||t6,S68,H68,c1|2
 15814|2|60|0|0|207|135344|1|0||0|Hameya's Slayer|||1
 18498|3|60|55|0|200|132402|1|0||0|Hedgecutter||s5,t12|1
 13198|3|60|55|0|213|132945|1|0||0|Hurd Smasher|||1
@@ -8170,7 +8170,7 @@ FGT.GEARDB = {
 15218|2|57|52|0|207|135349|1|0||0|Crystal Sword|||2
 274271|2|57|0|0|215|135651|2|0||0|Deadhead Blade||a5|1
 10847|4|57|52|0|207|135348|1|0||0|Dragon's Call|||1
-280077|3|57|52|0|213|132947|2|0||0|Fist of Revelation||t6,p9,h1|1
+280077|3|57|52|0|213|132947|2|0||0|Fist of Revelation||t6,p9,S41,H123,h1|1
 22266|3|57|52|0|215|135124|1|0||0|Flarethorn||i5,F17|1
 15706|2|57|0|0|215|135651|1|0||0|Hunt Tracker Blade||a8,p5|1
 13182|3|57|52|0|207|135346|1|0||0|Phase Blade||s7,t12|1
@@ -8210,7 +8210,7 @@ FGT.GEARDB = {
 260172|2|52|0|0|215|135648|2|0||0|Assassin's Dagger||a6,s6|1
 281628|3|52|0|2|207|135349|2|0||0|Blade of Bandarion||s5,t11|1
 20035|3|52|0|0|215|135642|1|0||0|Glacial Spike||i4|1
-284283|2|52|47|0|215|135650|2|0||0|Horn of Antilos||t5,i6|2
+284283|2|52|47|0|215|135650|2|0||0|Horn of Antilos||t5,i6,S44,H44|2
 15236|2|52|47|0|200|132407|1|0||0|Moon Cleaver|||2
 260180|2|52|0|0|215|135637|2|0||0|Scout's Dagger||a6,s6|1
 282010|2|52|47|0|215|133723|2|0||1|Tusk of Grunter||a4,s7|2
@@ -8317,7 +8317,7 @@ FGT.GEARDB = {
 8223|3|37|32|0|207|135353|1|0||1|Blade of the Basilisk|||2
 10571|3|37|32|0|204|133727|1|0||0|Ebony Boneclub||s5|2
 863|2|37|32|0|200|132399|1|0||0|Gloom Reaper|||2
-281750|2|37|32|0|215|135640|2|0||0|Murloc Oracle's Dagger||t3,p5|2
+281750|2|37|32|0|215|135640|2|0||0|Murloc Oracle's Dagger||t3,p5,S19,H56|2
 282703|2|37|32|0|215|134298|2|0||0|Needletooth's Needletooth|||2
 5756|3|37|32|0|215|135660|1|0||0|Sliverblade|||2
 934|3|37|32|0|200|132405|1|0||0|Stalvan's Reaper|||2
@@ -8343,7 +8343,7 @@ FGT.GEARDB = {
 13033|3|34|29|0|207|135313|1|0||0|Zealot Blade||i5,p6|2
 277515|2|33|1|0|215|135641|2|0||0|Dagger of Deals||a4,t3|1
 15232|2|33|28|0|200|135649|1|0||0|Hacking Cleaver|||2
-271664|2|33|0|0|200|132392|2|0||0|Hornbeam Heft||s6|1
+271664|2|33|0|0|200|132392|2|0||0|Hornbeam Heft||s6,S26,H26|1
 19553|3|33|28|0|207|135341|1|0||1|Legionnaire's Sword||s7,t3|1
 19557|3|33|28|0|207|135328|1|0||1|Protector's Sword||s7,t3|1
 19545|3|33|28|0|215|135651|1|0||1|Scout's Blade||a7,t3|1
@@ -9524,7 +9524,7 @@ FGT.GEARDB = {
 250619|3|63|58|0|206|135128|2|0||0|Legionite Glaive||a16,A54,h1|1
 22335|3|63|58|0|210|135144|1|0||0|Lord Valthalak's Staff of Command||t11,i10,S30,H30,h1|1
 19570|3|63|58|0|210|135165|1|0||0|Lorekeeper's Staff||t21,i13|1
-280023|3|63|58|0|210|133450|2|0||0|Nanaya's Control Spire||i19|1
+280023|3|63|58|0|210|133450|2|0||0|Nanaya's Control Spire||i19,S72,H72|1
 271924|3|63|58|0|201|132409|2|0||0|Rebels' Rugged Reaper|Requires Revered with Theramore Expeditionary Force|s33,t8|1
 18534|3|63|58|0|210|135169|1|0||0|Rod of the Ogre Magi||t11,i14,p7,S23,H23,c1|1
 13505|4|63|58|0|208|135315|1|0||0|Runeblade of Baron Rivendare|||1
@@ -9571,7 +9571,7 @@ FGT.GEARDB = {
 13053|3|60|55|0|208|135271|1|0||0|Doombringer|||2
 10698|2|60|0|0|210|135150|1|0||0|Enchanted Azsharite Felbane Staff|||1
 13167|3|60|55|0|205|133041|1|0||0|Fist of Omokk||s29,t12|1
-276397|3|60|55|0|205|133489|2|0||0|Hand of the Zealous||t22,i16,c1|1
+276397|3|60|55|0|205|133489|2|0||0|Hand of the Zealous||t22,i16,S68,H68,c1|1
 281588|3|60|1|0|206|135572|2|0||0|Nature's Cull||t26,A23|1
 276335|2|60|0|0|208|135345|2|0||0|Polished Doomguard Edge||t5,A44|1
 276403|3|60|55|0|205|133488|2|0||0|Scarlet Bonebreaker||t23,p15,A22|1
@@ -9579,7 +9579,7 @@ FGT.GEARDB = {
 13372|3|60|55|0|210|135145|1|0||0|Slavedriver's Cane||s29,t12|1
 15278|2|60|55|0|210|135140|1|0||0|Solstice Staff|||2
 23124|3|60|55|0|210|135144|0|0||0|Staff of Balzaphon||t8,i10,p7,S29,H29,c1|1
-260214|2|60|0|0|210|135187|2|0||0|Staff of Wild Beasts||p19,c1|1
+260214|2|60|0|0|210|135187|2|0||0|Staff of Wild Beasts||p19,S52,H52,c1|1
 20660|3|60|55|0|206|135129|0|0||0|Stonecutting Glaive||a12,s29|1
 13060|3|60|55|0|206|135131|1|0||0|The Needler|||2
 280059|3|60|55|0|206|135131|2|0||0|Tuskblade Halberd||a14,t18|1
@@ -9588,12 +9588,12 @@ FGT.GEARDB = {
 11931|3|59|54|0|201|132416|1|0||0|Dreadforge Retaliator||A30,c1,d25|1
 280056|3|59|54|0|201|135580|2|0||0|Flameslash Crescent||s19,i8,h2,c1|1
 14531|3|59|54|0|205|133050|1|0||0|Frightskull Shaft|||1
-276069|3|59|54|0|205|133489|2|0||0|Gravetoll Gavel||t16,i21,p13|1
+276069|3|59|54|0|205|133489|2|0||0|Gravetoll Gavel||t16,i21,p13,S42,H126|1
 11932|3|59|54|0|210|135167|1|0||0|Guiding Stave of Wisdom||t11,p10,H53|1
 284257|3|59|54|0|201|132456|2|0||0|Icesworn Decapitator||s17,t18,S13,H13|1
 15256|2|59|54|0|208|135327|1|0||0|Massacre Sword|||2
 18725|3|59|54|0|206|135130|1|0||0|Peacemaker||A56,c1|1
-275648|2|59|0|0|210|135139|2|0||0|Purified Gnarlybark Staff||p19,c1|1
+275648|2|59|0|0|210|135139|2|0||0|Purified Gnarlybark Staff||p19,S52,H52,c1|1
 15272|2|59|54|0|201|132408|1|0||0|Razor Axe|||2
 275645|2|59|0|0|206|135126|2|0||0|Reforged Spear||s14,t13|1
 274419|3|58|53|0|206|135158|2|0||0|Bear Poking Stick||a24,t9,A27|1
@@ -9603,12 +9603,12 @@ FGT.GEARDB = {
 15276|2|58|53|0|210|135151|1|0||0|Magus Long Staff|||2
 15265|2|58|53|0|205|133047|1|0||0|Painbringer|||2
 18311|3|58|53|0|210|135151|1|0||0|Quel'dorai Channeling Rod||t8,i18,p8|1
-275291|2|58|0|0|210|135167|2|0||0|Staff of the Deeproar||t13,i12,p14|1
+275291|2|58|0|0|210|135167|2|0||0|Staff of the Deeproar||t13,i12,p14,S31,H93|1
 286408|3|58|0|0|208|135326|2|0||0|Sword of Mourning||s22,S18,H18,c1|1
 13285|3|58|53|0|201|135581|1|0||0|The Blackrock Slicer|||1
 13047|3|58|53|0|205|133488|1|0||0|Twig of the World Tree||s14,t21,p12|2
 18324|3|58|53|0|201|132408|1|0||0|Waveslicer||s26,c1|1
-274420|3|58|53|0|210|135187|2|0||0|Wisepaw Totem||t19,i23|1
+274420|3|58|53|0|210|135187|2|0||0|Wisepaw Totem||t19,i23,S66,H66|1
 280080|3|57|52|0|208|135354|2|0||0|Claymore of Two Moons||t17|1
 11607|3|57|52|0|201|135572|1|0||0|Dark Iron Sunderer|||2
 13044|3|57|52|0|208|135273|1|0||0|Demonslayer|||2
@@ -9617,7 +9617,7 @@ FGT.GEARDB = {
 11921|3|57|52|0|205|133045|1|0||0|Impervious Giant||h1,c2|1
 275729|2|57|0|0|208|135355|2|0||0|Rusty Propeller Blade||s21,p5|1
 18410|2|57|0|0|208|135329|1|0||0|Sprinter's Sword|||1
-280082|3|57|52|0|210|135166|2|0||0|Staff of Sorrow||i15,p21,h1|1
+280082|3|57|52|0|210|135166|2|0||0|Staff of Sorrow||i15,p21,S66,H66,h1|1
 16039|3|57|52|0|208|135351|1|0||0|Ta'Kierthan Songblade|||2
 250615|3|57|52|0|206|135128|2|0||0|Thorium Poleaxe||a25,s13,t10|2
 274270|2|57|0|0|201|135424|2|0||0|Weed Whacker||s12|1
@@ -9636,13 +9636,13 @@ FGT.GEARDB = {
 11608|3|55|50|0|205|133046|1|0||0|Dark Iron Pulverizer|||2
 260186|2|55|0|0|208|135276|2|0||0|Darkblade|||1
 12000|2|55|0|0|201|132393|1|0||0|Limb Cleaver||s21,t6|1
-260207|2|55|0|0|210|135144|2|0||0|Staff of Archmage Selwyn||t16,i16|1
+260207|2|55|0|0|210|135144|2|0||0|Staff of Archmage Selwyn||t16,i16,S48,H48|1
 9372|4|55|50|0|208|135350|1|0||1|Sul'thraze the Lasher|||1
 250613|3|55|50|0|205|133047|2|0||0|Thorium Greatmace||s21,S23,H23|1
 221518|3|55|0|0|205|133042|1|0||0|Whisper||s20,t12,c1|1
 12769|3|54|49|0|201|132418|1|0||0|Bleakwood Hew||s11,t5|2
 15254|2|54|49|0|208|135327|1|0||0|Dark Espadon|||2
-287025|3|54|49|0|210|135140|2|0||0|Enchantresses' Spire||t21,i21|2
+287025|3|54|49|0|210|135140|2|0||0|Enchantresses' Spire||t21,i21,S62,H62|2
 812|4|54|49|0|210|135166|1|0||0|Glowing Brightwood Staff||t15,i29,p9|2
 12772|2|54|49|0|205|133046|1|0||0|Inlaid Thorium Hammer||s23|2
 17766|3|54|49|0|205|133047|1|0||0|Princess Theradras' Scepter|||1
@@ -9682,9 +9682,9 @@ FGT.GEARDB = {
 7959|3|50|45|0|206|135130|1|0||0|Blight|||2
 270108|2|50|0|0|205|133048|2|0||0|Bloodied Longmace||t21|1
 286641|3|50|45|0|201|132395|2|0||0|Cannibal's Cleaver||t19,A17|1
-249454|3|50|45|0|210|135151|2|0||0|Dreamstaff||t19,p19|1
+249454|3|50|45|0|210|135151|2|0||0|Dreamstaff||t19,p19,S35,H104|1
 19022|2|50|0|0|220|132931|1|0||1|Nat Pagle's Extreme Angler FC-5000|Requires Fishing (100)||1
-249453|3|50|45|0|210|135150|2|0||0|Radiant Staff||t19,i19|1
+249453|3|50|45|0|210|135150|2|0||0|Radiant Staff||t19,i19,S56,H56|1
 10626|3|50|45|0|205|133043|1|0||0|Ragehammer|||2
 286645|3|50|45|0|206|135131|2|0||0|Reforged Atal'ai Spear||s19,t14,c1|1
 15263|2|50|45|0|205|133048|1|0||0|Royal Mallet|||2
@@ -9693,11 +9693,11 @@ FGT.GEARDB = {
 282014|2|50|45|0|210|135145|2|0||0|Twisted Shadow Staff||t21,D52|2
 13043|3|49|44|0|208|135277|1|0||0|Blade of the Titans||s10,t24|2
 9475|3|49|44|0|206|135124|1|0||0|Diabolic Skiver|||1
-282007|3|49|44|0|210|135154|2|0||0|Emerald Watcher's Dreamstaff||i19,p19|1
+282007|3|49|44|0|210|135154|2|0||0|Emerald Watcher's Dreamstaff||i19,p19,S56,H56|1
 1639|2|49|44|0|201|132395|1|0||0|Grinning Axe|||2
 281648|3|49|44|0|205|133053|2|0||0|Gul'gash's Greathammer||s19,S21|1
 2291|4|49|44|0|201|132406|1|0||0|Kang the Decapitator|||2
-274432|3|49|44|0|210|135148|2|0||0|Stone Keeper Spire||t19|1
+274432|3|49|44|0|210|135148|2|0||0|Stone Keeper Spire||t19,S35,H104|1
 9418|3|49|44|0|208|135357|1|0||0|Stoneslayer|||1
 9481|3|49|44|0|201|132394|1|0||0|The Minotaur||s8,t24,p5|2
 9413|3|49|44|0|205|133049|1|0||0|The Rockpounder||s5,c2|1
@@ -9708,7 +9708,7 @@ FGT.GEARDB = {
 10628|3|48|43|0|208|135341|1|0||0|Deathblow|||2
 13018|3|48|43|0|201|132418|1|0||0|Executioner's Cleaver||s23,h1|2
 9480|3|48|43|0|206|135128|1|0||0|Eyegouger||a23,s10|2
-284850|2|48|43|0|210|135155|2|0||0|Naga Caster's Staff||t15,i10|2
+284850|2|48|43|0|210|135155|2|0||0|Naga Caster's Staff||t15,i10,S40,H40|2
 10826|2|48|0|0|210|135164|1|0||0|Staff of Lore||i5,p18|1
 275824|3|48|1|0|201|132453|2|0||0|Wardcleaver|||0
 943|4|48|43|0|210|135166|1|0||0|Warden Staff||t11,d10|2
@@ -9718,7 +9718,7 @@ FGT.GEARDB = {
 9416|3|47|42|0|206|135131|1|0||0|Grimlok's Charge||a15,s10,t15|1
 12469|3|47|42|0|208|135272|1|0||0|Mutilator|||1
 274654|3|47|43|0|201|132407|2|0||0|Sandfury Guillotine||S16,H47,c1|1
-279853|3|47|1|0|210|135159|2|0||0|Stick No Rock||s10,p18|1
+279853|3|47|1|0|210|135159|2|0||0|Stick No Rock||s10,p18,S33,H100|1
 287015|3|47|42|0|205|133046|2|0||0|Supreme Smasher||s18,t6|2
 9482|3|47|42|0|210|135168|1|0||0|Witch Doctor's Cane||p9,N33|2
 18082|3|47|42|0|210|135147|1|0||1|Zum'rah's Vexing Cane||t10,i10,S21,H21|1
@@ -9745,7 +9745,7 @@ FGT.GEARDB = {
 7723|3|44|39|0|205|133488|1|0||0|Mograine's Might||t17,p16|1
 1982|4|44|39|0|208|135272|1|0||0|Nightblade|||2
 9425|3|44|39|0|201|135578|1|0||0|Pendulum of Doom|||2
-274430|3|44|39|0|201|132395|2|0||0|Rock Sentinel Slicer||i12|1
+274430|3|44|39|0|201|132395|2|0||0|Rock Sentinel Slicer||i12,S31,H93|1
 1613|2|44|39|0|210|135140|1|0||0|Spiritchaser Staff|||2
 13051|3|44|39|0|208|135345|1|0||0|Witchfury|||2
 19568|3|43|38|0|210|135162|1|0||0|Advisor's Gnarled Staff||t14,i9|1
@@ -9766,7 +9766,7 @@ FGT.GEARDB = {
 279885|3|42|1|0|205|133043|2|0||0|Ceremonial Mallet||t15,A22|1
 11265|2|42|0|0|205|133053|1|0||0|Cragwood Maul||t17|1
 9626|2|42|0|0|201|132400|1|0||0|Dwarven Charge||s12,t11|1
-271803|3|42|35|0|210|135145|2|0||0|Greatstaff of the Necrokhans||t16,i12,p6|1
+271803|3|42|35|0|210|135145|2|0||0|Greatstaff of the Necrokhans||t16,i12,p6,S48,H48|1
 270078|2|42|0|0|210|135145|2|0||0|Guardian Staff||a11,t11|1
 9408|3|42|37|0|210|135165|1|0||0|Ironshod Bludgeon||s8,t20|1
 281308|2|42|0|0|208|135355|2|0||0|Jameson's Backup Sword||s11,p11|1
@@ -9779,7 +9779,7 @@ FGT.GEARDB = {
 287005|3|42|37|0|208|135313|2|0||0|Sword of Dismemberment|||2
 1722|3|42|37|0|205|133041|1|0||0|Thornstone Sledgehammer||s20|2
 10758|3|42|35|0|208|135355|1|0||0|X'caliboar||s20,t8|1
-274606|3|41|36|0|210|135468|2|0||0|Bloodspine Staff||t12,i11,p12|1
+274606|3|41|36|0|210|135468|2|0||0|Bloodspine Staff||t12,i11,p12,S46,H46|1
 1625|2|41|36|0|208|135356|1|0||0|Exquisite Flamberge|||2
 1986|2|41|36|0|208|135313|1|0||0|Gutrender|||2
 282003|2|41|36|0|208|135324|2|0||0|Lost Chieftain's Greatsword||s13,t9|2
@@ -9815,7 +9815,7 @@ FGT.GEARDB = {
 12252|2|39|34|0|210|135144|1|0||0|Staff of Protection|||2
 937|3|38|33|0|210|135150|1|0||0|Black Duskwood Staff|||2
 271794|2|38|35|0|206|135574|2|0||0|Centaur Spear||s9,t11|1
-271797|2|38|35|0|210|135145|2|0||0|Staff of Revelations||i8,p11|1
+271797|2|38|35|0|210|135145|2|0||0|Staff of Revelations||i8,p11,S30,H30|1
 15260|2|38|33|0|205|133054|1|0||0|Stone Hammer|||2
 271795|2|38|35|0|208|135345|2|0||0|Wanderer's Broadsword||t8,h1|1
 281661|2|38|33|0|206|1060568|2|0||0|Well-Worn Pitchfork||s14,t3|2
@@ -9855,22 +9855,22 @@ FGT.GEARDB = {
 2299|3|33|28|0|201|132393|1|0||0|Burning War Axe|||2
 2877|3|33|28|0|208|135324|1|0||0|Combatant Claymore||t10,p15|2
 273046|3|33|28|0|201|135423|2|0||0|Guardian's Dualblade|||1
-271767|3|33|0|0|210|135147|2|0||0|Healer's Staff||t12|1
+271767|3|33|0|0|210|135147|2|0||0|Healer's Staff||t12,S22,H67|1
 271766|3|33|0|0|205|133046|2|0||0|Heavehammer||A32|1
 271667|2|33|0|0|205|133053|2|0||0|Ironwood Destroyer||N19|1
 19573|3|33|28|0|210|135165|1|0||0|Lorekeeper's Staff||t11,i7|1
-273040|3|33|28|0|210|135144|2|0||0|Spine of the Devourer||t14|1
+273040|3|33|28|0|210|135144|2|0||0|Spine of the Devourer||t14,S36,H36|1
 3209|2|32|0|0|208|135280|1|0||0|Ancient War Sword||s9,t6|1
 7753|3|32|27|0|201|132401|1|0||0|Bloodspiller|||2
 5813|2|32|0|0|208|135280|1|0||0|Emil's Brand||s11,t3|1
-281312|3|32|0|0|210|135145|2|0||0|Fallen Dragon's Scepter||i11,p13|1
+281312|3|32|0|0|210|135145|2|0||0|Fallen Dragon's Scepter||i11,p13,S36,H36|1
 15250|2|32|27|0|208|135321|1|0||0|Glimmering Flamberge|||2
 9452|3|32|27|0|210|135152|1|0||0|Hydrocane|||1
 270049|2|32|0|0|210|135147|2|0||0|Mavoris's Warstaff||s11,t3|1
 3822|2|32|0|0|208|135272|1|0||0|Runic Darkblade|||1
 281313|3|32|0|0|208|135274|2|0||0|Trusty Sword||t12,p12|1
 6689|3|32|27|0|210|135138|1|0||0|Wind Spirit Staff||t3,i5,p15|1
-274158|3|31|26|0|210|135154|2|0||0|Death Prophet Spine||t11|1
+274158|3|31|26|0|210|135154|2|0||0|Death Prophet Spine||t11,S34,H34|1
 284459|3|31|26|0|205|133046|2|0||0|Dendweller's Hammer||t12|1
 5815|2|31|0|0|205|133484|1|0||0|Glacial Stone|||1
 791|3|31|26|0|210|135139|1|0||0|Gnarled Ash Staff||t6,p15|2
@@ -9884,10 +9884,10 @@ FGT.GEARDB = {
 3210|2|30|25|0|201|132408|1|0||0|Brutal War Axe|||2
 2084|2|30|25|0|208|135311|1|0||0|Darksteel Bastard Sword||s8,p7|2
 288900|4|30|1|0|205|133041|2|0||0|Earthshaker||A11|2
-249392|3|30|25|0|210|135156|2|0||0|Glimmering Staff||t11,i11|1
+249392|3|30|25|0|210|135156|2|0||0|Glimmering Staff||t11,i11,S34,H34|1
 282721|2|30|25|0|210|135225|2|0||0|Gnoll Shaman's Staff||s7|2
 9604|2|30|0|0|205|133479|1|0||0|Mechanic's Pipehammer||t10,i3|1
-249393|3|30|25|0|210|135168|2|0||0|Soulstaff||t11,p11|1
+249393|3|30|25|0|210|135168|2|0||0|Soulstaff||t11,p11,S34,H34|1
 6679|2|29|24|0|206|135128|1|0||0|Armor Piercer||a11|1
 2014|2|29|24|0|208|135313|1|0||0|Black Metal Greatsword||s7,t7|2
 13049|3|29|26|0|208|135356|1|0||0|Deanship Claymore||p4,d10|2
@@ -9921,7 +9921,7 @@ FGT.GEARDB = {
 2549|3|27|22|0|210|135162|1|0||0|Staff of the Shade||D21|2
 286540|3|27|22|0|208|135321|2|0||0|The Skyblade||s10,t8,S6,H6|2
 270027|2|27|0|0|205|133053|2|0||0|Ursine Hammer||a5,i5,p5|1
-285350|3|26|21|0|210|135148|2|0||0|Alliance Outrunner Staff||t9,p9|1
+285350|3|26|21|0|210|135148|2|0||0|Alliance Outrunner Staff||t9,p9,S28,H28|1
 3191|2|26|21|0|201|132397|1|0||0|Arced War Axe||s6,t6|1
 2013|2|26|21|0|210|135163|1|0||0|Cryptbone Staff||s4,i6,p4|2
 5322|2|26|0|0|205|133053|1|0||0|Demolition Hammer||s9|1
@@ -9951,7 +9951,7 @@ FGT.GEARDB = {
 4818|2|24|19|0|208|135329|1|0||0|Executioner's Sword||s8|2
 251533|3|24|0|0|201|132409|2|0||0|Forsaken Greataxe||s8,t4|1
 284704|2|24|19|0|210|135145|2|0||0|Frostbitten Staff||p6,O7|2
-251534|3|24|0|0|210|135153|2|0||0|Gnarled Necromancer's Staff||p10|1
+251534|3|24|0|0|210|135153|2|0||0|Gnarled Necromancer's Staff||p10,S26,H26|1
 270018|3|24|0|0|205|133052|2|0||0|Hammerbone||s7,p10|1
 15269|2|24|19|0|201|132415|1|0||0|Massive Battle Axe|||2
 16889|2|24|0|0|210|135157|1|0||0|Polished Walking Staff||t3,i7|1
@@ -10020,7 +10020,7 @@ FGT.GEARDB = {
 15424|2|18|0|0|201|132395|1|0||0|Axe of Orgrimmar||s3,t3|1
 3195|2|18|13|0|201|132401|1|0||0|Barbaric Battle Axe|||2
 3196|2|18|13|0|208|135324|1|0||0|Edged Bastard Sword|||2
-270228|3|18|13|0|210|135155|2|0||0|Golemheart Stave|||1
+270228|3|18|13|0|210|135155|2|0||0|Golemheart Stave||S18,H18|1
 279895|3|18|1|0|205|133058|2|0||0|Ironforge Greathammer|||1
 4777|2|18|13|0|205|133053|1|0||0|Ironwood Maul||t5|2
 2822|2|18|13|0|208|135355|1|0||0|Mo'grosh Toothpick||t5|2
@@ -10036,7 +10036,7 @@ FGT.GEARDB = {
 1405|2|17|12|0|210|135143|1|0||0|Foamspittle Staff||p5|2
 281253|2|17|0|0|201|132400|2|0||0|Mountaineer's Greataxe||s3,t4|1
 1928|2|16|11|0|210|135155|1|0||0|Defias Mage Staff||i4|2
-284173|2|16|11|0|210|135145|2|0||0|Impcaster's Staff||p4|2
+284173|2|16|11|0|210|135145|2|0||0|Impcaster's Staff||p4,S8,H8|2
 3586|2|16|0|0|201|132402|1|0||0|Logsplitter||s3,t2|1
 4567|2|16|11|0|208|135274|1|0||0|Merc Sword|||2
 15268|2|16|11|0|201|132400|1|0||0|Twin-bladed Axe|||2
@@ -10046,7 +10046,7 @@ FGT.GEARDB = {
 3188|2|15|10|0|208|135348|1|0||0|Coral Claymore||t4|2
 263935|2|15|10|0|210|135145|2|0||0|Elunar Longstaff||a3,s3|2
 263407|2|15|0|0|208|7789738|2|0||0|Empyrean Greatsword||s4|1
-263937|2|15|10|0|210|7798447|2|0||0|Skyseeker's Greatstaff||i3,p3|2
+263937|2|15|10|0|210|7798447|2|0||0|Skyseeker's Greatstaff||i3,p3,S5,H15|2
 1933|2|15|10|0|210|135150|1|0||0|Staff of Conjuring|||2
 15397|2|14|0|0|210|135145|1|0||0|Oakthrush Staff||t2,i2|1
 5345|2|14|0|0|205|133052|1|0||0|Stonewood Hammer||t3|1
@@ -10058,19 +10058,19 @@ FGT.GEARDB = {
 3488|2|13|8|0|201|135420|1|0||0|Copper Battle Axe||t3|2
 3446|2|13|0|0|210|135153|1|0||0|Darkwood Staff||t3|1
 246165|2|13|0|0|205|133052|2|0||0|Driftwood Smasher||t2|1
-284287|2|13|8|0|210|135147|2|0||0|Felweaver's Staff||i3|1
+284287|2|13|8|0|210|135147|2|0||0|Felweaver's Staff||i3,S6,H6|1
 284166|2|13|8|0|210|135145|2|0||0|Gnarlpine War Staff||s3|2
 257345|2|13|0|0|205|7792097|2|0||0|Honed Greathammer||s2,p2|1
 286742|2|13|0|0|201|135420|2|0||0|Riptear's Cleaver||s3|1
 4564|2|13|8|0|205|133489|1|0||0|Spiked Club|||2
 4566|2|13|8|0|210|135145|1|0||0|Sturdy Quarterstaff|||2
-248008|2|12|0|0|210|135155|2|0||0|Apprentice's Spellstaff||i2|1
+248008|2|12|0|0|210|135155|2|0||0|Apprentice's Spellstaff||i2,S4,H4|1
 3103|2|12|0|0|205|133052|1|0||0|Coldridge Hammer||s1,p1|1
 4964|2|12|0|0|205|133052|1|0|H|0|Goblin Smasher||s2|1
 2254|2|12|7|0|205|133041|1|0||0|Icepane Warhammer||s2|2
 248005|2|12|0|0|205|133053|2|0||0|Northshire Hammer||s2|1
 3192|2|12|7|0|208|135350|1|0||0|Short Bastard Sword|||2
-281274|2|11|0|0|210|135151|2|0||0|Makeshift Stormcaller||i2|1
+281274|2|11|0|0|210|135151|2|0||0|Makeshift Stormcaller||i2,S4,H4|1
 4939|2|11|0|0|208|135344|1|0||0|Steady Bastard Sword||a2|1
 9514|2|10|0|128|210|135147|1|0||0|Arcane Staff||i1,p1|1
 9603|2|10|0|0|210|135159|1|0||0|Gritroot Staff||t1|1
@@ -10430,13 +10430,13 @@ FGT.GEARDB = {
 18878|4|65|60|0|215|135643|0|0||1|Sorcerous Dagger||t8,i17,S20,H20|1
 1728|4|65|60|0|207|135323|1|0||1|Teebu's Blazing Longsword|||2
 19896|4|65|60|0|213|135592|0|463||1|Thekal's Grasp||t13,c1|1
-276632|3|65|57|128|207|135291|2|0||0|Wit's Edge||i4|1
+276632|3|65|57|128|207|135291|2|0||0|Wit's Edge||i4,S74,H74|1
 22383|4|64|59|0|207|135361|1|0||0|Sageblade||t14,i6,S20,H20|2
 12798|3|63|58|0|200|132403|1|0||0|Annihilator|||2
-271928|3|63|58|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t8,i11,p5|1
+271928|3|63|58|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t8,i11,p5,S72,H72|1
 20648|3|63|0|0|204|133059|1|0||1|Cold Forged Hammer||t5,i9|1
 12940|3|63|58|0|207|135353|1|41||0|Dal'Rend's Sacred Charge||s4,c1|1
-272083|3|63|58|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t8,i11,p5|1
+272083|3|63|58|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t8,i11,p5,S72,H72|1
 272091|3|63|58|0|204|133053|2|0||0|Darkspear Skirmisher's Bludgeon|Requires Revered with Darkspear Raiders|t13,A11|1
 20698|4|63|58|0|207|135323|0|0||1|Elemental Attuned Blade||i6,S32,H32|2
 12797|3|63|58|0|207|135291|1|0||0|Frostguard|||2
@@ -10462,22 +10462,22 @@ FGT.GEARDB = {
 17003|2|61|0|0|204|133731|1|0||0|Skullstone Hammer||t4,i9,p3|1
 22404|3|61|56|0|213|135652|1|0||0|Willey's Back Scratcher||t12,A10|1
 12795|3|60|55|0|213|135663|1|0||0|Blood Talon|||1
-281586|3|60|1|0|204|133045|2|0||0|Elderwild Construction Hammer||t8,i10,p4|1
+281586|3|60|1|0|204|133045|2|0||0|Elderwild Construction Hammer||t8,i10,p4,S68,H68|1
 10696|2|60|0|0|207|135662|1|0||0|Enchanted Azsharite Felbane Sword|||1
 11684|4|60|55|0|204|135847|1|0||1|Ironfoe|||1
 18462|2|60|55|0|213|132947|1|0||0|Jagged Bone Fist||s8,t7|1
 18048|3|60|55|0|204|133043|1|0||0|Mastersmith's Hammer||i5,S14,H14|1
-276404|3|60|55|0|204|133039|2|0||0|Masterwork Crimson Hammer||t10,p10|1
+276404|3|60|55|0|204|133039|2|0||0|Masterwork Crimson Hammer||t10,p10,S42,H126|1
 18671|3|59|54|0|204|133483|1|0||0|Baron Charr's Sceptre||s5|2
 20647|2|59|0|0|215|135656|1|0||1|Black Crystal Dagger||i3|1
-275647|2|59|0|0|215|135648|2|0||0|Cleansed Ritual Kris||p4|1
+275647|2|59|0|0|215|135648|2|0||0|Cleansed Ritual Kris||p4,S32,H97|1
 12621|3|59|54|0|200|135581|1|0||0|Demonfork|||1
 14576|3|59|54|0|207|135313|1|0||0|Ebon Hilt of Marduk|||1
 18321|3|59|54|0|204|133488|1|0||0|Energetic Rod||i5,S14,H14|1
-275293|2|58|0|0|204|133482|2|0||0|Barkskin Scepter||i13|1
+275293|2|58|0|0|204|133482|2|0||0|Barkskin Scepter||i13,S50,H50|1
 12792|2|58|53|0|204|133043|1|0||0|Volcanic Hammer|||2
-275698|2|58|0|0|204|134520|2|0||0|Yaely's Mending Tool||i11|1
-275836|2|57|0|0|215|135661|2|0||0|Acolyte Blade||t5,p8|1
+275698|2|58|0|0|204|134520|2|0||0|Yaely's Mending Tool||i11,S31,H93|1
+275836|2|57|0|0|215|135661|2|0||0|Acolyte Blade||t5,p8,S50,H50|1
 811|4|57|52|0|200|132398|1|0||0|Axe of the Deep Woods|||2
 18044|3|57|52|0|204|132791|1|0||0|Hurley's Tankard||a5,t12|1
 18491|3|57|0|0|215|135657|1|0||0|Lorespinner||t5,i6,p5|1
@@ -10508,8 +10508,8 @@ FGT.GEARDB = {
 1721|3|54|49|0|204|133046|1|0||0|Viking Warhammer||s5,t11|2
 11784|3|53|48|0|207|135324|1|0||0|Arbiter's Blade||t8,i5,S8,H8|1
 13027|3|53|48|0|204|133057|1|0||0|Bonesnapper||s11,t5|2
-271929|3|53|48|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t7,i10,p4|1
-272084|3|53|48|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t7,i10,p4|1
+271929|3|53|48|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t7,i10,p4,S60,H60|1
+272084|3|53|48|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t7,i10,p4,S60,H60|1
 272092|3|53|48|0|204|133053|2|0||0|Darkspear Skirmisher's Bludgeon|Requires Revered with Darkspear Raiders|t11,A9|1
 17943|3|53|48|0|204|133054|1|0||0|Fist of Stone|||1
 9651|2|53|0|0|204|133038|1|0||0|Gryphon Rider's Stormhammer|||1
@@ -10533,43 +10533,43 @@ FGT.GEARDB = {
 7944|2|48|43|0|207|135340|1|0||0|Dazzling Mithril Rapier||a8|2
 9639|3|48|43|0|204|133486|1|0||0|The Hand of Antu'sul|||1
 10623|3|48|43|0|200|132398|1|0||0|Winter's Bite|||2
-274658|3|47|42|0|200|132404|2|0||0|Dune Hacker||t10|1
-274647|3|47|42|0|215|135651|2|0||0|Farraki Kris|||1
+274658|3|47|42|0|200|132404|2|0||0|Dune Hacker||t10,S54,H54|1
+274647|3|47|42|0|215|135651|2|0||0|Farraki Kris||S54,H54|1
 7954|3|47|42|0|204|133055|1|0||0|The Shatterer|||2
 7945|2|46|41|0|204|133490|1|0||0|Big Black Mace||s8|2
 2815|3|45|40|0|200|132417|1|0||0|Curve-bladed Ripper||s8,t5|2
 15215|2|45|40|0|207|135314|1|0||0|Furious Falchion|||2
 13026|3|45|40|0|204|133041|1|0||0|Heaven's Light||a4,s4,t4,i4,p5|2
-277248|3|45|40|0|215|135651|2|0||0|Notched Ritual Rib||t4,i9|1
-274998|3|45|40|0|215|135656|2|0||0|Shadowlight Athame||t9,i5|1
-270088|2|45|0|0|204|133043|2|0||0|Thane's Hammer||i8|1
+277248|3|45|40|0|215|135651|2|0||0|Notched Ritual Rib||t4,i9,S52,H52|1
+274998|3|45|40|0|215|135656|2|0||0|Shadowlight Athame||t9,i5,S52,H52|1
+270088|2|45|0|0|204|133043|2|0||0|Thane's Hammer||i8,S38,H38|1
 7943|2|45|40|0|207|135280|1|0||0|Wicked Mithril Blade||a4,s6|2
 7721|3|44|39|0|204|133039|1|0||0|Hand of Righteousness||p8,H15|1
 868|4|43|38|0|204|133488|1|0||0|Ardent Custodian||d5|2
-271930|3|43|38|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t5,i8,p3|1
-272085|3|43|38|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t5,i8,p3|1
+271930|3|43|38|0|215|135654|2|0||0|Clever Expeditionary's Spellblade|Requires Revered with Theramore Expeditionary Force|t5,i8,p3,S48,H48|1
+272085|3|43|38|0|215|135654|2|0||0|Darkspear Insurgent's Spellblade|Requires Revered with Darkspear Raiders|t5,i8,p3,S48,H48|1
 272093|3|43|38|0|204|133053|2|0||0|Darkspear Skirmisher's Bludgeon|Requires Revered with Darkspear Raiders|t8,A7|1
 271938|3|43|38|0|204|133042|2|0||0|Guerrilla's Jagged Mace|Requires Revered with Theramore Expeditionary Force|t8,A7|1
-272181|2|43|0|0|215|135641|2|0||0|Phantasmal Shiv||t5,i4|1
-274948|2|42|0|0|215|132798|2|0||0|Bottle of Powderfuse Port||i7|1
+272181|2|43|0|0|215|135641|2|0||0|Phantasmal Shiv||t5,i4,S36,H36|1
+274948|2|42|0|0|215|132798|2|0||0|Bottle of Powderfuse Port||i7,S21,H63|1
 7941|2|42|37|0|200|132405|1|0||0|Heavy Mithril Axe||t7|2
-279886|3|42|1|0|207|135350|2|0||0|Sacrificial Sword||t8,p5|1
-271804|3|42|35|0|204|133476|2|0||0|Soulsplatter Mace||t3,i6,p1|1
+279886|3|42|1|0|207|135350|2|0||0|Sacrificial Sword||t8,p5,S48,H48|1
+271804|3|42|35|0|204|133476|2|0||0|Soulsplatter Mace||t3,i6,p1,S48,H48|1
 869|4|41|36|0|207|135326|1|0||0|Dazzling Longsword|||2
-270069|2|41|0|0|215|135651|2|0||0|Mindslicer||i7|1
+270069|2|41|0|0|215|135651|2|0||0|Mindslicer||i7,S34,H34|1
 4116|2|41|0|0|207|135343|0|0||0|Olmann Sewar||t7|1
 4977|2|41|0|0|207|135350|1|0||0|Sword of Hammerfall||s4,t5|1
 4511|2|40|0|0|204|133044|1|0||0|Black Water Hammer||s7|1
 274603|3|40|35|0|207|135714|2|0||0|Dreadfrost Saber||t8|1
 15234|2|40|35|0|200|132394|1|0||0|Greater Scythe|||2
-280607|3|40|1|0|213|135600|2|0||0|Lightning's Grasp||i6|1
-270070|2|40|0|0|215|135651|2|0||0|Madman's Blade||p7|1
+280607|3|40|1|0|213|135600|2|0||0|Lightning's Grasp||i6,S46,H46|1
+270070|2|40|0|0|215|135651|2|0||0|Madman's Blade||p7,S32,H32|1
 286649|3|40|35|0|215|135656|2|0||0|Tidebound Dagger||i7,p6,O56|1
-280605|3|40|1|0|213|135606|2|0||0|Tidebringer's Claw||t5|1
+280605|3|40|1|0|213|135606|2|0||0|Tidebringer's Claw||t5,S29,H86|1
 6804|2|40|0|0|204|133042|1|0||0|Windstorm Hammer||s4,t5|1
 7714|3|39|34|0|215|135643|1|0||0|Hypnotic Blade||i8,p3,S9,H9|1
 15233|2|39|34|0|200|132399|1|0||0|Savage Axe|||2
-271799|2|38|35|0|215|135647|2|0||0|Desert Crawler's Claw||t2,i5|1
+271799|2|38|35|0|215|135647|2|0||0|Desert Crawler's Claw||t2,i5,S30,H30|1
 17704|2|38|33|0|200|132397|1|0||0|Edge of Winter||t3|2
 250606|2|38|33|0|204|133490|2|0||0|Iron Morningstar||s4,S5,H5|2
 7761|3|38|33|0|200|132397|1|0||0|Steelclaw Reaver||a3,t8|2
@@ -10588,11 +10588,11 @@ FGT.GEARDB = {
 2816|3|33|28|0|204|133482|1|0||0|Death Speaker Scepter||p1,H11,D7|1
 7752|3|33|28|0|204|133054|1|0||0|Dreamslayer||s7,p3|2
 15225|2|33|28|0|204|133045|1|0||0|Sequoia Hammer|||2
-273053|3|33|28|0|215|133723|2|0||0|Tendonscraper Dagger||t5|1
+273053|3|33|28|0|215|133723|2|0||0|Tendonscraper Dagger||t5,S36,H36|1
 6194|2|32|0|0|200|132408|1|0||0|Barreling Reaper||t5|1
 3755|2|32|0|0|200|132416|1|0||0|Fish Gutter||p5|1
 3849|2|32|27|0|207|135321|1|0||0|Hardened Iron Shortsword||t5|2
-273827|3|31|26|0|207|135325|2|0||0|Debt Collector|||1
+273827|3|31|26|0|207|135325|2|0||0|Debt Collector||S34,H34|1
 13048|3|31|26|0|204|133041|1|0||0|Looming Gavel||a3,t6|2
 12974|3|31|26|0|207|135311|1|0||0|The Black Knight|||2
 8226|3|31|26|0|207|135316|1|0||0|The Butcher||a5,t4|2
@@ -10601,7 +10601,7 @@ FGT.GEARDB = {
 3492|2|30|25|0|204|133041|1|0||0|Mighty Iron Hammer||s5|2
 3186|2|30|25|0|207|135343|1|0||0|Viking Sword|||2
 13024|3|29|24|0|204|133041|1|0||0|Beazel's Basher||s6,p2|2
-276631|3|29|21|128|207|135275|2|0||0|Coldflame Saber||i7|1
+276631|3|29|21|128|207|135275|2|0||0|Coldflame Saber||i7,S32,H32|1
 1727|3|28|23|0|207|135327|1|0||0|Sword of Decay|||2
 4824|2|27|22|0|200|132405|1|0||0|Blurred Axe||a4|2
 3414|3|27|22|0|204|133483|1|0||0|Crested Scepter||t5,i2|2
@@ -10609,7 +10609,7 @@ FGT.GEARDB = {
 1493|3|27|22|0|207|135325|1|0||0|Heavy Marauder Scimitar||s4,t3|2
 2018|2|27|22|0|207|135317|1|0||0|Skeletal Longsword||t4|2
 886|2|26|21|0|207|135327|1|0||0|Black Metal Shortsword|||2
-273637|3|26|21|0|207|135275|2|0||0|Blade of Silverlaine|||1
+273637|3|26|21|0|207|135275|2|0||0|Blade of Silverlaine||S28,H28|1
 11121|2|26|21|0|207|135346|1|0||0|Darkwater Talwar|||1
 4826|2|26|21|0|200|132417|1|0||0|Marauder Axe||t4|2
 2011|3|26|21|0|207|135325|1|0||0|Twisted Sabre||t2,p5|2
@@ -10619,30 +10619,30 @@ FGT.GEARDB = {
 3400|2|25|0|0|207|135321|1|0||0|Lucine Longsword||t4|1
 2263|2|25|0|0|207|135321|1|0||0|Phytoblade|Requires Herbalism (100)||1
 15230|2|25|20|0|200|132415|1|0||0|Ridge Cleaver|||2
-281297|2|25|0|0|215|135637|2|0||0|Royal Dagger||i4|1
+281297|2|25|0|0|215|135637|2|0||0|Royal Dagger||i4,S18,H18|1
 920|2|25|20|0|204|133486|1|0||0|Wicked Spiked Mace||a4|2
 885|2|24|19|0|200|132405|1|0||0|Black Metal Axe||s2,t2|2
 2046|2|24|19|0|207|135662|1|0||0|Bluegill Kukri||s3|2
 276886|2|24|1|0|207|135274|2|0||0|Chol'aruk's Trophy Sword||t2,A4|1
 3740|2|24|19|0|207|135662|1|0||0|Decapitating Sword|||2
 15223|2|24|19|0|204|133045|1|0||0|Jagged Star|||2
-276888|2|24|1|0|215|135637|2|0||0|Quilboar Toothpick||i2,p2|1
+276888|2|24|1|0|215|135637|2|0||0|Quilboar Toothpick||i2,p2,S16,H16|1
 1482|3|24|19|0|207|135311|1|0||0|Shadowfang|||2
 1459|2|24|19|0|200|135421|1|0||0|Shadowhide Scalper||s3|2
 2256|3|24|19|0|204|133729|1|0||0|Skeletal Club|||2
 2035|2|24|19|0|207|135321|1|0||0|Sword of the Night Sky||a2,s2|2
 3462|2|24|0|0|207|135302|1|0||0|Talonstrike||a3|1
-279874|2|24|1|0|204|133483|2|0||0|The Stitcher||t3|1
+279874|2|24|1|0|204|133483|2|0||0|The Stitcher||t3,S10,H30|1
 6504|3|24|0|0|207|135314|1|0||0|Wingblade||a5,t2|1
 4445|2|23|18|0|200|132407|1|0||0|Flesh Carver||a2,t2|2
 790|2|23|18|0|200|132405|1|0||0|Forester's Axe|||2
 273297|3|23|18|0|204|133482|2|0||0|Goblin Hammer||t4|1
 2807|3|23|18|0|200|132418|1|0||0|Guillotine Axe||a3,s3|2
-277288|2|23|1|0|200|132392|2|0||0|Pathfinder's Clearway||t2,i2|1
+277288|2|23|1|0|200|132392|2|0||0|Pathfinder's Clearway||t2,i2,S16,H16|1
 1938|2|22|17|0|204|133052|1|0||0|Block Mallet||t3|2
 4439|2|22|17|0|204|133485|1|0||0|Bruiser Club||s2,t2|2
 273456|3|22|17|0|213|134297|2|0||0|Cell Keeper's Claws||a2,A6|1
-271216|3|22|17|0|204|133728|2|0||0|Scepter of the Abandoned|||1
+271216|3|22|17|0|204|133728|2|0||0|Scepter of the Abandoned||S24,H24|1
 1457|2|22|17|0|204|133476|1|0||0|Shadowhide Mace||t3|2
 789|2|22|17|0|204|133045|1|0||0|Stout Battlehammer|||2
 1296|2|21|16|0|204|133481|1|0||0|Blackrock Mace||s3|2
@@ -10650,18 +10650,18 @@ FGT.GEARDB = {
 5757|2|20|0|0|204|133486|1|0||0|Hardwood Cudgel||s2,t2|1
 15222|2|19|14|0|204|133045|1|0||0|Barbed Club|||2
 1440|2|19|14|0|204|133048|1|0||0|Gnoll Skull Basher||s2,t2|2
-270005|2|19|0|0|204|133048|2|0||0|Monastic Hammer||i2|1
+270005|2|19|0|0|204|133048|2|0||0|Monastic Hammer||i2,S12,H12|1
 1469|2|19|14|0|207|135325|1|0||0|Scimitar of Atun||a2|2
 272998|3|18|13|0|213|132369|2|0||0|Bone Knuckles||A6|1
 14145|2|18|13|0|207|135648|1|0||0|Cursed Felblade|||1
 270256|3|18|13|0|200|132409|2|0||0|Durgen's Crescent Axe||s4|1
-271095|3|18|13|0|215|133723|2|0||0|Fang of Magmatus||i4|1
+271095|3|18|13|0|215|133723|2|0||0|Fang of Magmatus||i4,S18,H18|1
 15445|2|18|0|0|204|133060|1|0||0|Hammer of Orgrimmar||s1,t1|1
-269716|2|18|0|0|215|135641|2|0||0|Keen Skinning Knife||i2|1
+269716|2|18|0|0|215|135641|2|0||0|Keen Skinning Knife||i2,S10,H10|1
 2821|2|18|13|0|204|133052|1|0||0|Mo'grosh Masher||s2|2
 273003|3|18|13|0|215|135639|2|0||0|Searing Dagger||p4|1
 3154|2|18|0|0|200|132402|1|0||0|Thelsamar Axe||a2|1
-272996|3|18|13|0|204|133727|2|0||0|Trogg Scepter||p4|1
+272996|3|18|13|0|204|133727|2|0||0|Trogg Scepter||p4,S11,H33|1
 1480|2|17|0|0|204|133057|1|0||0|Fist of the People's Militia||s2|1
 1214|2|17|12|0|204|133046|1|0||0|Gnoll Punisher||s2|2
 1958|2|17|12|0|204|133718|1|0||0|Petrified Shinbone||t2|2
@@ -10704,7 +10704,7 @@ FGT.GEARDB = {
 5587|2|13|0|0|204|133490|1|0||0|Thornroot Club||t1|1
 4303|2|12|7|0|204|133054|1|0||0|Cranial Thumper||s1|2
 248006|2|12|0|0|207|132321|2|0||0|Militia Sword||t1|1
-277247|2|12|0|0|204|132790|2|0||0|Mug of Muddled Memories||i1,p1|1
+277247|2|12|0|0|204|132790|2|0||0|Mug of Muddled Memories||i1,p1,S4,H4|1
 5744|2|12|7|0|207|135325|1|0||0|Pale Skinner|||2
 2075|2|12|7|0|204|133481|1|0||0|Priest's Mace|||2
 4971|2|12|0|0|204|133046|1|0||0|Skorn's Hammer||s1|1
@@ -12811,11 +12811,11 @@ FGT.GEARDB = {
 2074|2|19|0|0|207|135324|4|0||0|Solid Shortblade||s1,t1|1
 14151|3|18|13|0|215|135661|4|0||0|Chanting Blade||a2,t3|1
 1936|3|18|13|0|215|135641|4|0||0|Goblin Screwdriver||a4|2
-15443|3|18|0|0|215|135641|4|0||0|Kris of Orgrimmar||t4|1
+15443|3|18|0|0|215|135641|4|0||0|Kris of Orgrimmar||t4,S11,H33|1
 5112|2|17|12|0|215|135638|4|0||0|Ritual Blade||a2|2
 3489|2|17|12|0|200|135419|4|0||0|Thick War Axe||s1,t1|2
 1917|2|12|7|0|215|135651|4|0||0|Jeweled Dagger||t1|2
-4302|2|12|7|0|215|135641|4|0||0|Small Green Dagger||t1|2
+4302|2|12|7|0|215|135641|4|0||0|Small Green Dagger||t1,S4,H4|2
 3225|2|11|6|0|215|135637|4|0||0|Bloodstained Knife||a1|2
 7166|2|11|6|0|215|135650|4|0||0|Copper Dagger||a1|2
 2847|2|10|4|0|207|135327|4|0||0|Copper Shortsword||s1|2
@@ -13002,37 +13002,41 @@ FGT.GEARDB = {
 18874|4|78|60|0|210|133729|1|0|H|0|High Warlord's War Staff|Requires PvP rank 14|t41,i23,p17|1
 18608|4|75|60|16|210|135167|1|0||1|Benediction||t10,i31,p12|1
 19884|4|66|60|0|210|135170|1|0||0|Jin'do's Judgement||t10,i10,h2|1
-19102|3|65|60|0|210|135157|4|0||1|Crackling Staff||t25,i25|1
-19101|3|65|60|0|210|135167|4|0||1|Whiteout Staff||t25,i25|1
+19102|3|65|60|0|210|135157|4|0||1|Crackling Staff||t25,i25,S74,H74|1
+19101|3|65|60|0|210|135167|4|0||1|Whiteout Staff||t25,i25,S74,H74|1
 2801|4|64|59|0|208|135280|4|0||0|Blade of Hanna|||2
 18520|3|63|58|0|208|135291|1|0||0|Barbarous Blade||A50,c1|1
 18420|3|63|0|0|205|133477|4|0||0|Bonecrusher||s26,c1|1
-18717|3|63|58|0|205|133043|4|0||0|Hammer of the Grand Crusader||t10,i26,p17|1
-22335|3|63|58|0|210|135144|4|0||0|Lord Valthalak's Staff of Command||t21,i21,h1|1
-18534|3|63|58|0|210|135169|4|0||0|Rod of the Ogre Magi||t14,i20,p11,c1|1
+18717|3|63|58|0|205|133043|4|0||0|Hammer of the Grand Crusader||t10,i26,p17,S45,H134|1
+22335|3|63|58|0|210|135144|4|0||0|Lord Valthalak's Staff of Command||t21,i21,S72,H72,h1|1
+18534|3|63|58|0|210|135169|4|0||0|Rod of the Ogre Magi||t14,i20,p11,S72,H72,c1|1
 18538|4|63|58|0|201|132401|4|0||0|Treant's Bane||s10,t9,c2|1
-20724|2|62|0|0|210|135144|4|0||0|Corrupted Blackwood Staff||t11,i22|1
-22333|3|62|57|0|205|133041|4|0||0|Hammer of Divine Might||t21,i26|1
+13249|3|62|0|0|210|135150|1|0||0|Argent Crusader||t6,i30,p10,S45,H134|1
+20724|2|62|0|0|210|135144|4|0||0|Corrupted Blackwood Staff||t11,i22,S54,H54|1
+22333|3|62|57|0|205|133041|4|0||0|Hammer of Divine Might||t21,i26,S45,H134|1
 18759|3|62|57|0|201|132409|1|0||0|Malicious Axe||t30,A28|1
 18502|3|62|57|0|206|135579|1|0||0|Monstrous Glaive||t23,A24,d25|1
 13163|3|62|57|0|208|135316|4|0||0|Relentless Scythe||a9,s20,t11,d25|1
-22394|3|62|57|0|210|135166|4|0||0|Staff of Metanoia||t15,i15,p22|1
+22394|3|62|57|0|210|135166|4|0||0|Staff of Metanoia||t15,i15,p22,S45,H134|1
 18531|3|62|57|0|205|133059|4|0||0|Unyielding Maul||t15,d11|1
 944|4|61|56|0|210|135144|4|0||0|Elemental Mage Staff||i26,F100,O100|2
 22314|3|61|56|0|206|135129|4|0||0|Huntsman's Harpoon||a30|1
-22406|3|61|56|0|210|135160|1|0||0|Redemption||p12|1
-18353|3|61|56|0|210|135145|4|0||0|Stoneflower Staff||i24,c1|1
-13161|3|61|56|0|210|135166|1|0||0|Trindlehaven Staff||t12,i25|1
+22406|3|61|56|0|210|135160|1|0||0|Redemption||p12,S43,H130|1
+17004|2|61|0|0|210|135147|1|0||0|Sarah's Guide||t20,i15,S54,H54|1
+18353|3|61|56|0|210|135145|4|0||0|Stoneflower Staff||i24,S70,H70,c1|1
+13161|3|61|56|0|210|135166|1|0||0|Trindlehaven Staff||t12,i25,S70,H70|1
 1263|4|60|55|0|201|135580|4|0||0|Brain Hacker||t16,c1|2
+15854|3|60|0|0|210|135144|1|0||0|Dancing Sliver||i12,p29,S68,H68|1
 10698|2|60|0|0|210|135150|1|0||0|Enchanted Azsharite Felbane Staff||A40|1
 20069|4|60|55|0|210|135466|4|0||0|Ironbark Staff|Requires Exalted with The League of Arathor|t18,i15,c2|1
 20220|4|60|55|0|210|135466|4|0||0|Ironbark Staff|Requires Exalted with The Defilers|t18,i15,c2|1
 18481|2|60|55|0|205|133480|4|0||0|Skullcracking Mace||a7,s22|1
 19323|4|60|55|0|205|133050|4|0||1|The Unstoppable Force||s18,t17,c2|1
 11931|3|59|54|0|201|132416|4|0||0|Dreadforge Retaliator||t8,A42,c1,d25|1
-11932|3|59|54|0|210|135167|1|0||0|Guiding Stave of Wisdom||t11,p10|1
+11932|3|59|54|0|210|135167|1|0||0|Guiding Stave of Wisdom||t11,p10,S42,H126|1
 16039|3|59|54|0|208|135351|4|0||0|Ta'Kierthan Songblade||a18,s18,p18|2
 22208|3|58|53|0|205|133047|4|0||0|Lavastone Hammer||s13,t14,i12,S20,H20|1
+18311|3|58|53|0|210|135151|1|0||0|Quel'dorai Channeling Rod||t8,i18,p8,S41,H123|1
 18324|3|58|53|0|201|132408|4|0||0|Waveslicer||s23,c1|1
 13044|3|57|52|0|208|135273|1|0||0|Demonslayer||A52|2
 647|4|57|52|0|208|135317|4|0||0|Destiny||s10|2
@@ -13040,30 +13044,36 @@ FGT.GEARDB = {
 11816|3|56|51|0|201|135576|4|0||0|Angerforge's Battle Axe||s22,t11|1
 12776|3|56|51|0|205|133042|1|0||0|Enchanted Battlehammer||h2,d35|2
 11809|3|56|51|0|206|135124|4|0||0|Flame Wrath||s10,t17|1
+12532|3|56|51|0|210|135469|1|0||0|Spire of the Stoneshaper||t20,i17,S64,H64|2
 11786|3|56|51|0|208|135357|4|0||0|Stone of the Earth||t28|1
 11907|2|55|0|0|201|132401|1|0||0|Beastslayer||A36|1
-10844|3|54|49|0|210|135169|1|0||0|Spire of Hakkar||t16,p16|1
-11750|3|53|48|0|210|135155|4|0||0|Kindling Stave||t10,i12,c1|1
+10844|3|54|49|0|210|135169|1|0||0|Spire of Hakkar||t16,p16,S62,H62|1
+11750|3|53|48|0|210|135155|4|0||0|Kindling Stave||t10,i12,S60,H60,c1|1
+17743|3|53|0|0|210|135225|1|0||0|Resurgence Rod||S37,H112|1
 221518|3|53|0|0|205|133042|4|0||0|Whisper||s23,S14,H14,c1|1
 20504|3|52|47|0|208|135349|4|0||0|Lightforged Blade||s12,t12,L17|1
-22458|3|52|0|0|210|135165|1|0||0|Moonshadow Stave||c1|1
+22458|3|52|0|0|210|135165|1|0||0|Moonshadow Stave||S60,H60,c1|1
 20536|3|52|0|0|210|135358|4|0||0|Soul Harvester||t19,i16,D73,h1|1
 2915|4|52|47|0|205|133039|4|0||0|Taran Icebreaker||t14|2
-20556|3|52|0|0|210|135225|1|0||0|Wildstaff||s10,t10,i10,h1,c1|1
+20556|3|52|0|0|210|135225|1|0||0|Wildstaff||s10,t10,i10,S60,H60,h1,c1|1
 10799|3|51|46|0|206|135129|1|0||0|Headspike||s15,t18,d7|1
+9683|2|50|0|0|210|135162|1|0||0|Strength of the Treant||t7,i18,S42,H42|1
 9481|3|49|44|0|201|132394|4|0||0|The Minotaur||s8,t24|2
-9527|2|48|0|0|210|135473|4|0||0|Spellshifter Rod||t6,i17|1
-18082|3|48|43|0|210|135147|4|0||0|Zum'rah's Vexing Cane||t10,i10|1
+9527|2|48|0|0|210|135473|4|0||0|Spellshifter Rod||t6,i17,S40,H40|1
+10826|2|48|0|0|210|135164|1|0||0|Staff of Lore||i5,p18,S40,H40|1
+18082|3|48|43|0|210|135147|4|0||0|Zum'rah's Vexing Cane||t10,i10,S54,H54|1
 1604|3|47|42|0|208|135323|4|0||0|Chromatic Sword|||2
 12469|3|47|42|0|208|135272|1|0||0|Mutilator||d25|1
 9482|3|47|42|0|210|135168|4|0||0|Witch Doctor's Cane||p18,N66|2
 1680|2|46|41|0|201|132408|4|0||0|Headchopper||s10,c1|2
+4134|2|46|0|0|210|135150|1|0||0|Nimboya's Mystical Staff||i8,p15,S38,H38|1
+11857|2|46|0|0|210|135148|1|0||0|Sanctimonial Rod||t4,p17,S38,H38|1
 7723|3|44|39|0|205|133488|4|0||0|Mograine's Might||s8,t14,i16|1
 9425|3|44|39|0|201|135578|4|0||0|Pendulum of Doom|||1
 11265|3|42|0|0|205|133053|4|0||0|Cragwood Maul||t24|1
 10758|3|42|37|0|208|135355|4|0||0|X'caliboar||s20,t7|1
 6327|3|41|36|0|205|133484|4|0||0|The Pacifier||s20,t8|2
-9517|3|40|0|128|210|135151|1|0||0|Celestial Stave||i8|1
+9517|3|40|0|128|210|135151|1|0||0|Celestial Stave||i8,S46,H46|1
 870|4|40|35|0|201|132393|4|0||0|Fiery War Axe||s15|2
 13017|3|40|35|0|201|132418|1|0||0|Hellslayer Battle Axe||A34|2
 3856|2|40|35|0|201|132408|4|0||0|Shadow Crescent Axe||s11,S10,H10|2
@@ -13073,7 +13083,7 @@ FGT.GEARDB = {
 6975|3|40|0|1|201|132403|1|0||0|Whirlwind Axe||s16,t15|1
 6977|3|40|0|1|208|135313|1|0||0|Whirlwind Sword||s16,t15|1
 6976|3|40|0|1|205|133045|1|0||0|Whirlwind Warhammer||s16,t15|1
-7713|3|39|34|0|210|135466|4|0||0|Illusionary Rod||t10,i6,p7,c1|1
+7713|3|39|34|0|210|135466|4|0||0|Illusionary Rod||t10,i6,p7,S44,H44,c1|1
 10570|3|39|34|0|201|132395|1|0||0|Manslayer||t8,A30|2
 7758|3|39|34|0|206|135131|4|0||0|Ruthless Shiv||t8,A38|2
 10573|3|37|32|0|208|135351|4|0||0|Boneslasher||s16,t7|2
@@ -13083,53 +13093,71 @@ FGT.GEARDB = {
 9459|3|36|31|0|201|132394|4|0||0|Thermaplugg's Left Arm||s17,t5,i4|1
 3852|2|34|29|0|205|133041|4|0||0|Golden Iron Destroyer||s11,S4,H4|2
 9449|3|34|29|0|205|133489|1|0||1|Manual Crowd Pummeler||a5,s16|1
-6689|3|34|29|0|210|135138|4|0||0|Wind Spirit Staff||t6,p16|1
+6689|3|34|29|0|210|135138|4|0||0|Wind Spirit Staff||t6,p16,S24,H71|1
+9452|3|32|27|0|210|135152|1|0||0|Hydrocane||S36,H36|1
 9604|2|32|0|0|205|133479|4|0||0|Mechanic's Pipehammer||i12|1
+3851|2|31|26|0|205|133044|1|0||0|Solid Iron Maul||t12,S24,H24|2
 6953|3|31|0|2|205|133042|4|0||0|Verigan's Fist||t5,i6,p10|1
 1264|3|29|0|0|205|133482|4|0||0|Headbasher||s9,t5,i10|1
-2280|3|29|24|0|210|135143|4|0||0|Kam's Walking Stick||a10,i3|1
+2280|3|29|24|0|210|135143|4|0||0|Kam's Walking Stick||a10,i3,S32,H32|1
 2058|2|29|24|0|205|133053|4|0||0|Kazon's Maul||s9,t4|2
-1155|3|29|24|0|210|135143|4|0||0|Rod of the Sleepwalker||p11|1
+1155|3|29|24|0|210|135143|4|0||0|Rod of the Sleepwalker||p11,S32,H32|1
 3417|3|28|23|0|208|135311|4|0||0|Onyx Claymore||s10,t5,p6|2
 1975|3|28|23|0|208|135326|4|0||0|Pysan's Old Greatsword||s5,S10,H29|2
 7958|2|27|22|0|201|132415|4|0||0|Bronze Battle Axe||s10|2
-1317|2|27|0|0|210|135153|4|0||0|Hardened Root Staff||s1,p9|1
+1317|2|27|0|0|210|135153|4|0||0|Hardened Root Staff||s1,p9,S20,H20|1
 6641|3|27|22|0|208|135315|4|0||0|Haunting Blade||S11,H33|1
 6905|3|27|22|0|201|135576|4|0||0|Reef Axe||s8,S8,H24|1
 2549|3|27|22|0|210|135162|4|0||0|Staff of the Shade||t15,D37|2
 3191|3|26|21|0|201|132397|4|0||0|Arced War Axe||s9,t9|1
 7957|2|26|21|0|208|135321|4|0||0|Bronze Greatsword||t6,S7,H7|2
-3415|3|26|21|0|210|135169|4|0||0|Staff of the Friar||t4,i3,p12|2
+6318|3|26|21|0|210|135164|1|0||0|Odo's Ley Staff||t5,p12,S17,H52|1
+3415|3|26|21|0|210|135169|4|0||0|Staff of the Friar||t4,i3,p12,S17,H52|2
 7956|2|25|20|0|205|133055|4|0||0|Bronze Warhammer||s6,t6|2
-3227|2|25|20|0|210|135149|4|0||0|Nightbane Staff|||2
+2950|2|25|0|0|210|135152|1|0||0|Icicle Rod||i4,S18,H18,O10|1
+3227|2|25|20|0|210|135149|4|0||0|Nightbane Staff||S18,H18|2
 5749|2|25|20|0|201|132397|4|0||0|Scythe Axe||a7,t3|2
 15109|3|25|0|256|210|135146|4|0||0|Staff of Soran'ruk||t14,F34,D34|1
-2271|3|25|20|0|210|135168|4|0||0|Staff of the Blessed Seer||t9,p10|2
-6505|3|24|0|0|210|135141|4|0||0|Crescent Staff||a7,t7,i7|1
-2042|3|24|0|0|210|135147|4|0||0|Staff of Westfall||i5,p6|1
+2271|3|25|20|0|210|135168|4|0||0|Staff of the Blessed Seer||t9,p10,S28,H28|2
+6505|3|24|0|0|210|135141|4|0||0|Crescent Staff||a7,t7,i7,S26,H26|1
+16889|2|24|0|0|210|135157|1|0||0|Polished Walking Staff||t3,i7,S16,H16|1
+2042|3|24|0|0|210|135147|4|0||0|Staff of Westfall||i5,p6,S16,H48|1
 4437|2|23|18|0|210|135151|4|0||0|Channeler's Staff||i8|2
-6631|3|23|18|0|210|135162|4|0||0|Living Root||t2,p5|1
+6631|3|23|18|0|210|135162|4|0||0|Living Root||t2,p5,S15,H45|1
 872|3|23|18|0|201|135419|4|0||1|Rockslicer||s7|1
+5613|2|23|0|0|210|135160|1|0||0|Staff of the Purifier||p8,S16,H16|1
+5194|3|23|18|0|201|135424|1|0||0|Taskmaster Axe||t8,p8,S15,H45|1
 3571|2|23|18|0|205|133052|4|0||0|Trogg Beater||t8|2
 5423|3|22|17|0|201|132408|4|0||0|Boahn's Fang||s10,p4|2
-5201|3|22|17|0|210|135150|4|0||0|Emberstone Staff||t8|1
+3452|2|22|0|0|210|135144|1|0||0|Ceranium Rod||t7,S14,H14|1
+5201|3|22|17|0|210|135150|4|0||0|Emberstone Staff||t8,S24,H24|1
 5200|3|22|17|0|206|135130|4|0||0|Impaling Harpoon||a9,i5|1
 5182|2|22|17|0|208|135327|4|0||0|Shiver Blade|||2
 1484|3|22|17|0|210|135466|4|0||0|Witching Stave||t6,i5,D27|2
+16894|2|21|0|0|210|135469|1|0||0|Clear Crystal Rod||t4,i5,S14,H14|1
 1387|2|21|16|0|208|135277|4|0||0|Ghoulfang|||2
 1539|2|21|16|0|210|135154|4|0||0|Gnarled Hermit's Staff||p7|2
 5187|3|21|16|0|205|133046|4|0||0|Rhahk'Zor's Hammer||t8,S8,H8|1
 2203|2|20|15|0|201|132417|4|0||0|Brashclaw's Chopper||s6|2
 2204|2|20|15|0|208|135321|4|0||0|Brashclaw's Skewer||t6|2
-3902|2|20|15|0|210|135466|4|0||0|Staff of Nobles||t2,p5|2
+3902|2|20|15|0|210|135466|4|0||0|Staff of Nobles||t2,p5,S7,H22|2
+5306|2|20|0|0|210|135225|1|0||0|Wind Rider Staff||p6,S12,H12|1
 6094|2|19|0|0|201|135419|4|0||0|Piercing Axe||a6|1
 15424|3|18|0|0|201|132395|4|0||0|Axe of Orgrimmar||t6,p6|1
-15444|3|18|0|0|210|135225|4|0||0|Staff of Orgrimmar||a6,i6|1
+15444|3|18|0|0|210|135225|4|0||0|Staff of Orgrimmar||a6,i6,S18,H18|1
 6205|2|17|12|0|205|134435|4|0||0|Burrowing Shovel||s5|2
 3188|2|17|12|0|208|135348|4|0||0|Coral Claymore||s3,t3|2
+1928|2|16|11|0|210|135155|1|0||0|Defias Mage Staff||i4,S8,H8|2
 6214|2|16|11|0|205|133055|4|0||0|Heavy Copper Maul||s4|2
+5340|2|15|0|0|210|135145|1|0||0|Cauldron Stirrer||t4,S8,H8|1
+1933|2|15|10|0|210|135150|1|0||0|Staff of Conjuring||S8,H8|2
+15397|2|14|0|0|210|135145|1|0||0|Oakthrush Staff||t2,i2,S6,H6|1
+3446|2|13|0|0|210|135153|1|0||0|Darkwood Staff||t3,S6,H6|1
 7955|2|11|6|0|208|135322|4|0||0|Copper Claymore||s1,t1|2
+9514|2|10|0|128|210|135147|1|0||0|Arcane Staff||i1,p1,S2,H2|1
 3334|2|10|5|0|205|134435|4|0||0|Farmer's Shovel||s1|2
+9603|2|10|0|0|210|135159|1|0||0|Gritroot Staff||t1,S2,H2|1
+9513|2|10|0|128|210|135158|1|0||0|Ley Staff||i1,p1,S2,H2|1
 ]==],
         [20] = [==[
 21663|4|77|60|0|401|132664|1|0||0|Robes of the Guardian Saint||t20,i22,S23,H70|1
@@ -13212,32 +13240,34 @@ FGT.GEARDB = {
 21398|4|70|60|64|204|133474|1|502||0|Hammer of the Gathering Storm||s7,t10,i9|1
 21407|4|70|60|1024|204|133474|1|494||0|Mace of Unending Life||a7,s9,t10,i11,A1|1
 18348|4|70|60|3|207|135271|4|0||1|Quel'Serrar||t13|1
-22688|3|66|0|0|215|135639|1|0||1|Verimonde's Last Resort||t7,i8|1
-22379|3|65|0|0|215|135322|1|0||0|Shivsprocket's Shiv||t13|1
-22380|3|65|0|0|204|133042|1|0||0|Simone's Cultivating Hammer||i6|1
+22688|3|66|0|0|215|135639|1|0||1|Verimonde's Last Resort||t7,i8,S74,H74|1
+22379|3|65|0|0|215|135322|1|0||0|Shivsprocket's Shiv||t13,S74,H74|1
+22380|3|65|0|0|204|133042|1|0||0|Simone's Cultivating Hammer||i6,S46,H138|1
 1728|4|65|60|0|207|135323|1|0||0|Teebu's Blazing Longsword|||2
 22383|4|64|59|0|207|135361|1|0||0|Sageblade||t14,i6,h1|2
-13360|3|63|58|0|215|135651|4|0||0|Gift of the Elven Magi||t6,i10,p7|1
+13360|3|63|58|0|215|135651|4|0||0|Gift of the Elven Magi||t6,i10,p7,S45,H134|1
 12709|3|63|58|0|215|135343|1|0||0|Pip's Skinner||A20|1
 13349|3|63|58|0|204|133482|1|0||0|Scepter of the Unholy||t5,D88|1
-22332|3|62|57|0|207|135326|4|0||0|Blade of Necromancy|||1
+22332|3|62|57|0|207|135326|4|0||0|Blade of Necromancy||S72,H72|1
 18372|3|62|57|0|215|135654|4|0||0|Blade of the New Moon||t15,D88|1
-18396|3|62|57|0|207|135658|4|0||0|Mind Carver|||1
-13964|3|62|57|0|215|135661|4|0||0|Witchblade||i8|1
-22315|3|61|56|0|204|133039|1|0||0|Hammer of Revitalization||t5|1
+18396|3|62|57|0|207|135658|4|0||0|Mind Carver||S72,H72|1
+13964|3|62|57|0|215|135661|4|0||0|Witchblade||i8,S72,H72|1
+22315|3|61|56|0|204|133039|1|0||0|Hammer of Revitalization||t5,S43,H130|1
 22404|3|61|56|0|213|135652|1|0||0|Willey's Back Scratcher||t12,A16|1
 18671|3|60|55|0|204|133483|4|0||0|Baron Charr's Sceptre||s5|2
 10696|2|60|0|0|207|135662|1|0||0|Enchanted Azsharite Felbane Sword||A18|1
 11684|4|60|55|0|204|135847|1|0||0|Ironfoe|||1
-18048|3|60|55|0|204|133043|4|0||0|Mastersmith's Hammer||t10,h1|1
+18048|3|60|55|0|204|133043|4|0||0|Mastersmith's Hammer||t10,S68,H68,h1|1
 20214|4|60|55|0|215|135311|4|0||0|Mindfang|Requires Exalted with The Defilers|t8,c1|1
 20070|4|60|55|0|215|135311|4|0||0|Sageclaw|Requires Exalted with The League of Arathor|t8,c1|1
-18321|3|59|54|0|204|133488|1|0||0|Energetic Rod||i5|1
-15801|2|58|0|0|207|135326|4|0||0|Valiant Shortsword||i11|1
-11922|3|57|52|0|215|135651|4|0||0|Blood-Etched Blade||t12|1
+20647|2|59|0|0|215|135656|1|0||1|Black Crystal Dagger||i3,S52,H52|1
+18321|3|59|54|0|204|133488|1|0||0|Energetic Rod||i5,S68,H68|1
+15801|2|58|0|0|207|135326|4|0||0|Valiant Shortsword||i11,S50,H50|1
+11922|3|57|52|0|215|135651|4|0||0|Blood-Etched Blade||t12,S66,H66|1
 22266|3|57|52|0|215|135124|4|0||0|Flarethorn||i5,F81|1
 18044|3|57|52|0|204|132791|4|0||0|Hurley's Tankard||a5,t12,p3|1
-11923|3|57|52|0|204|133044|1|0||0|The Hammer of Grace|||1
+18491|3|57|0|0|215|135657|1|0||0|Lorespinner||t5,i6,p5,S41,H123|1
+11923|3|57|52|0|204|133044|1|0||0|The Hammer of Grace||S41,H123|1
 10828|3|56|51|0|215|135652|4|0||0|Dire Nail|||1
 11902|3|56|0|0|207|135349|4|0||0|Linken's Sword of Mastery|||1
 11906|2|55|0|0|204|133060|1|0||0|Beastsmasher||A16|1
@@ -13245,34 +13275,37 @@ FGT.GEARDB = {
 11964|2|55|0|0|204|133483|4|0||0|Swiftstrike Cudgel||a5,h1|1
 17780|4|54|49|0|215|135279|1|0||0|Blade of Eternal Darkness||S62,H62|1
 10803|3|54|49|0|207|135348|4|0||0|Blade of the Wretched|||1
+17710|3|54|49|0|215|135650|1|0||0|Charstone Dirk||i11,S38,H115|1
 10805|3|54|49|0|200|132403|4|0||0|Eater of the Dead||A16|1
+15863|2|54|0|0|204|133482|1|0||0|Grave Scepter||i8,p5,S46,H46|1
 10838|3|54|49|0|204|133486|4|0||0|Might of Hakkar||t11,p3|1
-11784|3|53|48|0|207|135324|1|0||0|Arbiter's Blade||t8,i5,h1|1
-17719|3|53|48|0|207|135312|4|0||0|Inventor's Focal Sword||c1|1
-20035|3|52|0|0|215|135642|4|0||0|Glacial Spike||i4|1
+11784|3|53|48|0|207|135324|1|0||0|Arbiter's Blade||t8,i5,S60,H60,h1|1
+17719|3|53|48|0|207|135312|4|0||0|Inventor's Focal Sword||S60,H60,c1|1
+20035|3|52|0|0|215|135642|4|0||0|Glacial Spike||i4,S60,H60|1
 809|4|50|45|0|207|135329|1|0||0|Bloodrazor||A20|2
 9478|3|50|45|0|200|132398|1|0||0|Ripsaw||A10|1
 9639|3|50|45|0|204|133486|4|0||0|The Hand of Antu'sul|||1
 10625|3|49|44|0|215|135351|4|0||0|Stealthblade|||2
-9419|3|47|42|0|204|133054|4|0||0|Galgann's Firehammer|||1
-7721|3|44|39|0|204|133039|4|0||0|Hand of Righteousness||t7,p8|1
-7714|3|39|34|0|215|135643|1|0||0|Hypnotic Blade||i8,p3|1
+9419|3|47|42|0|204|133054|4|0||0|Galgann's Firehammer||S54,H54|1
+7721|3|44|39|0|204|133039|4|0||0|Hand of Righteousness||t7,p8,S31,H93|1
+7714|3|39|34|0|215|135643|1|0||0|Hypnotic Blade||i8,p3,S44,H44|1
 8224|2|38|33|0|207|135662|4|0||0|Silithid Ripper|||2
-17039|2|38|0|0|204|133728|4|0||0|Skullbreaker||t3,i5|1
+17039|2|38|0|0|204|133728|4|0||0|Skullbreaker||t3,i5,S30,H30|1
 6804|2|38|0|0|204|133042|4|0||0|Windstorm Hammer||s3,t4|1
-9457|3|35|30|0|204|133483|4|0||0|Royal Diplomatic Scepter||t3,p7|1
-6691|3|35|30|0|215|133723|4|0||0|Swinetusk Shank||t6,p4|1
+4122|2|37|0|0|204|133476|1|0||0|Bookmaker's Scepter||i6,S30,H30|1
+9457|3|35|30|0|204|133483|4|0||0|Royal Diplomatic Scepter||t3,p7,S25,H74|1
+6691|3|35|30|0|215|133723|4|0||0|Swinetusk Shank||t6,p4,S40,H40|1
 2816|3|33|28|0|204|133482|4|0||0|Death Speaker Scepter||H68,D28|1
-3414|3|29|24|0|204|133483|4|0||0|Crested Scepter||t6,i2|2
+3414|3|29|24|0|204|133483|4|0||0|Crested Scepter||t6,i2,S32,H32|2
 11121|3|27|22|0|207|135346|4|0||0|Darkwater Talwar|||1
 3400|2|27|0|0|207|135321|4|0||0|Lucine Longsword||t3,p3|1
 6323|3|26|21|0|204|133477|4|0||0|Baron's Scepter||s2,t3|1
 2035|2|26|21|0|207|135321|4|0||0|Sword of the Night Sky||a3,s3|2
-2567|3|25|20|0|215|135651|4|0||0|Evocator's Blade||i2,p5|2
+2567|3|25|20|0|215|135651|4|0||0|Evocator's Blade||i2,p5,S28,H28|2
 4445|2|25|20|0|200|132407|4|0||0|Flesh Carver||a3,t3|2
 1938|2|24|19|0|204|133052|4|0||0|Block Mallet||t3|2
 4439|2|24|19|0|204|133485|4|0||0|Bruiser Club||s2,t2|2
-2169|3|21|16|0|215|135641|4|0||0|Buzzer Blade|||1
+2169|3|21|16|0|215|135641|4|0||0|Buzzer Blade||S22,H22|1
 1469|2|21|16|0|207|135325|4|0||0|Scimitar of Atun||a3|2
 1214|2|19|14|0|204|133046|4|0||0|Gnoll Punisher||s2|2
 14145|3|18|13|0|207|135648|4|0||0|Cursed Felblade|||1
@@ -13280,6 +13313,7 @@ FGT.GEARDB = {
 4303|2|14|9|0|204|133054|4|0||0|Cranial Thumper||s1|2
 5744|2|14|9|0|207|135325|4|0||0|Pale Skinner||t1|2
 3223|2|13|8|0|204|133482|4|0||0|Frostmane Scepter||t1|2
+5587|2|13|0|0|204|133490|1|0||0|Thornroot Club||t1,S6,H6|1
 1913|2|12|7|0|204|133476|4|0||0|Studded Blackjack||s1|2
 18610|2|10|5|0|207|135314|4|0||0|Keen Machete||t1|2
 ]==],

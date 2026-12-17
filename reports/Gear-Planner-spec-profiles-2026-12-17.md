@@ -35,13 +35,31 @@ so ready-made sets per level band can be drafted from rules instead of rechecked
 - Marksmanship: 91%. Ranger Bow scores over Venomstrike, but the poison proc is not scored.
 - Feral DPS: weapon DPS dominates on Forever (Smite's Mighty Hammer), as the Cat rule says.
 
-## Applied (Karl approved 2026-12-17)
-- Balance: Battlesmasher of Magic (15224, roll 12917) + Defective Samophlange (274743); without
-  Leatherworking, Scouting Tunic of Magic (6584) and Pagan Britches of Magic (14165), roll 12734. 80% -> 92%.
-- Fire: Militant Shortsword of Magic (15211, roll 12917) + Pulsating Hydra Heart (5183). 89% -> 91%;
-  fire damage without Tailoring 67 -> 89.
-- Arcane: Militant Shortsword of Magic + Defective Samophlange kept. Arcane without Tailoring 67 -> 81 (86%).
-- Frost unchanged (Coldspire Staff). Off hands stay items without a random roll on purpose.
+## Applied, then corrected (2026-12-17)
+- First pass put "of Magic" one-handers in Balance, Fire and Arcane. Wrong: on Forever the server gives
+  caster weapons spell damage that the client tables lack, and lowers their weapon damage (seen in game on
+  foreverchanges.pro item pages): Crescent Staff +26 (15.2 DPS), Staff of the Blessed Seer +27 (15.7),
+  Evocator's Blade +27 (10.9), Quilboar Toothpick +16 (8.1). rank-gear.py has these four as overrides.
+- Now Balance, Fire and Arcane hold Crescent Staff (Leaders of the Fang). Balance keeps the "of Magic"
+  chest and legs swaps without Leatherworking. Frost keeps Coldspire Staff.
+- Fixed in the database (geardb.py, forever_stats): Forever's ItemSparse Flags_4 marks spellcaster weapons.
+  0x200: damage and healing = 2 x the item level's top budget (RandPropPoints, slot 0, by quality).
+  0x400: healing = 3.72 x that budget, damage a third of it. 0x100 alone: one school's damage, already a stat.
+  Green and blue only (Twisted Bough, epic, shows none in game). Fitted to 12 weapons seen in game; 10 exact,
+  the two Blackfathom Deeps ones (Staff of the Blessed Seer, Evocator's Blade) come out 28 against 27.
+  174 items changed, spell damage and healing only. In game these weapons hit softer than the damage tables
+  (about 74% two-hand, 66% one-hand); rank-gear.py applies that, GearData has no weapon damage.
+
+## ForeverChanges comparison (level 20, Horde, read by hand 2026-12-17)
+- Agree: Feral DPS weapon (Smite's Mighty Hammer), Frost (Coldspire Staff), Hunter bow (Ranger Bow over
+  Venomstrike) and Bronze Dory, caster staff.
+- Tank: they pick Rakzur Club; our tool ranks it 99% of the best, Crescent Staff lower once its in-game DPS is
+  used. Open for Karl.
+- Balance: they count Arcane only ("Starfire and Moonfire do the damage at this level"); our profile splits
+  Nature 55 / Arcane 45. Not adopted without checking Wrath's use at 20.
+- Restoration: they put Intellect first and Spirit lower (no in-combat regen talent yet at 20); our profile
+  weights Spirit 0.45. Worth lowering.
+- Hunter: Intellect adds no damage before Careful Aim; matches our low Intellect weight.
 
 ## Known limits
 - Classic data gives some caster weapons attack power (The End of Dreams A305), which skews Classic melee
