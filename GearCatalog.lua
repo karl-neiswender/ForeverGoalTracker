@@ -1541,6 +1541,33 @@ C.PRESETS = {
             [16] = 6504, [17] = 5191, [18] = 6469 },
         swaps = { [1] = false, [7] = 10410 },
     },
+    -- Mages (Karl approved the three lists 2026-12-17): Tailoring's own set of clothes for each school (Flame is
+    -- fire, Silky frost, Pearly arcane), the rest shared. GearData does not record single-school damage yet, so those
+    -- pieces show less than they give: ItemSparse stat 85 is fire, 87 frost, 89 arcane.
+    mage_fire_20_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Fire", level = 20, name = "Fire Mage, level 20",
+        specId = "fire",
+        slots = { [1] = 253953, [2] = 285331, [3] = 4315, [5] = 253905, [6] = 253929, [7] = 253941, [8] = 4320,
+            [9] = 251486, [10] = 253917, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
+            [16] = 6505, [18] = 8071 },
+        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 4317, [10] = 4331 },
+    },
+    mage_frost_20_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Frost", level = 20, name = "Frost Mage, level 20",
+        specId = "frost",
+        slots = { [1] = 253951, [2] = 285331, [3] = 4315, [5] = 253903, [6] = 253927, [7] = 253939, [8] = 4320,
+            [9] = 251486, [10] = 253915, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
+            [16] = 6505, [18] = 8071 },
+        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 273289, [10] = 5970 },
+    },
+    mage_arcane_20_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Arcane", level = 20, name = "Arcane Mage, level 20",
+        specId = "arcane",
+        slots = { [1] = 253957, [2] = 285331, [3] = 4315, [5] = 253909, [6] = 253933, [7] = 253945, [8] = 4320,
+            [9] = 251486, [10] = 253921, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
+            [16] = 276888, [17] = 274743, [18] = 8071 },
+        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 273289, [10] = 5970 },
+    },
 }
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
 -- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.

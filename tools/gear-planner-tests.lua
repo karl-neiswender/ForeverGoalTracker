@@ -2143,6 +2143,9 @@ do
             "Horde Hunters have a set per spec")
         local survival = R.Build("hunter_survival_20_horde")
         assert(survival.slots[16] == 6504 and survival.slots[17] == 5191 and survival.slots[7] == 10410, "Survival wields two weapons, its legs swapped")
+        local mages = Cat.PresetsFor("MAGE", "Horde")
+        assert(#mages == 3 and mages[1].label == "Arcane" and mages[2].label == "Fire" and mages[3].label == "Frost", "Horde Mages have a set per spec")
+        assert(R.Build("mage_fire_20_horde").slots[7] == 4317 and R.Build("mage_frost_20_horde").slots[7] == 273289, "without Tailoring, Fire keeps fire damage")
         -- each set's banner: the cat for DPS, the bear for Tank
         local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
         local function Art(id)
