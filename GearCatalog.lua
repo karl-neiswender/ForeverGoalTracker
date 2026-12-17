@@ -930,14 +930,25 @@ BOSS_PLACE["Overlord Mugg"] = "Krol'dok Stronghold"
 -- Shaper's Terrace on Wowhead's drop tables.
 BOSS_PLACE["Umbra"] = "The Drowned City"
 BOSS_PLACE["Eastgrotto Gorilla"] = "The Shaper's Terrace"
--- Placed by hand (2026-12-15); the Forever site gives them no zone. The first four are Barrow Deeps
+-- Placed by hand (2026-12-15, Amethrax 2026-12-16); the Forever site gives them no zone. The first five are Barrow Deeps
 -- bosses (Method's raid loot and Warcraft Tavern's boss list). Druid of the Claw (NPC 256478) and
 -- Seeping Wretch (NPC 265016) are Hyjal Summit trash (Wowhead's NPC pages, Method's trash loot).
-for _, who in ipairs({ "Chillhowl", "Elder Tangleclaw", "Khalith the Dreadspinner", "Well of Sorrow" }) do
+for _, who in ipairs({ "Amethrax", "Chillhowl", "Elder Tangleclaw", "Khalith the Dreadspinner", "Well of Sorrow" }) do
     BOSS_PLACE[who] = "The Barrow Deeps"
 end
 BOSS_PLACE["Druid of the Claw"] = "Hyjal Summit"
 BOSS_PLACE["Seeping Wretch"] = "Hyjal Summit"
+-- Placed by hand (2026-12-17): the Forever site gives both no zone. Kathris (NPC 250077) is Kathris the
+-- Haunted (Icy Veins' loot table lists the same legplates). Vaelorian (NPC 250081) is one of the
+-- Time-Lost Battalion bosses (Wowhead's NPC page, Mobalytics' boss guide).
+BOSS_PLACE["Kathris"] = "Hyjal Summit"
+BOSS_PLACE["Vaelorian"] = "Hyjal Summit"
+-- Placed by hand (2026-12-16) where GearSources.lua already puts them, so their drops get the
+-- dungeon's map pin. Keys match the drop text exactly, "or" pairs included.
+BOSS_PLACE["Sandarr Dunereaver"] = "Zul'Farrak"
+BOSS_PLACE["Twilight Lieutenant"] = "Krol'dok Stronghold"
+BOSS_PLACE["Defias Bounty Hunter or Alcaz Jailer"] = "Alcaz Prison"
+BOSS_PLACE["Defias Inmate or Defias Captive"] = "The Stockade"
 -- Scourge Invasion rare elites (all three always drop Corruptor's Scourgestone). They spawn
 -- wherever the invasion attacks, so the place has no entrance and no map pin.
 for _, who in ipairs({ "Baron Bloodbane", "Duke Ragereaver", "Death Knight Soulbearer" }) do
