@@ -25,7 +25,7 @@ do not accumulate history here.
 - Karl approved the third welcome button, which replaces his 2026-10-27 "only Create and Import".
 - Lists so far: Rogue and Alliance Hunter level 60, and our own level 20 Horde sets (Forever), approved 2026-12-17:
   Druid (Feral DPS, Feral Tank, Balance, Restoration), Hunter (one per spec; check
-  Venomstrike's damage in game) and Mage (one per spec; `tools/geardb.py` drops their single-school damage, stats 84 to 89). More need permission from foreverchanges.pro or our
+  Venomstrike's damage in game) and Mage (one per spec). More need permission from foreverchanges.pro or our
   own approved lists: do not copy theirs, or Wowhead's in bulk.
 - Spec (Karl, 2026-12-17): `Cat.SPECS` and `Cat.SpecOf`; a goal wears its set's spec icon, else the class icon. The
   player's choice is `build.spec` (an id, or false for Any), set from the set card's menu or the "..." menu.
@@ -41,6 +41,10 @@ its October 21 notes.
   client tables (Era 1.15.9 plus Forever 1.60.1; nothing from Wowhead): 6,740 items
   with a Forever status each, plus `recipes`/`foreverRecipes` (SpellEffect 24,
   SpellReagents, SkillLineAbility). Required skill rank is not in those tables.
+- Single-school spell damage (2026-12-17): codes L F N O D M in `GearData.lua`, from ItemSparse stats 84 to 89 and
+  aura 13 masks. `Cat.Stat` adds spell power to a school, `Cat.SchoolOnly` does not; the totals add it once. The filter
+  offers a class its own schools (`Cat.CLASS_SCHOOLS`). Built with `geardb.py --saved`, which skips the live hotfix
+  cache: a plain run also adds seven level 60 items the server has sent since (not added yet, they need sources).
 - `GearCatalog.lua`: lookup, slot search, class eligibility, sources, sets,
   `Cat.Recipe`/`Cat.Reagents`. `GearPlanner.lua`: the UI (picker, filters, + Set,
   entrance pins, Fill from equipped, Duplicate, Delete, View in Goals, Edit in

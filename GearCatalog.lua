@@ -280,18 +280,31 @@ local SORT = {
 -- Stats, from GearData's codes: what the stat filter offers, in menu order.
 C.STATS = { { "a", "Agility" }, { "s", "Strength" }, { "t", "Stamina" }, { "i", "Intellect" }, { "p", "Spirit" },
     { "A", "Attack power" }, { "S", "Spell power" }, { "H", "Healing" }, { "h", "Hit" }, { "c", "Crit" },
-    { "d", "Defense" } }
+    { "d", "Defense" }, { "L", "Holy damage" }, { "F", "Fire damage" }, { "N", "Nature damage" },
+    { "O", "Frost damage" }, { "D", "Shadow damage" }, { "M", "Arcane damage" } }
+-- One school's spell damage: spell power counts toward every school, as on the character sheet.
+-- The stat filter offers a class its own schools.
+C.SCHOOL = { L = "Holy", F = "Fire", N = "Nature", O = "Frost", D = "Shadow", M = "Arcane" }
+C.CLASS_SCHOOLS = { MAGE = "FOM", WARLOCK = "FD", PRIEST = "LD", DRUID = "NM", SHAMAN = "FNO", PALADIN = "L" }
+local SCHOOL_CODE = {}
+for code, name in pairs(C.SCHOOL) do SCHOOL_CODE[name] = code end
+local function Worth(values, code)
+    return (values[code] or 0) + (C.SCHOOL[code] and values.S or 0)
+end
 local STAT_NAME, PERCENT = {}, { h = true, c = true }
 for _, s in ipairs(C.STATS) do STAT_NAME[s[1]] = s[2] end
-function C.Stat(item, code)
+local function StatValues(item)
     local values = item.statValues
     if not values then
         values = {}
         for c, n in (item.stats or ""):gmatch("(%a)(%d+)") do values[c] = tonumber(n) end
         item.statValues = values
     end
-    return values[code] or 0
+    return values
 end
+function C.Stat(item, code) return Worth(StatValues(item), code) end
+-- The item's damage for that school alone, without its spell power (the set totals add that once).
+function C.SchoolOnly(item, code) return StatValues(item)[code] or 0 end
 -- "+23 Agility", "+1% Crit"; nil when the item has none of it.
 function C.StatLine(n, code) return "+" .. n .. (PERCENT[code] and "% " or " ") .. STAT_NAME[code] end
 function C.StatText(item, code)
@@ -310,6 +323,14 @@ end
 -- ------------------------------------------------------------
 local bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil
 local foreverText, foreverPools, foreverItems
+-- "+14 Fire Spell Damage" has no code of its own in the data: its values come from the text.
+local function AddSchools(bonus)
+    for n, school in bonus.text:gmatch("%+(%d+) (%a+) Spell Damage") do
+        local code = SCHOOL_CODE[school]
+        if code then bonus.values[code] = (bonus.values[code] or 0) + tonumber(n) end
+    end
+    return bonus
+end
 -- A WoW Forever bonus: its stats for an item of that budget (none without one: the name alone).
 local function ForeverBonus(id, budget)
     foreverText = foreverText or ("\n" .. (FGT.GEARBONUSES_FOREVER or ""))
@@ -326,7 +347,7 @@ local function ForeverBonus(id, budget)
         end
     end
     bonus.text = table.concat(parts, ", ")
-    return bonus
+    return AddSchools(bonus)
 end
 -- An item's WoW Forever bonuses, by name: { name, range (its stats), ids, bonus }, no chance.
 local function ForeverBonuses(item)
@@ -374,6 +395,7 @@ function C.Bonus(id)
         if name then
             bonus = { id = id, name = name, text = text, values = {} }
             for c, n in codes:gmatch("(%a)(%d+)") do bonus.values[c] = (bonus.values[c] or 0) + tonumber(n) end
+            AddSchools(bonus)
         end
     end
     bonusCache[id] = bonus
@@ -490,10 +512,10 @@ end
 function C.BestBonus(item, stat)
     local list = C.Bonuses(item)
     if not list then return nil end
-    local best, bestValue = list[1], stat and (list[1].bonus.values[stat] or 0) or 0
+    local best, bestValue = list[1], stat and Worth(list[1].bonus.values, stat) or 0
     if stat then
         for _, entry in ipairs(list) do
-            local v = entry.bonus.values[stat] or 0
+            local v = Worth(entry.bonus.values, stat)
             if v > bestValue then best, bestValue = entry, v end
         end
     end
@@ -517,11 +539,11 @@ end
 -- The item's stat with the planned bonus, or with its best roll for that stat (rankings).
 function C.StatWith(item, code, bonusId)
     local bonus = bonusId and C.ItemBonus(item, bonusId)
-    return C.Stat(item, code) + (bonus and bonus.values[code] or 0)
+    return C.Stat(item, code) + (bonus and Worth(bonus.values, code) or 0)
 end
 function C.BestStat(item, code)
     local bonus = C.Bonuses(item) and C.BestBonus(item, code)
-    return C.Stat(item, code) + (bonus and bonus.values[code] or 0), bonus
+    return C.Stat(item, code) + (bonus and Worth(bonus.values, code) or 0), bonus
 end
 function C.ReleaseBonuses()
     bonusCache, itemBonusCache, bonusText, bonusItemText, bonusIndex = {}, {}, nil, nil, nil
@@ -1542,8 +1564,7 @@ C.PRESETS = {
         swaps = { [1] = false, [7] = 10410 },
     },
     -- Mages (Karl approved the three lists 2026-12-17): Tailoring's own set of clothes for each school (Flame is
-    -- fire, Silky frost, Pearly arcane), the rest shared. GearData does not record single-school damage yet, so those
-    -- pieces show less than they give: ItemSparse stat 85 is fire, 87 frost, 89 arcane.
+    -- fire, Silky frost, Pearly arcane), the rest shared.
     mage_fire_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Fire", level = 20, name = "Fire Mage, level 20",
         specId = "fire",

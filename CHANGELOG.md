@@ -6,6 +6,7 @@
 - Added the Show menu to the pop-out window for gear set goals.
 - Added ready-made sets to the Gear Planner: see a set on your character, then track it with one click. Rogues and Alliance Hunters have a level 60 set to start, and Horde Druids, Hunters and Mages have a level 20 set for each spec on Forever.
 - Added a Spec choice to gear sets, in the set's menu. Its goal shows the spec's icon, or your class icon when no spec is picked.
+- Added fire, frost and other single-school spell damage to the Gear Planner's stat filter and set totals.
 - Changed Import from Wowhead to keep random bonuses ("of Arcane Wrath") along with items and enchants.
 - Added a hint about Umbrinoth, the hidden ninth boss, to Clear the Barrow Deeps on Forever.
 

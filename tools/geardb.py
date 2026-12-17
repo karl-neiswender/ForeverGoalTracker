@@ -17,6 +17,7 @@ tools/forever-hotfixes). Nothing is read from Wowhead.
 
 Run:  python3 tools/geardb.py          (downloads once into tools/.cache)
       python3 tools/geardb.py --forever-build latest   (only when Forever has a newer build)
+      python3 tools/geardb.py --saved  (the saved hotfix rows only: leaves out what the server sent since)
 """
 import csv, os, re, sys, time, urllib.request
 
@@ -118,7 +119,7 @@ def load_hotfixes():
                 rows[name] = {r["ID"]: r for r in csv.DictReader(f)}
         else:
             rows[name] = {}
-    build, live, skipped = hotfixes.read()
+    build, live, skipped = (None, {}, 0) if "--saved" in sys.argv else hotfixes.read()
     if skipped:
         print("hotfix cache: %d rows did not fit the known layout (new build?)" % skipped, file=sys.stderr)
     if build:
@@ -228,10 +229,12 @@ items, sets_used = {}, {}
 # i Intellect, p Spirit (the item's own stats), and from its "Equip:" spells (ItemEffect
 # trigger 1; SpellEffect aura, value = base points + 1): A attack power (99, or ranged-only
 # 124), S spell power (13 on all schools), H healing (135), h hit (54, 55), c crit (52, 57),
-# d defense (skill 95 via aura 30, plus 25 per 1% dodge 49, parry 47 or block 51, the
+# L F N O D M one school's spell damage (13 on that school alone: holy, fire, nature, frost,
+# shadow, arcane), d defense (skill 95 via aura 30, plus 25 per 1% dodge 49, parry 47 or block 51, the
 # game's own rate).
 PRIMARY = {3: "a", 4: "s", 7: "t", 5: "i", 6: "p"}
-STAT_ORDER = "astipASHhcd"
+STAT_ORDER = "astipASHLFNODMhcd"
+SCHOOL = {2: "L", 4: "F", 8: "N", 16: "O", 32: "D", 64: "M"}  # the game's school mask bit -> code
 
 
 def item_spells(client):
@@ -264,6 +267,10 @@ def spell_stats(client):
             st["R"] = max(st.get("R", 0), value)
         elif aura == 13 and misc & 126 == 126:
             st["S"] = max(st.get("S", 0), value)
+        elif aura == 13:
+            for bit, code in SCHOOL.items():
+                if misc & bit:
+                    st[code] = max(st.get(code, 0), value)
         elif aura == 135:
             st["H"] = max(st.get("H", 0), value)
         elif aura in (54, 55):
@@ -306,6 +313,7 @@ BUDGET_SLOT = {1: 0, 5: 0, 7: 0, 17: 0, 20: 0, 3: 1, 6: 1, 8: 1, 10: 1, 12: 1,
                2: 2, 9: 2, 11: 2, 14: 2, 16: 2, 23: 2, 13: 3, 21: 3, 22: 3, 15: 4, 25: 4, 26: 4, 28: 4}
 # stat id -> (code, Classic points per Forever point); 39 is ranged attack power
 FOREVER_STAT = {3: ("a", 1), 4: ("s", 1), 7: ("t", 1), 5: ("i", 1), 6: ("p", 1), 38: ("A", 1),
+                84: ("L", 1), 85: ("F", 1), 86: ("N", 1), 87: ("O", 1), 88: ("D", 1), 89: ("M", 1),
                 45: ("SH", 1), 42: ("S", 1), 41: ("H", 1), 31: ("h", 0.1), 32: ("c", 1 / 14.0),
                 12: ("d", 1), 13: ("d", 25 / 12.0), 14: ("d", 25 / 15.0), 15: ("d", 25 / 5.0)}
 
@@ -618,6 +626,7 @@ with open(OUT, "w", encoding="utf-8", newline="\n") as f:
     f.write("-- Line: id|quality|itemLevel|requiredLevel|classMask|sub|iconFileID|forever|set|faction|unique|name|note|stats|bind\n")
     f.write("-- bind: 0 none, 1 on pickup, 2 on equip, 3 on use, 4 quest item (the game's Bonding).\n")
     f.write("-- stats: a Agility, s Strength, t Stamina, i Intellect, p Spirit, A attack power, S spell power,\n")
+    f.write("-- one school's spell damage (L holy, F fire, N nature, O frost, D shadow, M arcane),\n")
     f.write("-- H healing, h hit %, c crit %, d defense (skill; 25 per 1% dodge, parry or block).\n")
     f.write("-- forever: 0 Classic only, 1 named in Forever's tables, 2 Forever only, 3 Forever only, not revealed yet.\n")
     f.write("-- foreverBlocks hold Forever's version of items it changed: forever 4 updated, 1 same item\n")

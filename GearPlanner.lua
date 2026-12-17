@@ -1690,8 +1690,22 @@ search:SetPoint("TOPLEFT", 12, -46); search:SetPoint("TOPRIGHT", -12, -46)
 -- target level, so there is no Usable or Sort switch. Choices use false for "any".
 local FL = { LIMIT = 25, expanded = false, rows = {} }
 FL.QUALITY = { { 0, "Any quality" }, { 2, "Uncommon+" }, { 3, "Rare+" }, { 4, "Epic+" } }
-FL.STAT = { { false, "Any stat" } }
-for _, st in ipairs(Cat.STATS) do FL.STAT[#FL.STAT + 1] = { st[1], st[2] } end
+FL.STAT = {}
+-- The stats the set's class can filter by: a school's damage only for a class that casts it.
+function FL.SetupStat(class)
+    wipe(FL.STAT); FL.STAT[1] = { false, "Any stat" }
+    local schools = Cat.CLASS_SCHOOLS[class or ""] or ""
+    for _, st in ipairs(Cat.STATS) do
+        if not Cat.SCHOOL[st[1]] or schools:find(st[1], 1, true) then FL.STAT[#FL.STAT + 1] = { st[1], st[2] } end
+    end
+end
+FL.SetupStat()
+-- The chosen stat; a school remembered from another class counts as none here.
+function FL.Stat()
+    local stat = Prefs().stat
+    if stat and Cat.SCHOOL[stat] and not (Cat.CLASS_SCHOOLS[Who().class or ""] or ""):find(stat, 1, true) then return nil end
+    return stat or nil
+end
 -- One shared popup lists a dropdown's choices under it.
 FL.popup = CreateFrame("Frame", nil, picker, "BackdropTemplate")
 -- (over the list's scroll bar, which sits 20 to 22 levels above its scroll frame: CreateScrollArea)
@@ -2001,7 +2015,7 @@ local function PickItem(item)
     end
     selected.slots[id] = item.id
     local slotName = selectedSlot
-    local bonus = Cat.Bonuses(item) and Cat.BestBonus(item, Prefs().stat)
+    local bonus = Cat.Bonuses(item) and Cat.BestBonus(item, FL.Stat())
     if selected.bonuses then selected.bonuses[id] = nil end
     if bonus then selected.bonuses = selected.bonuses or {}; selected.bonuses[id] = bonus.id end
     Dress(true); Save(true); Deselect(); Refresh()
@@ -2135,12 +2149,13 @@ local function BindRow(row, item, index)
     row.quality = item.q
     row.chosen = selected and selectedSlot and selected.slots[slotIds[selectedSlot]] == item.id
     local state = FGT.isForever and Cat.ForeverStatus(item)
-    local statText = Prefs().stat and Cat.StatText(item, Prefs().stat)
+    local stat = FL.Stat()
+    local statText = stat and Cat.StatText(item, stat)
     local rolls = Cat.Bonuses(item)
-    if rolls and Prefs().stat then
-        local best, bonus = Cat.BestStat(item, Prefs().stat)
-        if bonus and best > 0 and best > Cat.Stat(item, Prefs().stat) then
-            statText = Cat.StatLine(best, Prefs().stat) .. " (" .. bonus.name .. ")"
+    if rolls and stat then
+        local best, bonus = Cat.BestStat(item, stat)
+        if bonus and best > 0 and best > Cat.Stat(item, stat) then
+            statText = Cat.StatLine(best, stat) .. " (" .. bonus.name .. ")"
         end
     end
     local line = (statText and (statText .. " · ") or (rolls and "Random bonus · " or ""))
@@ -2325,7 +2340,7 @@ function FL.SetupKind()
 end
 local function PaintFilters()
     local pref = Prefs()
-    FL.stat.value = pref.stat or false; FL.Paint(FL.stat)
+    FL.SetupStat(Who().class); FL.stat.value = FL.Stat() or false; FL.Paint(FL.stat)
     FL.quality.value = pref.quality or 0; FL.Paint(FL.quality)
     FL.source.value = pref.source or false; FL.Paint(FL.source)
     FL.Paint(FL.kind)
@@ -2401,7 +2416,7 @@ Results = function(keepScroll)
     if EN.mode then return EN.Results(keepScroll) end
     local pref, text = Prefs(), search:GetText() or ""
     local opts = FL.Options()
-    opts.stat, opts.kind, opts.text, opts.first = pref.stat or nil, FL.kind.value or nil, text, FL.First()
+    opts.stat, opts.kind, opts.text, opts.first = FL.Stat(), FL.kind.value or nil, text, FL.First()
     opts.source = pref.source or nil
     local _, count = Cat.Search(selectedSlot, opts, found)
     -- An unsearched slot starts with its best few; Show all and search reach everything.
@@ -2412,7 +2427,7 @@ Results = function(keepScroll)
     if not keepScroll then pickerList.scroll:SetVerticalScroll(0) end
     EnsureRows(POOL_ROWS)
     pickerList:Finalize(); pickerList:Update(); Rebind()
-    local filtered = pref.stat or FL.kind.value or (pref.quality or 0) > 0 or pref.source or (FGT.isForever and pref.revealed)
+    local filtered = FL.Stat() or FL.kind.value or (pref.quality or 0) > 0 or pref.source or (FGT.isForever and pref.revealed)
     noResults:SetText(count == 0 and ((text == "" and ("Nothing for this slot " .. LV.RangeText() .. ".")
         or "No matching items.") .. (filtered and "\nTry Any stat, Any type, Any quality or Any source." or "")) or "")
     FL.showAll.text:SetText("Show all " .. count)
@@ -2840,8 +2855,17 @@ end
 -- same name (and kind: a percentage stays apart from a flat number); others get rows of their own.
 local PERCENT_STATS = { h = true, c = true }
 -- (the game's words for the totals' stats: enchants and random bonuses)
-band.ALIAS = { ["critical strike"] = "crit", ["healing spells"] = "healing" }
+band.ALIAS = { ["critical strike"] = "crit", ["healing spells"] = "healing", ["spell damage"] = "spell power" }
+-- "Damage and Healing Spells" is both spell power and healing, as the items' own stats
 band.BOTH = { "spell power", "healing" }
+band.JOINED = { ["damage and healing spells"] = true, ["spell damage and healing"] = true, ["healing and spell damage"] = true }
+function band.Names(word)
+    word = word:lower()
+    return band.JOINED[word] and band.BOTH or { band.ALIAS[word] or word }
+end
+for _, school in pairs(Cat.SCHOOL) do
+    band.ALIAS[school:lower() .. " spell damage"] = school:lower() .. " damage"
+end
 function band.Paint(build, summary)
     local stats, byName = {}, {}
     for _, st in ipairs(Cat.STATS) do
@@ -2851,14 +2875,13 @@ function band.Paint(build, summary)
     local extra = {}
     for _, slot in ipairs(Cat.SLOT_ORDER) do
         local item = Cat.Get(build.slots[slot])
-        if item then for i, st in ipairs(Cat.STATS) do stats[i].value = stats[i].value + Cat.Stat(item, st[1]) end end
+        if item then for i, st in ipairs(Cat.STATS) do stats[i].value = stats[i].value
+            + (Cat.SCHOOL[st[1]] and Cat.SchoolOnly(item, st[1]) or Cat.Stat(item, st[1])) end end
         -- the planned random bonus: its stats as the game words them ("+3 Agility, +3 Stamina")
         local bonus = item and Cat.ItemBonus(item, FGT.GearBonusOf(build, slot))
         for part in ((bonus and bonus.text) or ""):gmatch("[^,]+") do
             for _, e in ipairs(EN.Effects({ text = part })) do
-                local word = e[3]:lower()
-                -- "Damage and Healing Spells" is both spell power and healing, as the items' own stats
-                for _, name in ipairs(word == "damage and healing spells" and band.BOTH or { band.ALIAS[word] or word }) do
+                for _, name in ipairs(band.Names(e[3])) do
                     local key = name .. e[2]
                     local st = byName[key]
                     if not st then
@@ -2872,13 +2895,23 @@ function band.Paint(build, summary)
     end
     for _, spell in pairs(build.enchants or {}) do
         for _, p in ipairs(EN.Effects(Cat.Enchant(spell))) do
-            local key = (band.ALIAS[p[3]:lower()] or p[3]:lower()) .. p[2]
-            local s = byName[key]
-            if not s then
-                s = { label = p[3], value = 0, pct = p[2], bonus = 0 }
-                byName[key] = s; extra[#extra + 1] = s
+            for _, name in ipairs(band.Names(p[3])) do
+                local key = name .. p[2]
+                local s = byName[key]
+                if not s then
+                    s = { label = p[3], value = 0, pct = p[2], bonus = 0 }
+                    byName[key] = s; extra[#extra + 1] = s
+                end
+                s.bonus = s.bonus + p[1]
             end
-            s.bonus = s.bonus + p[1]
+        end
+    end
+    -- a school the set adds damage to shows what its spells get: spell power counts too
+    local power = byName["spell power"]
+    for i, st in ipairs(Cat.STATS) do
+        local s = stats[i]
+        if Cat.SCHOOL[st[1]] and (s.value > 0 or s.bonus > 0) then
+            s.value = s.value + power.value; s.bonus = s.bonus + power.bonus
         end
     end
     table.sort(extra, function(a, b) return a.label < b.label end)
@@ -4280,7 +4313,7 @@ FGT.GearPlannerTest = { store = Store, new = function() new:GetScript("OnClick")
     clear = clear, remove = remove, rename = rename, fill = fill, duplicate = duplicate, delete = delete,
     camera = camera, turn = turn, appearance = appearance, menu = menu, replace = replace, rows = rows, head = head,
     picker = picker, results = resultRows, unequip = unequip, search = search, filters = { source = FL.source, stat = FL.stat,
-        kind = FL.kind, quality = FL.quality, revealed = FL.revealed, showAll = FL.showAll, popup = FL.popup, rows = FL.rows },
+        kind = FL.kind, quality = FL.quality, revealed = FL.revealed, showAll = FL.showAll, popup = FL.popup, rows = FL.rows, setupStat = FL.SetupStat },
     list = pickerList, found = function() return found, foundCount end,
     modelArea = modelArea, background = background, model = model, sheathButton = sheathButton, bindSheath = BindSheath, clickAway = clickAway, slots = slotButtons, status = status, level = LV.box, minLevel = LV.min,
     goalMenu = LG.menuBtn, libraryHeader = LG.header, welcome = ES,

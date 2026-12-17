@@ -1053,6 +1053,20 @@ assert(allChests[401] and allChests[402] and allChests[403] and allChests[404], 
 local helm, legs = Cat.Get(16846), Cat.Get(15062)
 assert(Cat.Stat(helm, "a") == 23 and Cat.Stat(helm, "t") == 23 and Cat.Stat(helm, "c") == 1, "Giantstalker's Helmet stats")
 assert(Cat.Stat(legs, "A") == 46 and Cat.StatText(legs, "c") == "+1% Crit", "Devilsaur Leggings attack power and crit")
+-- one school's damage: spell power counts toward it, and the item's own share stays apart for the totals
+local arcana = Cat.Get(19311)
+local arcanaFire = F.isForever and 37 or 40
+assert(Cat.Stat(arcana, "F") == arcanaFire and Cat.Stat(arcana, "O") == 0 and Cat.Stat(arcana, "S") == 0, "Tome of Fiery Arcana is fire damage only")
+for _, item in ipairs(Cat.Search("HeadSlot", { stat = "F", class = "MAGE", usable = true })) do
+    assert(Cat.Stat(item, "F") == Cat.SchoolOnly(item, "F") + Cat.Stat(item, "S"), "spell power counts toward every school")
+end
+do
+    local wrath
+    for id, name in (F.GEARBONUSES or ""):gmatch("\n(%d+)|([^|\n]*)|%+4 Fire Spell Damage|") do wrath = wrath or { id, name } end
+    if not F.isForever then
+        assert(wrath and Cat.Bonus(wrath[1]).values.F == 4, "a random bonus's school damage counts in rankings")
+    end
+end
 assert(#Cat.Search("HeadSlot", { level = 25, text = "" }) > #Cat.Search("HeadSlot", { level = 25, minQuality = 3 }), "leveling greens are in the database")
 print("  armor by class and target level, lighter armor kept, low-level items kept, stats from the game")
 
@@ -2146,6 +2160,13 @@ do
         local mages = Cat.PresetsFor("MAGE", "Horde")
         assert(#mages == 3 and mages[1].label == "Arcane" and mages[2].label == "Fire" and mages[3].label == "Frost", "Horde Mages have a set per spec")
         assert(R.Build("mage_fire_20_horde").slots[7] == 4317 and R.Build("mage_frost_20_horde").slots[7] == 273289, "without Tailoring, Fire keeps fire damage")
+        for id, code in pairs({ mage_fire_20_horde = "F", mage_frost_20_horde = "O", mage_arcane_20_horde = "M" }) do
+            local own, power = 0, 0
+            for _, item in pairs(Cat.PRESETS[id].slots) do
+                own = own + Cat.SchoolOnly(Cat.Get(item), code); power = power + Cat.Stat(Cat.Get(item), "S")
+            end
+            assert(own == 45 and power == 26, id .. " adds 45 damage of its own school to 26 spell power, got " .. own .. " and " .. power)
+        end
         -- each set's banner: the cat for DPS, the bear for Tank
         local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
         local function Art(id)
@@ -2341,6 +2362,30 @@ do
     assert(not (one.enchants and one.enchants[9]) and square:IsShown() and not square.applied:IsShown(),
         "right-clicking the icon removes it and the square returns")
     assert(TotalsRow("Strength").bonus:GetText() == "", "and its bonus leaves the totals")
+    -- a school's damage in the totals counts the set's spell power once, and only a set that adds some shows it
+    do
+        band.Paint({ slots = { [17] = 19311 }, enchants = {} })
+        assert(TotalsRow("Fire damage").value:GetText() == tostring(F.isForever and 37 or 40), "fire damage shows in the totals")
+        assert(not TotalsRow("Frost damage") and not TotalsRow("Spell power"), "schools the set adds nothing to stay out")
+        band.Paint({ slots = { [17] = 19311, [16] = 17103 }, enchants = { [10] = 25078 } })
+        local power = tonumber(TotalsRow("Spell power").value:GetText())
+        local fire = TotalsRow("Fire damage")
+        assert(power == 40 and tonumber(fire.value:GetText()) == power + (F.isForever and 37 or 40), "spell power counts toward fire damage")
+        assert(fire.bonus:GetText() == "+20" and not TotalsRow("Fire Damage"), "Fire Power joins the fire damage row")
+    end
+    -- the stat filter offers a class its own schools
+    do
+        local function Offers(class)
+            T.filters.setupStat(class)
+            local out = {}
+            for _, c in ipairs(T.filters.stat.choices) do if c[1] then out[c[2]] = true end end
+            return out
+        end
+        local mage, warrior = Offers("MAGE"), Offers("WARRIOR")
+        assert(mage["Fire damage"] and mage["Frost damage"] and mage["Arcane damage"] and not mage["Holy damage"], "a Mage filters by fire, frost and arcane")
+        assert(not warrior["Fire damage"] and warrior["Strength"], "a Warrior has no schools")
+    end
+    F.ShowTab("tracker"); F.ShowTab("gear")
     -- effects written either way round, joined or not
     local E = T.enhancement
     local hit, agi = E.Effects({ text = "+3% Hit" })[1], E.Effects({ text = "Agility +7" })[1]

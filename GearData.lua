@@ -2,6 +2,7 @@
 -- Line: id|quality|itemLevel|requiredLevel|classMask|sub|iconFileID|forever|set|faction|unique|name|note|stats|bind
 -- bind: 0 none, 1 on pickup, 2 on equip, 3 on use, 4 quest item (the game's Bonding).
 -- stats: a Agility, s Strength, t Stamina, i Intellect, p Spirit, A attack power, S spell power,
+-- one school's spell damage (L holy, F fire, N nature, O frost, D shadow, M arcane),
 -- H healing, h hit %, c crit %, d defense (skill; 25 per 1% dodge, parry or block).
 -- forever: 0 Classic only, 1 named in Forever's tables, 2 Forever only, 3 Forever only, not revealed yet.
 -- foreverBlocks hold Forever's version of items it changed: forever 4 updated, 1 same item
@@ -436,7 +437,7 @@ FGT.GEARDB = {
 278237|4|65|60|0|402|133693|2|0||0|Mask of Festering Madness||a27,t17,A22,h1|1
 278524|4|65|60|0|403|133145|2|0||0|Moon Guard Warhelm||t20,A58|1
 279253|4|65|60|0|402|133694|2|0||0|Outlaw's Collar||a21,t31,c1|2
-279484|4|65|60|0|401|133140|2|0||0|Shawl of the Seventh Vision||t26,p15,h1|1
+279484|4|65|60|0|401|133140|2|0||0|Shawl of the Seventh Vision||t26,p15,D37,h1|1
 280957|4|65|60|64|403|Interface\Icons\inv_helm_mail_raidshamanhyjalc60_d_01|3|100010||0|Spiritcaller Crown|||1
 280963|4|65|60|64|403|Interface\Icons\inv_helm_mail_raidshamanhyjalc60_d_01|3|100011||0|Spiritcaller Headdress|||1
 280951|4|65|60|64|403|Interface\Icons\inv_helm_mail_raidshamanhyjalc60_d_01|3|100009||0|Spiritcaller Helmet|||1
@@ -464,7 +465,7 @@ FGT.GEARDB = {
 250597|3|63|58|0|404|133078|2|0||0|Enriched Thorium Helm||t21,S23,H23,d8|1
 12587|3|63|58|0|402|133148|1|0||0|Eye of Rend||s13,t7,c2|1
 13113|3|63|58|0|402|133072|1|0||0|Feathermoon Headdress||t13,i20,p21|2
-19105|3|63|58|0|401|133163|0|0||0|Frost Runed Headdress||t10,i10|1
+19105|3|63|58|0|401|133163|0|0||0|Frost Runed Headdress||t10,i10,O41|1
 18718|3|63|58|0|404|133078|1|0||0|Grand Crusader's Helm||s16,t16,p12|1
 22411|3|63|58|0|404|133069|1|0||0|Helm of the Executioner||s14,t20,h2|1
 10388|2|63|58|0|404|133101|1|0||0|Hyperion Helm|||2
@@ -615,9 +616,9 @@ FGT.GEARDB = {
 8292|2|58|53|0|401|133090|1|0||0|Arcane Cover||t10,i17,p10|2
 14804|2|58|53|0|403|133076|1|0||0|Bloodlust Helm||i18,p14|2
 18308|2|58|53|0|402|133153|1|0||0|Clever Hat||t10,i11|1
-284065|2|58|53|0|401|133101|2|0||0|Crown of Maldazzar||t17|2
+284065|2|58|53|0|401|133101|2|0||0|Crown of Maldazzar||t17,D24|2
 10279|2|58|53|0|404|133078|1|0||0|Emerald Helm|||2
-14111|2|58|53|0|401|133136|1|0||0|Felcloth Hood||i10|2
+14111|2|58|53|0|401|133136|1|0||0|Felcloth Hood||i10,D30|2
 18325|3|58|53|0|402|133133|1|0||0|Felhide Cap||a21,t14|1
 18319|3|58|53|0|403|133140|1|0||0|Fervent Helm||t14|1
 282558|3|58|53|0|401|133130|2|0||0|Firebird's Cowl||t24,i7|1
@@ -650,15 +651,15 @@ FGT.GEARDB = {
 15086|2|56|51|0|402|133683|1|0||0|Wicked Leather Headband||a16,t16|2
 14293|2|55|50|0|401|132767|1|0||0|Arachnidian Circlet|||2
 279448|2|55|1|0|402|133694|2|0||0|Bloodsplattered Bandana||t17,c1|1
-276877|3|55|50|0|401|133152|2|0||0|Brewmancer Nightcap||t12,i8|1
+276877|3|55|50|0|401|133152|2|0||0|Brewmancer Nightcap||t12,i8,D29|1
 11839|3|55|50|0|401|133146|1|0||0|Chief Architect's Monocle||t10,i27,p3|1
 11913|2|55|0|0|403|133158|1|0||0|Clayridge Helm||a16,p15|1
 282049|2|55|50|0|402|133119|2|0||0|Deathmaw's Guise||a16,t6,c1|2
 8270|2|55|50|0|403|133074|1|0||0|Ebonhold Helmet||t16,p15|2
-3075|4|55|49|0|401|133146|1|0||0|Eye of Flame||i10,p10|2
+3075|4|55|49|0|401|133146|1|0||0|Eye of Flame||i10,p10,F43|2
 22223|3|55|50|0|404|133122|1|0||0|Foreman's Head Protector||s15,t14,i11,S13,H13|1
 10782|2|55|0|0|401|133140|1|0||0|Hakkari Shroud||t16,i15|1
-260195|2|55|0|0|401|133072|2|0||0|Headdress of the Damned||t16|1
+260195|2|55|0|0|401|133072|2|0||0|Headdress of the Damned||t16,D23|1
 11124|3|55|0|0|403|133123|1|0||0|Helm of Exile||a11,i18,p18|1
 21317|2|55|0|0|402|133078|1|0||0|Helm of the Pathfinder||t17,c1|1
 14961|2|55|50|0|404|133125|1|0||0|High Chief's Crown|||2
@@ -717,14 +718,14 @@ FGT.GEARDB = {
 9653|2|50|0|0|401|133149|1|0||0|Speedy Racer Goggles||a14,i14|1
 8208|2|50|45|0|403|133122|1|0||0|Tough Scorpid Helm||a14,p14|2
 14441|2|50|45|0|401|133134|1|0||0|Venomshroud Mask||t10,i16|2
-9470|3|49|44|0|401|132482|1|0||0|Bad Mojo Mask||i24|1
+9470|3|49|44|0|401|132482|1|0||0|Bad Mojo Mask||i24,D14|1
 14271|2|49|44|0|401|132520|1|0||0|Gaea's Circlet|||2
 10504|3|49|0|0|401|133146|1|0||0|Green Lens|Requires Engineering (245)|t10|2
 270099|3|49|0|0|401|133111|2|0||0|Magister Cowl||S18,H18|1
 7937|2|49|44|0|404|133078|1|0||0|Ornate Mithril Helm||s10,c1|2
 10207|2|49|44|0|404|132767|1|0||0|Overlord's Crown|||2
 14658|2|49|44|0|402|133118|1|0||0|Scorpashi Skullcap||a14,s3,t13|2
-10025|2|49|44|0|401|133129|1|0||0|Shadoweave Mask||i10|2
+10025|2|49|44|0|401|133129|1|0||0|Shadoweave Mask||i10,D24|2
 10030|2|48|43|0|401|133131|1|0||0|Admiral's Hat|||2
 14263|2|48|43|0|401|133694|1|0||0|Bloodwoven Mask|||2
 14907|2|48|43|0|404|133127|1|0||0|Brutish Helmet|||2
@@ -734,7 +735,7 @@ FGT.GEARDB = {
 14785|2|48|43|0|403|133101|1|0||0|Khan's Helmet||a7,i16,p3|2
 10033|2|48|43|0|401|133694|1|0||0|Red Mageweave Headband||i20|2
 250543|2|48|43|0|404|133137|2|0||0|Shining Mithril Helm||s14,S15,H15|2
-10032|2|48|43|0|401|133132|1|0||0|Stormcloth Headband||i10,p10|2
+10032|2|48|43|0|401|133132|1|0||0|Stormcloth Headband||i10,p10,N14|2
 274644|3|48|43|0|403|133119|2|0||0|Undying Headdress||t17,i8,A26|1
 8279|2|48|43|0|404|133124|1|0||0|Valorous Helm||a14,t13|2
 9963|2|48|43|0|403|132767|1|0||0|Warmonger's Circlet|||2
@@ -915,7 +916,7 @@ FGT.GEARDB = {
 7357|2|34|29|0|401|133117|1|0||0|Elder's Hat|||2
 3836|2|34|29|0|403|133071|1|0||0|Green Iron Helm||s5,t11|2
 15339|2|34|29|0|402|133117|1|0||0|Pathfinder Hat|||2
-4323|2|34|29|0|401|133129|1|0||0|Shadow Hood||i11|2
+4323|2|34|29|0|401|133129|1|0||0|Shadow Hood||i11,D7|2
 15540|2|34|29|0|403|133077|1|0||0|Wicked Chain Helmet|||2
 4322|2|33|28|0|401|133133|1|0||0|Enchanter's Cowl||i10,p6|2
 3020|3|33|28|0|402|133117|1|0||0|Enduring Cap||i16,p7|2
@@ -948,12 +949,12 @@ FGT.GEARDB = {
 250502|3|30|25|0|403|133139|2|0||0|Crusader's Chain Helm||s11,S14,H14|1
 252455|3|30|25|0|402|133135|2|0||0|Defender's Leather Helm||s12,t13|1
 3556|2|30|0|31488|401|133116|1|0||0|Dread Mage Hat||i7,p7|1
-253979|3|30|25|0|401|132767|2|0||0|Filigreed Flame Circlet||t12|1
-253983|3|30|25|0|401|132767|2|0||0|Filigreed Pearly Circlet||t12|1
+253979|3|30|25|0|401|132767|2|0||0|Filigreed Flame Circlet||t12,F14|1
+253983|3|30|25|0|401|132767|2|0||0|Filigreed Pearly Circlet||t12,M14|1
 253975|3|30|25|0|401|132767|2|0||0|Filigreed Pristine Circlet||t12,S8,H22|1
-253981|3|30|25|0|401|132767|2|0||0|Filigreed Shadow Circlet||t12|1
-253985|3|30|25|0|401|132767|2|0||0|Filigreed Shining Circlet||t12|1
-253977|3|30|25|0|401|132767|2|0||0|Filigreed Silky Circlet||t12|1
+253981|3|30|25|0|401|132767|2|0||0|Filigreed Shadow Circlet||t12,D14|1
+253985|3|30|25|0|401|132767|2|0||0|Filigreed Shining Circlet||t12,L14|1
+253977|3|30|25|0|401|132767|2|0||0|Filigreed Silky Circlet||t12,O14|1
 274155|3|30|25|0|402|133116|2|0||0|Geomancer Headdress||p14,S4,H13|1
 4385|2|30|0|0|401|133149|1|0||0|Green Tinted Goggles|Requires Engineering (150)|t8,p7|2
 250499|3|30|25|0|403|133140|2|0||0|Guard's Chain Helm||a12,t11|1
@@ -975,14 +976,14 @@ FGT.GEARDB = {
 252504|3|25|20|0|402|133133|2|0||0|Brawler's Leather Hood||a8,t10|1
 250532|3|25|20|0|403|133139|2|0||0|Crusader's Silvered Chain Helm||t9,S11,H11|1
 252447|3|25|20|0|402|133150|2|0||0|Defender's Leather Hood||s8,t10|1
-253953|3|25|20|0|401|132767|2|0||0|Flame Circlet||t10|1
+253953|3|25|20|0|401|132767|2|0||0|Flame Circlet||t10,F11|1
 250529|3|25|20|0|403|133140|2|0||0|Guard's Silvered Chain Helm||a10,t9|1
-253957|3|25|20|0|401|132767|2|0||0|Pearly Circlet||t10|1
+253957|3|25|20|0|401|132767|2|0||0|Pearly Circlet||t10,M11|1
 253949|3|25|20|0|401|132767|2|0||0|Pristine Circlet||t10,S6,H18|1
 250530|3|25|20|0|403|133141|2|0||0|Protector's Silvered Chain Helm||t9,d7|1
-253955|3|25|20|0|401|132767|2|0||0|Shadow Circlet||t10|1
-253959|3|25|20|0|401|132767|2|0||0|Shining Circlet||t10|1
-253951|3|25|20|0|401|132767|2|0||0|Silky Circlet||t10|1
+253955|3|25|20|0|401|132767|2|0||0|Shadow Circlet||t10,D11|1
+253959|3|25|20|0|401|132767|2|0||0|Shining Circlet||t10,L11|1
+253951|3|25|20|0|401|132767|2|0||0|Silky Circlet||t10,O11|1
 252506|3|25|20|0|402|133131|2|0||0|Stormrider's Leather Hood||t10,p9|1
 252448|3|25|20|0|402|133117|2|0||0|Totemic Leather Hood||t10,S9,H9|1
 252505|3|25|20|0|402|133135|2|0||0|Trapper's Leather Hood||t10,i8|1
@@ -1095,7 +1096,7 @@ FGT.GEARDB = {
 18723|3|62|57|0|400|133288|1|0||0|Animated Chain Necklace||t7,p6,H33|1
 18381|3|62|57|0|400|133884|1|0||0|Evil Eye Pendant||a15,d7|1
 12036|2|62|57|0|400|133296|1|0||0|Granite Necklace|||2
-18691|3|61|56|0|400|133293|1|0||0|Dark Advisor's Pendant||t8,i7|1
+18691|3|61|56|0|400|133293|1|0||0|Dark Advisor's Pendant||t8,i7,D20|1
 18397|3|61|56|0|400|133294|1|0||0|Elder Magus Pendant||t6,i10,p7|1
 12929|3|61|56|0|400|133292|1|0||0|Emberfury Talisman||t8,p5,c1|1
 13960|3|61|56|0|400|134335|1|0||0|Heart of the Fiend||t5,i5,p15|1
@@ -1104,7 +1105,7 @@ FGT.GEARDB = {
 18678|3|61|56|0|400|133290|1|0||0|Tempestria's Frozen Necklace||t8,i5|2
 17044|3|61|0|0|400|133440|1|0||0|Will of the Martyr||t10,A30|1
 22657|4|60|0|0|400|133279|1|0||0|Amulet of the Dawn||t13,i13,S15,H15|1
-18728|3|60|55|0|400|133298|1|0||0|Anastari Heirloom||t15|1
+18728|3|60|55|0|400|133298|1|0||0|Anastari Heirloom||t15,D13|1
 15856|3|60|0|0|400|133298|1|0||0|Archlight Talisman||t8,i10,p10|1
 23125|3|60|55|0|400|132507|1|0||0|Chains of the Lich||S22,H22|1
 19610|2|60|0|1024|400|133310|1|0||1|Enchanted South Seas Kelp||t8,i8,p7|1
@@ -1144,10 +1145,10 @@ FGT.GEARDB = {
 19607|3|60|0|64|400|133311|1|0||1|Vision of Voodress||s6,t8,i8,p7|1
 19614|2|60|0|8|400|133310|1|0||1|Zandalarian Shadow Talisman||a12,t7|1
 19615|3|60|0|8|400|133311|1|0||1|Zandalarian Shadow Talisman||a12,s6,t7|1
-18023|3|59|54|0|400|134128|1|0||0|Blood Ruby Pendant||t10,i10|2
+18023|3|59|54|0|400|134128|1|0||0|Blood Ruby Pendant||t10,i10,D13,M13|2
 287035|3|59|54|0|400|133294|2|0||0|Demon Worshipper's Necklace||i13,S11,H11|2
 18340|3|59|54|0|400|133447|1|0||0|Eidolon Talisman||t9|2
-286614|3|59|54|0|400|4639595|2|0||0|Gruff's Tough Tongue||i7,p13|1
+286614|3|59|54|0|400|4639595|2|0||0|Gruff's Tough Tongue||i7,p13,N12|1
 13002|3|59|54|0|400|133278|1|0||0|Lady Alizabeth's Pendant||t8,p15|2
 12026|2|59|54|0|400|133298|1|0||0|Quicksilver Pendant|||2
 277202|3|58|0|0|400|458247|2|0||0|Artifact Seeker's Pendant||a8,s9,t14|1
@@ -1167,7 +1168,7 @@ FGT.GEARDB = {
 16623|2|57|0|0|400|133295|1|0||0|Opaline Medallion||t3,i13|1
 281598|2|57|52|0|400|132501|2|0||0|Rusthowl's Worn Collar||t12|2
 281287|2|57|0|0|400|133322|2|0||0|Windshaper Pendant||s11,t6|1
-18289|3|56|51|0|400|133296|1|0||0|Barbed Thorn Necklace||t7,i6|2
+18289|3|56|51|0|400|133296|1|0||0|Barbed Thorn Necklace||t7,i6,N17|2
 282019|2|56|51|0|400|133306|2|0||0|Braided Seer Stones||p10,S10|2
 10829|3|56|51|0|400|133279|1|0||0|Dragon's Eye||t6,p15|1
 12045|2|56|51|0|400|133293|1|0||0|Swamp Pendant|||2
@@ -1330,7 +1331,7 @@ FGT.GEARDB = {
 16937|4|76|60|4|403|135041|0|215||0|Dragonstalker's Spaulders||a23,t15,i13,p6,h1|1
 16945|4|76|60|64|403|135064|0|216||0|Epaulets of Ten Storms||t23,i17,p8,c1|1
 16953|4|76|60|2|404|135068|0|217||0|Judgement Spaulders||s13,t20,i14,p6,S13,H13|1
-21686|4|76|60|0|401|135033|0|0||0|Mantle of Phrenic Power||t20,i20|1
+21686|4|76|60|0|401|135033|0|0||0|Mantle of Phrenic Power||t20,i20,F33|1
 21683|4|76|60|0|404|135060|0|0||0|Mantle of the Desert Crusade||a6,s10,t17,i20,H44|1
 21684|4|76|60|0|403|135059|0|0||0|Mantle of the Desert's Fury||s6,t17,i20,S28,H28|1
 16932|4|76|60|256|401|135050|0|212||0|Nemesis Spaulders||t20,i13,p6,S23,H23|1
@@ -1380,7 +1381,7 @@ FGT.GEARDB = {
 23243|3|71|60|1|404|135042|1|537|H|1|Champion's Plate Shoulders|Requires PvP rank 10|s17,t18,c1|1
 23262|3|71|60|16|401|135032|1|540|H|1|Champion's Satin Mantle|Requires PvP rank 10|t14,i12,S16,H16|1
 23264|3|71|60|128|401|135033|1|542|H|1|Champion's Silk Mantle|Requires PvP rank 10|t14,i11,p4,S15,H15,c1|1
-18829|4|71|60|0|403|135035|0|0||0|Deep Earth Spaulders||t11,i12,p7|1
+18829|4|71|60|0|403|135035|0|0||0|Deep Earth Spaulders||t11,i12,p7,N40|1
 19139|4|71|60|0|402|135054|0|0||0|Fireguard Shoulders||t28|1
 23307|3|71|60|4|403|135047|1|550|A|1|Lieutenant Commander's Chain Shoulders|Requires PvP rank 10|a18,t13,c1|1
 23309|3|71|60|1024|402|135038|1|551|A|1|Lieutenant Commander's Dragonhide Shoulders|Requires PvP rank 10|a6,s12,t12,i12,p6,S14,H14|1
@@ -1403,7 +1404,7 @@ FGT.GEARDB = {
 20680|3|68|60|0|403|135047|0|0||0|Abyssal Mail Pauldrons||h1|1
 20683|3|68|60|0|404|135053|0|0||0|Abyssal Plate Epaulets||h1|1
 19928|3|68|60|0|402|135040|0|0||0|Animist's Spaulders||t11,i18,p12,H37|1
-278312|4|68|60|0|401|135056|2|0||0|Frozen Shoulderpads||t17,i23|1
+278312|4|68|60|0|401|135056|2|0||0|Frozen Shoulderpads||t17,i23,O27|1
 278942|4|68|60|0|403|133732|2|0||0|Gravesilk Mantle||t21,i15,S11,H33|1
 278526|4|68|60|0|404|135052|2|0||0|Pauldrons of Zin-Azshari||s17,t13,i13,S18,H18|1
 278431|4|68|60|0|403|135045|2|0||0|Pauldrons of the Hollow God||t10,i22,S18,H18,h2|1
@@ -1560,13 +1561,13 @@ FGT.GEARDB = {
 280075|3|62|57|0|404|135049|2|0||0|Bleak Eye Shoulderplates||a14,t14,i12|1
 18686|3|62|57|0|403|135034|1|0||0|Bone Golem Shoulders||a19,t9,i9|1
 279904|3|62|1|0|403|135057|2|0||0|Crystalline Pauldrons||t19,S15,H15|1
-14538|3|62|57|0|401|135033|1|0||0|Deadwalker Mantle||t19,i9|1
+14538|3|62|57|0|401|135033|1|0||0|Deadwalker Mantle||t19,i9,D13|1
 14503|3|62|57|0|402|135056|1|0||0|Death's Clutch||a10,s10,t10,i10,p10|1
 18757|3|62|57|0|401|135056|1|0||0|Diabolic Mantle||t16|1
 279903|3|62|1|0|403|135059|2|0||0|Diemetradon Scale Spaulders||t19,S15,H15|1
 14463|2|62|57|0|401|135033|1|0||0|Elunarian Spaulders||t10,i10,p10|2
 14981|2|62|57|0|404|135044|1|0||0|Exalted Epaulets|||2
-14112|2|62|57|0|401|135054|1|0||0|Felcloth Shoulders||p5|2
+14112|2|62|57|0|401|135054|1|0||0|Felcloth Shoulders||p5,D26|2
 16988|4|62|57|0|403|135054|1|0||0|Fiery Chain Shoulders||t10,i14|2
 18374|3|62|57|0|402|135055|1|0||0|Flamescarred Shoulders||a12,s12,t11|1
 10142|2|62|57|0|401|135033|1|0||0|High Councillor's Mantle|||2
@@ -1701,7 +1702,7 @@ FGT.GEARDB = {
 12082|2|58|0|0|402|135047|1|0||0|Wyrmhide Spaulders||h2|1
 14806|2|57|52|0|403|135054|1|0||0|Bloodlust Epaulets||t9,i14|2
 252554|2|57|52|0|402|135056|2|0||0|Blue Suede Shoulders||a5,s10,t12|2
-11782|3|57|52|0|401|135033|1|0||0|Boreal Mantle||t5,i8|1
+11782|3|57|52|0|401|135033|1|0||0|Boreal Mantle||t5,i8,O29|1
 10100|2|57|52|0|401|135037|1|0||0|Councillor's Shoulders|||2
 22241|3|57|52|0|402|135038|1|0||0|Dark Warder's Pauldrons||a17,s11,t7|1
 254119|2|57|52|0|401|135036|2|0||0|Earthenweave Mantle||p12,S9,H26|2
@@ -1785,7 +1786,7 @@ FGT.GEARDB = {
 15638|2|49|44|0|403|135061|1|0||0|Formidable Shoulder Pads|||2
 14921|2|49|44|0|404|135047|1|0||0|Jade Epaulets|||2
 15177|2|49|44|0|402|135044|1|0||0|Potent Shoulders|||2
-10038|2|49|44|0|401|135056|1|0||0|Stormcloth Shoulders|||2
+10038|2|49|44|0|401|135056|1|0||0|Stormcloth Shoulders||D21|2
 14443|2|49|44|0|401|135049|1|0||0|Venomshroud Mantle||t4,i12|2
 9965|2|49|44|0|403|135036|1|0||0|Warmonger's Pauldrons|||2
 270098|2|48|0|0|402|135032|2|0||0|Dank Shoulderpads||a4,t13|1
@@ -1805,7 +1806,7 @@ FGT.GEARDB = {
 7532|2|47|42|0|402|135032|1|0||0|Cabalist Spaulders|||2
 7543|2|47|42|0|403|135053|1|0||0|Champion's Pauldrons|||2
 282560|3|47|42|0|403|135034|2|0||0|Earth-Infused Rockguards||t13,i10,S8,H8|1
-11310|3|47|42|0|401|135036|1|0||0|Flameseer Mantle||p10|1
+11310|3|47|42|0|401|135036|1|0||0|Flameseer Mantle||p10,F14|1
 10092|2|47|42|0|404|135039|1|0||0|Gothic Plate Spaulders|||2
 17779|2|47|0|0|404|135054|1|0||0|Hulkstone Pauldrons||s5,t13|1
 250580|3|47|42|0|404|135053|2|0||0|Justicar's Pauldrons||s8,t10,S16,H16|1
@@ -1813,12 +1814,12 @@ FGT.GEARDB = {
 252538|3|47|42|0|402|135048|2|0||0|Mender's Leather Shoulders||t6,i9,p7,S8,H24|1
 252569|3|47|42|0|403|135039|2|0||0|Mender's Mail Shoulders||t6,i9,p7,S8,H24|1
 7932|2|47|42|0|403|135043|1|0||0|Mithril Scale Shoulders||t10,p10|2
-254053|3|47|42|0|401|135054|2|0||0|Netherflame Shoulders||t8,i8,p6|1
-254051|3|47|42|0|401|135033|2|0||0|Netherfroth Shoulders||t8,i8,p6|1
+254053|3|47|42|0|401|135054|2|0||0|Netherflame Shoulders||t8,i8,p6,F17|1
+254051|3|47|42|0|401|135033|2|0||0|Netherfroth Shoulders||t8,i8,p6,O17|1
 254049|3|47|42|0|401|135053|2|0||0|Nethergeld Shoulders||t8,i8,p6,S9,H26|1
-254059|3|47|42|0|401|135036|2|0||0|Netherlight Shoulders||t8,i8,p6|1
-254055|3|47|42|0|401|135056|2|0||0|Netherpearl Shoulders||t8,i8,p6|1
-254057|3|47|42|0|401|135040|2|0||0|Nethershine Shoulders||t8,i8,p6|1
+254059|3|47|42|0|401|135036|2|0||0|Netherlight Shoulders||t8,i8,p6,L17|1
+254055|3|47|42|0|401|135056|2|0||0|Netherpearl Shoulders||t8,i8,p6,D17|1
+254057|3|47|42|0|401|135040|2|0||0|Nethershine Shoulders||t8,i8,p6,M17|1
 250576|3|47|42|0|404|135044|2|0||0|Officer's Pauldrons||a8,s13,t10|1
 250579|3|47|42|0|404|135051|2|0||0|Prefect's Pauldrons||t8,i10,S10,H29|1
 252534|3|47|42|0|402|135048|2|0||0|Prowler's Leather Shoulders||a9,s11,t7,i6|1
@@ -1827,7 +1828,7 @@ FGT.GEARDB = {
 274638|3|47|42|0|403|135050|2|0||0|Sandfury Pauldrons||i7,p11,S15,H15|1
 14660|2|47|42|0|402|135036|1|0||0|Scorpashi Shoulder Pads||a7,s6,t10|2
 250577|3|47|42|0|404|135043|2|0||0|Sentinel's Pauldrons||s8,t13,d10|1
-10028|2|47|42|0|401|135056|1|0||0|Shadoweave Shoulders||t7|2
+10028|2|47|42|0|401|135056|1|0||0|Shadoweave Shoulders||t7,D17|2
 252568|3|47|42|0|403|135054|2|0||0|Skirmisher's Mail Shoulders||s11,t7,i6,S10,H10|1
 252535|3|47|42|0|402|2357691|2|0||0|Skulker's Leather Shoulder||a11,s9,t7,p6|1
 252537|3|47|42|0|402|135056|2|0||0|Skycaller's Leather Shoulders||t7,i9,p6,S13,H13|1
@@ -1915,7 +1916,7 @@ FGT.GEARDB = {
 4731|2|39|34|0|402|135056|1|0||0|Glyphed Epaulets||s8,p8|2
 15368|2|39|34|0|402|135039|1|0||0|Trickster's Pauldrons|||2
 16793|2|38|0|0|403|135047|1|0||0|Arcmetal Shoulders||a9,t5|1
-7060|2|38|33|0|401|135058|1|0||0|Azure Shoulders||t5|2
+7060|2|38|33|0|401|135058|1|0||0|Azure Shoulders||t5,O13|2
 7059|2|38|33|0|401|135054|1|0||0|Crimson Silk Shoulders||i8,p7|2
 14767|2|38|33|0|403|135052|1|0||0|Enduring Pauldrons||s8,t7|2
 7755|3|38|33|0|402|135044|1|0||0|Flintrock Shoulders||a10,s5,t10|2
@@ -2134,7 +2135,7 @@ FGT.GEARDB = {
 16942|4|76|60|4|403|132625|0|215||0|Dragonstalker's Breastplate||a34,t17,i14,p6,c1|1
 16958|4|76|60|2|404|132738|0|217||0|Judgement Breastplate||s16,t21,i21,p5,S25,H25|1
 16897|4|76|60|1024|402|132638|0|214||0|Stormrage Chestguard||t20,i25,p17,H42,c1|1
-278500|4|75|60|0|404|132745|2|0||0|Convergence Plate||s26,t23,i16|1
+278500|4|75|60|0|404|132745|2|0||0|Convergence Plate||s26,t23,i16,L24|1
 19405|4|75|60|0|402|132723|0|0||0|Malfurion's Blessed Bulwark||s40,t22|1
 16466|4|74|60|4|403|132625|1|395|A|1|Field Marshal's Chain Breastplate|Requires PvP rank 13|a34,t28,i12,c1|1
 16452|4|74|60|1024|402|132648|1|397|A|1|Field Marshal's Dragonhide Breastplate|Requires PvP rank 13|a14,s25,t19,i13,S21,H21,c1|1
@@ -2456,7 +2457,7 @@ FGT.GEARDB = {
 14844|2|54|49|0|404|132751|1|0||0|Sunscale Chestguard||t21,p6|2
 14437|2|54|49|0|401|135010|1|0||0|Venomshroud Vest||t18,p9|2
 10845|3|54|49|0|404|132743|1|0||0|Warrior's Embrace||a4,t11,d50|1
-12624|3|54|49|0|403|132634|1|0||0|Wildthorn Mail||t5,p11|2
+12624|3|54|49|0|403|132634|1|0||0|Wildthorn Mail||t5,p11,N34|2
 9946|2|53|48|0|401|135021|1|0||0|Abjurer's Tunic|||2
 9950|2|53|48|0|402|132720|1|0||0|Chieftain's Breastplate|||2
 15076|2|53|48|0|403|132637|1|0||0|Heavy Scorpid Vest||t16,p15|2
@@ -2465,7 +2466,7 @@ FGT.GEARDB = {
 12049|2|53|0|0|403|132638|1|0||0|Splintsteel Armor||s12,t12,p12|1
 10784|3|52|47|0|403|132627|1|0||0|Atal'ai Breastplate||A22|1
 282094|2|52|47|0|402|132718|2|0||0|Blackheart's Vest||a15,s16|2
-14042|2|52|47|0|401|132648|1|0||0|Cindercloth Vest||p11|2
+14042|2|52|47|0|401|132648|1|0||0|Cindercloth Vest||p11,F24|2
 22272|3|52|0|0|402|132723|1|0||0|Forest's Embrace||i8,p7,H55|1
 15631|2|52|47|0|403|132632|1|0||0|Formidable Chestpiece|||2
 14277|2|52|47|0|401|132649|1|0||0|Gaea's Tunic|||2
@@ -2481,7 +2482,7 @@ FGT.GEARDB = {
 14267|2|51|46|0|401|135008|1|0||0|Bloodwoven Jerkin|||2
 13009|3|51|46|0|402|132721|1|0||0|Cow King's Hide||t10|2
 8367|3|51|46|0|403|132629|1|0||0|Dragonscale Breastplate||t10|2
-13869|2|51|46|0|401|132649|1|0||0|Frostweave Tunic||i11|2
+13869|2|51|46|0|401|132649|1|0||0|Frostweave Tunic||i11,O24|2
 17742|3|51|46|0|402|132723|1|0||0|Fungus Shroud Armor||a25,t10|1
 15622|2|51|46|0|403|132741|1|0||0|Gryphon Mail Breastplate|||2
 8119|2|51|46|0|402|132717|1|0||0|Heraldic Breastplate||s4,t20|2
@@ -2635,7 +2636,7 @@ FGT.GEARDB = {
 5755|2|35|30|0|403|132739|1|0||0|Onyx Shredder Plate||t8,p10|2
 7418|2|35|30|0|403|132736|1|0||0|Phalanx Breastplate|||2
 9406|3|35|30|0|402|132723|1|0||0|Spirewind Fetter||s7,t11,i12|2
-284697|2|34|29|0|401|132665|2|0||0|Arcane Charged Robes||i9|2
+284697|2|34|29|0|401|132665|2|0||0|Arcane Charged Robes||i9,M12|2
 15130|2|34|29|0|402|132719|1|0||0|Cutthroat's Vest|||2
 9819|2|34|29|0|401|132646|1|0||0|Durable Tunic|||2
 7051|2|34|29|0|401|135008|1|0||0|Earthen Vest||t6,p10|2
@@ -2667,7 +2668,7 @@ FGT.GEARDB = {
 15128|2|31|26|0|402|132646|1|0||0|Robust Tunic|||2
 15524|2|31|26|0|403|132719|1|0||0|Sentry's Surcoat|||2
 7110|2|31|26|0|401|135022|1|0||0|Silver-thread Armor||i4,p11|2
-4324|2|30|25|0|401|132678|1|0||0|Azure Silk Vest||i9|2
+4324|2|30|25|0|401|132678|1|0||0|Azure Silk Vest||i9,O7|2
 7133|3|30|0|1|403|132629|1|0||0|Brutal Hauberk||s5,t14|1
 6603|2|30|25|0|402|132716|1|0||0|Dervish Tunic|||2
 1717|3|30|25|0|403|132624|1|0||0|Double Link Tunic||d9|2
@@ -2698,19 +2699,19 @@ FGT.GEARDB = {
 6608|2|27|22|0|401|132722|1|0||0|Bright Armor||i8,p4|2
 250522|3|27|22|0|403|132631|2|0||0|Crusader's Silvered Chain Shirt||s6,t7,S12,H12|1
 252450|3|27|22|0|402|132722|2|0||0|Defender's Leather Tunic||a6,s6,t8|1
-253965|3|27|22|0|401|132643|2|0||0|Flame Gown||t6,i7,p4|1
+253965|3|27|22|0|401|132643|2|0||0|Flame Gown||t6,i7,p4,F13|1
 9774|2|27|22|0|401|132656|1|0||0|Greenweave Vest|||2
 250519|3|27|22|0|403|132631|2|0||0|Guard's Silvered Chain Shirt||s6,t10,d7|1
 4448|2|27|22|0|403|134321|1|0||0|Husk of Naraxis||s5,t7|2
 3049|2|27|22|0|403|132628|1|0||0|Lambent Scale Breastplate||t8,p3|2
 6670|2|27|0|0|402|132716|1|0||0|Panther Armor||a9,s2|1
-253969|3|27|22|0|401|132692|2|0||0|Pearly Gown||t6,i7,p4|1
+253969|3|27|22|0|401|132692|2|0||0|Pearly Gown||t6,i7,p4,M13|1
 253961|3|27|22|0|401|132673|2|0||0|Pristine Gown||t6,i7,p4,S7,H20|1
 250520|3|27|22|0|403|132629|2|0||0|Protector's Silvered Chain Shirt||t10,S7,H7,d7|1
 270035|2|27|0|0|401|135010|2|0||0|Reclaimer's Robes||t5,i8|1
-253967|3|27|22|0|401|132689|2|0||0|Shadow Gown||t6,i7,p4|1
-253971|3|27|22|0|401|132667|2|0||0|Shining Gown||t6,i7,p4|1
-253963|3|27|22|0|401|132644|2|0||0|Silky Gown||t6,i7,p4|1
+253967|3|27|22|0|401|132689|2|0||0|Shadow Gown||t6,i7,p4,D13|1
+253971|3|27|22|0|401|132667|2|0||0|Shining Gown||t6,i7,p4,L13|1
+253963|3|27|22|0|401|132644|2|0||0|Silky Gown||t6,i7,p4,O13|1
 252510|3|27|22|0|402|132717|2|0||0|Stormrider's Leather Tunic||t6,i6,p5,S10,H10|1
 252451|3|27|22|0|402|132717|2|0||0|Totemic Leather Tunic||s8,t6,i5,S7,H7|1
 252509|3|27|22|0|402|132716|2|0||0|Trapper's Leather Tunic||a8,t6,i6,p5|1
@@ -2774,15 +2775,15 @@ FGT.GEARDB = {
 250492|3|20|15|0|403|132631|2|0||0|Crusader's Chain Shirt||s4,t5,S9,H9|1
 2317|2|20|15|0|402|132718|1|0||0|Dark Leather Tunic||a6|2
 252434|3|20|15|0|402|132725|2|0||0|Defender's Leather Armor||a3,s7,t5|1
-253905|3|20|15|0|401|132643|2|0||0|Filigreed Flame Gown||t4,i5,p3|1
-253909|3|20|15|0|401|132692|2|0||0|Filigreed Pearly Gown||t4,i5,p3|1
-253907|3|20|15|0|401|132689|2|0||0|Filigreed Shadow Gown||t4,i5,p3|1
-253911|3|20|15|0|401|132667|2|0||0|Filigreed Shining Gown||t4,i5,p3|1
-253903|3|20|15|0|401|132644|2|0||0|Filigreed Silky Gown||t4,i5,p3|1
+253905|3|20|15|0|401|132643|2|0||0|Filigreed Flame Gown||t4,i5,p3,F9|1
+253909|3|20|15|0|401|132692|2|0||0|Filigreed Pearly Gown||t4,i5,p3,M9|1
+253907|3|20|15|0|401|132689|2|0||0|Filigreed Shadow Gown||t4,i5,p3,D9|1
+253911|3|20|15|0|401|132667|2|0||0|Filigreed Shining Gown||t4,i5,p3,L9|1
+253903|3|20|15|0|401|132644|2|0||0|Filigreed Silky Gown||t4,i5,p3,O9|1
 250489|3|20|15|0|403|132631|2|0||0|Guard's Chain Shirt||s4,t7,d5|1
 4244|2|20|15|0|402|132725|1|0||0|Hillman's Leather Vest||t4,p4|2
 6731|2|20|15|0|403|132740|1|0||0|Ironforge Breastplate||s3,t3|2
-271206|3|20|15|0|401|132687|2|0||0|Leftover Abomination Skin||p9|1
+271206|3|20|15|0|401|132687|2|0||0|Leftover Abomination Skin||p9,D7|1
 15018|2|20|15|0|402|132715|1|0||0|Lupine Vest|||2
 250490|3|20|15|0|403|132629|2|0||0|Protector's Chain Shirt||t7,S5,H5,d3|1
 9783|2|20|15|0|403|132629|1|0||0|Raider's Chestpiece|||2
@@ -2918,7 +2919,7 @@ FGT.GEARDB = {
 21500|3|71|60|0|401|132494|0|0||0|Belt of the Inquisition||t14,i15,H24|1
 21503|3|71|60|0|404|132502|0|0||0|Belt of the Sand Reaver||s17,t18,d5|1
 19136|4|71|60|0|401|132500|0|0||0|Mana Igniting Cord||t12,i16,S25,H25,c1|1
-18809|4|71|60|0|401|132501|0|0||0|Sash of Whispered Secrets||t20|1
+18809|4|71|60|0|401|132501|0|0||0|Sash of Whispered Secrets||t20,D33|1
 21494|3|71|60|0|402|132514|0|0||0|Southwind's Grasp||t11,i13,S16,H16,c1|1
 18547|4|71|60|0|404|132520|0|0||0|Unmelting Ice Girdle||a14,s14,t14,d8|1
 20216|3|70|0|0|402|132503|1|0||0|Belt of Preserved Heads||a15,s14,t11,h1|1
@@ -2933,7 +2934,7 @@ FGT.GEARDB = {
 22764|3|70|60|0|404|132510|0|0||0|Ironvine Belt||t12,d3|2
 278965|4|70|60|0|402|132514|2|0||0|Lover's Guile||a21,s12,t16,h1|1
 19163|4|70|60|0|402|132502|1|0||0|Molten Belt||a28,t16|2
-278393|4|70|60|0|404|132501|2|0||0|Primeval Beast Girdle||t18,i11,d8|1
+278393|4|70|60|0|404|132501|2|0||0|Primeval Beast Girdle||t18,i11,L36,d8|1
 278916|4|70|60|0|404|132517|2|0||0|Waistguard of Hidden Splendor||t7,i9,S10,H29,c2|1
 278256|4|68|60|0|403|7699432|2|0||0|Belt of Endless Marches||a27,t8,i15,p8|1
 22716|3|68|60|0|401|132490|0|0||0|Belt of Untapped Power||t6,i7,S29,H29|1
@@ -3014,7 +3015,7 @@ FGT.GEARDB = {
 17621|4|65|60|16|401|132502|1|0|H|1|General's Satin Cinch|Requires PvP rank 12|t15,i23,p15|1
 16537|4|65|60|128|401|132502|1|0|H|1|General's Silk Sash|Requires PvP rank 12|t15,i23,p15|1
 278424|4|65|60|0|404|132516|2|0||0|Girdle of the Drowned||s16,t14,i13,S14,H14,h1|1
-279267|4|65|60|0|401|132495|2|0||0|Mana-infused Cord||t21,p18|2
+279267|4|65|60|0|401|132495|2|0||0|Mana-infused Cord||t21,p18,M20|2
 16464|4|65|60|4|403|132517|1|0|A|1|Marshal's Chain Girdle|Requires PvP rank 12|a18,s5,t18,i18|1
 16447|4|65|60|1024|402|132512|1|0|A|1|Marshal's Dragonhide Waistguard|Requires PvP rank 12|t18,i25,p10|1
 17585|4|65|60|256|401|132511|1|0|A|1|Marshal's Dreadweave Sash|Requires PvP rank 12|t15,i23,p15|1
@@ -3087,7 +3088,7 @@ FGT.GEARDB = {
 22232|3|61|56|0|403|132507|1|0||0|Marksman's Girdle||a21,h1|1
 10154|2|61|56|0|403|132500|1|0||0|Mercurial Girdle|||2
 14553|4|61|56|0|402|132498|1|0||0|Sash of Mercy||t14,p10,H53|2
-18676|3|61|56|0|403|132520|1|0||0|Sash of the Windreaver||t6,i7,p7|2
+18676|3|61|56|0|403|132520|1|0||0|Sash of the Windreaver||t6,i7,p7,N29|2
 15434|2|61|56|0|402|132501|1|0||0|Supreme Sash|||2
 18740|3|61|56|0|401|132502|1|0||0|Thuzadin Sash||t11,i12,p11,S11,H11|1
 280070|3|61|56|0|402|132515|2|0||0|Veilpiercer Girdle||a8,t13,p8,d9|1
@@ -3177,7 +3178,7 @@ FGT.GEARDB = {
 272403|4|60|60|1|404|132522|2|0||0|Valiant's Waistguard||a24,s14,t11|1
 272404|4|60|60|2|404|132496|2|0||0|Vindicator's Belt||s24,t11,S16,H16|1
 13962|3|60|0|0|402|132504|1|0||0|Vosh'gajin's Strand||s9,t6,c1,d25|1
-23126|3|60|55|0|401|132502|0|0||0|Waistband of Balzaphon||t13,i14|1
+23126|3|60|55|0|401|132502|0|0||0|Waistband of Balzaphon||t13,i14,O20|1
 15088|2|60|55|0|402|132492|1|0||0|Wicked Leather Belt||a14,t13|2
 272410|4|60|60|64|403|132505|2|0||0|Windseeker's Belt||s24,t11,S16,H16|1
 250592|2|59|54|0|404|132500|2|1968||0|Blessed Plate Belt||s15,t5,S9,H9|2
@@ -3216,7 +3217,7 @@ FGT.GEARDB = {
 10221|2|58|53|0|402|132501|1|0||0|Nightshade Girdle|||2
 13384|3|58|53|0|404|132519|1|0||0|Rainbow Girdle||a9,s10,t10,i10,p9|1
 14327|2|58|53|0|401|132502|1|0||0|Resplendent Belt|||2
-11807|3|58|53|0|401|132500|1|0||0|Sash of the Burning Heart||t10,i10,p10|1
+11807|3|58|53|0|401|132500|1|0||0|Sash of the Burning Heart||t10,i10,p10,F14|1
 275617|3|58|53|0|403|132509|2|0||0|Scalegut Belt||a14,t17|2
 16713|3|58|53|0|402|132492|1|184||0|Shadowcraft Belt||a14,s9,t10,p9|2
 275608|3|58|53|0|401|132492|2|0||0|Swarmtender's Cord||t21,S5,H16|2
@@ -3308,20 +3309,20 @@ FGT.GEARDB = {
 8315|2|52|47|0|404|132507|1|0||0|Alabaster Plate Girdle||s15,t4|2
 10788|2|52|47|0|404|132504|1|0||0|Atal'ai Girdle|||1
 260179|2|52|0|0|402|132513|2|0||0|Barkwoven Belt||p11,S13,H13|1
-254087|3|52|47|0|401|132493|2|0||0|Black Waistcord||t12,i9|1
+254087|3|52|47|0|401|132493|2|0||0|Black Waistcord||t12,i9,D19|1
 10197|2|52|47|0|403|132493|1|0||0|Crusader's Belt|||2
 254077|2|52|47|0|401|236905|2|0||0|Earthenweave Cord||p11,S9,H26|2
 260182|2|52|0|0|402|132504|2|0||0|Elunar Belt||p11,S13,H13|1
-254085|3|52|47|0|401|236895|2|0||0|Fiery Waistcord||t12,i9|1
-254083|3|52|47|0|401|236903|2|0||0|Frothing Waistcord||t12,i9|1
+254085|3|52|47|0|401|236895|2|0||0|Fiery Waistcord||t12,i9,F19|1
+254083|3|52|47|0|401|236903|2|0||0|Frothing Waistcord||t12,i9,O19|1
 254073|2|52|47|0|401|132505|2|0||0|Ghostweave Cord||p11,S14,H14|2
 254081|3|52|47|0|401|132496|2|0||0|Gilded Waistcord||t12,i9,S10,H29|1
-254089|3|52|47|0|401|132521|2|0||0|Golden Waistcord||t12,i9|1
+254089|3|52|47|0|401|132521|2|0||0|Golden Waistcord||t12,i9,M19|1
 15388|2|52|47|0|402|132510|1|0||0|Jadefire Belt|||2
 14927|2|52|47|0|404|132521|1|0||0|Lofty Belt|||2
 10180|2|52|47|0|401|132491|1|0||0|Mystical Belt|||2
 12416|2|52|47|0|403|132500|1|0||0|Radiant Belt|||2
-254091|3|52|47|0|401|236918|2|0||0|Radiant Waistcord||t12,i9|1
+254091|3|52|47|0|401|236918|2|0||0|Radiant Waistcord||t12,i9,L19|1
 10190|2|52|47|0|402|132502|1|0||0|Swashbuckler's Belt|||2
 252544|2|52|47|0|402|132493|2|0||0|Tooled Leather Belt||i11,p8,S9,H9|2
 14289|2|51|46|0|401|132499|1|0||0|Arachnidian Girdle|||2
@@ -3379,17 +3380,17 @@ FGT.GEARDB = {
 279854|2|46|1|0|402|132515|2|0||0|Twilight Initiate's Belt||a11,p7|1
 8277|2|46|41|0|404|132508|1|0||0|Valorous Girdle||s13,t3|2
 286429|3|45|40|0|401|132494|2|0||0|Big-Belly Belt||s8,p9,S9,H26|1
-254043|3|45|40|0|401|132498|2|0||0|Black Cord||t8,i8,p6|1
+254043|3|45|40|0|401|132498|2|0||0|Black Cord||t8,i8,p6,D14|1
 275041|2|45|0|0|401|132493|2|0||0|Bloodied Sash||p11,S5,H13|1
 14258|2|45|40|0|401|132496|1|0||0|Bloodwoven Cord|||2
 277216|2|45|40|0|401|132515|2|0||0|Cross-Stitched Cord||t11|1
-254041|3|45|40|0|401|236905|2|0||0|Fiery Cord||t8,i8,p6|1
-254039|3|45|40|0|401|132492|2|0||0|Frothing Cord||t8,i8,p6|1
+254041|3|45|40|0|401|236905|2|0||0|Fiery Cord||t8,i8,p6,F14|1
+254039|3|45|40|0|401|132492|2|0||0|Frothing Cord||t8,i8,p6,O14|1
 254037|3|45|40|0|401|132497|2|0||0|Gilded Cord||t8,i8,p6,S8,H22|1
 277240|2|45|40|0|404|132500|2|0||0|Gilded Plate Belt||A19,S11,H11|1
-254045|3|45|40|0|401|132523|2|0||0|Golden Cord||t8,i8,p6|1
+254045|3|45|40|0|401|132523|2|0||0|Golden Cord||t8,i8,p6,M14|1
 10088|2|45|40|0|404|132502|1|0||0|Gothic Plate Girdle|||2
-254047|3|45|40|0|401|236896|2|0||0|Radiant Cord||t8,i8,p6|1
+254047|3|45|40|0|401|236896|2|0||0|Radiant Cord||t8,i8,p6,L14|1
 14652|2|45|40|0|402|132501|1|0||0|Scorpashi Sash||a10,s4,t7|2
 9636|2|45|0|0|401|133694|1|0||0|Swashbuckler Sash||s10,t9|1
 4131|2|44|0|0|402|132506|1|0||0|Belt of Corruption||t9,i9|1
@@ -3398,7 +3399,7 @@ FGT.GEARDB = {
 274997|3|44|39|0|403|132514|2|0||0|Chain of Binding||t15,S12,H12|1
 9682|2|44|0|0|402|132494|1|0||0|Leather Chef's Belt||t3,i12|1
 9906|2|44|39|0|401|132499|1|0||0|Royal Sash|||2
-4117|2|44|0|0|401|133694|1|0||0|Scorching Sash||p9|1
+4117|2|44|0|0|401|133694|1|0||0|Scorching Sash||p9,F13|1
 12258|2|44|39|0|403|132492|1|0||0|Serpent Clasp Belt||c1|2
 9916|2|44|39|0|402|132506|1|0||0|Tracker's Belt|||2
 9931|2|43|38|0|403|132500|1|0||0|Brigade Girdle|||2
@@ -3624,17 +3625,17 @@ FGT.GEARDB = {
 5750|2|23|18|0|403|132492|1|0||0|Warchief's Girdle||s5,t2|2
 10403|2|22|17|0|402|132515|1|161||0|Blackened Defias Belt||s5|2
 6576|2|22|17|0|403|132511|1|0||0|Defender Girdle|||2
-253929|3|22|17|0|401|236921|2|0||0|Flame Sash||t5,i4|1
+253929|3|22|17|0|401|236921|2|0||0|Flame Sash||t5,i4,F7|1
 9766|2|22|17|0|401|132494|1|0||0|Greenweave Sash|||2
 14746|2|22|17|0|403|132511|1|0||0|Hulking Belt||s5|2
 1299|2|22|17|0|401|132518|1|0||0|Lesser Belt of the Spire||t4,p3|2
-253933|3|22|17|0|401|236919|2|0||0|Pearly Sash||t5,i4|1
+253933|3|22|17|0|401|236919|2|0||0|Pearly Sash||t5,i4,M7|1
 253925|3|22|17|0|401|236918|2|0||0|Pristine Sash||t5,i4,S4,H11|1
 286980|3|22|17|0|401|132500|2|2133||0|Rotmender's Sash||t6,i6|2
-253931|3|22|17|0|401|236918|2|0||0|Shadow Sash||t5,i4|1
+253931|3|22|17|0|401|236918|2|0||0|Shadow Sash||t5,i4,D7|1
 6570|2|22|17|0|401|132514|1|0||0|Shimmering Sash|||2
-253935|3|22|17|0|401|236920|2|0||0|Shining Sash||t5,i4|1
-253927|3|22|17|0|401|236919|2|0||0|Silky Sash||t5,i4|1
+253935|3|22|17|0|401|236920|2|0||0|Shining Sash||t5,i4,L7|1
+253927|3|22|17|0|401|236919|2|0||0|Silky Sash||t5,i4,O7|1
 273089|3|22|17|0|401|132510|2|0||0|Slither Cord|||1
 5609|2|22|0|0|402|132492|1|0||0|Steadfast Cinch||s4,t3|1
 1215|2|22|17|0|402|132498|1|0||0|Support Girdle||s4,t3|2
@@ -3754,7 +3755,7 @@ FGT.GEARDB = {
 16938|4|76|60|4|403|134583|0|215||0|Dragonstalker's Legguards||a31,t16,i15,p8,h1,c1|1
 16954|4|76|60|2|404|134584|0|217||0|Judgement Legplates||s10,t26,i27,p5,S20,H20|1
 16922|4|76|60|16|401|134588|0|211||0|Leggings of Transcendence||t16,i21,p21,H46|1
-21676|4|76|60|0|401|134596|0|0||0|Leggings of the Festering Swarm||t17,i23|1
+21676|4|76|60|0|401|134596|0|0||0|Leggings of the Festering Swarm||t17,i23,F57|1
 21667|4|76|60|0|404|134687|1|0||0|Legplates of Blazing Light||s9,t17,i23,H68,c1|1
 16946|4|76|60|64|403|134583|0|216||0|Legplates of Ten Storms||t16,i18,p20,S29,H29,c1|1
 16962|4|76|60|1|404|134584|0|218||0|Legplates of Wrath||s19,t27,d61|1
@@ -3763,7 +3764,7 @@ FGT.GEARDB = {
 21668|4|76|60|0|403|134667|0|0||0|Scaled Leggings of Qiraji Fury||t20,i23,S36,H36,c1|1
 16901|4|76|60|1024|402|134586|0|214||0|Stormrage Legguards||t17,i26,p16,H48|1
 19433|4|75|60|0|403|134669|0|0||0|Emberweave Leggings||a17,t22,i12|1
-279495|4|75|60|0|401|134612|2|0||0|Leggings of Overwhelming Power||t10,i18,h1|1
+279495|4|75|60|0|401|134612|2|0||0|Leggings of Overwhelming Power||t10,i18,D54,h1|1
 19402|4|75|60|0|404|134692|0|0||0|Legguards of the Fallen Crusader||a22,s28,t22,i17|1
 19401|4|75|60|0|403|134671|0|0||0|Primalist's Linked Legguards||t22,i22,p12,h1,c2|1
 21475|3|74|60|0|404|134677|0|0||0|Legplates of the Destroyer||a10,s19,t18,i18,S12,H12|1
@@ -3785,7 +3786,7 @@ FGT.GEARDB = {
 19887|3|71|60|0|403|134661|0|0||0|Bloodstained Legplates||a24,t15,i11,c1|1
 19895|3|71|60|0|401|134608|0|0||0|Bloodtinged Kilt||t20,i20,S28,H28|1
 20627|4|71|60|0|402|134636|0|0||0|Dark Heart Pants||t20,A48,c2|1
-19133|4|71|60|0|401|134586|0|0||0|Fel Infused Leggings||t21|1
+19133|4|71|60|0|401|134586|0|0||0|Fel Infused Leggings||t21,D64|1
 16567|4|71|60|4|403|134668|1|396|H|1|General's Chain Legguards|Requires PvP rank 12|a34,t27,i12,c1|1
 16552|4|71|60|1024|402|134586|1|398|H|1|General's Dragonhide Leggings|Requires PvP rank 12|a18,s24,t18,i15,p13,c1|1
 17593|4|71|60|256|401|134587|1|391|H|1|General's Dreadweave Pants|Requires PvP rank 12|t28,i19,S37,H37|1
@@ -3841,7 +3842,7 @@ FGT.GEARDB = {
 272751|4|70|60|128|401|134588|2|388|A|0|Premier Marshal's Silk Leggings||t35,i18,S19,H19,c1|1
 272819|4|70|60|16|401|134586|2|389|A|0|Premier Marshal's Voidcloth Pants||t35,i19,S19,H19,c1|1
 278389|4|70|60|0|401|134587|2|0||0|Wildweave Pants||t19,i21,S27,H27,h2|1
-18545|4|69|60|0|401|134588|0|0||0|Leggings of Arcane Supremacy||t14,i24,p14|1
+18545|4|69|60|0|401|134588|0|0||0|Leggings of Arcane Supremacy||t14,i24,p14,M36|1
 19855|4|68|60|0|404|134697|0|0||0|Bloodsoaked Legplates||s36,t21,d10|1
 278934|4|68|60|0|401|134593|2|0||0|Dreadspun Legwraps||t20,i10,S21,H21,h2,c1|1
 23293|3|68|60|4|403|134583|1|550|A|1|Knight-Captain's Chain Legguards|Requires PvP rank 8|a16,t13,i6,c2|1
@@ -3868,7 +3869,7 @@ FGT.GEARDB = {
 278553|4|68|60|0|403|7672673|2|0||0|Prestor's Stride||a26,t20,i15,h1|1
 19899|3|68|60|0|401|134608|0|0||0|Ritualistic Legguards||t13,i14,p20,H37|1
 20260|3|68|60|0|403|134658|0|0||0|Seafury Leggings||s15,t15,i15,p14,S16,H16|1
-278932|4|68|60|0|404|134686|2|0||0|Undertow Legplates||s28,i12,c2|1
+278932|4|68|60|0|404|134686|2|0||0|Undertow Legplates||s28,i12,L26,c2|1
 16796|4|66|60|128|401|134588|0|201||0|Arcanist Leggings||t18,i23,p10,S20,H20,c1|1
 226900|3|66|0|4|403|134583|1|1669||0|Beastmaster's Legs||a28,t14,i9|1
 22017|3|66|0|0|403|134583|1|515||0|Beastmaster's Pants||a28,t14,i9|1
@@ -3969,7 +3970,7 @@ FGT.GEARDB = {
 16414|3|63|58|128|401|134588|1|343|A|1|Knight-Captain's Silk Leggings|Requires PvP rank 8|t16,i13,p16,S19,H19|1
 280025|3|63|58|0|401|134612|2|0||0|Leggings of Curation||t19,S22,H22|1
 18524|3|63|58|0|403|134583|1|0||0|Leggings of Destruction||a14,t20,i13,c1|1
-22342|3|63|58|0|401|134589|1|0||0|Leggings of Torment||t16,i16|1
+22342|3|63|58|0|401|134589|1|0||0|Leggings of Torment||t16,i16,D34|1
 16527|3|63|58|4|403|134583|1|361|H|1|Legionnaire's Chain Leggings|Requires PvP rank 8|a18,t17,c1,d25|1
 16502|3|63|58|1024|402|134586|1|382|H|1|Legionnaire's Dragonhide Trousers|Requires PvP rank 8|a12,s12,t12,i9,p12,A18,d25|1
 17571|3|63|58|256|401|134586|1|345|H|1|Legionnaire's Dreadweave Leggings|Requires PvP rank 8|t15,i13,S28,H28|1
@@ -4105,7 +4106,7 @@ FGT.GEARDB = {
 272663|3|60|55|16|401|134591|2|2072||0|Premier Silken Legguards||t25,i14,S8,H24|1
 272815|3|60|55|16|401|134586|2|344||0|Premier Voidcloth Leggings||t25,i13,S14,H14|1
 273385|3|60|55|1024|402|134586|2|2080||0|Premier Wyrmhide Leggings||t26,i11,S9,H9|1
-12105|2|60|0|0|403|134583|1|0||0|Pridemail Leggings||p13|1
+12105|2|60|0|0|403|134583|1|0||0|Pridemail Leggings||p13,N29|1
 14324|2|60|55|0|401|134592|1|0||0|Resplendent Sarong|||2
 15095|2|60|55|0|402|134582|1|0||0|Runic Leather Pants||i13,p20|2
 18477|2|60|55|0|402|134594|1|0||0|Shaggy Leggings||i19|1
@@ -4152,7 +4153,7 @@ FGT.GEARDB = {
 22271|3|57|52|0|402|134646|1|0||0|Leggings of Frenzied Magic||t15,i15,S16,H16|1
 11927|3|57|52|0|404|134584|1|0||0|Legplates of the Eternal Guardian||d15|1
 15060|3|57|52|0|402|134585|1|0||0|Living Leggings||t8,p25,H26|2
-287029|3|57|52|0|402|134586|2|0||0|Nature Guardian's Legguards||i22|2
+287029|3|57|52|0|402|134586|2|0||0|Nature Guardian's Legguards||i22,N24|2
 10124|2|57|52|0|403|134584|1|0||0|Ornate Legguards|||2
 275721|2|57|0|0|402|134592|2|0||0|Rocketeer Leggings||S23,H23|1
 13865|2|57|52|0|401|134589|1|0||0|Runecloth Pants||i12,p20|2
@@ -4164,9 +4165,9 @@ FGT.GEARDB = {
 8318|2|56|51|0|404|134581|1|0||0|Alabaster Plate Leggings||s15,t3,p16|2
 252478|2|56|51|0|402|134646|2|0||0|Blue Suede Pants||a6,s14,t16|2
 15072|2|56|51|0|402|134582|1|0||0|Chimeric Leggings|||2
-14045|2|56|51|0|401|134586|1|0||0|Cindercloth Pants||i12|2
+14045|2|56|51|0|401|134586|1|0||0|Cindercloth Pants||i12,F26|2
 8271|2|56|51|0|403|134583|1|0||0|Ebonhold Leggings||a5,t14,p14|2
-13871|2|56|51|0|401|134588|1|0||0|Frostweave Pants||p12|2
+13871|2|56|51|0|401|134588|1|0||0|Frostweave Pants||p12,O26|2
 15119|2|56|51|0|401|134588|1|0||0|Highborne Pants||a9,i15,p10|2
 15655|2|56|51|0|403|134586|1|0||0|Merciless Legguards|||2
 10177|2|56|51|0|401|134586|1|0||0|Mystical Leggings|||2
@@ -4177,7 +4178,7 @@ FGT.GEARDB = {
 14295|2|55|50|0|401|134594|1|0||0|Arachnidian Legguards|||2
 11910|2|55|0|0|404|134584|1|0||0|Bejeweled Legguards||t15,p8,d25|1
 276746|3|55|50|0|402|134586|2|2136||0|Defias Enforcer's Legguards||a20,h1|1
-14107|2|55|50|0|401|134586|1|0||0|Felcloth Pants||i12|2
+14107|2|55|50|0|401|134586|1|0||0|Felcloth Pants||i12,D26|2
 15646|2|55|50|0|403|134583|1|0||0|Ironhide Legguards|||2
 10807|3|55|50|0|401|134591|1|0||0|Kilt of the Atal'ai Prophet||s4,t9,i18,p18|1
 270115|3|55|0|0|402|134591|2|0||0|Leggings of Freedom and Sorrow||a16,t18,d8|1
@@ -4242,7 +4243,7 @@ FGT.GEARDB = {
 9484|3|50|45|0|401|134588|1|0||0|Spellshock Leggings||t9,i10,S23,H23|2
 8212|2|50|45|0|402|134594|1|0||0|Wild Leather Leggings|||2
 14953|2|49|44|0|404|134586|1|0||0|Bloodforged Legplates|||2
-12256|2|49|44|0|401|134586|1|0||0|Cindercloth Leggings||p15|2
+12256|2|49|44|0|401|134586|1|0||0|Cindercloth Leggings||p15,F19|2
 8123|2|49|44|0|402|134586|1|0||0|Heraldic Leggings||a14,p13|2
 8112|2|49|44|0|401|134594|1|0||0|Hibernal Pants||a11,i11,p11|2
 9474|3|49|44|0|402|134585|1|0||0|Jinxed Hoodoo Kilt||i10,p24|1
@@ -4256,7 +4257,7 @@ FGT.GEARDB = {
 14908|2|48|43|0|404|134584|1|0||0|Brutish Legguards|||2
 7528|2|48|43|0|402|134706|1|0||0|Cabalist Leggings|||2
 7539|2|48|43|0|403|134583|1|0||0|Champion's Leggings|||2
-286569|2|48|43|0|401|134608|2|0||0|Firebird Leggings||i14|2
+286569|2|48|43|0|401|134608|2|0||0|Firebird Leggings||i14,F17|2
 274657|3|48|43|0|402|134593|2|0||0|Hydra Leather Legs||t11,p12,S22,H22|1
 19124|2|48|0|0|404|134584|1|0||0|Slagplate Leggings||s12,t12,d3|1
 8202|2|47|42|0|402|134582|1|0||0|Big Voodoo Pants||i10,p15|2
@@ -4289,7 +4290,7 @@ FGT.GEARDB = {
 276201|2|45|40|0|403|133826|2|0||0|Misplaced Pantaloons|Requires Friendly with Powderfuse|i13,p13|1
 4046|2|45|40|0|401|134593|1|0||0|Mistscape Pants||t12,p12|2
 277217|2|45|40|0|401|134582|2|0||0|Patchy Pants||t15,i8|1
-274999|3|45|40|0|401|134590|2|0||0|Shadecaster's Leggings||t21,i10|1
+274999|3|45|40|0|401|134590|2|0||0|Shadecaster's Leggings||t21,i10,D13|1
 284843|2|45|40|0|402|134592|2|0||0|Sturdy Bearhide Legguards||t15|2
 14945|2|45|40|0|404|134584|1|0||0|Warbringer's Legguards|||2
 15607|2|44|39|0|403|134584|1|0||0|Ancient Legguards|||2
@@ -4298,7 +4299,7 @@ FGT.GEARDB = {
 9970|2|44|40|0|404|134586|1|0||0|Embossed Plate Leggings|||2
 7926|2|44|40|0|404|134584|1|0||0|Ornate Mithril Pants||s12,d25|2
 7469|2|44|39|0|401|134593|1|0||0|Regal Leggings|||2
-10010|2|44|39|0|401|134593|1|0||0|Stormcloth Pants||p15|2
+10010|2|44|39|0|401|134593|1|0||0|Stormcloth Pants||p15,N10|2
 287009|3|44|39|0|402|134588|2|0||0|Twilight Enforcer's Legs||t12,A33|2
 15374|2|44|39|0|402|134586|1|0||0|Wolf Rider's Leggings|||2
 1718|3|43|38|0|402|134586|1|0||0|Basilisk Hide Pants||a21,t8,p3|2
@@ -4318,7 +4319,7 @@ FGT.GEARDB = {
 9903|2|42|37|0|403|134583|1|0||0|Jazeraint Leggings|||2
 7920|2|42|37|0|403|134583|1|0||0|Mithril Scale Pants||p11,d25|2
 7929|2|42|37|0|403|134583|1|0||0|Orcish War Leggings||s17|2
-10002|2|42|37|0|401|134591|1|0||0|Shadoweave Pants||t6|2
+10002|2|42|37|0|401|134591|1|0||0|Shadoweave Pants||t6,D21|2
 14424|2|42|37|0|401|134589|1|0||0|Silksand Legwraps||t9,p13|2
 9883|2|42|37|0|401|134588|1|0||0|Sorcerer Pants|||2
 14829|2|42|40|0|404|134593|1|0||0|Symbolic Legplates||a6,s15|2
@@ -4375,12 +4376,12 @@ FGT.GEARDB = {
 15561|2|36|31|0|403|134583|1|0||0|Pillager's Leggings|||2
 14207|2|36|31|0|401|134587|1|0||0|Vital Leggings|||2
 5016|2|35|0|0|401|134590|1|0||0|Artisan's Trousers||a9,p9|1
-7709|3|35|30|0|401|134587|1|0||0|Blighted Leggings||p17|1
+7709|3|35|30|0|401|134587|1|0||0|Blighted Leggings||p17,D10|1
 6737|2|35|0|0|401|134586|1|0||0|Dryleaf Pants||t9,p9|1
 253999|2|35|30|0|401|134589|2|0||0|Earthen Leggings||p11,S5,H15|2
 15358|2|35|30|0|402|134587|1|0||0|Headhunter's Woolies|||2
 4054|2|35|30|0|402|134589|1|0||0|Insignia Leggings||a9,p9|2
-2277|3|35|30|0|401|134581|1|0||0|Necromancer Leggings||t12,i11|2
+2277|3|35|30|0|401|134581|1|0||0|Necromancer Leggings||t12,i11,D10|2
 15551|2|35|30|0|403|134584|1|0||0|Thick Scale Legguards|||2
 14203|2|35|30|0|401|134592|1|0||0|Thistlefur Pants|||2
 5963|2|34|29|0|402|134592|1|0||0|Barbaric Leggings||a7,t7,p7|2
@@ -4391,7 +4392,7 @@ FGT.GEARDB = {
 7423|2|34|29|0|403|134584|1|0||0|Phalanx Leggings|||2
 274161|3|34|29|0|403|134590|2|0||0|Quillord Mail Leggings||t11,p8,d50|1
 286988|3|34|29|0|401|134612|2|2134||0|Violet Sorcerer's Leggings||i13,p5,S12,H12|2
-286990|3|33|28|0|402|134630|2|0||0|Arcane Remnant Leggings||i12|2
+286990|3|33|28|0|402|134630|2|0||0|Arcane Remnant Leggings||i12,M17|2
 15139|2|33|28|0|402|134587|1|0||0|Cutthroat's Pants|||2
 9825|2|33|28|0|401|134589|1|0||0|Durable Pants|||2
 7373|2|33|28|0|402|134587|1|0||0|Dusky Leather Leggings||a13|2
@@ -4422,18 +4423,18 @@ FGT.GEARDB = {
 250527|3|30|25|0|403|134665|2|0||0|Crusader's Silvered Chain Leggings||s7,t8,S13,H13|1
 252457|3|30|25|0|402|443367|2|0||0|Defender's Leather Kilt||a7,s7,t9|1
 6607|2|30|25|0|402|134587|1|0||0|Dervish Leggings|||2
-253991|3|30|25|0|401|134586|2|0||0|Flame Leggings||t7,i7,p5|1
+253991|3|30|25|0|401|134586|2|0||0|Flame Leggings||t7,i7,p5,F14|1
 6386|2|30|25|0|403|134586|1|0||0|Glimmering Mail Legguards||a7,s8|2
 250524|3|30|25|0|403|134668|2|0||0|Guard's Silvered Chain Leggings||s7,t11,d8|1
 3751|2|30|0|0|403|134583|1|0||0|Mercenary Leggings||a7,s7|1
-253995|3|30|25|0|401|134590|2|0||0|Pearly Leggings||t7,i7,p5|1
+253995|3|30|25|0|401|134590|2|0||0|Pearly Leggings||t7,i7,p5,M14|1
 9509|3|30|25|0|402|134588|1|0||0|Petrolspill Leggings||a14,t6|2
 253987|3|30|25|0|401|134581|2|0||0|Pristine Leggings||t7,i7,p5,S7,H22|1
 250525|3|30|25|0|403|134657|2|0||0|Protector's Silvered Chain Leggings||t11,S8,H8,d8|1
 281309|2|30|0|0|402|134586|2|0||0|Razormaw Shorts||a8,t6|1
-253993|3|30|25|0|401|134591|2|0||0|Shadow Leggings||t7,i7,p5|1
-253997|3|30|25|0|401|134595|2|0||0|Shining Leggings||t7,i7,p5|1
-253989|3|30|25|0|401|134588|2|0||0|Silky Leggings||t7,i7,p5|1
+253993|3|30|25|0|401|134591|2|0||0|Shadow Leggings||t7,i7,p5,D14|1
+253997|3|30|25|0|401|134595|2|0||0|Shining Leggings||t7,i7,p5,L14|1
+253989|3|30|25|0|401|134588|2|0||0|Silky Leggings||t7,i7,p5,O14|1
 4037|2|30|25|0|401|134588|1|0||0|Silver-thread Pants||t4,i8,p4|2
 252518|3|30|25|0|402|323424|2|0||0|Stormrider's Leather Kilt||s7,t6,i7,p11|1
 252458|3|30|25|0|402|134581|2|0||0|Totemic Leather Leggings||s9,t7,i6,S8,H8|1
@@ -4454,7 +4455,7 @@ FGT.GEARDB = {
 15126|2|29|24|0|402|134587|1|0||0|Robust Leggings|||2
 14379|2|29|24|0|401|134582|1|0||0|Sanguine Trousers||s4,p9|2
 15529|2|29|24|0|403|134706|1|0||0|Sentry's Leggings|||2
-7046|2|28|23|0|401|134588|1|0||0|Azure Silk Pants||i6|2
+7046|2|28|23|0|401|134588|1|0||0|Azure Silk Pants||i6,O10|2
 6596|2|28|23|0|403|134586|1|0||0|Battleforge Legguards|||2
 6903|2|28|23|0|401|134582|1|0||0|Gaze Dreamer Pants||i7,p6|1
 9797|2|28|23|0|401|134594|1|0||0|Ivycloth Pants|||2
@@ -4474,7 +4475,7 @@ FGT.GEARDB = {
 3056|2|26|21|0|402|134587|1|0||0|Forest Leather Pants||a6,p6|2
 3048|2|26|21|0|403|134583|1|0||0|Lambent Scale Legguards||a4,s7|2
 2545|2|26|0|0|403|134583|1|0||0|Malleable Chain Leggings||a3,s7,t3|1
-3073|2|26|21|0|401|134586|1|0||0|Smoldering Pants|||2
+3073|2|26|21|0|401|134586|1|0||0|Smoldering Pants||F13|2
 4831|2|26|21|0|402|134590|1|0||0|Stalking Pants||a6,t6|2
 250484|2|26|21|0|403|134583|2|0||0|Sterling Silver Leggings||s3,t3,S4,H4|2
 273647|3|26|21|0|402|134592|2|0||0|Worgpelt Leggings||a10,s5|1
@@ -4483,17 +4484,17 @@ FGT.GEARDB = {
 252500|3|25|20|0|402|134586|2|0||0|Brawler's Leather Pants||a9,s6,t4,p4|1
 250497|3|25|20|0|403|134665|2|0||0|Crusader's Chain Leggings||s3,t7,S11,H11|1
 252445|3|25|20|0|402|134626|2|0||0|Defender's Leather Pants||a4,s9,t6|1
-253941|3|25|20|0|401|134586|2|0||0|Filigreed Flame Leggings||t5,i6,p4|1
-253945|3|25|20|0|401|134590|2|0||0|Filigreed Pearly Leggings||t5,i6,p4|1
+253941|3|25|20|0|401|134586|2|0||0|Filigreed Flame Leggings||t5,i6,p4,F11|1
+253945|3|25|20|0|401|134590|2|0||0|Filigreed Pearly Leggings||t5,i6,p4,M11|1
 253937|3|25|20|0|401|134581|2|0||0|Filigreed Pristine Leggings||t5,i6,p4,S6,H18|1
-253943|3|25|20|0|401|134591|2|0||0|Filigreed Shadow Leggings||t5,i6,p4|1
-253947|3|25|20|0|401|134595|2|0||0|Filigreed Shining Leggings||t5,i6,p4|1
-253939|3|25|20|0|401|134588|2|0||0|Filigreed Silky Leggings||t5,i6,p4|1
+253943|3|25|20|0|401|134591|2|0||0|Filigreed Shadow Leggings||t5,i6,p4,D11|1
+253947|3|25|20|0|401|134595|2|0||0|Filigreed Shining Leggings||t5,i6,p4,L11|1
+253939|3|25|20|0|401|134588|2|0||0|Filigreed Silky Leggings||t5,i6,p4,O11|1
 9815|2|25|20|0|403|134583|1|0||0|Fortified Leggings|||2
 250494|3|25|20|0|403|134668|2|0||0|Guard's Chain Leggings||s5,t9,d7|1
 14748|2|25|20|0|403|134583|1|0||0|Hulking Leggings||a3,s8|2
 14165|2|25|20|0|401|134582|1|0||0|Pagan Britches|||2
-4317|2|25|20|0|401|134586|1|0||0|Phoenix Pants||i4|2
+4317|2|25|20|0|401|134586|1|0||0|Phoenix Pants||i4,F10|2
 250495|3|25|20|0|403|134657|2|0||0|Protector's Chain Leggings||t9,S6,H6,d5|1
 274741|2|25|20|0|401|134588|2|0||0|Rumpled Kilt|Requires Friendly with Ratchet|t7,S5,H5|1
 252502|3|25|20|0|402|134590|2|0||0|Stormrider's Leather Pants||t4,i6,p4,S10,H10|1
@@ -4706,14 +4707,14 @@ FGT.GEARDB = {
 17607|4|71|60|16|401|132541|1|389|A|1|Marshal's Satin Sandals|Requires PvP rank 12|t21,i18,S23,H23|1
 16437|4|71|60|128|401|132560|1|388|A|1|Marshal's Silk Footwraps|Requires PvP rank 12|t23,i14,p6,S21,H21,h1|1
 20631|4|71|60|0|401|132562|0|0||0|Mendicant's Slippers||t12,i23|1
-19438|4|71|60|0|401|132573|0|0||0|Ringo's Blizzard Boots||t11,i12,h1|1
+19438|4|71|60|0|401|132573|0|0||0|Ringo's Blizzard Boots||t11,i12,O40,h1|1
 21810|3|71|60|0|401|132562|0|0||0|Treads of the Wandering Nomad||i18,p11,H37|1
 278409|4|70|60|0|402|132541|2|0||0|Ashleaf Treads||s16,t26,h1,d8|1
 19437|4|70|60|0|401|132560|0|0||0|Boots of Pure Thought||t8,i12,p12,H62|1
 22760|3|70|60|0|402|132561|1|0||0|Bramblewood Boots||t12|2
 18806|4|70|60|0|404|132590|0|0||0|Core Forged Greaves||t28,d4|1
 20039|4|70|60|0|404|132551|1|0||0|Dark Iron Boots|||2
-278459|4|70|60|0|404|132587|2|0||0|Direclaw Greaves||s25,i8,c1|1
+278459|4|70|60|0|404|132587|2|0||0|Direclaw Greaves||s25,i8,L23,c1|1
 278937|4|70|60|0|403|132553|2|0||0|Flickerstep Treads||s22,t14,i18|1
 278966|4|70|60|0|402|132537|2|0||0|Footpads of Secret Trysts||t11,i10,p20,S19,H19,c1|1
 278522|4|70|60|0|402|132542|2|0||0|Footpads of the Sisterhood||t16,i12,p16,S16,H48|1
@@ -4724,7 +4725,7 @@ FGT.GEARDB = {
 18824|4|70|60|0|404|132589|0|0||0|Magma Tempered Boots||t19,i18,p12,H18|1
 278456|4|70|60|0|402|132561|2|0||0|Rootbinder's Boots||t21,i11,S8,H24|1
 278556|4|70|60|0|401|132570|2|0||0|Sayaadstep Sandals||t12,i25,p11,S13,H37|1
-278463|4|70|60|0|401|132567|2|0||0|Shriekstep Slippers||i19,h1|1
+278463|4|70|60|0|401|132567|2|0||0|Shriekstep Slippers||i19,D36,h1|1
 278274|4|70|60|0|402|132564|2|0||0|Summitrider Footpads||t18,i15,p11,S14,H14,h2|1
 19131|4|69|60|0|401|132571|0|0||0|Snowblind Shoes||t10,i10,S32,H32|1
 19906|3|68|60|0|402|132547|0|0||0|Blooddrenched Footpads||a21,t10,h1|1
@@ -4814,7 +4815,7 @@ FGT.GEARDB = {
 278306|4|65|60|0|401|132560|2|0||0|Moonstep Slippers||t17,i14,S10,H31|1
 278301|4|65|60|0|403|132571|2|0||0|Phasewalkers||i17,S28,H28|1
 278919|4|65|60|0|403|132548|2|0||0|Pulsewalker Boots||a24,t12,c1|1
-279268|4|65|60|0|401|132576|2|0||0|Rime-encrusted Boots||t21,p18|2
+279268|4|65|60|0|401|132576|2|0||0|Rime-encrusted Boots||t21,p18,O20|2
 278214|4|65|60|0|404|132583|2|0||0|Rootbreaker Boots||a14,s18,t14|1
 280906|4|65|60|1|404|Interface\Icons\inv_boot_plate_raidwarriorhyjalc60_d_01|3|100001||0|Sabatons of Glory|||1
 278656|4|65|60|0|403|132573|2|0||0|Snowrunners||t16,i13,S2,H2|1
@@ -4846,7 +4847,7 @@ FGT.GEARDB = {
 20715|3|63|0|0|402|132542|1|0||0|Dunestalker's Boots||a19,s9,t10|1
 14978|2|63|58|0|404|132592|1|0||0|Exalted Sabatons|||2
 22247|3|63|58|0|401|132560|1|0||0|Faith Healer's Boots||t10,i12,p12,H26|1
-13369|3|63|58|0|401|132539|1|0||0|Fire Striders||p5|1
+13369|3|63|58|0|401|132539|1|0||0|Fire Striders||p5,F29|1
 18521|3|63|58|0|404|132582|1|0||0|Grimy Metal Boots||s17,d25|1
 20050|3|63|58|0|403|132545|1|469||1|Highlander's Chain Greaves|Requires Revered with The League of Arathor|a15,t16,i8|1
 20054|3|63|58|0|401|132564|1|473||1|Highlander's Cloth Boots|Requires Revered with The League of Arathor|t16,i8,S12,H12|1
@@ -4881,7 +4882,7 @@ FGT.GEARDB = {
 10385|2|62|57|0|404|132589|1|0||0|Hyperion Greaves|||2
 14681|2|62|57|0|402|132535|1|0||0|Indomitable Boots||a16,t6,p5|2
 13527|2|62|57|0|404|132590|1|0||0|Lavawalker Greaves|||1
-18735|3|62|57|0|401|132537|1|0||0|Maleki's Footwraps||t9,i9|1
+18735|3|62|57|0|401|132537|1|0||0|Maleki's Footwraps||t9,i9,D27|1
 18506|3|62|57|0|402|132542|1|0||0|Mongoose Boots||a23,t9|2
 18379|3|62|57|0|403|132587|1|0||0|Odious Greaves||t18,i9,A22|1
 279906|3|62|1|0|402|132539|2|0||0|Potent Treads||s9,t14,i11,d7|1
@@ -4906,7 +4907,7 @@ FGT.GEARDB = {
 13259|3|61|56|0|404|132589|1|0||0|Ribsteel Footguards||a10,s10,t17|1
 252601|2|61|56|0|403|132547|2|0||0|Supple Scorpid Sabatons||s7,t7,S15,H15|2
 13391|3|61|56|0|401|132536|1|81||0|The Postmaster's Treads||t14,i15,p6,S7,H7|1
-13954|3|61|56|0|402|132542|1|0||0|Verdant Footpads||H37|1
+13954|3|61|56|0|402|132542|1|0||0|Verdant Footpads||H37,N24|1
 13260|3|61|56|0|403|132535|1|0||0|Wind Dancer Boots||i9,p16,d25|2
 13967|3|61|56|0|403|132585|1|0||0|Windreaver Greaves||a20,h1|1
 20652|2|60|55|0|401|132567|0|0||0|Abyssal Cloth Slippers|||2
@@ -5033,7 +5034,7 @@ FGT.GEARDB = {
 15426|2|58|53|0|402|132542|1|0||0|Peerless Boots|||2
 276341|2|58|0|0|404|132589|2|0||0|Plaguecrusher Greaves||s13,S9,H26|1
 12419|2|58|53|0|403|132584|1|0||0|Radiant Boots|||2
-18307|2|58|53|0|401|132539|1|0||0|Riptide Shoes||i12|1
+18307|2|58|53|0|401|132539|1|0||0|Riptide Shoes||i12,O19|1
 13070|3|58|53|0|404|132586|1|0||0|Sapphiron's Scale Boots||a9,s14,t14|2
 275618|3|58|53|0|403|132554|2|0||0|Scalegut Treaders||a8,A38|2
 11787|3|58|53|0|404|132582|1|0||0|Shalehusk Boots||t5,d50|1
@@ -5046,7 +5047,7 @@ FGT.GEARDB = {
 280078|3|57|52|0|402|132542|2|0||0|Apprentice's Protective Treads||a11,t12,c1|1
 8284|2|57|52|0|401|132539|1|0||0|Arcane Boots||t3,i4,p16|2
 18043|3|57|52|0|402|132542|1|0||0|Coal Miner Boots||s9,t17|1
-14108|2|57|52|0|401|132539|1|0||0|Felcloth Boots||p12|2
+14108|2|57|52|0|401|132539|1|0||0|Felcloth Boots||p12,F17|2
 22275|3|57|52|0|402|132542|1|0||0|Firemoss Boots||t8,i18,H20|1
 274719|2|57|0|0|402|132540|2|0||0|Forgotten Trompers||a14,i9|1
 274718|2|57|0|0|404|132588|2|0||0|Lost Veteran's Sabatons||s10,t13|1
@@ -5070,22 +5071,22 @@ FGT.GEARDB = {
 10106|2|56|51|0|402|132541|1|0||0|Wanderer's Boots|||2
 11908|2|55|0|0|401|132539|1|0||0|Archaeologist's Quarry Boots||a9,t10,i9|1
 12555|3|55|50|0|404|132587|1|0||0|Battlechaser's Greaves||a13,s14,t8|2
-254113|3|55|50|0|401|132539|2|0||0|Black Sandals||t13,i9|1
+254113|3|55|50|0|401|132539|2|0||0|Black Sandals||t13,i9,D20|1
 270120|3|55|0|0|403|132588|2|0||0|Boots of Requite||a14,i12,p11|1
 15073|2|55|50|0|402|132541|1|0||0|Chimeric Boots|||2
 18697|3|55|50|0|401|132579|1|0||0|Coldstone Slippers||t9,i14|2
 11919|2|55|0|0|404|132589|1|0||0|Cragplate Greaves||s12,t12|1
 8269|2|55|50|0|403|132539|1|0||0|Ebonhold Boots||t16,p4|2
 22270|3|55|50|0|404|132583|1|0||0|Entrenching Boots||a5,s11,t10,i10,S7,H7|1
-254111|3|55|50|0|401|132539|2|0||0|Fiery Sandals||t13,i9|1
+254111|3|55|50|0|401|132539|2|0||0|Fiery Sandals||t13,i9,F20|1
 15071|2|55|50|0|402|132539|1|0||0|Frostsaber Boots|||2
-254109|3|55|50|0|401|132541|2|0||0|Frothing Sandals||t13,i9|1
+254109|3|55|50|0|401|132541|2|0||0|Frothing Sandals||t13,i9,O20|1
 254107|3|55|50|0|401|132563|2|0||0|Gilded Sandals||t13,i9,S11,H31|1
-254115|3|55|50|0|401|132568|2|0||0|Golden Sandals||t13,i9|1
+254115|3|55|50|0|401|132568|2|0||0|Golden Sandals||t13,i9,M20|1
 260185|3|55|0|0|403|132547|2|0||0|Hippogryph Hide Boots||s17,t9,S9,H9|1
 18295|3|55|50|0|401|132540|1|0||0|Phasing Boots||t6,i6|2
 15181|2|55|50|0|402|132588|1|0||0|Praetorian Boots|||2
-254117|3|55|50|0|401|132560|2|0||0|Radiant Sandals||t13,i9|1
+254117|3|55|50|0|401|132560|2|0||0|Radiant Sandals||t13,i9,L20|1
 11675|3|55|50|0|402|132535|1|0||0|Shadefiend Boots||a11,s10,t13|1
 10167|2|55|50|0|404|132584|1|0||0|Templar Boots|||2
 10846|3|54|49|0|403|132535|1|0||0|Bloodshot Greaves||a6,s5,t20|1
@@ -5167,12 +5168,12 @@ FGT.GEARDB = {
 10131|2|50|45|0|404|132583|1|0||0|Revenant Boots|||2
 281259|2|50|0|0|404|132535|2|0||0|Stonard Stompers||t13,p7|1
 270104|2|50|0|0|402|132535|2|0||0|Stonewalker's Slippers||t12,i8|1
-10039|2|50|45|0|401|132539|1|0||0|Stormcloth Boots||t10|2
+10039|2|50|45|0|401|132539|1|0||0|Stormcloth Boots||t10,N16|2
 14848|2|50|45|0|404|132541|1|0||0|Sunscale Sabatons||a3,t14,p5|2
 285047|2|50|45|0|402|132540|2|0||0|Yeti Hide Stompers||s15,t4|2
 9936|2|49|44|0|401|132543|1|0||0|Abjurer's Boots|||2
 9948|2|49|44|0|402|132535|1|0||0|Chieftain's Boots|||2
-10044|2|49|44|0|401|132539|1|0||0|Cindercloth Boots|||2
+10044|2|49|44|0|401|132539|1|0||0|Cindercloth Boots||F21|2
 15630|2|49|44|0|403|132587|1|0||0|Formidable Sabatons|||2
 270101|2|49|0|0|402|132535|2|0||0|Gnomish Floatation Device||s10,t10|1
 9645|2|49|0|0|401|132535|1|0||0|Gnomish Inventor Boots||t7,i2,p11|1
@@ -5185,7 +5186,7 @@ FGT.GEARDB = {
 259890|2|48|0|0|401|132539|2|0||0|Deep-Sea Waders||t10,p10|1
 10201|2|48|43|0|404|132535|1|0||0|Overlord's Greaves|||2
 15379|2|48|43|0|402|132535|1|0||0|Rageclaw Boots|||2
-10031|2|48|43|0|401|132539|1|0||0|Shadoweave Boots||p10|2
+10031|2|48|43|0|401|132539|1|0||0|Shadoweave Boots||p10,D14|2
 14438|2|48|43|0|401|132543|1|0||0|Venomshroud Boots||t13,i5|2
 9962|2|48|43|0|403|132589|1|0||0|Warmonger's Greaves|||2
 285063|3|47|42|0|404|132587|2|0||0|Black Brood Battleguards||s9,t13,d6|1
@@ -5342,17 +5343,17 @@ FGT.GEARDB = {
 251963|2|36|0|0|402|132542|2|0||0|Gravewalker Boots||a5,t7,p5|1
 9864|2|36|31|0|403|132539|1|0||0|Renegade Boots|||2
 279840|3|36|1|0|402|132537|2|0||0|Renewing Footpads||t5,i11,S4,H11|1
-254007|3|35|30|0|401|132578|2|0||0|Black Slippers||t6,i7,p4|1
+254007|3|35|30|0|401|132578|2|0||0|Black Slippers||t6,i7,p4,D13|1
 4325|2|35|30|0|401|132539|1|0||0|Boots of the Enchanter||i5,p8|2
 9845|2|35|30|0|401|132539|1|0||0|Conjurer's Shoes|||2
-254005|3|35|30|0|401|132559|2|0||0|Fiery Slippers||t6,i7,p4|1
-254003|3|35|30|0|401|132560|2|0||0|Frothing Slippers||t6,i7,p4|1
+254005|3|35|30|0|401|132559|2|0||0|Fiery Slippers||t6,i7,p4,F13|1
+254003|3|35|30|0|401|132560|2|0||0|Frothing Slippers||t6,i7,p4,O13|1
 15142|2|35|30|0|402|132592|1|0||0|Ghostwalker Boots|||2
 254001|3|35|30|0|401|132565|2|0||0|Gilded Slippers||t6,i7,p4,S7,H20|1
-254009|3|35|30|0|401|132563|2|0||0|Golden Slippers||t6,i7,p4|1
+254009|3|35|30|0|401|132563|2|0||0|Golden Slippers||t6,i7,p4,M13|1
 250534|2|35|30|0|403|132546|2|0||0|Hard Gold Boots||s7,S7,H7|2
 4076|2|35|30|0|403|132541|1|0||0|Mail Combat Boots||s3,t9|2
-254011|3|35|30|0|401|341559|2|0||0|Radiant Slippers||t6,i7,p4|1
+254011|3|35|30|0|401|341559|2|0||0|Radiant Slippers||t6,i7,p4,L13|1
 13124|3|35|30|0|403|132535|1|0||0|Ravasaur Scale Boots||s3,t11,p5|2
 10332|3|35|30|0|403|132536|1|163||0|Scarlet Boots||a5,t12|2
 274747|2|35|30|0|401|132539|2|0||0|Soggy Boots|Requires Friendly with Booty Bay|i4,p8|1
@@ -5414,7 +5415,7 @@ FGT.GEARDB = {
 284403|3|29|24|0|402|132551|2|0||0|Shapeshifting Sentinel's Strides||a8,A16|1
 14756|2|29|24|0|403|132535|1|0||0|Slayer's Slippers||s6,p4|2
 277234|2|28|0|0|403|132535|2|0||0|Alacritous Treads||a5,s5|1
-7027|2|28|23|0|401|132539|1|0||0|Boots of Darkness||t5|2
+7027|2|28|23|0|401|132539|1|0||0|Boots of Darkness||t5,D7|2
 6601|2|28|23|0|402|132537|1|0||0|Dervish Boots|||2
 277226|2|28|0|0|402|132540|2|0||0|Disjointed Shoes||A12,S5,H5|1
 277218|2|28|0|0|401|132539|2|0||0|Incinerator's Boots||t3,i6|1
@@ -5519,13 +5520,13 @@ FGT.GEARDB = {
 4660|2|18|13|0|401|132540|1|0||0|Walking Boots||a2,i3|2
 270006|2|17|0|0|402|132539|2|0||0|Boots of the People's Militia||S4,H4|1
 15406|2|17|0|0|403|132535|1|0||0|Crustacean Boots||t3|1
-253893|3|17|12|0|401|132559|2|0||0|Flame Boots||t4,i3|1
-253897|3|17|12|0|401|132539|2|0||0|Pearly Boots||t4,i3|1
+253893|3|17|12|0|401|132559|2|0||0|Flame Boots||t4,i3,F6|1
+253897|3|17|12|0|401|132539|2|0||0|Pearly Boots||t4,i3,M6|1
 253889|3|17|12|0|401|132560|2|0||0|Pristine Boots||t4,i3,S3,H9|1
 2983|2|17|12|0|401|132539|1|0||0|Seer's Boots||t3,i1|2
-253895|3|17|12|0|401|132562|2|0||0|Shadow Boots||t4,i3|1
-253899|3|17|12|0|401|132565|2|0||0|Shining Boots||t4,i3|1
-253891|3|17|12|0|401|132558|2|0||0|Silky Boots||t4,i3|1
+253895|3|17|12|0|401|132562|2|0||0|Shadow Boots||t4,i3,D6|1
+253899|3|17|12|0|401|132565|2|0||0|Shining Boots||t4,i3,L6|1
+253891|3|17|12|0|401|132558|2|0||0|Silky Boots||t4,i3,O6|1
 6551|2|17|12|0|403|132535|1|0||0|Soldier's Boots|||2
 14722|2|17|12|0|403|132540|1|0||0|War Paint Anklewraps||s2,t2|2
 14114|2|16|11|0|401|132592|1|0||0|Aboriginal Footwraps|||2
@@ -5609,7 +5610,7 @@ FGT.GEARDB = {
 16934|4|76|60|256|401|132606|0|212||0|Nemesis Bracers||t21,i11,p6,S15,H15|1
 16918|4|76|60|128|401|132608|0|210||0|Netherwind Bindings||t9,i15,p8,S19,H19|1
 16904|4|76|60|1024|402|132602|0|214||0|Stormrage Bracers||t11,i15,p12,H33|1
-279047|4|75|60|0|401|7583597|2|0||0|Black Court Bindings||t10,h1|1
+279047|4|75|60|0|401|7583597|2|0||0|Black Court Bindings||t10,F33,h1|1
 19374|4|75|60|0|401|132606|0|0||0|Bracers of Arcane Accuracy||t9,i12,S21,H21,h1|1
 278507|4|75|60|0|404|132614|2|0||0|Dream Prison Shackles||t17,S20,H20,h1,d5|1
 278499|4|75|60|0|403|7672668|2|0||0|Kindred Bands||a19,t12,i11,h1|1
@@ -5618,7 +5619,7 @@ FGT.GEARDB = {
 279494|4|75|60|0|403|132603|2|0||0|Vambraces of Echoing Stone||t8,i7,S23,H23,c1|1
 21708|4|73|60|0|402|132611|0|0||0|Beetle Scaled Wristguards||t14,i12,A18|1
 21491|3|73|60|0|402|132602|0|0||0|Scaled Bracers of the Gorger||a15,s10,t8|1
-280211|4|72|60|0|404|7699052|2|0||0|Bracers of Borrowed Power||a9,s16,t12,i9|1
+280211|4|72|60|0|404|7699052|2|0||0|Bracers of Borrowed Power||a9,s16,t12,i9,L13|1
 21457|4|72|60|0|404|132618|0|0||0|Bracers of Brutality||a12,s21,t9|1
 278978|4|72|60|0|403|132609|2|0||0|Bracers of Unending Watch||t12,i10,S10,H29|1
 280208|4|72|60|0|401|7672593|2|0||0|Bracers of the Unmade King||t13,i12,S18,H18|1
@@ -5643,7 +5644,7 @@ FGT.GEARDB = {
 278549|4|68|60|0|404|132613|2|0||0|Bracers of Royal Authority||s23,t10,h1|1
 278545|4|68|60|0|404|132602|2|0||0|Dawnbloom Bracers||t12,i17,S1,H1|1
 278542|4|68|60|0|402|132608|2|0||0|Dreamsap Wristguards||t7,i10,p11,S12,H12,h1|1
-278928|4|68|60|0|401|132611|2|0||0|Manaflow Bracers||t8,i9|1
+278928|4|68|60|0|401|132611|2|0||0|Manaflow Bracers||t8,i9,O21|1
 272754|4|68|60|1024|402|132601|2|0|A|0|Premier Knight-Captain's Beasthide Bracers||a7,s12,t21|1
 272770|4|68|60|4|403|132616|2|0|A|0|Premier Knight-Captain's Chainmail Bracers||t22,i10,A12|1
 272778|4|68|60|2|404|132617|2|0|A|0|Premier Knight-Captain's Chevalier Armguards||s12,t21,i7|1
@@ -5749,7 +5750,7 @@ FGT.GEARDB = {
 19112|3|63|58|0|404|132617|0|0||0|Frozen Steel Vambraces||a11,s12,t7|1
 280010|3|63|58|0|404|132613|2|0||0|Gargantuan Wristguards||t11,p5,A20,h1|1
 18533|3|63|58|0|404|132613|1|0||0|Gordok Bracers of Power||s17,t7|1
-278570|3|63|58|0|401|132608|2|0||0|Mardenholde Armbands||t10,i10|1
+278570|3|63|58|0|401|132608|2|0||0|Mardenholde Armbands||t10,i10,L15|1
 18448|3|63|58|4|403|132605|1|0|A|1|Sergeant Major's Chain Armguards|Requires PvP rank 5|t17,i7|1
 18454|3|63|58|1024|402|132602|1|0|A|1|Sergeant Major's Dragonhide Armsplints|Requires PvP rank 5|t17,i7|1
 18452|3|63|58|8|402|132606|1|0|A|1|Sergeant Major's Leather Armsplints|Requires PvP rank 5|a7,t17|1
@@ -5863,7 +5864,7 @@ FGT.GEARDB = {
 14682|2|59|54|0|402|132602|1|0||0|Indomitable Armguards||i12,p5|2
 13135|3|59|54|0|403|132616|1|0||0|Lordly Armguards||a7,s7,t8,i7,p8|2
 18726|3|59|54|0|402|132610|1|0||0|Magistrate's Cuffs||t15|1
-18337|2|59|54|0|401|132608|1|0||0|Orphic Bracers||i7,p7|2
+18337|2|59|54|0|401|132608|1|0||0|Orphic Bracers||i7,p7,M11|2
 282048|2|59|54|0|402|132603|2|0||0|Ragged Dark Iron Cuffs||a9,t7|2
 15796|2|59|0|0|403|132616|1|0||0|Seaspray Bracers||t12,i4|1
 275390|2|59|0|0|401|132606|2|0||0|Shallow Bindings||t9,S11,H11|1
@@ -5983,12 +5984,12 @@ FGT.GEARDB = {
 14923|2|50|45|0|404|132613|1|0||0|Lofty Armguards|||2
 252543|3|50|45|0|402|132606|2|0||0|Mender's Leather Bracers||t5,i7,p6,S6,H19|1
 252573|3|50|45|0|403|132601|2|0||0|Mender's Mail Bracers||t5,i7,p6,S6,H19|1
-254065|3|50|45|0|401|236962|2|0||0|Netherflame Cuffs||t7,i7,p5|1
-254063|3|50|45|0|401|236958|2|0||0|Netherfroth Cuffs||t7,i7,p5|1
+254065|3|50|45|0|401|236962|2|0||0|Netherflame Cuffs||t7,i7,p5,F13|1
+254063|3|50|45|0|401|236958|2|0||0|Netherfroth Cuffs||t7,i7,p5,O13|1
 254061|3|50|45|0|401|236963|2|0||0|Nethergeld Cuffs||t7,i7,p5,S7,H20|1
-254071|3|50|45|0|401|236952|2|0||0|Netherlight Cuffs||t7,i7,p5|1
-254067|3|50|45|0|401|132612|2|0||0|Netherpearl Cuffs||t7,i7,p5|1
-254069|3|50|45|0|401|236955|2|0||0|Nethershine Cuffs||t7,i7,p5|1
+254071|3|50|45|0|401|236952|2|0||0|Netherlight Cuffs||t7,i7,p5,L13|1
+254067|3|50|45|0|401|132612|2|0||0|Netherpearl Cuffs||t7,i7,p5,D13|1
+254069|3|50|45|0|401|236955|2|0||0|Nethershine Cuffs||t7,i7,p5,M13|1
 250581|3|50|45|0|404|236960|2|0||0|Officer's Wristguards||a6,s11,t8|1
 4118|2|50|0|0|403|133345|1|0||0|Poobah's Nose Ring||t12|1
 250584|3|50|45|0|404|236955|2|0||0|Prefect's Wristguards||t6,i8,S8,H23|1
@@ -6054,7 +6055,7 @@ FGT.GEARDB = {
 277230|2|45|40|0|403|132606|2|0||0|Grayscale Bracers||a7,s7|1
 14778|2|45|40|0|403|132602|1|0||0|Khan's Bindings||s6,t5,p5|2
 274750|2|45|40|0|404|236991|2|0||0|Reflective Wristguards|Requires Friendly with Gadgetzan|i8,S3,H9|1
-10461|2|45|0|0|401|132606|1|0||0|Shadowy Bracers||i8,p4|1
+10461|2|45|0|0|401|132606|1|0||0|Shadowy Bracers||i8,p4,D4|1
 277238|2|45|40|0|404|132606|2|0||0|Shimmering Bracers||t7,i7|1
 19584|4|45|40|0|403|132602|1|0||0|Windtalker's Wristguards||t6,i6,p5,A28|1
 14260|2|44|39|0|401|132608|1|0||0|Bloodwoven Bracers|||2
@@ -6182,7 +6183,7 @@ FGT.GEARDB = {
 9535|2|30|0|0|403|132601|1|0||0|Fire-welded Bracers||a6,t1|1
 15351|2|30|25|0|402|132612|1|0||0|Headhunter's Bands|||2
 6198|2|30|25|0|402|132600|1|0||0|Jurassic Wristguards||a5,s2|2
-210781|3|30|25|0|401|236968|1|0||0|Phoenix Bindings|||2
+210781|3|30|25|0|401|236968|1|0||0|Phoenix Bindings||F13|2
 4438|3|30|25|0|403|132602|1|0||0|Pugilist Bracers||s8,t3|2
 15545|2|30|25|0|403|132605|1|0||0|Thick Scale Bracelets|||2
 14197|2|30|25|0|401|132612|1|0||0|Thistlefur Bands|||2
@@ -6241,7 +6242,7 @@ FGT.GEARDB = {
 276722|2|24|0|0|403|132605|2|0||0|Gnoll Shackles||s2,i4|1
 279875|2|24|1|0|402|132606|2|0||0|Spare Part Bindings||a3,t3|1
 251486|2|24|0|0|401|132609|2|0||0|Tabitha's Cuffs||t4,S3,H3|1
-281926|2|23|18|0|401|132611|2|0||0|Bound Bracers||i3|2
+281926|2|23|18|0|401|132611|2|0||0|Bound Bracers||i3,O4|2
 3647|2|23|18|0|401|132601|1|0||0|Bright Bracers||i4|2
 2867|2|23|18|0|403|132604|1|0||0|Rough Bronze Bracers||t4|2
 15331|2|23|18|0|402|132605|1|0||0|Wrangler's Wristbands|||2
@@ -6345,12 +6346,12 @@ FGT.GEARDB = {
 16913|4|76|60|128|401|132948|0|210||0|Netherwind Gloves||t16,i16,p6,S20,H20,c1|1
 16899|4|76|60|1024|402|132959|0|214||0|Stormrage Handguards||t13,i19,p15,H42|1
 279493|4|75|60|0|404|132966|2|0||0|Chillhowl's Dominion||s24,t12,d6|1
-19407|4|75|60|0|401|132961|0|0||0|Ebony Flame Gloves||t17,i12|1
+19407|4|75|60|0|401|132961|0|0||0|Ebony Flame Gloves||t17,i12,D43|1
 21689|4|75|60|0|402|132957|0|0||0|Gloves of Ebru||t15,i15,S27,H27,c1|1
 21890|4|75|60|64|403|132945|1|0||0|Gloves of the Fallen Prophet||s12,t17,i20,H44|1
 21889|4|75|60|2|404|132953|0|0||0|Gloves of the Redeemed Prophecy||s12,t20,i20,H37|1
 21691|4|75|60|0|404|132945|0|0||0|Ooze-ridden Gauntlets||s13,t20|1
-278496|4|75|60|0|403|132964|2|0||0|Starbreaker Gauntlets||s23,t10,i15,c1|1
+278496|4|75|60|0|403|132964|2|0||0|Starbreaker Gauntlets||s23,t10,i15,N19,c1|1
 279503|4|75|60|0|402|132947|2|0||0|Talons of the Iron Raven||a10,s20,t12,d7|1
 21469|3|74|60|0|402|132939|0|0||0|Gauntlets of Southwind||t11,i13,S25,H25|1
 19369|4|73|60|0|401|132940|0|0||0|Gloves of Rapid Evolution||t12,i12,p32|1
@@ -6391,7 +6392,7 @@ FGT.GEARDB = {
 19164|4|70|60|0|404|132956|1|0||0|Dark Iron Gauntlets||a12,t16|2
 278971|4|70|60|0|401|132954|2|0||0|Gloves of Distant Self||i16,S25,H25,c1|1
 278407|4|70|60|0|401|132940|2|0||0|Gloves of Flourishing Grace||t24,i14,S10,H31,c1|1
-18808|4|70|60|0|401|132937|0|0||0|Gloves of the Hypnotic Flame||t18,i19,p8,S9,H9|1
+18808|4|70|60|0|401|132937|0|0||0|Gloves of the Hypnotic Flame||t18,i19,p8,S9,H9,F23|1
 278390|4|70|60|0|402|132953|2|0||0|Godhunter Grips||a19,s18,t15,h1|1
 278537|4|70|60|0|404|132965|2|0||0|Great-Horn Gauntlets||s22,t15,h1,c1|1
 280991|4|70|60|1024|402|7699545|2|2113||0|Grovekeeper Gauntlets||s17,t21,d9|1
@@ -6489,7 +6490,7 @@ FGT.GEARDB = {
 278508|4|65|60|0|401|132957|2|0||0|Last Seer's Handwraps||t15,i21,p10,S11,H33|1
 278205|4|65|60|0|403|132960|2|0||0|Longwatch Handguards||a27,i13,c1|1
 280451|4|65|60|128|401|Interface\Icons\inv_glove_cloth_raidmagehyjalc60_d_01|3|100012||0|Manaflare Gloves|||1
-278413|4|65|60|0|401|132950|2|0||0|Mirewoven Mitts||t12,i12,p12,h1|1
+278413|4|65|60|0|401|132950|2|0||0|Mirewoven Mitts||t12,i12,p12,D26,h1|1
 279257|4|65|60|0|403|132945|2|0||0|Mourning Handguards||a21,t18,i14|2
 19686|3|65|60|0|402|132965|1|441||0|Primal Batskin Gloves||a10,t9,h2|2
 272095|4|65|60|0|404|132963|2|0||0|Raider Gauntlets|Requires Exalted with Darkspear Raiders|a11,s27,t15|1
@@ -6531,7 +6532,7 @@ FGT.GEARDB = {
 23082|3|63|0|0|403|132945|1|535||0|Handguards of Undead Slaying||t15|1
 23081|3|63|0|0|402|132940|1|534||0|Handwraps of Undead Slaying||t15|1
 18527|3|63|58|0|403|132944|1|0||0|Harmonious Gauntlets||t5,i5,p5,H51|1
-280028|3|63|58|0|404|132964|2|0||0|Heartflame Gauntlets||i14,c1|1
+280028|3|63|58|0|404|132964|2|0||0|Heartflame Gauntlets||i14,L18,c1|1
 16403|3|63|58|4|403|132944|1|362|A|1|Knight-Lieutenant's Chain Gauntlets|Requires PvP rank 7|a11,t18|1
 16397|3|63|58|1024|402|132960|1|381|A|1|Knight-Lieutenant's Dragonhide Gloves|Requires PvP rank 7|a12,s12,t12|1
 17564|3|63|58|256|401|132953|1|346|A|1|Knight-Lieutenant's Dreadweave Gloves|Requires PvP rank 7|t18,i11|1
@@ -6551,22 +6552,22 @@ FGT.GEARDB = {
 14543|3|62|57|0|401|132949|0|0||0|Darkshade Gloves||t6,i7,p6|1
 18722|3|62|57|0|404|132947|1|0||0|Death Grips||s22|1
 14461|2|62|57|0|401|132944|1|0||0|Elunarian Handgrips||t8,i8,p12|2
-18407|3|62|57|0|401|132953|1|0||0|Felcloth Gloves||t9|2
+18407|3|62|57|0|401|132953|1|0||0|Felcloth Gloves||t9,D33|2
 16979|4|62|57|31632|401|132960|1|0||0|Flarecore Gloves||t10,i14|2
 21178|3|62|0|0|402|132952|1|0||0|Gloves of Earthen Power||i9,S27,H27|1
 14146|4|62|57|31632|401|132940|1|0||0|Gloves of Spell Mastery||i10,p8,c2|2
 10386|2|62|57|0|404|132937|1|0||0|Hyperion Gauntlets|||2
 14685|2|62|57|0|402|132949|1|0||0|Indomitable Gauntlets||t13,i14|2
-18408|3|62|57|0|401|132953|1|0||0|Inferno Gloves||i9|2
+18408|3|62|57|0|401|132953|1|0||0|Inferno Gloves||i9,F33|2
 18409|3|62|57|0|401|132951|1|0||0|Mooncloth Gloves||t9,i16,p15|2
 18377|3|62|57|0|402|132955|1|0||0|Quickdraw Gloves||a8,s7,t7,d25|1
 20477|3|62|57|0|403|132945|1|0||0|Sandstalker Gauntlets||t9|2
-18693|3|62|57|0|401|132950|1|0||0|Shivery Handwraps||t12,i12,p9|1
+18693|3|62|57|0|401|132950|1|0||0|Shivery Handwraps||t12,i12,p9,O17|1
 20133|4|62|0|64|403|132964|2|0||0|Skyfury Gauntlets||t12,S14,H14,h1,c1|1
 20480|3|62|57|0|403|132945|1|0||0|Spitfire Gauntlets||a12,i12,S11,H11|2
 21278|3|62|57|0|402|132939|1|142||0|Stormshroud Gloves||h1,c1|2
 12639|4|62|57|0|404|132964|1|0||0|Stronghold Gauntlets||t12,c1,d25|2
-23128|3|62|57|0|401|132950|0|0||0|The Shadow's Grasp||t14,i14|1
+23128|3|62|57|0|401|132950|0|0||0|The Shadow's Grasp||t14,i14,D20|1
 14815|2|62|57|0|403|132938|1|0||0|Warstrike Gauntlets||t11,i10,p10|2
 14615|3|61|56|0|403|132960|1|123||0|Bloodmail Gauntlets||s9,t10,i10,c1|1
 14640|3|61|56|0|402|132949|1|121||0|Cadaverous Gloves||t9,A44|1
@@ -6679,7 +6680,7 @@ FGT.GEARDB = {
 16712|3|59|54|0|402|132958|1|184||0|Shadowcraft Gloves||a14,s9,t9,p10|2
 13395|3|59|54|0|402|132961|1|0||0|Skul's Fingerbone Claws||t10,A40|1
 18344|3|59|54|0|402|132957|1|0||0|Stonebark Gauntlets||a10,t10|2
-12632|3|59|54|0|403|132964|1|0||0|Storm Gauntlets||i7|2
+12632|3|59|54|0|403|132964|1|0||0|Storm Gauntlets||i7,N21|2
 13255|3|59|54|0|403|132964|1|0||0|Trueaim Gauntlets||h1|1
 16717|3|59|54|0|402|132951|1|185||0|Wildheart Gloves||i9,p21|2
 284266|2|59|54|0|401|132961|2|0||0|Wintersaber Hide Lined Gloves||t7|2
@@ -6693,7 +6694,7 @@ FGT.GEARDB = {
 15795|2|58|0|0|404|132964|1|0||0|Emerald Mist Gauntlets||s12,t13|1
 10232|2|58|53|0|403|132937|1|0||0|Engraved Gauntlets|||2
 12631|3|58|53|0|404|132937|1|0||0|Fiery Plate Gauntlets|||2
-18306|2|58|53|0|401|132956|1|0||0|Gloves of Shadowy Mist||t12|1
+18306|2|58|53|0|401|132956|1|0||0|Gloves of Shadowy Mist||t12,D19|1
 21319|2|58|0|0|402|132955|1|0||0|Gloves of the Pathfinder||a12,s13|1
 275622|3|58|53|0|404|132965|2|0||0|Goregasher Grips||s11,t19|2
 14933|2|58|53|0|404|132965|1|0||0|Heroic Gauntlets|||2
@@ -6715,7 +6716,7 @@ FGT.GEARDB = {
 22256|3|57|52|0|401|132951|1|0||0|Mana Shaping Handwraps||t9,i11,p7,S16,H16|1
 280086|3|57|52|0|404|132955|2|0||0|Octofinger Gauntlets||t16,h1,d25|1
 12418|2|57|52|0|403|132960|1|0||0|Radiant Gloves|||2
-275715|2|57|0|0|401|132950|2|0||0|Rocket Pilot Gloves||p11|1
+275715|2|57|0|0|401|132950|2|0||0|Rocket Pilot Gloves||p11,F18|1
 11730|3|57|52|0|403|132938|1|1||0|Savage Gladiator Grips||a9,s5,t14,i12|1
 252553|2|57|52|0|402|132961|2|0||0|Tooled Leather Gauntlets||i12,p8,S9,H9|2
 8298|2|57|52|0|402|132949|1|0||0|Traveler's Gloves||s13,i12|2
@@ -6732,7 +6733,7 @@ FGT.GEARDB = {
 14675|2|56|51|0|402|132949|1|0||0|Pridelord Gloves||a12,s7,t8|2
 22015|4|55|0|0|403|132944|1|515||0|Beastmaster's Gloves||a14,t12,i10|1
 226902|4|55|0|4|403|132944|1|1669||0|Beastmaster's Gloves||a14,t12,i10|1
-254101|3|55|50|0|401|132966|2|0||0|Black Gloves||t9,i10,p8|1
+254101|3|55|50|0|401|132966|2|0||0|Black Gloves||t9,i10,p8,D19|1
 14802|2|55|50|0|403|132953|1|0||0|Bloodlust Gauntlets||a7,s7,t12|2
 15823|2|55|0|0|403|132963|1|0||0|Bricksteel Gauntlets||s18|1
 10099|2|55|50|0|401|132955|1|0||0|Councillor's Gloves|||2
@@ -6742,15 +6743,15 @@ FGT.GEARDB = {
 22077|4|55|0|0|401|132966|1|518||0|Deathmist Wraps||t16,i13,S13,H13,h1|1
 22110|4|55|0|0|402|132951|1|513||0|Feralheart Gloves||a9,s10,t10,i12,p10,S11,H11|1
 226820|4|55|0|1024|402|132951|1|1667||0|Feralheart Gloves||a9,s10,t10,i12,p10,S11,H11|1
-254099|3|55|50|0|401|132953|2|0||0|Fiery Gloves||t9,i10,p8|1
-254097|3|55|50|0|401|132951|2|0||0|Frothing Gloves||t9,i10,p8|1
+254099|3|55|50|0|401|132953|2|0||0|Fiery Gloves||t9,i10,p8,F19|1
+254097|3|55|50|0|401|132951|2|0||0|Frothing Gloves||t9,i10,p8,O19|1
 21998|4|55|0|0|404|132960|1|511||0|Gauntlets of Heroism||s18,t12,c1|1
 22099|4|55|0|0|403|132945|1|519||0|Gauntlets of The Five Thunders||s9,t12,i14,S12,H12|1
 254095|3|55|50|0|401|132945|2|0||0|Gilded Gloves||t9,i10,p8,S10,H29|1
 226878|4|55|0|1|404|132960|1|1778||0|Gloves of Heroism||s18,t12,c1|1
 227038|4|55|0|64|403|132945|1|1679||0|Gloves of The Five Thunders||s9,t12,i14,S12,H12|1
 10808|3|55|50|0|401|132951|1|0||0|Gloves of the Atal'ai Prophet||s5,t6,p20|1
-254103|3|55|50|0|401|132955|2|0||0|Golden Gloves||t9,i10,p8|1
+254103|3|55|50|0|401|132955|2|0||0|Golden Gloves||t9,i10,p8,M19|1
 11918|2|55|0|0|403|132951|1|0||0|Grotslab Gloves||a12,i12|1
 15078|2|55|50|0|403|132958|1|0||0|Heavy Scorpid Gauntlet||t12,p12|2
 250555|3|55|50|0|404|132964|2|0||0|Justicar's Gloves||s9,t11,S19,H19|1
@@ -6760,7 +6761,7 @@ FGT.GEARDB = {
 250551|3|55|50|0|404|132974|2|0||0|Officer's Gloves||a9,s16,t11|1
 250554|3|55|50|0|404|132960|2|0||0|Prefect's Gloves||t9,i11,S12,H35|1
 252547|3|55|50|0|402|132951|2|0||0|Prowler's Leather Gauntlets||a9,s14,t9,i6|1
-254105|3|55|50|0|401|132954|2|0||0|Radiant Gloves||t9,i10,p8|1
+254105|3|55|50|0|401|132954|2|0||0|Radiant Gloves||t9,i10,p8,L19|1
 272096|4|55|50|0|404|132963|2|0||0|Raider Gauntlets|Requires Exalted with Darkspear Raiders|a10,s23,t12|1
 272100|4|55|50|0|402|132961|2|0||0|Raider Gloves|Requires Exalted with Darkspear Raiders|a23,s10,t12|1
 272102|4|55|50|0|403|132945|2|0||0|Raider Handguards|Requires Exalted with Darkspear Raiders|t12,i17,S13,H13|1
@@ -6792,7 +6793,7 @@ FGT.GEARDB = {
 250588|2|54|49|0|404|132963|2|1968||0|Blessed Plate Gauntlet||s5,t13,S8,H8|2
 12051|2|54|0|0|403|132938|1|0||0|Brazen Gauntlets||a12,s12,t2|1
 14101|2|54|49|0|401|132955|1|0||0|Brightcloth Gloves|||2
-14043|2|54|49|0|401|132939|1|0||0|Cindercloth Gloves||p11|2
+14043|2|54|49|0|401|132939|1|0||0|Cindercloth Gloves||p11,F17|2
 282012|2|54|49|0|401|132957|2|0||0|Corsepickers||p12,S11,H11|2
 8267|2|54|49|0|403|132949|1|0||0|Ebonhold Gauntlets||i7,p14|2
 284285|2|54|49|0|403|132963|2|0||0|Feardred's Gauntlets||s11,S13,H13|2
@@ -6807,7 +6808,7 @@ FGT.GEARDB = {
 12464|3|53|48|0|402|132953|1|0||0|Bloodfire Talons||i5,p9,S18,H18|1
 252546|2|53|48|0|402|132951|2|0||0|Blue Suede Gloves||a4,s9,t5|2
 15074|2|53|48|0|402|132957|1|0||0|Chimeric Gloves|||2
-13870|2|53|47|0|401|132939|1|0||0|Frostweave Gloves||i6|2
+13870|2|53|47|0|401|132939|1|0||0|Frostweave Gloves||i6,O21|2
 14451|2|53|48|0|401|132951|1|0||0|Highborne Gloves||a5,s3,i10,p10|2
 14926|2|53|48|0|404|132963|1|0||0|Lofty Gauntlets|||2
 11867|2|53|0|0|403|132960|1|0||0|Maddening Gauntlets||a5,s15|1
@@ -6833,8 +6834,8 @@ FGT.GEARDB = {
 14666|2|51|46|0|402|132949|1|0||0|Keeper's Gloves||i11,p10|2
 10072|2|51|46|0|402|132946|1|0||0|Righteous Gloves|||2
 17007|4|51|46|0|403|132949|1|0||0|Stonerender Gauntlets||t10,i10,p20|2
-2564|3|50|45|0|402|132941|1|0||0|Elven Spirit Claws||i5,p9|2
-282568|2|50|45|0|401|132953|2|0||0|Fireflare Handwraps||p11|2
+2564|3|50|45|0|402|132941|1|0||0|Elven Spirit Claws||i5,p9,N21|2
+282568|2|50|45|0|401|132953|2|0||0|Fireflare Handwraps||p11,F15|2
 19116|2|50|0|0|401|132950|1|0||0|Greenleaf Handwraps||i11,H22|1
 10080|2|50|45|0|403|132963|1|0||0|Lord's Gauntlets|||2
 14282|2|50|45|0|401|132957|1|0||0|Opulent Gloves|||2
@@ -6894,7 +6895,7 @@ FGT.GEARDB = {
 13071|3|45|40|0|404|132944|1|0||0|Plated Fist of Hakoo||a10,s10,t10|2
 9631|2|45|0|0|402|132957|1|0||0|Pratt's Handcrafted Gloves||a9,s10|1
 10018|2|45|40|0|401|132953|1|0||0|Red Mageweave Gloves||i10,S11,H11|2
-10023|2|45|40|0|401|132943|1|0||0|Shadoweave Gloves||i5|2
+10023|2|45|40|0|401|132943|1|0||0|Shadoweave Gloves||i5,D17|2
 8204|2|45|40|0|403|132958|1|0||0|Tough Scorpid Gloves||a10,p9|2
 277223|2|45|0|0|402|132957|2|0||0|Traveled Gloves||s9,S11,H11|1
 7938|3|45|40|0|404|132963|1|0||0|Truesilver Gauntlets||s16,t7|2
@@ -6924,7 +6925,7 @@ FGT.GEARDB = {
 15372|2|43|38|0|402|132959|1|0||0|Wolf Rider's Gloves|||2
 15605|2|42|37|0|403|132950|1|0||0|Ancient Gauntlets|||2
 10777|3|42|37|0|402|132966|1|0||0|Arachnid Gloves|||1
-7064|2|42|37|0|401|132939|1|0||0|Crimson Silk Gloves||i6|2
+7064|2|42|37|0|401|132939|1|0||0|Crimson Silk Gloves||i6,F14|2
 270075|2|42|0|0|403|132946|2|0||0|Fists of Impending Doom||i7,A20|1
 867|4|42|37|0|402|132940|1|0||0|Gloves of Holy Might||A20,c1|2
 7471|2|42|37|0|401|132966|1|0||0|Regal Gloves|||2
@@ -6943,14 +6944,14 @@ FGT.GEARDB = {
 217270|2|41|36|0|403|132939|1|0||0|Turtle Scale Gloves||t7,i6,S7,H7|2
 14606|2|41|36|0|402|132939|1|0||0|Warden's Gloves||i4,p11|2
 270072|2|40|0|0|402|132949|2|0||0|Alterac Assassin's Gloves||a12|1
-254027|3|40|35|0|401|132961|2|0||0|Black Handwraps||t9,i7|1
+254027|3|40|35|0|401|132961|2|0||0|Black Handwraps||t9,i7,D14|1
 286662|3|40|35|0|401|132951|2|0||0|Deep-Dweller's Grips||t4,p11,h1|1
 1659|2|40|35|0|401|132938|1|0||0|Engineering Gloves||s8,i8|2
 270060|2|40|0|0|403|132962|2|0||0|Excavator Gauntlets||s8,p8|1
-254025|3|40|35|0|401|132947|2|0||0|Fiery Handwraps||t9,i7|1
-254023|3|40|35|0|401|132964|2|0||0|Frothing Handwraps||t9,i7|1
+254025|3|40|35|0|401|132947|2|0||0|Fiery Handwraps||t9,i7,F14|1
+254023|3|40|35|0|401|132964|2|0||0|Frothing Handwraps||t9,i7,O14|1
 254021|3|40|35|0|401|132963|2|0||0|Gilded Handwraps||t9,i7,S8,H22|2
-254029|3|40|35|0|401|132957|2|0||0|Golden Handwraps||t9,i7|1
+254029|3|40|35|0|401|132957|2|0||0|Golden Handwraps||t9,i7,M14|1
 250538|2|40|35|0|403|132963|2|0||0|Hard Gold Gauntlet||s8,S9,H9|2
 9892|2|40|35|0|402|132949|1|0||0|Huntsman's Gloves|||2
 9900|2|40|35|0|403|132946|1|0||0|Jazeraint Gauntlets|||2
@@ -6960,7 +6961,7 @@ FGT.GEARDB = {
 250566|3|40|35|0|403|132974|2|0||0|Officer's Gauntlet||a7,s10,t9|1
 250569|3|40|35|0|403|132960|2|0||0|Prefect's Gauntlet||t9,i7,S7,H21|1
 252524|3|40|35|0|402|132952|2|0||0|Prowler's Leather Gloves||a9,s10,t7|1
-254031|3|40|35|0|401|132950|2|0||0|Radiant Handwraps||t9,i7|1
+254031|3|40|35|0|401|132950|2|0||0|Radiant Handwraps||t9,i7,L14|1
 14772|2|40|35|0|403|132938|1|0||0|Ravager's Handwraps||s9,t6|2
 270059|2|40|0|0|401|132955|2|0||0|Restorer's Fine Gloves||t6,p8,S4,H11|1
 9390|2|40|35|0|401|132951|1|0||0|Revelosh's Gloves|||1
@@ -6986,7 +6987,7 @@ FGT.GEARDB = {
 16873|2|38|0|0|402|132959|1|0||0|Braidfur Gloves||t5,i7,p4|1
 1988|2|38|33|0|403|132956|1|0||0|Chief Brigadier Gauntlets||s6,t6,p5|2
 14231|2|38|33|0|401|132955|1|0||0|Embersilk Mitts|||2
-17721|2|38|33|0|402|132955|1|0||0|Gloves of the Greatfather||H18|2
+17721|2|38|33|0|402|132955|1|0||0|Gloves of the Greatfather||H18,N10|2
 6419|2|38|33|0|402|132948|1|0||0|Glyphed Mitts||a7,s8|2
 6732|2|38|0|0|402|132949|1|0||0|Gnomish Mechanic's Gloves||s8,i7|1
 274957|2|38|0|0|402|132955|2|0||0|Lumber Luggers||s11|1
@@ -7043,7 +7044,7 @@ FGT.GEARDB = {
 4465|2|32|27|0|403|132943|1|0||0|Bonefist Gauntlets||s8,t3|2
 14583|2|32|27|0|402|132958|1|0||0|Dokebi Gloves||t6,i6|2
 7366|2|32|27|0|401|132951|1|0||0|Elder's Gloves|||2
-273034|3|32|27|0|401|132958|2|0||0|Ephemeral Grips||t7,i7|1
+273034|3|32|27|0|401|132958|2|0||0|Ephemeral Grips||t7,i7,D9,M9|1
 3341|2|32|27|0|403|132938|1|0||0|Gauntlets of Ogre Strength||s3,A16|2
 7951|2|32|0|8|402|132949|1|221||0|Hands of Thero-shan|||1
 9491|3|32|27|0|401|132950|1|0||0|Hotshot Pilot's Gloves||a3,t5,i8,p5|2
@@ -7070,9 +7071,9 @@ FGT.GEARDB = {
 270038|2|30|0|0|403|132960|2|0||0|Runed Gauntlets||s5,t5|1
 7049|2|30|25|0|401|132950|1|0||0|Truefaith Gloves||i3,H15|2
 15538|2|30|25|0|403|132949|1|0||0|Wicked Chain Gauntlets|||2
-4319|2|29|24|0|401|132951|1|0||0|Azure Silk Gloves||p3|2
+4319|2|29|24|0|401|132951|1|0||0|Azure Silk Gloves||p3,O10|2
 6397|2|29|24|0|402|132958|1|0||0|Emblazoned Gloves||a5,t6|2
-7047|2|29|24|0|401|132956|1|0||0|Hands of Darkness||p5|2
+7047|2|29|24|0|401|132956|1|0||0|Hands of Darkness||p5,D9|2
 7359|2|29|24|0|402|132957|1|0||0|Heavy Earthen Gloves||A16|2
 4247|2|29|24|0|402|132939|1|0||0|Hillman's Leather Gloves||t6,p5|2
 15125|2|29|24|0|402|132958|1|0||0|Robust Gloves|||2
@@ -7112,7 +7113,7 @@ FGT.GEARDB = {
 9813|2|25|20|0|403|132955|1|0||0|Fortified Gauntlets|||2
 9771|2|25|20|0|401|132952|1|0||0|Greenweave Gloves|||2
 15463|2|25|0|0|403|132943|1|0||0|Palestrider Gloves||s5,t2|1
-4331|2|25|20|0|401|132953|1|0||0|Phoenix Gloves|||2
+4331|2|25|20|0|401|132953|1|0||0|Phoenix Gloves||F9|2
 16986|2|25|0|0|403|132943|1|0||0|Sandspire Gloves||s5,t2|1
 279877|2|24|1|0|401|132955|2|0||0|Blight Gloves||S5,H5|1
 3066|2|24|19|0|401|132957|1|0||0|Bright Gloves||i4,p4|2
@@ -7152,7 +7153,7 @@ FGT.GEARDB = {
 2992|2|20|15|0|403|132944|1|0||0|Burnished Gloves||a2,s4|2
 250512|3|20|15|0|403|132946|2|0||0|Crusader's Gloves||s3,t5,S5,H5|1
 252496|3|20|15|0|402|132958|2|0||0|Defender's Leather Gloves||s4,t4|1
-253917|3|20|15|0|401|132953|2|0||0|Flame Gloves||t4,i3|1
+253917|3|20|15|0|401|132953|2|0||0|Flame Gloves||t4,i3,F7|1
 2167|2|20|15|0|402|132955|1|0||0|Foreman's Gloves||s5|2
 1314|2|20|15|0|402|132947|1|0||0|Ghoul Fingers||a3,s3|2
 5299|2|20|0|0|402|132952|1|0||0|Gloves of the Moon||a3,t3|1
@@ -7162,15 +7163,15 @@ FGT.GEARDB = {
 12977|3|20|15|0|401|132961|1|0||0|Magefist Gloves||t3,i5,p4|2
 270012|2|20|0|0|401|132950|2|0||0|Miner's Workgloves||t5|1
 15502|2|20|15|0|403|132951|1|0||0|Outrunner's Gloves|||2
-253921|3|20|15|0|401|132954|2|0||0|Pearly Gloves||t4,i3|1
+253921|3|20|15|0|401|132954|2|0||0|Pearly Gloves||t4,i3,M7|1
 253913|3|20|15|0|401|132950|2|0||0|Pristine Gloves||t4,i3,S4,H11|1
 250510|3|20|15|0|403|132960|2|0||0|Protector's Gloves||t5,S5,H5,d3|1
 1304|2|20|0|0|401|132939|1|0||0|Riding Gloves||a3,i3|1
 14124|2|20|15|0|401|132952|1|0||0|Ritual Gloves|||2
 5312|2|20|0|0|403|132938|1|0||0|Riveted Gauntlets||s4,t1|1
-253919|3|20|15|0|401|132961|2|0||0|Shadow Gloves||t4,i3|1
-253923|3|20|15|0|401|132955|2|0||0|Shining Gloves||t4,i3|1
-253915|3|20|15|0|401|132951|2|0||0|Silky Gloves||t4,i3|1
+253919|3|20|15|0|401|132961|2|0||0|Shadow Gloves||t4,i3,D7|1
+253923|3|20|15|0|401|132955|2|0||0|Shining Gloves||t4,i3,L7|1
+253915|3|20|15|0|401|132951|2|0||0|Silky Gloves||t4,i3,O7|1
 252498|3|20|15|0|402|132958|2|0||0|Stormrider's Leather Gloves||t3,i4,S5,H5|1
 252497|3|20|15|0|402|132946|2|0||0|Totemic Leather Gloves||s4,t3,S5,H5|1
 252495|3|20|15|0|402|132944|2|0||0|Trapper's Leather Gloves||a4,t4,i3|1
@@ -7266,7 +7267,7 @@ FGT.GEARDB = {
 23028|4|83|60|0|400|133377|1|0||1|Hailstone Band||t18,d25|1
 19384|4|83|60|0|400|133383|1|0||1|Master Dragonslayer's Ring||t14,A48,h1|1
 19382|4|83|60|0|400|133384|1|0||1|Pure Elementium Band||t9,i10,p10,H53|1
-23237|4|83|60|0|400|133390|1|0||1|Ring of the Eternal Flame||i10,c1|1
+23237|4|83|60|0|400|133390|1|0||1|Ring of the Eternal Flame||i10,F34,c1|1
 23018|4|83|60|0|400|133392|1|0||1|Signet of the Fallen Defender||t24,h1|1
 21601|4|81|60|0|400|133423|1|0||1|Ring of Emperor Vek'lor||a12,t18,d9|1
 22707|4|80|0|0|400|133377|1|0||1|Ramaladni's Icy Grasp||t15|1
@@ -7284,7 +7285,7 @@ FGT.GEARDB = {
 278498|4|75|60|0|400|133373|2|0||0|Astraea's Promise||t10,i11,p14,S13,H40|1
 19403|4|75|60|0|400|133376|1|0||1|Band of Forced Concentration||t9,i12,S21,H21,h1|1
 19432|4|75|60|0|400|133379|1|0||1|Circle of Applied Force||a22,s12,t9|1
-279499|4|75|60|0|400|133352|2|0||0|Paradox Band||t10|1
+279499|4|75|60|0|400|133352|2|0||0|Paradox Band||t10,M37|1
 19397|4|75|60|0|400|133385|1|0||1|Ring of Blackrock||S19,H19|1
 278506|4|75|60|0|400|134413|2|0||0|Ring of Root and Star||s7,t15,d4|1
 21199|4|75|60|0|400|133382|1|0||1|Signet Ring of the Bronze Dragonflight|Requires Revered with Brood of Nozdormu|s12,t22,d6|1
@@ -7307,7 +7308,7 @@ FGT.GEARDB = {
 21836|4|71|60|0|400|133376|1|0||1|Ritssyn's Ring of Chaos||t6,S25,H25,c1|1
 19893|3|71|60|0|400|133388|0|462||1|Zanzil's Seal||t10,i10,S11,H11,h1|1
 22725|3|70|0|0|400|133353|1|0||1|Band of Cenarius||t10|1
-19434|4|70|60|0|400|133366|1|0||1|Band of Dark Dominion||t12,i6|1
+19434|4|70|60|0|400|133366|1|0||1|Band of Dark Dominion||t12,i6,D33|1
 284716|4|70|60|0|400|133396|2|2131||0|Band of the Better Half||s18,t10|1
 278547|4|70|60|0|400|133370|2|0||0|Nighthunt Signet||a9,s9,t10,i8,S14,H14|1
 17110|4|70|60|0|400|133363|0|0||1|Seal of the Archmagus||t11,i11,p11|1
@@ -7324,7 +7325,7 @@ FGT.GEARDB = {
 278433|4|68|60|0|400|133381|2|0||0|Loop of Lingering Echoes||i9,A2,c1|1
 19912|3|68|60|0|400|133381|0|464||1|Overlord's Onyx Band||t11,d75|1
 19920|3|68|60|0|400|133389|0|465||1|Primalist's Band||t8,i10|1
-278927|4|68|60|0|400|133371|2|0||0|Purified Loop||t13,i8,d6|1
+278927|4|68|60|0|400|133371|2|0||0|Purified Loop||t13,i8,L23,d6|1
 19898|3|68|60|0|400|133386|0|466||1|Seal of Jin||t8,A20,c1|1
 275973|3|68|60|0|400|133351|2|0||0|Tracker's Signet of Brilliance|Requires Honored with The Watchers|t8,S10,H10,c1|1
 275972|3|68|60|0|400|133367|2|0||0|Tracker's Signet of Ferocity|Requires Honored with The Watchers|t11,A24,h1|1
@@ -7406,7 +7407,7 @@ FGT.GEARDB = {
 17001|2|62|0|0|400|133371|1|0||0|Elemental Circle|||1
 18395|3|62|57|0|400|133353|1|0||0|Emerald Flame Ring||t7,i12,p8,H15|1
 260219|3|62|0|0|400|1379209|2|0||0|Engraved Band||s14,p10|1
-284253|3|62|57|0|400|133370|2|0||1|Eternally Frozen Band|||1
+284253|3|62|57|0|400|133370|2|0||1|Eternally Frozen Band||O16|1
 12005|2|62|57|0|400|133343|1|0||0|Granite Ring|||2
 260218|3|62|0|0|400|133408|2|0||0|Malefactor's End||t6,i14|1
 21189|4|62|0|0|400|133383|1|0||1|Might of Cenarius||t8,h1|1
@@ -7419,8 +7420,8 @@ FGT.GEARDB = {
 17045|3|61|0|0|400|133367|1|0||0|Blood of the Martyr||t15,i10|1
 18684|3|61|56|0|400|133357|1|0||1|Dimly Opalescent Ring||i7|1
 11934|3|61|55|0|400|133366|1|0||0|Emperor's Seal|||1
-12926|3|61|56|0|400|135926|1|0||1|Flaming Band|||1
-18679|2|61|56|0|400|133371|1|0||0|Frigid Ring||i10|2
+12926|3|61|56|0|400|135926|1|0||1|Flaming Band||F24|1
+18679|2|61|56|0|400|133371|1|0||0|Frigid Ring||i10,O14|2
 275738|3|61|0|0|400|133358|2|0||0|Jereman's Bauble||i11,p7,S15,H15|1
 12016|2|61|56|0|400|133350|1|0||0|Jungle Ring|||2
 13001|3|61|55|0|400|133354|1|0||0|Maiden's Circle||i7,p6,S18,H18|2
@@ -7513,7 +7514,7 @@ FGT.GEARDB = {
 271909|3|53|48|0|400|133370|2|0||1|Theramore Signet|Requires Honored with Theramore Expeditionary Force|t14,A15|1
 20505|3|52|0|0|400|133385|1|0||0|Chivalrous Signet||s7,t7,i7,H15|1
 20006|3|52|0|0|400|133374|1|0||0|Circle of Hope|||1
-942|4|52|47|0|400|133349|1|0||0|Freezing Band|||2
+942|4|52|47|0|400|133349|1|0||0|Freezing Band||O21|2
 11976|2|52|47|0|400|133346|1|0||0|Sardonyx Knuckle|||2
 12055|2|52|47|0|400|133357|1|0||0|Stardust Band||t5,i5,p3|2
 11862|2|52|0|0|400|133722|1|0||0|White Bone Band||A24|1
@@ -7567,14 +7568,14 @@ FGT.GEARDB = {
 19515|3|43|38|0|400|133352|1|0||1|Protector's Band||a8,s8,t5|1
 271808|2|43|1|0|400|133356|2|0||0|Scavenger's Ring||t8,i5|1
 271910|3|43|38|0|400|133370|2|0||1|Theramore Signet|Requires Honored with Theramore Expeditionary Force|t11,A12|1
-1980|4|43|38|0|400|133357|1|0||0|Underworld Band||t10,p6|2
+1980|4|43|38|0|400|133357|1|0||0|Underworld Band||t10,p6,D14|2
 274295|3|42|37|0|400|133367|2|0||0|Band of Crimson Light||S6,H18|1
 11998|2|42|37|0|400|133343|1|0||0|Jet Loop|||2
 12011|2|41|36|0|400|133354|1|0||0|Forest Hoop|||2
 274614|3|41|36|0|400|133722|2|0||0|Knucklebone Ring||t7|1
 282705|3|41|36|0|400|133351|2|0||0|Ruul's Secondstone||p9,S9|1
 11972|2|40|35|0|400|133344|1|0||0|Carnelian Loop|||2
-286651|3|40|35|0|400|133346|2|0||0|Flamestarter's Signet||i10|1
+286651|3|40|35|0|400|133346|2|0||0|Flamestarter's Signet||i10,F9|1
 5010|2|40|35|0|400|133345|0|0||0|Inscribed Gold Ring||s2,t8|2
 277209|2|40|0|0|400|133356|2|0||0|Ponderous Loop||t4,i7|1
 5743|2|40|35|0|400|133353|1|0||0|Prismstone Ring||i9|2
@@ -8170,7 +8171,7 @@ FGT.GEARDB = {
 274271|2|57|0|0|215|135651|2|0||0|Deadhead Blade||a5|1
 10847|4|57|52|0|207|135348|1|0||0|Dragon's Call|||1
 280077|3|57|52|0|213|132947|2|0||0|Fist of Revelation||t6,p9,h1|1
-22266|3|57|52|0|215|135124|1|0||0|Flarethorn||i5|1
+22266|3|57|52|0|215|135124|1|0||0|Flarethorn||i5,F17|1
 15706|2|57|0|0|215|135651|1|0||0|Hunt Tracker Blade||a8,p5|1
 13182|3|57|52|0|207|135346|1|0||0|Phase Blade||s7,t12|1
 24222|3|57|52|0|215|135654|1|0||0|The Shadowfoot Stabber||t8,A18|2
@@ -8303,7 +8304,7 @@ FGT.GEARDB = {
 7736|3|39|34|0|204|133486|1|0||0|Fight Club||s6,t6|2
 1207|2|39|34|0|204|133490|1|0||0|Murphstar|||2
 1265|3|39|34|0|207|135302|1|0||0|Scorpion Sting|||2
-12260|2|39|34|0|215|135641|1|0||0|Searing Golden Blade|||2
+12260|2|39|34|0|215|135641|1|0||0|Searing Golden Blade||F10|2
 1602|3|39|34|0|200|132397|1|0||0|Sickle Axe||a5,s6,t3|2
 8006|3|39|34|0|215|135661|1|0||0|The Ziggler|||2
 271796|2|38|35|0|207|135277|2|0||0|Blade of the Magram Clan||t3,A9|1
@@ -8689,7 +8690,7 @@ FGT.GEARDB = {
 4066|2|35|30|0|406|134956|1|0||0|Insignia Buckler||t3,p7|2
 2916|2|34|0|0|406|134948|1|0||0|Gold Lion Shield||s2,t5,p3|1
 15352|2|34|29|0|406|134967|1|0||0|Headhunter's Buckler|||2
-274043|3|34|29|0|406|134949|2|0||0|Irradiated Shield||p9|1
+274043|3|34|29|0|406|134949|2|0||0|Irradiated Shield||p9,N14|1
 4477|2|34|29|0|406|134948|1|0||0|Nefarious Buckler||s3,t6|2
 274290|3|34|29|0|406|134953|2|0||0|Painwalker Buckler||t6,S5,H13|1
 7331|2|34|29|0|406|134953|1|0||0|Phalanx Shield|||2
@@ -8944,14 +8945,14 @@ FGT.GEARDB = {
 21418|4|67|60|256|401|133772|1|500||0|Shroud of Unspoken Names||t16,i9,S18,H18|1
 18204|4|66|60|0|401|133759|1|261||1|Eskhandar's Pelt||t20,c1|1
 272411|3|65|60|0|401|133757|2|0||0|Arcanoweave Cloak||i8,S16,H16,h1|1
-279270|4|65|60|1088|401|133765|2|0||0|Cloak of Earth and Sky||t16,p14|2
+279270|4|65|60|1088|401|133765|2|0||0|Cloak of Earth and Sky||t16,p14,F15,N15,M15|2
 3475|4|65|60|0|401|133760|1|0||0|Cloak of Flames|||2
 20073|4|65|60|0|401|133754|1|0||0|Cloak of the Honor Guard|Requires Exalted with The League of Arathor|a5,t11,A34|1
 20068|4|65|60|0|401|133754|1|0||0|Deathguard's Cloak|Requires Exalted with The Defilers|a5,t11,A34|1
 278270|4|65|60|0|401|7583598|2|0||0|Decayer's Drape||t8,S16,H16,h1|1
 272413|3|65|60|0|401|133758|2|0||0|Drape of Recovery||t8,S10,H31|1
 278215|4|65|60|0|401|133753|2|0||0|Drape of the Black Thorn||t14,A28,c1|1
-279269|4|65|60|0|401|133753|2|0||0|Fel Cape||t16,c1|2
+279269|4|65|60|0|401|133753|2|0||0|Fel Cape||t16,D15,c1|2
 272414|3|65|60|0|401|133762|2|0||0|Howler's Furs||t8,A28,h1|1
 278962|4|65|60|0|401|7699435|2|0||0|Omenfur Pelt||a18,t10,h1|1
 278514|4|65|60|0|401|7672669|2|0||0|Shroud of Bygone Thrones||a11,s11,t12,i11|1
@@ -9027,7 +9028,7 @@ FGT.GEARDB = {
 11812|3|58|53|0|401|133770|1|0||0|Cape of the Fire Salamander||t9,p6|1
 14331|2|58|53|0|401|133756|1|0||0|Eternal Cloak|||2
 17061|3|58|53|0|401|133772|1|0||0|Juno's Shadow||t10,i5|2
-13007|3|58|53|0|401|133770|1|0||0|Mageflame Cloak|||2
+13007|3|58|53|0|401|133770|1|0||0|Mageflame Cloak||F21|2
 10148|2|58|53|0|401|133762|1|0||0|Mighty Cloak|||2
 12110|2|58|0|0|401|133768|1|0||0|Raincaster Drape||p9,H22|1
 12066|2|58|0|0|401|133754|1|0||0|Shaleskin Cape||a6,t11|1
@@ -9048,12 +9049,12 @@ FGT.GEARDB = {
 11873|2|56|0|0|401|133757|1|0||0|Ethereal Mist Cape||i3,p12|1
 15671|2|56|51|0|401|133770|1|0||0|Magnificent Cloak|||2
 12551|3|56|51|0|401|133773|1|0||0|Stoneshield Cloak||t6|2
-12113|2|56|0|0|401|133760|1|0||0|Sunborne Cape||p5|1
+12113|2|56|0|0|401|133760|1|0||0|Sunborne Cape||p5,F17|1
 8286|2|55|50|0|401|133768|1|0||0|Arcane Cloak||t3,p12|2
 12552|3|55|50|0|401|133770|1|0||0|Blisterbane Wrap||a15,t3|2
-14103|2|55|50|0|401|133763|1|0||0|Brightcloth Cloak|||2
+14103|2|55|50|0|401|133763|1|0||0|Brightcloth Cloak||O10|2
 15703|2|55|0|0|401|133763|1|0||0|Chemist's Smock||a3,t12|1
-14044|2|55|50|0|401|133770|1|0||0|Cindercloth Cloak||i8|2
+14044|2|55|50|0|401|133770|1|0||0|Cindercloth Cloak||i8,F13|2
 14134|3|55|50|0|401|133770|1|0||0|Cloak of Fire||t7|2
 13122|3|55|50|0|401|133773|1|0||0|Dark Phantom Cape||a15,p6|2
 10231|2|55|50|0|401|133770|1|0||0|Engraved Cape|||2
@@ -9204,12 +9205,12 @@ FGT.GEARDB = {
 279848|2|36|1|0|401|133754|2|0||0|Construct Cloak||s5,p5|1
 7056|2|36|31|0|401|132657|1|0||0|Crimson Silk Cloak||t3|2
 14229|2|36|31|0|401|133760|1|0||0|Embersilk Cloak|||2
-7377|2|36|31|0|401|133756|1|0||0|Frost Leather Cloak|||2
+7377|2|36|31|0|401|133756|1|0||0|Frost Leather Cloak||O11|2
 7446|2|36|31|0|401|133758|1|0||0|Sentinel Cloak|||2
 15364|2|36|31|0|401|133768|1|0||0|Trickster's Cloak|||2
 279835|2|36|1|0|401|133765|2|0||0|Vine Pruner's Cloak||t6,S5,H5|1
-7053|2|35|30|0|401|132655|1|0||0|Azure Silk Cloak||p3|2
-277205|3|35|0|0|401|133756|2|0||0|Cloak of the Divine Storm||s5,t5|1
+7053|2|35|30|0|401|132655|1|0||0|Azure Silk Cloak||p3,O10|2
+277205|3|35|0|0|401|133756|2|0||0|Cloak of the Divine Storm||s5,t5,L8|1
 14593|2|35|30|0|401|133755|1|0||0|Hawkeye's Cloak||a7,s3|2
 18440|3|35|30|0|401|133773|1|0||1|Sergeant's Cape|Requires PvP rank 3|t9|1
 18427|3|35|30|0|401|133759|1|0||1|Sergeant's Cloak|Requires PvP rank 3|t9|1
@@ -9239,7 +9240,7 @@ FGT.GEARDB = {
 282658|2|32|27|0|401|133760|2|0||0|Dragonmaw Battle Shroud||s7,p1|2
 273045|3|32|27|0|401|133770|2|0||0|Drape of Shifting Energy||p7,A12|1
 14763|2|32|27|0|401|133754|1|0||0|Enduring Cape||a2,s2,t7|2
-284383|3|32|27|0|401|133769|2|0||0|Faerie Dragon's Skin||t5,p5|1
+284383|3|32|27|0|401|133769|2|0||0|Faerie Dragon's Skin||t5,p5,N8|1
 281319|3|32|0|0|401|133772|2|0||0|Golem War Cloak||s6|1
 15354|2|32|27|0|401|133755|1|0||0|Headhunter's Cloak|||2
 4722|2|32|27|0|401|133767|1|0||0|Insignia Cloak||t2,p6|2
@@ -9324,7 +9325,7 @@ FGT.GEARDB = {
 14376|2|22|17|0|401|133770|1|0||0|Sanguine Cape||i4|2
 15333|2|22|17|0|401|133753|1|0||0|Wrangler's Cloak|||2
 14571|2|21|16|0|401|133761|1|0||0|Bristlebark Cape||a4|2
-284187|2|21|16|0|401|133770|2|0||0|Crazed Firecaller's Cloak||i3|2
+284187|2|21|16|0|401|133770|2|0||0|Crazed Firecaller's Cloak||i3,F4|2
 12979|3|21|16|0|401|133760|1|0||0|Firebane Cloak||t5|2
 4311|2|21|16|0|401|133766|1|0||0|Heavy Woolen Cloak||p4|2
 285329|3|21|16|0|401|133769|2|2132||0|Raptor Hide Cloak||t4,p3|1
@@ -9426,7 +9427,7 @@ FGT.GEARDB = {
 17076|4|77|60|0|208|135302|0|0||0|Bonereaver's Edge||t16,c1|1
 13262|5|76|60|0|208|135358|1|0||1|Ashbringer|||1
 17104|4|76|60|0|201|132400|0|0||0|Spinal Reaper||A34|1
-18609|4|75|60|16|210|135149|1|0||1|Anathema||t22,i31|1
+18609|4|75|60|16|210|135149|1|0||1|Anathema||t22,i31,D69|1
 18608|4|75|60|16|210|135167|1|0||1|Benediction||t10,i31,p12,H106|1
 19353|4|75|60|0|201|132401|0|0||0|Drake Talon Cleaver||s22,t17|1
 19357|4|75|60|0|205|133480|0|0||0|Herald of Woe||s31,t22,i20,p17|1
@@ -9449,7 +9450,7 @@ FGT.GEARDB = {
 278202|4|70|60|0|206|5199689|2|0||0|Dreampiercer||s22,t19,p15|1
 278664|4|70|60|0|210|7816758|2|0||0|Gallowsbough||t24,i32,c1|1
 278228|4|70|60|0|206|7957673|2|0||0|Halberd of Regret||a10,s17,t31,d11|1
-278661|4|70|60|0|208|7816780|2|0||0|Hexcalibur||s28,t20,i16|1
+278661|4|70|60|0|208|7816780|2|0||0|Hexcalibur||s28,t20,i16,L13|1
 18803|4|70|60|0|205|132996|0|0||0|Hyperthermically Insulated Lava Dredger||t25,i24|1
 19169|4|70|60|0|201|132403|1|0||0|Nightfall|||2
 278671|4|70|60|0|210|135141|2|0||0|Parallax||t27,i25|1
@@ -9553,7 +9554,7 @@ FGT.GEARDB = {
 18531|3|62|57|0|205|133059|1|0||0|Unyielding Maul||t12,d8|1
 14541|3|61|56|0|208|135273|1|0||0|Barovian Family Sword|||1
 13148|3|61|56|0|206|135128|0|0||0|Chillpike|||1
-944|4|61|56|0|210|135144|1|0||0|Elemental Mage Staff|||2
+944|4|61|56|0|210|135144|1|0||0|Elemental Mage Staff||F36,O36|2
 15266|2|61|56|0|205|133045|1|0||0|Fierce Mauler|||2
 282070|2|61|56|0|205|133058|2|0||0|Gruklash's Basher||s18,t13,p11|2
 22314|3|61|56|0|206|135129|1|0||0|Huntsman's Harpoon||a35|1
@@ -9662,10 +9663,10 @@ FGT.GEARDB = {
 15274|2|52|47|0|210|135163|1|0||0|Diviner Long Staff|||2
 20522|3|52|0|0|210|135157|1|0||1|Feral Staff||a16,s17|1
 20083|3|52|0|0|206|135125|1|0||0|Hunting Spear||t17,c1|1
-20504|3|52|47|0|208|135349|1|0||0|Lightforged Blade||s9,t9|1
+20504|3|52|47|0|208|135349|1|0||0|Lightforged Blade||s9,t9,L16|1
 22458|3|52|0|0|210|135165|1|0||0|Moonshadow Stave||S18,H18,c1|1
 260166|2|52|0|0|205|1061047|2|0||0|Rageroar's Best Club||s15,p15|1
-20536|3|52|0|0|210|135358|1|0||0|Soul Harvester||t16,h1|1
+20536|3|52|0|0|210|135358|1|0||0|Soul Harvester||t16,D24,h1|1
 13059|3|52|47|0|206|135130|1|0||0|Stoneraven||a13,s13,t15,p9|2
 2915|4|52|47|0|205|133039|1|0||0|Taran Icebreaker|||2
 12528|3|52|47|0|205|133044|1|0||0|The Judge's Gavel|||2
@@ -9689,7 +9690,7 @@ FGT.GEARDB = {
 15263|2|50|45|0|205|133048|1|0||0|Royal Mallet|||2
 9683|2|50|0|0|210|135162|1|0||0|Strength of the Treant||t7,i18|1
 9477|3|50|45|0|210|135225|1|0||0|The Chief's Enforcer|||1
-282014|2|50|45|0|210|135145|2|0||0|Twisted Shadow Staff||t21|2
+282014|2|50|45|0|210|135145|2|0||0|Twisted Shadow Staff||t21,D52|2
 13043|3|49|44|0|208|135277|1|0||0|Blade of the Titans||s10,t24|2
 9475|3|49|44|0|206|135124|1|0||0|Diabolic Skiver|||1
 282007|3|49|44|0|210|135154|2|0||0|Emerald Watcher's Dreamstaff||i19,p19|1
@@ -9719,15 +9720,15 @@ FGT.GEARDB = {
 274654|3|47|43|0|201|132407|2|0||0|Sandfury Guillotine||S16,H47,c1|1
 279853|3|47|1|0|210|135159|2|0||0|Stick No Rock||s10,p18|1
 287015|3|47|42|0|205|133046|2|0||0|Supreme Smasher||s18,t6|2
-9482|3|47|42|0|210|135168|1|0||0|Witch Doctor's Cane||p9|2
+9482|3|47|42|0|210|135168|1|0||0|Witch Doctor's Cane||p9,N33|2
 18082|3|47|42|0|210|135147|1|0||1|Zum'rah's Vexing Cane||t10,i10,S21,H21|1
 15270|2|46|41|0|201|132408|1|0||0|Gigantic War Axe|||2
 15262|2|46|41|0|205|133056|1|0||0|Greater Maul|||2
 4134|2|46|0|0|210|135150|1|0||0|Nimboya's Mystical Staff||i8,p15|1
 11857|2|46|0|0|210|135148|1|0||0|Sanctimonial Rod||t4,p17|1
-274431|3|46|41|0|210|135147|2|0||0|Sandstorm Staff||t13|1
+274431|3|46|41|0|210|135147|2|0||0|Sandstorm Staff||t13,N64|1
 9527|2|46|0|0|210|135473|1|0||0|Spellshifter Rod||t6,i16|1
-1720|3|46|41|0|210|135162|1|0||0|Tanglewood Staff||s9,p18|2
+1720|3|46|41|0|210|135162|1|0||0|Tanglewood Staff||s9,p18,N14|2
 275011|2|46|0|0|205|133046|2|0||0|Thud Hammer||s13,t13|1
 275001|3|45|40|0|208|135311|2|0||0|Bloodied Gutslicer||a14,t17,p10|1
 1604|2|45|40|0|208|135323|1|0||0|Chromatic Sword|||2
@@ -9748,7 +9749,7 @@ FGT.GEARDB = {
 1613|2|44|39|0|210|135140|1|0||0|Spiritchaser Staff|||2
 13051|3|44|39|0|208|135345|1|0||0|Witchfury|||2
 19568|3|43|38|0|210|135162|1|0||0|Advisor's Gnarled Staff||t14,i9|1
-274381|3|43|38|0|210|3386335|2|0||0|Coldbringer Spine||p20,h1|1
+274381|3|43|38|0|210|3386335|2|0||0|Coldbringer Spine||p20,O59,h1|1
 272081|3|43|38|0|201|132409|2|0||0|Darkspear Raider's Reaper|Requires Revered with Darkspear Raiders|s22,t5|1
 272179|2|43|1|0|208|135324|2|0||0|Greatsword of Great Pasts||s14,i9|1
 15251|2|43|38|0|208|135352|1|0||0|Headstriker Sword|||2
@@ -9800,9 +9801,9 @@ FGT.GEARDB = {
 280604|3|40|1|0|205|133522|2|0||0|Rage of the Storm||s16,t15|1
 15261|2|40|35|0|205|133053|1|0||0|Sequoia Branch|||2
 3856|2|40|35|0|201|132408|1|0||0|Shadow Crescent Axe||s11,t10|2
-15106|2|40|0|256|210|135149|1|0||0|Staff of Dar'Orahil||t3,i6|1
+15106|2|40|0|256|210|135149|1|0||0|Staff of Dar'Orahil||t3,i6,D19|1
 873|4|40|35|0|210|135150|1|0||0|Staff of Jordan||i11,p11,S26,H26|2
-15105|2|40|0|256|210|135151|1|0||0|Staff of Noh'Orahil||t3,i6|1
+15105|2|40|0|256|210|135151|1|0||0|Staff of Noh'Orahil||t3,i6,F19|1
 274940|2|40|0|0|206|135128|2|0||0|Unbalanced Fighting Stick||s13,t8|1
 6975|3|40|0|1|201|132403|1|0||0|Whirlwind Axe||s15,t14|1
 6977|3|40|0|1|208|135313|1|0||0|Whirlwind Sword||s15,t14|1
@@ -9825,7 +9826,7 @@ FGT.GEARDB = {
 6327|3|37|32|0|205|133484|1|0||0|The Pacifier||s18,t7|2
 9391|3|37|32|1|205|134436|1|0||0|The Shoveler||t15,A20|2
 9459|3|37|32|0|201|132394|1|0||0|Thermaplugg's Left Arm||s18,t7|1
-7757|3|37|32|0|210|135469|1|0||0|Windweaver Staff||t7,i15|2
+7757|3|37|32|0|210|135469|1|0||0|Windweaver Staff||t7,i15,M14|2
 9385|3|36|31|0|208|135351|1|0||0|Archaic Defender||d10|2
 1990|2|36|31|0|205|133481|1|0||0|Ballast Maul|||2
 279841|3|36|1|0|205|133041|2|0||0|Defender of Dalaran||s9,t13,i9|1
@@ -9850,13 +9851,13 @@ FGT.GEARDB = {
 12250|2|34|29|0|201|132408|1|0||0|Midnight Axe|||2
 19569|3|33|28|0|210|135162|1|0||0|Advisor's Gnarled Staff||t11,i7|1
 286983|3|33|28|0|201|135562|2|0||0|Ancient Cleaver||s12,S14,H14|2
-1998|2|33|28|0|210|135155|1|0||0|Bloodscalp Channeling Staff|||2
+1998|2|33|28|0|210|135155|1|0||0|Bloodscalp Channeling Staff||N19|2
 2299|3|33|28|0|201|132393|1|0||0|Burning War Axe|||2
 2877|3|33|28|0|208|135324|1|0||0|Combatant Claymore||t10,p15|2
 273046|3|33|28|0|201|135423|2|0||0|Guardian's Dualblade|||1
 271767|3|33|0|0|210|135147|2|0||0|Healer's Staff||t12|1
 271766|3|33|0|0|205|133046|2|0||0|Heavehammer||A32|1
-271667|2|33|0|0|205|133053|2|0||0|Ironwood Destroyer|||1
+271667|2|33|0|0|205|133053|2|0||0|Ironwood Destroyer||N19|1
 19573|3|33|28|0|210|135165|1|0||0|Lorekeeper's Staff||t11,i7|1
 273040|3|33|28|0|210|135144|2|0||0|Spine of the Devourer||t14|1
 3209|2|32|0|0|208|135280|1|0||0|Ancient War Sword||s9,t6|1
@@ -9917,7 +9918,7 @@ FGT.GEARDB = {
 2226|2|27|22|0|210|135468|1|0||0|Ogremage Staff||s11|2
 6093|2|27|0|0|205|133482|1|0||0|Orc Crusher||s8,t4|1
 6905|2|27|22|0|201|135576|1|0||0|Reef Axe||t5,p7|1
-2549|3|27|22|0|210|135162|1|0||0|Staff of the Shade|||2
+2549|3|27|22|0|210|135162|1|0||0|Staff of the Shade||D21|2
 286540|3|27|22|0|208|135321|2|0||0|The Skyblade||s10,t8,S6,H6|2
 270027|2|27|0|0|205|133053|2|0||0|Ursine Hammer||a5,i5,p5|1
 285350|3|26|21|0|210|135148|2|0||0|Alliance Outrunner Staff||t9,p9|1
@@ -9936,20 +9937,20 @@ FGT.GEARDB = {
 2205|3|25|20|0|208|135351|1|0||0|Duskbringer|||2
 1317|2|25|0|0|210|135153|1|0||0|Hardened Root Staff||s1,p8|1
 15259|2|25|20|0|205|133053|1|0||0|Hefty Battlehammer|||2
-2950|2|25|0|0|210|135152|1|0||0|Icicle Rod||i4|1
+2950|2|25|0|0|210|135152|1|0||0|Icicle Rod||i4,O10|1
 911|2|25|20|0|205|133476|1|0||0|Ironwood Treebranch||s8,t2|2
 281296|2|25|0|0|206|135131|2|0||0|Knight's Lance||a7,t5|1
 6631|3|25|20|0|210|135162|1|0||0|Living Root||t2,p12|1
 1461|2|25|20|0|201|135424|1|0||0|Slayer's Battle Axe||a5,s6|2
-15109|2|25|0|256|210|135146|1|0||0|Staff of Soran'ruk|||1
+15109|2|25|0|256|210|135146|1|0||0|Staff of Soran'ruk||F9,D9|1
 23171|3|25|20|0|201|132394|0|0||0|The Axe of Severing||s14|1
 276887|2|24|1|0|205|133045|2|0||0|Big Bad Basher||s4,t6|1
 1455|2|24|19|0|201|135562|1|0||0|Blackrock Champion's Axe||s8|2
-271215|3|24|19|0|210|135144|2|0||0|Coldspire Staff|||1
+271215|3|24|19|0|210|135144|2|0||0|Coldspire Staff||O32|1
 6505|3|24|0|0|210|135141|1|0||0|Crescent Staff||t7,i7,p7|1
 4818|2|24|19|0|208|135329|1|0||0|Executioner's Sword||s8|2
 251533|3|24|0|0|201|132409|2|0||0|Forsaken Greataxe||s8,t4|1
-284704|2|24|19|0|210|135145|2|0||0|Frostbitten Staff||p6|2
+284704|2|24|19|0|210|135145|2|0||0|Frostbitten Staff||p6,O7|2
 251534|3|24|0|0|210|135153|2|0||0|Gnarled Necromancer's Staff||p10|1
 270018|3|24|0|0|205|133052|2|0||0|Hammerbone||s7,p10|1
 15269|2|24|19|0|201|132415|1|0||0|Massive Battle Axe|||2
@@ -9981,7 +9982,7 @@ FGT.GEARDB = {
 3452|2|22|0|0|210|135144|1|0||0|Ceranium Rod||t7|1
 12989|3|22|20|0|206|135128|1|0||0|Gargoyle's Bite||s10|2
 5200|2|22|20|0|206|135130|1|0||0|Impaling Harpoon||a7|1
-1484|3|22|17|0|210|135466|1|0||0|Witching Stave||i8|2
+1484|3|22|17|0|210|135466|1|0||0|Witching Stave||i8,D11|2
 3194|3|21|16|0|205|133476|1|0||0|Black Malice|||2
 16894|2|21|0|0|210|135469|1|0||0|Clear Crystal Rod||t4,i5|1
 271217|3|21|16|0|201|132415|2|0||0|Corpse Chopper|||1
@@ -10129,7 +10130,7 @@ FGT.GEARDB = {
 21351|4|88|60|16|401|132651|1|507||0|Vestments of the Oracle||t23,i26,p15,S36,H36,c1|1
 23220|4|85|60|0|401|132687|0|0||0|Crystal Webbed Robe||t25,i19,S53,H53|1
 23069|4|85|60|400|401|132687|0|0||0|Necro-Knight's Garb||t32,S37,H37|1
-21527|4|77|60|0|401|132672|1|0||0|Darkwater Robes||t17,i17|1
+21527|4|77|60|0|401|132672|1|0||0|Darkwater Robes||t17,i17,O39|1
 21663|4|77|60|0|401|132664|1|0||0|Robes of the Guardian Saint||t20,i22,H70|1
 16931|4|76|60|256|401|132716|0|212||0|Nemesis Robes||t26,i16,p8,S32,H32,c1|1
 16916|4|76|60|128|401|132644|0|210||0|Netherwind Robes||t16,i26,p8,S32,H32,c1|1
@@ -10179,7 +10180,7 @@ FGT.GEARDB = {
 278299|4|65|60|0|401|135021|2|0||0|Robe of Veiled Stars||t21,i13,S12,H37|1
 278236|4|65|60|0|401|132683|2|0||0|Robe of Withered Boughs||t11,i12,S30,H30,h2|1
 280912|4|65|60|16|401|Interface\Icons\inv_robe_cloth_raidpriesthyjalc60_d_01|3|100007||0|Robes of Conviction|||1
-279266|4|65|60|0|401|132658|2|0||0|Robes of Fiery Devastation||t27,i24|2
+279266|4|65|60|0|401|132658|2|0||0|Robes of Fiery Devastation||t27,i24,F26|2
 20033|4|65|0|256|401|132653|1|481||0|Zandalar Demoniac's Robe||t35,S27,H27,h1|1
 20034|4|65|0|128|401|132653|1|482||0|Zandalar Illusionist's Robe||t23,i24,S27,H27,h1|1
 14464|2|64|59|0|401|132680|1|0||0|Elunarian Silk Robes||s5,t12,p21|2
@@ -10200,7 +10201,7 @@ FGT.GEARDB = {
 13080|3|63|58|0|401|132643|1|0||0|Widow's Clutch||t10,i24,p15|1
 13314|4|62|57|0|401|132653|1|0||0|Alanna's Embrace||t20,i20,p20,S20,H20|1
 10215|2|62|57|0|401|132671|1|0||0|Elegant Robes|||2
-14340|3|62|57|0|401|132687|1|0||0|Freezing Lich Robes||t15|1
+14340|3|62|57|0|401|132687|1|0||0|Freezing Lich Robes||t15,O43|1
 18532|3|62|57|0|401|132670|1|0||0|Mindsurge Robe||t12,i13|1
 18385|3|62|57|0|401|132692|1|0||0|Robe of Everlasting Night||t11,i13,p5,S27,H27|1
 14152|4|62|57|31360|401|132679|1|0||0|Robe of the Archmage||i12,S40,H40,c1|1
@@ -10208,7 +10209,7 @@ FGT.GEARDB = {
 14154|4|62|57|31248|401|132672|1|0||0|Truefaith Vestments||t14,H73|1
 8290|2|61|56|0|401|132670|1|0||0|Arcane Robe||t7,p23|2
 14317|2|61|56|0|401|132669|1|0||0|Celestial Silk Robes|||2
-14106|2|61|56|0|401|132650|1|0||0|Felcloth Robe||t7|2
+14106|2|61|56|0|401|132650|1|0||0|Felcloth Robe||t7,D36|2
 18486|3|61|56|0|401|132645|1|0||0|Mooncloth Robe||t12,i25,p12|2
 14626|3|61|56|0|401|132684|1|122||0|Necropile Robe||t22,i12,p12,S8,H8|1
 14303|2|60|55|0|401|132679|1|0||0|Bonecaster's Shroud|||2
@@ -10223,7 +10224,7 @@ FGT.GEARDB = {
 272722|3|60|55|128|401|132670|2|343||0|Premier Silk Raiment||t25,i10,S14,H14|1
 272634|3|60|55|16|401|132716|2|2072||0|Premier Silken Tunic||t25,i10,p6,S9,H26|1
 272816|3|60|55|16|401|132652|2|344||0|Premier Voidcloth Robes||t26,i11,S14,H14|1
-18450|2|60|55|0|401|132665|1|0||0|Robe of Combustion||i17|1
+18450|2|60|55|0|401|132665|1|0||0|Robe of Combustion||i17,F26|1
 11924|3|60|55|0|401|132657|1|0||0|Robes of the Royal Crown||t19,i12,p10,S18,H18|1
 226944|4|60|0|128|401|132666|1|1671||0|Sorcerer's Chest||t14,i25,p9,S16,H16|1
 22069|4|60|0|0|401|132666|1|517||0|Sorcerer's Robes||t14,i25,p9,S16,H16|1
@@ -10238,7 +10239,7 @@ FGT.GEARDB = {
 280057|3|59|54|0|401|132666|2|0||0|Robes of Dark Summons||t14,S21,H21,h2|1
 10178|2|58|53|0|401|132658|1|0||0|Mystical Robe|||2
 14297|2|57|52|0|401|132676|1|0||0|Arachnidian Robes|||2
-14136|3|57|52|0|401|132690|1|0||0|Robe of Winter Night||i12|2
+14136|3|57|52|0|401|132690|1|0||0|Robe of Winter Night||i12,O40,D40|2
 8252|2|56|51|0|401|132666|1|0||0|Imperial Red Robe||t6,p21|2
 14284|2|56|51|0|401|132687|1|0||0|Opulent Robes|||2
 276745|3|55|50|0|401|132661|2|0||0|Beastbond Robe||i16,p16|1
@@ -10249,16 +10250,16 @@ FGT.GEARDB = {
 14445|2|54|49|0|401|132642|1|0||0|Venomshroud Silk Robes||t20,p11|2
 9943|2|53|48|0|401|132664|1|0||0|Abjurer's Robe|||2
 11747|3|53|48|0|402|132648|1|0||0|Flamestrider Robes||t5,i6,p16,S20,H20|1
-282633|3|53|48|0|401|132658|2|0||0|Mastrogonde's Sinister Gown||t12,i12,p17|1
+282633|3|53|48|0|401|132658|2|0||0|Mastrogonde's Sinister Gown||t12,i12,p17,D11|1
 17050|3|52|47|0|401|132645|1|0||0|Chan's Imperial Robes||t20,i10,p10|2
 14275|2|52|47|0|401|132670|1|0||0|Gaea's Raiment|||2
-20530|3|52|0|0|401|132651|1|0||0|Robes of Servitude||t15,i10|1
+20530|3|52|0|0|401|132651|1|0||0|Robes of Servitude||t15,i10,F23,D23|1
 13858|2|52|47|0|401|132645|1|0||0|Runecloth Robe||i17,p11|2
 14265|2|51|46|0|401|132643|1|0||0|Bloodwoven Wraps|||2
-13868|2|51|46|0|401|132644|1|0||0|Frostweave Robe||p11|2
+13868|2|51|46|0|401|132644|1|0||0|Frostweave Robe||p11,O24|2
 12542|3|51|46|0|401|132681|1|0||0|Funeral Pyre Vestment||t13,i13,p13|2
 8113|2|51|46|0|401|132642|1|0||0|Hibernal Robe||t4,i20|2
-17741|3|51|46|0|401|132656|1|0||0|Nature's Embrace|||1
+17741|3|51|46|0|401|132656|1|0||0|Nature's Embrace||L29|1
 7518|2|50|45|0|401|132645|1|0||0|Gossamer Robe|||2
 4989|2|50|0|0|401|132670|1|0||0|Mage Dragon Robe||s7,p18|1
 19129|2|49|0|0|401|132657|1|0||0|Everglowing Robe||i11,p11,S13,H13|1
@@ -10270,12 +10271,12 @@ FGT.GEARDB = {
 14244|2|46|41|0|401|132677|1|0||0|Darkmist Wraps|||2
 6427|2|46|41|0|401|132644|1|0||0|Mistscape Robe||t3,p18|2
 281666|2|46|41|0|401|132658|2|0||0|Robes of the Blind Cultist||p11,S16|2
-10042|2|45|40|0|401|132666|1|0||0|Cindercloth Robe|||2
+10042|2|45|40|0|401|132666|1|0||0|Cindercloth Robe||F27|2
 7468|2|45|40|0|401|132677|1|0||0|Regal Robe|||2
 10762|3|44|39|0|401|132658|1|0||0|Robes of the Lich||t20,i10|1
 14425|2|44|39|0|401|132650|1|0||0|Silksand Wraps||i16,p5|2
 8200|2|43|38|0|402|132666|1|0||0|Big Voodoo Robe||i14,p9|2
-10004|2|43|38|0|401|132679|1|0||0|Shadoweave Robe||p7|2
+10004|2|43|38|0|401|132679|1|0||0|Shadoweave Robe||p7,D21|2
 9884|2|43|38|0|401|132664|1|0||0|Sorcerer Robe|||2
 10001|2|42|37|0|401|132654|1|0||0|Black Mageweave Robe||i8,p14|2
 14234|2|42|37|0|401|132666|1|0||0|Embersilk Robes|||2
@@ -10286,7 +10287,7 @@ FGT.GEARDB = {
 274941|2|40|0|0|401|132665|2|0||0|Bristle Hills Mystic Robe||i11,S12,H12|1
 4746|2|40|0|0|401|132660|1|0||0|Doomsayer's Robe||p20|1
 274946|2|40|0|0|401|132665|2|0||0|Gnollblood Robe||p11,S11,H11|1
-2231|2|40|0|0|401|132666|1|0||0|Inferno Robe|||1
+2231|2|40|0|0|401|132666|1|0||0|Inferno Robe||F23|1
 4120|2|40|0|0|401|132660|1|0||0|Robe of Crystal Waters||t8,i10,p9|1
 1716|3|40|35|0|401|132658|1|0||0|Robe of the Magi||i6,p5,S22,H22|2
 7430|2|40|35|0|401|132666|1|0||0|Twilight Robe|||2
@@ -10443,12 +10444,12 @@ FGT.GEARDB = {
 12794|3|63|57|0|204|133041|1|0||0|Masterwork Stormhammer|||2
 22384|4|63|58|0|204|133045|1|0||0|Persuader||h1,c1|2
 12709|3|63|58|0|215|135343|1|0||0|Pip's Skinner|||1
-13349|3|63|58|0|204|133482|1|0||0|Scepter of the Unholy||t5|1
+13349|3|63|58|0|204|133482|1|0||0|Scepter of the Unholy||t5,D19|1
 6622|3|63|58|0|207|135349|1|0||0|Sword of Zeal|||2
 15220|2|62|57|0|207|135346|1|0||0|Battlefell Sabre|||2
 22332|3|62|57|0|207|135326|1|0||0|Blade of Necromancy||t4,c1|1
 284101|3|62|57|0|207|135302|2|2130||0|Blade of Senseless Slaughter||a4,s11,t5|1
-18372|3|62|57|0|215|135654|1|0||0|Blade of the New Moon||t5|1
+18372|3|62|57|0|215|135654|1|0||0|Blade of the New Moon||t5,D19|1
 20723|2|62|0|0|200|134709|1|0||0|Brann's Trusty Pick||s11|1
 279513|4|62|57|0|215|135430|2|0||0|Dream's Divide||t11,i7,h1|2
 20666|3|62|57|0|204|133051|0|0||1|Hardened Steel Warhammer||t10,i6,H11|1
@@ -10563,7 +10564,7 @@ FGT.GEARDB = {
 15234|2|40|35|0|200|132394|1|0||0|Greater Scythe|||2
 280607|3|40|1|0|213|135600|2|0||0|Lightning's Grasp||i6|1
 270070|2|40|0|0|215|135651|2|0||0|Madman's Blade||p7|1
-286649|3|40|35|0|215|135656|2|0||0|Tidebound Dagger||i7,p6|1
+286649|3|40|35|0|215|135656|2|0||0|Tidebound Dagger||i7,p6,O56|1
 280605|3|40|1|0|213|135606|2|0||0|Tidebringer's Claw||t5|1
 6804|2|40|0|0|204|133042|1|0||0|Windstorm Hammer||s4,t5|1
 7714|3|39|34|0|215|135643|1|0||0|Hypnotic Blade||i8,p3,S9,H9|1
@@ -10584,7 +10585,7 @@ FGT.GEARDB = {
 23168|3|35|30|0|215|135643|0|0||0|Scorn's Focal Dagger||S9,H9|1
 9446|3|34|29|0|207|135340|1|0||0|Electrocutioner Leg|||1
 4126|2|34|0|0|200|132415|1|0||0|Guerrilla Cleaver||a3,t4|1
-2816|3|33|28|0|204|133482|1|0||0|Death Speaker Scepter||p1,H11|1
+2816|3|33|28|0|204|133482|1|0||0|Death Speaker Scepter||p1,H11,D7|1
 7752|3|33|28|0|204|133054|1|0||0|Dreamslayer||s7,p3|2
 15225|2|33|28|0|204|133045|1|0||0|Sequoia Hammer|||2
 273053|3|33|28|0|215|133723|2|0||0|Tendonscraper Dagger||t5|1
@@ -10759,10 +10760,10 @@ FGT.GEARDB = {
 19312|4|65|60|0|400|133941|1|0||1|Lei of the Lifegiver||H53|1
 15942|2|65|60|0|400|135144|1|0||0|Master's Rod|||2
 19315|4|65|60|0|400|133749|1|0||1|Therazane's Touch||S33,H33|1
-19308|4|65|60|0|400|133733|1|0||1|Tome of Arcane Domination|||1
-19311|4|65|60|0|400|133741|1|0||1|Tome of Fiery Arcana|||1
-19309|4|65|60|0|400|133738|1|0||1|Tome of Shadow Force||t8|1
-19310|4|65|60|0|400|133743|1|0||1|Tome of the Ice Lord||i9|1
+19308|4|65|60|0|400|133733|1|0||1|Tome of Arcane Domination||M34|1
+19311|4|65|60|0|400|133741|1|0||1|Tome of Fiery Arcana||F40|1
+19309|4|65|60|0|400|133738|1|0||1|Tome of Shadow Force||t8,D34|1
+19310|4|65|60|0|400|133743|1|0||1|Tome of the Ice Lord||i9,O34|1
 15968|2|64|59|0|400|134337|1|0||0|Elunarian Sphere||a2,t3,i14|2
 15941|2|64|59|0|400|135467|1|0||0|High Councillor's Scepter|||2
 13353|4|63|58|0|400|133738|1|0||0|Book of the Dead||t8,i15,p10|1
@@ -10792,7 +10793,7 @@ FGT.GEARDB = {
 18602|3|60|0|256|400|133738|1|0||1|Tome of Sacrifice||t8|1
 276336|2|60|0|0|400|134337|2|0||0|Yashiro's Spirit Bead||p12,S5,H15|1
 15939|2|59|54|0|400|135466|1|0||0|Councillor's Scepter|||2
-18672|2|59|54|0|400|134337|1|0||0|Elemental Ember||t10|2
+18672|2|59|54|0|400|134337|1|0||0|Elemental Ember||t10,F13|2
 275671|2|59|0|0|400|134743|2|0||0|Field Agent Beverage||p4|1
 13261|3|59|54|0|400|135471|1|0||0|Globe of D'sak||t5,i16|1
 15967|2|59|54|0|400|135464|1|0||0|Highborne Star||a3,t6,i11|2
@@ -10816,7 +10817,7 @@ FGT.GEARDB = {
 10709|2|55|0|0|400|134337|1|0||0|Pyrestone Orb||p13|1
 10796|3|54|49|0|400|134335|1|0||0|Drakestone||S7,H7|1
 11870|2|54|0|0|400|133731|1|0||0|Oblivion Orb||t4,p11|1
-18762|3|54|0|0|400|134430|1|0||0|Shard of the Green Flame||t12|1
+18762|3|54|0|0|400|134430|1|0||0|Shard of the Green Flame||t12,F16|1
 15966|2|54|49|0|400|134125|1|0||0|Venomshroud Orb||t5,p10|2
 9944|2|53|48|0|400|134125|1|0||0|Abjurer's Crystal|||2
 17737|3|53|48|0|400|134333|1|0||0|Cloud Stone||i10,p10|1
@@ -10829,7 +10830,7 @@ FGT.GEARDB = {
 282088|2|52|47|0|400|134337|2|0||0|Heart of Smoldar||t8,S5,H16|2
 276904|2|52|1|0|400|4672181|2|0||0|Shimmerwine Spirits||i6,p9|1
 10708|2|52|0|0|400|133729|1|0||0|Skullspell Orb||i12|1
-19989|3|52|0|0|400|133743|1|0||0|Tome of Devouring Shadows|||1
+19989|3|52|0|0|400|133743|1|0||0|Tome of Devouring Shadows||D20|1
 13030|3|51|46|0|400|133727|1|0||0|Basilisk Bone|||2
 15982|2|51|46|0|400|135150|1|0||0|Bloodwoven Rod|||2
 19115|2|51|0|0|400|134799|1|0||0|Flask of Forest Mojo||i8,S9,H9|1
@@ -10848,8 +10849,8 @@ FGT.GEARDB = {
 277259|3|45|40|0|400|134799|2|0||0|Fermented Restoration Potion||t12,p5|1
 11859|2|45|0|0|400|134104|1|0||0|Jademoon Orb||t3,i4,p8|1
 7555|2|45|40|0|400|135464|1|0||0|Regal Star|||2
-277260|3|45|40|0|400|135432|2|0||0|Researcher's Night Light||t12|1
-287016|3|45|40|0|400|134336|2|0||0|Shadow-Seer Orb||t9|2
+277260|3|45|40|0|400|135432|2|0||0|Researcher's Night Light||t12,F7|1
+287016|3|45|40|0|400|134336|2|0||0|Shadow-Seer Orb||t9,D13|2
 277980|2|44|1|0|400|133718|2|0||0|Ogre Bone||t8,i4|1
 11262|3|44|0|0|400|134333|1|0||0|Orb of Lorica||i6,p11|1
 6803|3|44|0|0|400|135138|1|0||0|Prophetic Cane||t5,i12|1
@@ -10859,7 +10860,7 @@ FGT.GEARDB = {
 9882|2|43|38|0|400|134333|1|0||0|Sorcerer Sphere|||2
 272089|3|43|38|0|400|133738|2|0||0|Tome of the Darkspear Prophecy|Requires Revered with Darkspear Raiders|t12,i5,S4,H4|1
 4125|2|43|0|0|400|134333|1|0||0|Tranquil Orb||t4,p8|1
-13029|3|43|38|0|400|134336|1|0||0|Umbral Crystal||t5|2
+13029|3|43|38|0|400|134336|1|0||0|Umbral Crystal||t5,D17|2
 279880|3|42|1|0|400|133642|2|0||0|Ancient Voodoo Pouch||i9,S5|1
 15979|2|42|37|0|400|135165|1|0||0|Embersilk Stave|||2
 9627|2|42|0|0|400|134249|1|0||0|Explorer's League Lodestar||t7,p6|1
@@ -10871,8 +10872,8 @@ FGT.GEARDB = {
 7749|2|41|0|0|400|134335|1|0||0|Omega Orb||S11,H11|1
 4984|2|41|0|0|400|133729|1|0||0|Skull of Impending Doom||i7|1
 7515|3|40|0|31360|400|134335|1|0||0|Celestial Orb||i3,S13,H13|1
-15108|3|40|0|31488|400|134335|1|0||0|Orb of Dar'Orahil||i5|1
-15107|3|40|0|31488|400|134335|1|0||0|Orb of Noh'Orahil||i5|1
+15108|3|40|0|31488|400|134335|1|0||0|Orb of Dar'Orahil||i5,D14|1
+15107|3|40|0|31488|400|134335|1|0||0|Orb of Noh'Orahil||i5,F14|1
 7556|2|40|35|0|400|134336|1|0||0|Twilight Orb|||2
 283254|2|39|34|0|400|134337|2|0||0|Heart of Alterac||t7,i5|2
 15963|2|39|34|0|400|135157|1|0||0|Stonecloth Branch||s3,t8|2
@@ -10881,25 +10882,25 @@ FGT.GEARDB = {
 15918|2|38|33|0|400|134336|1|0||0|Conjurer's Sphere|||2
 7685|3|38|33|0|400|134334|1|0||0|Orb of the Forgotten Seer||S12,H12|1
 276898|3|38|1|0|400|133733|2|0||0|Salve and Salvation||p9,S3,H9|1
-1992|3|38|33|0|400|133731|1|0||0|Swampchill Fetish|||2
+1992|3|38|33|0|400|133731|1|0||0|Swampchill Fetish||O11,D11|2
 15929|2|37|32|0|400|134336|1|0||0|Nightsky Orb||t2,i6,p3|2
 15977|2|37|32|0|400|134333|1|0||0|Vital Orb|||2
-279838|2|36|1|0|400|135466|2|0||0|Arcane Infused Rod|||1
+279838|2|36|1|0|400|135466|2|0||0|Arcane Infused Rod||M11|1
 15976|2|36|31|0|400|135474|1|0||0|Thistlefur Branch|||2
 7609|2|35|30|0|400|135144|1|0||0|Elder's Amber Stave|||2
 273052|3|35|30|0|400|134336|2|0||0|Ponderous Orb||i2,p8,S4,H11|1
-2565|3|35|30|0|400|135124|1|0||0|Rod of Molten Fire|||2
+2565|3|35|30|0|400|135124|1|0||0|Rod of Molten Fire||F13|2
 15935|2|34|29|0|400|135139|1|0||0|Durable Rod|||2
 15962|2|33|28|0|400|135145|1|0||0|Satyr's Rod||a1,i6,p2|2
 7344|2|33|0|0|400|135142|1|0||0|Torch of Holy Flame||p5|1
 15934|2|32|27|0|400|135154|1|0||0|Sage's Stave|||2
-2944|2|31|26|0|400|134336|1|0||1|Cursed Eye of Paleth|||1
+2944|2|31|26|0|400|134336|1|0||1|Cursed Eye of Paleth||D10|1
 2943|2|31|0|0|400|134335|1|0||0|Eye of Paleth||H13|1
 281306|2|31|0|0|400|133733|2|0||0|Flamescarred Spellbook||t2,p5|1
 15975|2|31|26|0|400|135467|1|0||0|Raincaller Scepter|||2
 273027|3|31|26|0|400|136017|2|0||0|Raptor's Gaze||t4,i4,S8,H8|1
 15928|2|31|26|0|400|135469|1|0||0|Silver-thread Rod||t3,p5|2
-285192|2|30|25|0|400|135432|2|0||0|Kobold Firestarter||t4|2
+285192|2|30|25|0|400|135432|2|0||0|Kobold Firestarter||t4,F6|2
 249394|3|30|25|0|400|1769010|2|0||0|Orb of Mystic Insight||i6,S7,H7|1
 249395|3|30|25|0|400|134336|2|0||0|Orb of Souls||p6,S4,H13|1
 4837|2|30|25|0|400|133438|1|0||0|Strength of Will||p6|2
@@ -10908,7 +10909,7 @@ FGT.GEARDB = {
 281318|2|29|0|0|400|133939|2|0||0|Bouquet of Auberdine Flowers||t4,i4|1
 9800|2|29|24|0|400|134333|1|0||0|Ivy Orb|||2
 4836|2|28|23|0|400|133434|1|0||0|Fireproof Orb|||2
-13031|3|28|23|0|400|134333|1|0||0|Orb of Mistmantle||p4,H9|2
+13031|3|28|23|0|400|134333|1|0||0|Orb of Mistmantle||p4,H9,D6|2
 15947|2|28|23|0|400|135160|1|0||0|Sanguine Star||t4,p4|2
 286541|2|27|22|0|400|132791|2|0||0|Bael'dun Tankard||t3,p4|2
 15927|2|27|22|0|400|134123|1|0||0|Bright Sphere||i4,p2|2
@@ -10920,14 +10921,14 @@ FGT.GEARDB = {
 274743|3|25|20|0|400|133000|2|0||0|Defective Samophlange|Requires Honored with Ratchet|i5,p5|1
 5323|2|25|0|0|400|134249|1|0||0|Everglow Lantern||p3|1
 281294|2|25|0|0|400|134743|2|0||0|Expended Apothecary Vial||i3,p3|1
-6898|2|25|0|31488|400|134335|1|0||0|Orb of Soran'ruk|||1
+6898|2|25|0|31488|400|134335|1|0||0|Orb of Soran'ruk||F4,D4|1
 7558|2|25|20|0|400|135466|1|0||0|Shimmering Stave|||2
 1131|2|25|0|0|400|133729|1|0||0|Totem of Infliction|||1
 284668|2|24|19|0|400|134860|2|0||0|Apothecary's Concoction|||2
 15972|2|24|19|0|400|132795|1|0||0|Ritual Stein|||2
 15912|2|23|18|0|400|135467|1|0||0|Buccaneer's Orb|||2
 15946|2|23|18|0|400|134121|1|0||0|Mystic's Sphere||t2,p3|2
-2879|3|22|17|0|400|135466|1|0||1|Antipodean Rod|||2
+2879|3|22|17|0|400|135466|1|0||1|Antipodean Rod||F6,O6|2
 273137|3|22|17|0|400|1063033|2|0||0|Skum's Bucket||t3,S3,H10|1
 1172|2|21|0|0|400|135432|1|0||0|Grayson's Torch||p4|1
 281291|3|21|0|0|400|134333|2|0||0|Mathystra Channeling Orb||t3,i5|1
@@ -10935,7 +10936,7 @@ FGT.GEARDB = {
 7608|2|21|16|0|400|132791|1|0||0|Seer's Fine Stein||i3,p1|2
 15971|2|20|15|0|400|135225|1|0||0|Aboriginal Rod|||2
 15206|2|20|0|0|400|135466|1|0||0|Jadefinger Baton||t2,p2|1
-5183|3|20|15|0|400|134336|1|0||0|Pulsating Hydra Heart||t2|2
+5183|3|20|15|0|400|134336|1|0||0|Pulsating Hydra Heart||t2,F7|2
 6341|2|19|14|0|400|134249|1|0||0|Eerie Stable Lantern||t3|1
 11855|2|19|0|0|400|134520|1|0||0|Tork Wrench||s2,i2|1
 7554|2|19|14|0|400|135139|1|0||0|Willow Branch|||2
@@ -11052,7 +11053,7 @@ FGT.GEARDB = {
 20599|4|71|60|0|218|135540|0|0||1|Polished Ironwood Crossbow||t5,A24|1
 17072|4|70|60|0|203|135618|0|0||0|Blastershot Launcher||t6,c1|1
 278957|4|70|60|0|218|7826351|2|0||0|Buriza-Do Kyanon||a8|1
-19130|4|70|60|0|219|135463|0|0||0|Cold Snap||i7|1
+19130|4|70|60|0|219|135463|0|0||0|Cold Snap||i7,O20|1
 19435|4|70|60|0|219|135468|0|0||0|Essence Gatherer||t5,i7|1
 278667|4|70|60|0|219|7816757|2|0||0|Sorrow's Reflection||t4,S8,H24,c1|1
 278226|4|70|60|0|219|7956964|2|0||0|Wand of Forgotten Wails||t5,i7,S14,H14|1
@@ -11077,8 +11078,8 @@ FGT.GEARDB = {
 17077|4|63|58|0|219|135150|0|0||0|Crimson Shocker||i10|1
 280020|3|63|58|0|203|135613|2|0||0|Deep Jungle Rifle||t5,A14|1
 22408|3|63|58|0|219|135469|1|0||0|Ritssyn's Wand of Bad Mojo||t4,S11,H11|1
-280031|3|63|58|0|219|135466|2|0||0|Sparklance Wand||p4|1
-19108|3|63|0|0|219|135463|1|0||0|Wand of Biting Cold|||1
+280031|3|63|58|0|219|135466|2|0||0|Sparklance Wand||p4,M7|1
+19108|3|63|0|0|219|135463|1|0||0|Wand of Biting Cold||O16|1
 13938|3|62|57|0|219|133732|1|0||0|Bonecreeper Stylus||i4,S11,H11|1
 18761|3|62|57|0|219|135474|1|0||0|Oblivion's Touch||i11|1
 20672|3|62|57|0|219|135474|0|0||0|Sparkling Crystal Wand||i9,S5,H5|1
@@ -11102,7 +11103,7 @@ FGT.GEARDB = {
 18460|2|60|55|0|203|135616|1|0||0|Unsophisticated Hand Cannon||s8|1
 12651|3|59|54|0|218|135533|1|0||0|Blackcrow||a3,h1|1
 287036|3|59|54|0|219|135469|2|0||0|Satyr's Touch||t9|2
-18338|3|59|54|0|219|135464|1|0||0|Wand of Arcane Potency|||2
+18338|3|59|54|0|219|135464|1|0||0|Wand of Arcane Potency||M16|2
 275296|2|58|0|0|203|135613|2|0||0|Deadwood Boomstick||t6,A8|1
 2099|4|58|53|0|203|135618|1|0||0|Dwarven Hand Cannon|||2
 275837|2|58|0|0|219|135473|2|0||0|Felflick's Fire Flicker||S8,H8|1
@@ -11112,7 +11113,7 @@ FGT.GEARDB = {
 13004|3|58|53|0|219|135473|1|0||0|Torch of Austen|||2
 276332|2|57|0|0|218|135536|2|0||0|Abigail's Hope||s5,t6|1
 15281|2|57|52|0|219|135147|1|0||0|Glowstar Rod|||2
-13396|3|57|52|0|219|133729|1|0||0|Skul's Ghastly Touch|||1
+13396|3|57|52|0|219|133729|1|0||0|Skul's Ghastly Touch||D14|1
 280083|3|57|52|0|203|135612|2|0||0|Truesight Rifle||t4,A8|1
 22254|3|57|52|0|219|135464|1|0||0|Wand of Eternal Light||i6,H9|1
 15324|2|56|51|0|203|135610|1|0||0|Burnside Rifle|||2
@@ -11126,11 +11127,11 @@ FGT.GEARDB = {
 249232|2|54|49|0|219|135467|2|0||0|Lesser Eternal Wand||S8,H8|2
 11629|3|53|48|0|203|135616|1|0||0|Houndmaster's Rifle||a3|1
 17717|3|53|48|0|203|135614|1|0||0|Megashot Rifle||A19|1
-11748|3|53|48|0|219|135150|1|0||0|Pyric Caduceus|||1
+11748|3|53|48|0|219|135150|1|0||0|Pyric Caduceus||F13|1
 15280|2|53|48|0|219|135468|1|0||0|Wizard's Hand|||2
 15995|2|52|47|0|203|135616|1|0||0|Thorium Rifle||A17|2
 276735|3|52|47|0|219|135463|2|0||0|Tidesong Wand||t3,i4|1
-20082|3|52|0|0|219|135471|1|0||0|Woestave||t3|1
+20082|3|52|0|0|219|135471|1|0||0|Woestave||t3,D11|1
 15279|2|51|46|0|219|135469|1|0||0|Ivory Wand|||2
 17745|3|51|46|0|219|135466|1|0||0|Noxious Shooter||t7|1
 282020|2|51|46|0|219|135465|2|0||0|Stonegaze Wand||t6,H7|2
@@ -11165,22 +11166,22 @@ FGT.GEARDB = {
 13138|3|42|37|0|203|135617|1|0||0|The Silencer||A14|2
 249144|2|42|37|0|219|135465|2|0||0|Twisted Nether Wand||S6,H6|2
 5215|2|41|36|0|219|135473|1|0||0|Ember Wand|||2
-23177|3|41|36|0|219|135474|0|0||0|Lady Falther'ess' Finger|||1
+23177|3|41|36|0|219|135474|0|0||0|Lady Falther'ess' Finger||D10|1
 10508|2|41|36|0|203|135616|1|0||0|Mithril Blunderbuss||a5|2
 5249|2|40|0|0|219|135473|1|0||0|Burning Sliver|||1
 6806|2|40|0|0|219|135466|1|0||0|Dancing Flame|||1
 274604|3|40|35|0|203|135612|2|0||0|Frosty Blunderbuss||t4,A10|1
 4547|2|40|0|0|219|135464|1|0||0|Gnomish Zapper|||1
 5253|2|40|0|0|219|135473|1|0||0|Goblin Igniter|||1
-7514|3|40|0|128|219|135467|1|0||0|Icefury Wand||i3|1
-274919|2|40|0|0|219|135471|2|0||0|Neophyte's Wand|||1
-11263|3|40|0|128|219|135469|1|0||0|Nether Force Wand||i3|1
+7514|3|40|0|128|219|135467|1|0||0|Icefury Wand||i3,O9|1
+274919|2|40|0|0|219|135471|2|0||0|Neophyte's Wand||D7|1
+11263|3|40|0|128|219|135469|1|0||0|Nether Force Wand||i3,M9|1
 10766|3|40|35|128|219|135465|1|0||0|Plaguerot Sprig|||1
-7513|3|40|0|128|219|135471|1|0||0|Ragefire Wand||i3|1
+7513|3|40|0|128|219|135471|1|0||0|Ragefire Wand||i3,F9|1
 4127|2|40|0|0|203|135611|1|0||0|Shrapnel Blaster|||1
 13038|3|40|35|0|218|135533|1|0||0|Swiftwind||a7|2
-287004|3|40|35|0|219|135467|2|0||0|Touch of the Depths||i5|2
-10572|3|39|34|128|219|135463|1|0||0|Freezing Shard|||2
+287004|3|40|35|0|219|135467|2|0||0|Touch of the Depths||i5,O5|2
+10572|3|39|34|128|219|135463|1|0||0|Freezing Shard||O10|2
 5247|2|39|0|0|219|135144|1|0||0|Rod of Sorrow|||1
 15322|2|39|34|0|203|135610|1|0||0|Smoothbore Gun|||2
 274293|3|39|34|0|218|135536|2|0||0|Spellsever Crossbow||A8|1
@@ -11251,7 +11252,7 @@ FGT.GEARDB = {
 5207|2|20|15|0|219|135469|1|0||0|Opaque Wand|||2
 15205|2|20|0|0|203|135613|1|0||0|Owlsight Rifle|||1
 5309|2|20|0|0|203|135613|1|0||0|Privateer Musket|||1
-281925|2|20|15|0|219|135473|2|0||0|Whelpfire Wand|||2
+281925|2|20|15|0|219|135473|2|0||0|Whelpfire Wand||F3|2
 3567|2|19|0|0|203|135610|1|0||0|Dwarven Fishing Pole|||1
 6255|2|19|14|0|203|135614|0|0||0|Fishing Pole (JEFFTEST)|||2
 3040|2|19|14|0|203|135610|1|0||0|Hunter's Muzzle Loader|||2
@@ -11410,7 +11411,7 @@ FGT.GEARDB = {
 13359|3|63|58|0|403|133071|4|0||0|Crown of Tyranny||t25,A40,c1|1
 18526|3|63|58|0|401|132767|4|0||0|Crown of the Ogre King||t12,i16,p11,c1|1
 12587|3|63|58|0|402|133148|4|0||0|Eye of Rend||s15,t17,c1|1
-18718|3|63|58|0|404|133078|4|0||0|Grand Crusader's Helm||s16,t16,p10|1
+18718|3|63|58|0|404|133078|4|0||0|Grand Crusader's Helm||s16,t16,p10,L17|1
 22411|3|63|58|0|404|133069|4|0||0|Helm of the Executioner||s15,t23,h1|1
 22302|3|63|58|400|401|133132|1|520||0|Ironweave Cowl||t24,i15,S11,H11|1
 16428|3|63|58|4|403|133123|4|0|A|1|Lieutenant Commander's Chain Helmet|Requires PvP rank 10|a15,t24,i10,A12|1
@@ -11445,7 +11446,7 @@ FGT.GEARDB = {
 12185|3|60|0|0|405|133168|4|0||0|Bloodsail Admiral's Hat|||1
 18479|2|60|55|0|403|133090|4|0||0|Carrion Scorpid Helm||t14,S18,H18,h1|1
 18480|2|60|55|0|404|133125|4|0||0|Scarab Plate Helm||t10,i17,S7,H22|1
-12604|3|60|55|0|401|132768|4|0||0|Starfire Tiara||i10,p10|1
+12604|3|60|55|0|401|132768|4|0||0|Starfire Tiara||i10,p10,M37|1
 12960|3|60|55|0|402|133126|1|0||0|Tribal War Feathers||t12,i15,S11,H33|1
 12633|3|60|55|0|404|133111|1|0||0|Whitesoul Helm||i15,p15,S12,H35|2
 18727|3|59|54|0|401|133153|4|0||0|Crimson Felt Hat||t8,i10,p10,S30,H30|1
@@ -11480,7 +11481,7 @@ FGT.GEARDB = {
 10782|2|51|0|0|401|133140|4|0||0|Hakkari Shroud||t15,S17,H17|1
 10630|3|51|46|0|401|132767|4|0||0|Soulcatcher Halo||i25,S6,H18|2
 8208|2|50|45|0|403|133122|4|0||0|Tough Scorpid Helm||a14,i14|2
-9470|3|49|44|0|401|132482|4|0||0|Bad Mojo Mask||i21|1
+9470|3|49|44|0|401|132482|4|0||0|Bad Mojo Mask||i21,D20|1
 9479|3|49|44|0|402|132266|4|0||0|Embrace of the Lycan||s8,t16,p5,A32|1
 9534|3|49|0|0|402|133135|4|0||0|Engineer's Guild Headpiece||p22,S10,H29|1
 17776|2|49|0|0|402|133137|4|0||0|Sprightring Helm||a11,t16|1
@@ -11533,7 +11534,7 @@ FGT.GEARDB = {
 2721|3|32|27|0|401|133118|1|0||0|Holy Shroud||p6,S11,H33|2
 7050|2|32|27|0|401|133693|4|0||0|Silk Headband||t8,S9,H9|2
 3392|2|31|26|0|402|133077|4|0||0|Ringed Helm||t9,p8|2
-7048|2|29|24|0|401|133131|4|0||0|Azure Silk Hood||t8|2
+7048|2|29|24|0|401|133131|4|0||0|Azure Silk Hood||t8,O10|2
 ]==],
         [2] = [==[
 18205|4|68|60|0|400|132501|4|261||0|Eskhandar's Collar||t12,A22,c1|1
@@ -11546,11 +11547,12 @@ FGT.GEARDB = {
 13141|3|63|58|0|400|133296|4|0||0|Tooth of Gnarr||t7,i11,S5,H15|1
 18723|3|62|57|0|400|133288|1|0||0|Animated Chain Necklace||t8,p7,S11,H33|1
 18678|3|62|57|0|400|133290|4|0||0|Tempestria's Frozen Necklace||t8,i5|2
-18691|3|61|56|0|400|133293|1|0||0|Dark Advisor's Pendant||t9,i8|1
+18691|3|61|56|0|400|133293|1|0||0|Dark Advisor's Pendant||t9,i8,D20|1
 18397|3|61|56|0|400|133294|4|0||0|Elder Magus Pendant||i10,p7,S7,H7|1
 12929|3|61|56|0|400|133292|4|0||0|Emberfury Talisman||t8,S6,H6,c1|1
 13960|3|61|56|0|400|134335|4|0||0|Heart of the Fiend||t10,p10,S7,H22|1
 22403|3|61|56|0|400|133297|1|0||0|Nacreous Shell Necklace||t7,i8,S9,H9,h1|1
+18728|3|60|55|0|400|133298|1|0||0|Anastari Heirloom||t15,D11|1
 15856|3|60|0|0|400|133298|4|0||0|Archlight Talisman||t8,i10,S12,H12|1
 13212|3|60|55|0|400|132503|1|0||0|Halycon's Spiked Collar||t7,A20|1
 11933|3|60|55|0|400|134131|1|0||0|Imperial Jewel||t8,A32|1
@@ -11560,6 +11562,7 @@ FGT.GEARDB = {
 12059|3|58|0|0|400|133278|1|0||0|Conqueror's Medallion||a5,s10,t11,p6|1
 18317|3|58|53|0|400|133290|1|0||0|Tempest Talisman||i6,p6,S2,H7,c1|1
 11196|2|57|0|0|400|133294|4|0||0|Mindburst Medallion||i6,p5,S6,H6|1
+18289|3|56|51|0|400|133296|1|0||0|Barbed Thorn Necklace||t7,i6,N21|2
 10829|3|56|51|0|400|133279|4|0||0|Dragon's Eye||p15,S4,H13|1
 11755|3|56|51|0|400|133684|1|0||0|Verek's Collar||s6,t7,d28|1
 17707|3|54|49|0|400|135227|4|0||0|Gemshard Heart||t10,i9,S5,H15|1
@@ -11617,8 +11620,9 @@ FGT.GEARDB = {
 22412|3|63|58|0|401|135033|1|0||0|Thuzadin Mantle||t11,i18,S15,H15|1
 18384|3|62|57|0|404|135048|4|0||0|Bile-etched Spaulders||s17,t10,i9,d7|1
 18686|3|62|57|0|403|135034|4|0||0|Bone Golem Shoulders||a19,t9,i12|1
-14538|3|62|57|0|401|135033|4|0||0|Deadwalker Mantle||t19,i11|1
+14538|3|62|57|0|401|135033|4|0||0|Deadwalker Mantle||t19,i11,D17|1
 14503|3|62|57|0|402|135056|4|0||0|Death's Clutch||a10,s10,t10,i10,h1|1
+18757|3|62|57|0|401|135056|1|0||0|Diabolic Mantle||t16,F17|1
 18374|3|62|57|0|402|135055|1|0||0|Flamescarred Shoulders||a12,s11,t10|1
 14548|3|62|57|0|403|135042|4|0||0|Royal Cap Spaulders||t15,p13,S9,H26|1
 15096|2|62|57|0|402|135046|4|0||0|Runic Leather Shoulders||i15,S10,H10|2
@@ -11655,6 +11659,7 @@ FGT.GEARDB = {
 12625|3|58|53|0|404|135051|1|0||0|Dawnbringer Shoulders||p10,S15,H44|2
 18320|3|58|53|0|403|135054|4|0||0|Demondash Spaulders||a14,s9,t14|1
 12082|2|58|0|0|402|135047|1|0||0|Wyrmhide Spaulders||A12,h2|1
+11782|3|57|52|0|401|135033|1|0||0|Boreal Mantle||t5,i8,O27|1
 18699|3|57|52|0|402|135058|1|0||0|Icy Tomb Spaulders||a11,t10|2
 22212|3|56|51|0|403|135047|4|0||0|Golem Fitted Pauldrons||a13,t17,i6|1
 11722|3|55|50|0|403|135061|4|0||0|Dregmetal Spaulders||s8,t6,i17,p9|1
@@ -11855,13 +11860,14 @@ FGT.GEARDB = {
 19162|4|70|60|0|402|132513|1|0||0|Corehound Belt||i16,S21,H62|2
 13142|3|63|58|0|404|132522|4|0||0|Brigam Girdle||s14,t18,h1|1
 18104|3|63|58|0|403|132492|4|0||0|Feralsurge Girdle||s9,i11|1
+20539|3|63|58|0|401|132503|1|0||0|Runed Stygian Belt||t10,D11|2
 18405|4|62|57|0|401|132520|4|0||0|Belt of the Archmage||t10,i16,S20,H20,c1|2
 18391|3|62|57|0|402|132515|4|0||0|Eyestalk Cord||t9,i18,S10,H31|1
 13526|3|62|57|0|402|132498|4|0||0|Flamescarred Girdle||t12,d5|1
 14502|3|62|57|0|402|132499|4|0||0|Frostbite Girdle||a15,s3,t15|1
 18504|3|62|57|0|402|132515|1|0||0|Girdle of Insight||t9,i23,S15,H15|2
 18505|3|62|57|0|402|132491|1|0||0|Mugger's Belt||t15,c1|1
-18676|3|62|57|0|403|132520|4|0||0|Sash of the Windreaver||t6,i7,p7|2
+18676|3|62|57|0|403|132520|4|0||0|Sash of the Windreaver||t6,i7,p7,N30|2
 18721|3|61|56|0|403|132507|4|0||0|Barrage Girdle||t8,i8,p6,S23,H23|1
 14636|3|61|56|0|402|132505|1|121||0|Cadaverous Belt||t12,A40,d12|1
 13956|3|61|56|0|401|132501|1|0||0|Clutch of Andros||t10,i19,h1|1
@@ -11990,6 +11996,7 @@ FGT.GEARDB = {
 16523|3|63|58|64|403|134589|4|0|H|1|Legionnaire's Mail Leggings|Requires PvP rank 8|a5,t20,i11,S25,H25|1
 16515|3|63|58|1|404|134586|4|0|H|1|Legionnaire's Plate Legguards|Requires PvP rank 8|s7,t13,c2|1
 22328|3|63|58|0|404|134584|1|0||0|Legplates of Vigilance||t22,h1,d15|1
+20538|3|63|58|0|401|134599|1|0||0|Runed Stygian Leggings||t13,D20|2
 12964|3|63|58|0|403|134584|4|0||0|Tristam Legguards||t18,A38,d38|1
 12935|3|63|58|0|404|134584|1|0||0|Warmaster Legguards||s13,t16,d60|1
 18380|3|62|57|0|404|134584|4|0||0|Eldritch Reinforced Legplates||s15,t20,i9,c1|1
@@ -12004,6 +12011,7 @@ FGT.GEARDB = {
 18690|3|62|57|0|404|134584|1|0||0|Wraithplate Leggings||t20,d30|1
 16678|3|61|56|0|403|134583|4|186||0|Beaststalker's Pants||a26,s6,t6,i10,p12|1
 14638|3|61|56|0|402|134587|1|121||0|Cadaverous Leggings||t18,A52,d12|1
+18739|3|61|56|0|404|134584|1|0||0|Chitinous Plate Legguards||t20,i20,L7|1
 13531|3|61|56|0|402|134589|4|0||0|Crypt Stalker Leggings||t14,d6|1
 14623|3|61|56|0|404|134584|4|124||0|Deathbone Legguards||t20,i14,d13|1
 16694|3|61|56|0|401|134588|1|182||0|Devout Skirt||t12,i15,p23,S8,H24|1
@@ -12037,7 +12045,7 @@ FGT.GEARDB = {
 11821|3|58|53|0|402|134589|4|0||0|Warstrife Leggings||a7,s8,t22,d32|1
 13383|3|58|53|0|403|134594|1|0||0|Woollies of the Prancing Minstrel||t12,i10,S5,H15|1
 15069|2|57|52|0|402|134581|4|0||0|Frostsaber Leggings||t11|2
-11929|3|57|52|0|401|134591|4|0||0|Haunting Specter Leggings||i12,p26|1
+11929|3|57|52|0|401|134591|4|0||0|Haunting Specter Leggings||i12,p26,D11|1
 15079|2|57|52|0|403|134592|4|0||0|Heavy Scorpid Leggings||a20,t12|2
 11927|3|57|52|0|404|134584|1|0||0|Legplates of the Eternal Guardian||d65|1
 15060|3|57|52|0|402|134585|1|0||0|Living Leggings||t8,p25,S9,H26|2
@@ -12075,7 +12083,7 @@ FGT.GEARDB = {
 7062|2|39|34|0|401|134586|4|0||0|Crimson Silk Pantaloons||i13,S8,H8|2
 7760|3|39|34|0|402|134586|4|0||0|Warchief Kilt||s5,i6,p14,S8,H24|2
 9625|3|37|0|0|403|134583|4|0||0|Dual Reinforced Leggings||s12,d5|1
-7709|3|35|30|0|401|134587|4|0||0|Blighted Leggings||p14|1
+7709|3|35|30|0|401|134587|4|0||0|Blighted Leggings||p14,D19|1
 5963|2|34|29|0|402|134592|4|0||0|Barbaric Leggings||a7,s7,t7|2
 6690|3|34|29|0|402|134594|4|0||0|Ferine Leggings||i12,A26|1
 3843|2|34|29|0|403|134584|4|0||0|Golden Scale Leggings||s11,t5|2
@@ -12148,12 +12156,13 @@ FGT.GEARDB = {
 16405|3|63|58|1|404|132590|4|0|A|1|Knight-Lieutenant's Plate Boots|Requires PvP rank 7|a5,s8,t23|1
 17594|3|63|58|16|401|132541|4|0|A|1|Knight-Lieutenant's Satin Boots|Requires PvP rank 7|t16,i15,S12,H12|1
 16369|3|63|58|128|401|132539|4|0|A|1|Knight-Lieutenant's Silk Boots|Requires PvP rank 7|t16,i15,S12,H12|1
+20537|3|63|58|0|401|132539|1|0||0|Runed Stygian Boots||t8,D14|2
 18424|3|63|0|0|402|132539|1|0||0|Sedge Boots||t18,i11,S7,H20|1
 18507|3|62|57|0|401|132539|4|0||0|Boots of the Full Moon||t12,i12,p11,S9,H26|1
 13398|3|62|57|0|402|132542|4|0||0|Boots of the Shrieker||t10,i10,S12,H12|1
 14537|3|62|57|0|404|132590|4|0||0|Corpselight Greaves||t20,A14|1
 13527|3|62|57|0|404|132590|4|0||0|Lavawalker Greaves||s12|1
-18735|3|62|57|0|401|132537|4|0||0|Maleki's Footwraps||t19,i11|1
+18735|3|62|57|0|401|132537|4|0||0|Maleki's Footwraps||t19,i11,D17|1
 18694|3|62|57|0|403|132535|4|0||0|Shadowy Mail Greaves||t20,A14|1
 13954|3|62|57|0|402|132542|4|0||0|Verdant Footpads||S12,H38|1
 18716|3|61|56|0|402|132542|1|0||0|Ash Covered Boots||a13,t13,d28|1
@@ -12161,7 +12170,7 @@ FGT.GEARDB = {
 14616|3|61|56|0|403|132535|1|123||0|Bloodmail Boots||a8,s9,t10,i10,h1|1
 22472|3|61|56|0|402|132542|4|0||0|Boots of Ferocity||a9,s12,t13,d6|1
 14621|3|61|56|0|404|132535|4|124||0|Deathbone Sabatons||t11,i14,d10|1
-13530|3|61|56|0|401|132539|4|0||0|Fangdrip Runners|||1
+13530|3|61|56|0|401|132539|4|0||0|Fangdrip Runners||N13|1
 19048|3|61|56|0|403|132553|4|0||0|Heavy Timbermaw Boots||t21,A20|2
 22311|3|61|56|400|401|132562|1|520||0|Ironweave Boots||t17,i11,h1|1
 22231|3|61|56|0|401|132559|1|0||0|Kayser's Boots of Precision||t11,i18,S4,H4,h1|1
@@ -12192,7 +12201,7 @@ FGT.GEARDB = {
 19056|3|58|53|0|401|132560|4|0||0|Argent Boots||t21,S8,H8|2
 19052|3|58|53|0|402|132565|4|0||0|Dawn Treaders||a14,s9,t18|2
 12419|2|58|53|0|403|132584|4|0||0|Radiant Boots||t9|2
-18307|3|58|53|0|401|132539|4|0||0|Riptide Shoes||i9|1
+18307|3|58|53|0|401|132539|4|0||0|Riptide Shoes||i9,O24|1
 11787|3|58|53|0|404|132582|4|0||0|Shalehusk Boots||t10,d38|1
 13284|3|58|53|0|403|132535|4|0||0|Swiftdart Battleboots||a17,t11,i10|1
 18322|3|58|53|0|402|132542|4|0||0|Waterspout Boots||i8,p9,S22,H22|1
@@ -12204,6 +12213,7 @@ FGT.GEARDB = {
 13864|2|56|51|0|401|132539|4|0||0|Runecloth Boots||p14,S11,H11|2
 22245|3|56|51|0|401|132562|1|0||0|Soot Encrusted Footwear||t8,i9,p14,S7,H20|1
 15073|2|55|50|0|402|132541|4|0||0|Chimeric Boots||t9|2
+18697|3|55|50|0|401|132579|1|0||0|Coldstone Slippers||t9,i14,O11|2
 22270|3|55|50|0|404|132583|4|0||0|Entrenching Boots||s11,t10,i10,S7,H7,d3|1
 15071|2|55|50|0|402|132539|4|0||0|Frostsaber Boots||t9|2
 10846|3|54|49|0|403|132535|4|0||0|Bloodshot Greaves||a6,s5,t14,i13|1
@@ -12214,7 +12224,7 @@ FGT.GEARDB = {
 20255|3|52|0|0|402|132562|1|0||0|Whisperwalk Boots||a17,t4|1
 17748|3|51|46|0|401|132539|4|0||0|Vinerot Sandals||i9,p10,S6,H18|1
 10629|3|50|45|0|401|132539|4|0||0|Mistwalker Boots||p18,S9,H9|2
-10039|2|50|45|0|401|132539|4|1972||0|Stormcloth Boots||t10,S8,H24|2
+10039|2|50|45|0|401|132539|4|1972||0|Stormcloth Boots||t10,S8,H24,N16|2
 8209|2|47|42|0|403|132539|4|0||0|Tough Scorpid Boots||a12,i7|2
 10026|2|46|41|0|401|132539|4|0||0|Black Mageweave Boots||i7,S11,H11|2
 14549|4|45|40|0|404|132586|4|0||0|Boots of Avoidance||s6,t11,d38|2
@@ -12266,7 +12276,7 @@ FGT.GEARDB = {
 18525|3|63|58|0|402|132611|1|0||0|Bracers of Prosperity||t8,i10,p5,S7,H22|1
 18394|3|62|57|0|403|132604|1|0||0|Demon Howl Wristguards||t17,A10|1
 20481|3|62|57|0|403|132604|4|0||0|Spitfire Bracers||a9,i9,p9,S8,H8|2
-13528|3|62|57|0|403|132615|4|0||0|Twilight Void Bracers||i7|1
+13528|3|62|57|0|403|132615|4|0||0|Twilight Void Bracers||i7,N11|1
 13208|3|61|56|0|402|132606|1|0||0|Bleak Howler Armguards||i9,p14,S5,H15|1
 22313|3|61|56|400|401|132612|1|520||0|Ironweave Bracers||t14,i8,h1|1
 13969|3|61|56|0|403|132615|1|0||0|Loomguard Armbraces||t6,i7,S10,H29|1
@@ -12315,7 +12325,7 @@ FGT.GEARDB = {
 15864|2|39|0|0|401|132606|4|0||0|Condor Bracers||t6,S7,H7|1
 4260|2|39|34|0|402|132609|4|0||0|Guardian Leather Bracers||i6,S6,H6|2
 10358|2|38|0|0|403|132603|4|0||0|Duracin Bracers||a5,t5,p3|1
-7386|2|38|33|0|402|132605|4|0||0|Green Whelp Bracers||i8|2
+7386|2|38|33|0|402|132605|4|0||0|Green Whelp Bracers||i8,N9|2
 6040|2|37|32|0|403|132609|4|0||0|Golden Scale Bracers||s6,t5|2
 4259|2|36|31|0|402|132611|4|0||0|Green Leather Bracers||a6,i5|2
 10333|3|36|31|0|403|132602|4|163||0|Scarlet Wristguards||t11|2
@@ -12431,10 +12441,10 @@ FGT.GEARDB = {
 18344|3|59|54|0|402|132957|4|0||0|Stonebark Gauntlets||a14,t10|2
 12632|3|59|54|0|403|132964|4|0||0|Storm Gauntlets||t7,S18,H18,h1|2
 16717|3|59|54|0|402|132951|1|185||0|Wildheart Gloves||i9,p21,S4,H11|2
-18306|3|58|53|0|401|132956|4|0||0|Gloves of Shadowy Mist||t16|1
+18306|3|58|53|0|401|132956|4|0||0|Gloves of Shadowy Mist||t16,D19|1
 12111|2|58|0|0|404|132960|4|0||0|Lavaplate Gauntlets||s13,t8|1
 18744|3|58|53|0|402|132952|1|0||0|Plaguebat Fur Gloves||a13,t14,d4|2
-13181|3|57|52|0|401|132949|4|0||0|Demonskin Gloves||t8,i9,p15|1
+13181|3|57|52|0|401|132949|4|0||0|Demonskin Gloves||t8,i9,p15,D13|1
 12418|2|57|52|0|403|132960|4|0||0|Radiant Gloves||t9|2
 11745|3|56|51|0|404|132956|1|0||0|Fists of Phalanx||s20,t9,A4|1
 20296|3|56|51|0|403|132946|4|490||0|Green Dragonscale Gauntlets||t5,S14,H40|2
@@ -12471,7 +12481,7 @@ FGT.GEARDB = {
 9366|2|41|36|0|403|132963|4|0||0|Golden Scale Gauntlets||s11,t4|2
 8187|2|41|36|0|403|132939|4|0||0|Turtle Scale Gloves||t7,i6,S6,H6|2
 4980|2|40|0|0|402|132938|4|0||0|Prospector Gloves||i8,S9,H9|1
-17721|2|38|33|0|402|132955|1|0||0|Gloves of the Greatfather||S24,H26|2
+17721|2|38|33|0|402|132955|1|0||0|Gloves of the Greatfather||S24,H26,N10|2
 5966|2|38|33|0|402|132939|4|0||0|Guardian Gloves||i8,S8,H8|2
 10331|3|38|33|0|403|132953|4|163||0|Scarlet Gauntlets||a10,s12|2
 7756|3|36|31|0|402|132941|4|0||0|Dog Training Gloves||A24|1
@@ -12526,11 +12536,11 @@ FGT.GEARDB = {
 22331|3|62|57|0|400|133375|1|0||0|Band of the Steadfast Hero||s7,t12,d7|1
 17001|3|62|0|0|400|133371|4|0||0|Elemental Circle|||1
 18395|3|62|57|0|400|133353|1|0||0|Emerald Flame Ring||t7,i12,p8,S5,H15|1
-18679|2|62|57|0|400|133371|4|0||0|Frigid Ring||i10|2
+18679|2|62|57|0|400|133371|4|0||0|Frigid Ring||i10,O14|2
 18022|3|62|0|0|400|133372|4|0||0|Royal Seal of Alexis||t10,p8,S7,H22|1
 17045|3|61|0|0|400|133367|4|0||0|Blood of the Martyr||t10,i10,S12,H12|1
 18684|3|61|56|0|400|133357|1|0||0|Dimly Opalescent Ring||i7|1
-12926|3|61|56|0|400|135926|1|0||0|Flaming Band|||1
+12926|3|61|56|0|400|135926|1|0||0|Flaming Band||F24|1
 12344|3|61|0|0|400|133343|1|0||0|Seal of Ascension|||1
 18500|3|61|56|0|400|133355|4|0||0|Tarnished Elven Ring||a10,h1|1
 13392|3|61|56|0|400|133365|4|81||0|The Postmaster's Seal||t6,i3,p12,S13,H13|1
@@ -12559,7 +12569,8 @@ FGT.GEARDB = {
 11824|3|54|49|0|400|133350|1|0||0|Cyclopean Band||s4,t8,i7,p4,S9,H9|1
 12038|2|54|0|0|400|133345|4|0||0|Lagrave's Seal||i7,p7,S8,H8|1
 20505|3|52|0|0|400|133385|1|0||1|Chivalrous Signet||s7,t7,i7,S6,H18|1
-20006|3|52|0|0|400|133374|1|0||1|Circle of Hope|||1
+20006|3|52|0|0|400|133374|1|0||1|Circle of Hope||L21|1
+942|4|52|47|0|400|133349|1|0||0|Freezing Band||O13|2
 10780|2|51|0|0|400|133347|4|0||0|Mark of Hakkar||s6,t9|1
 9533|3|49|0|0|400|133345|4|0||0|Masons Fraternity Ring||a14,t5|1
 17768|2|49|0|0|400|133360|4|0||0|Woodseed Hoop||i10,S6,H6|1
@@ -12567,7 +12578,7 @@ FGT.GEARDB = {
 11118|3|47|42|0|400|135241|1|0||0|Archaedic Stone|||1
 10634|3|46|41|0|400|133352|1|0||0|Mindseye Circle||t4,i12|2
 1447|4|46|41|0|400|132516|4|0||0|Ring of Saviors||t15|2
-1980|4|43|38|0|400|133357|4|0||0|Underworld Band||t12,i5|2
+1980|4|43|38|0|400|133357|4|0||0|Underworld Band||t12,i5,D14|2
 10710|2|39|0|0|400|133346|4|0||0|Dragonclaw Ring||t7|1
 9588|3|37|0|0|400|133345|4|0||0|Nogg's Gold Ring||t10,d3|1
 9538|3|37|0|0|400|133345|4|0||0|Talvash's Gold Ring||t10,d3|1
@@ -12613,6 +12624,7 @@ FGT.GEARDB = {
 21326|4|62|0|0|400|134227|4|2071||0|Defender of the Timbermaw|Requires Exalted with Timbermaw Hold||1
 18465|3|62|0|8|400|133443|1|0||1|Royal Seal of Eldre'Thalas||h1|1
 18467|3|62|0|256|400|133443|1|0||1|Royal Seal of Eldre'Thalas||S1,H1|1
+18468|3|62|0|128|400|133443|1|0||1|Royal Seal of Eldre'Thalas||M21|1
 18469|3|62|0|16|400|133443|1|0||1|Royal Seal of Eldre'Thalas||S7,H22|1
 18470|3|62|0|1024|400|133443|1|0||1|Royal Seal of Eldre'Thalas||S7,H22|1
 18471|3|62|0|64|400|133443|1|0||1|Royal Seal of Eldre'Thalas||S1,H1|1
@@ -12627,7 +12639,7 @@ FGT.GEARDB = {
 10455|2|60|0|0|400|135229|1|0||1|Chained Essence of Eranikus|||1
 10779|2|60|0|0|400|136168|1|0||0|Demon's Blood||d4|1
 11810|3|60|55|0|400|133276|1|0||0|Force of Will||d4|1
-18354|3|60|55|31488|400|133280|1|0||0|Pimgib's Collar|||1
+18354|3|60|55|31488|400|133280|1|0||0|Pimgib's Collar||F14|1
 13515|3|60|55|0|400|134068|1|0||0|Ramstein's Lightning Bolts|||1
 13213|3|60|55|0|400|134120|1|0||0|Smolderweb's Eye||h1|1
 13544|2|60|0|0|400|134337|1|0||0|Spectral Essence|||1
@@ -12647,7 +12659,7 @@ FGT.GEARDB = {
 19992|3|52|0|4|400|133724|4|0||1|Devilsaur Tooth||a7|1
 20130|3|52|0|1|400|132788|4|0||1|Diamond Flask|||1
 20503|3|52|0|64|400|135463|4|0||1|Enamored Water Spirit|||1
-20036|3|52|0|128|400|134085|4|0||1|Fire Ruby|||1
+20036|3|52|0|128|400|134085|4|0||1|Fire Ruby||F14|1
 18634|3|52|47|0|400|133860|4|0||0|Gyrofreeze Ice Reflector|Requires Engineering (260)||2
 20512|3|52|0|2|400|134123|4|0||1|Sanctified Orb||S15,H15|1
 11302|3|52|47|0|400|133439|1|0||0|Uther's Strength||S6,H18|2
@@ -12753,7 +12765,7 @@ FGT.GEARDB = {
 9378|3|40|35|0|200|134708|4|0||1|Shovelphlange's Mining Axe||s7,A11|2
 8223|3|39|34|0|207|135353|4|0||1|Blade of the Basilisk|||2
 7736|3|39|34|0|204|133486|4|0||0|Fight Club||s5,t4|2
-12260|2|39|34|0|215|135641|4|0||0|Searing Golden Blade||i7|2
+12260|2|39|34|0|215|135641|4|0||0|Searing Golden Blade||i7,F39|2
 17704|2|38|33|0|200|132397|4|0||0|Edge of Winter||t3|2
 6331|3|38|33|0|215|135651|4|0||1|Howling Blade||a4|2
 5256|2|38|33|0|204|133491|4|0||0|Kovork's Rattle||a5,s2|2
@@ -12894,7 +12906,7 @@ FGT.GEARDB = {
 19526|3|63|58|0|401|133770|1|0||1|Battle Healer's Cloak||t11,p8,S9,H26|1
 12967|3|63|58|0|401|133757|4|0||0|Bloodmoon Cloak||t17,d3|1
 19530|3|63|58|0|401|133765|1|0||1|Caretaker's Cape||t11,p8,S9,H26|1
-12968|3|63|58|0|401|133770|4|0||0|Frostweaver Cape||i13|1
+12968|3|63|58|0|401|133770|4|0||0|Frostweaver Cape||i13,O13|1
 22269|3|63|58|0|401|133772|4|0||0|Shadow Prowler's Cloak||a16,t9|1
 22337|3|63|58|0|401|133771|1|0||0|Shroud of Domination||s17,t8|1
 15421|3|63|0|0|401|133759|4|0||0|Shroud of the Exile||t7,i10,p7,S12,H12|1
@@ -12914,7 +12926,8 @@ FGT.GEARDB = {
 11812|3|58|53|0|401|133770|1|0||0|Cape of the Fire Salamander||t9,p6,d12|1
 17061|3|58|53|0|401|133772|4|0||0|Juno's Shadow||t8,i5|2
 12110|2|58|0|0|401|133768|4|0||0|Raincaster Drape||p7,S5,H16,c1|1
-14134|3|55|50|0|401|133770|4|0||0|Cloak of Fire|||2
+12113|2|56|0|0|401|133760|1|0||0|Sunborne Cape||p5,F13|1
+14134|3|55|50|0|401|133770|4|0||0|Cloak of Fire||F14|2
 11677|3|55|50|0|401|133771|1|0||0|Graverot Cape||t15,p5|1
 10843|3|54|49|0|401|133757|4|0||0|Featherskin Cape||t4,p15,S3,H9|1
 19527|3|53|48|0|401|133770|1|0||1|Battle Healer's Cloak||t9,p6,S7,H22|1
@@ -13005,7 +13018,7 @@ FGT.GEARDB = {
 13163|3|62|57|0|208|135316|4|0||0|Relentless Scythe||a9,s20,t11,d25|1
 22394|3|62|57|0|210|135166|4|0||0|Staff of Metanoia||t15,i15,p22|1
 18531|3|62|57|0|205|133059|4|0||0|Unyielding Maul||t15,d11|1
-944|4|61|56|0|210|135144|4|0||0|Elemental Mage Staff||i26|2
+944|4|61|56|0|210|135144|4|0||0|Elemental Mage Staff||i26,F100,O100|2
 22314|3|61|56|0|206|135129|4|0||0|Huntsman's Harpoon||a30|1
 22406|3|61|56|0|210|135160|1|0||0|Redemption||p12|1
 18353|3|61|56|0|210|135145|4|0||0|Stoneflower Staff||i24,c1|1
@@ -13032,9 +13045,9 @@ FGT.GEARDB = {
 10844|3|54|49|0|210|135169|1|0||0|Spire of Hakkar||t16,p16|1
 11750|3|53|48|0|210|135155|4|0||0|Kindling Stave||t10,i12,c1|1
 221518|3|53|0|0|205|133042|4|0||0|Whisper||s23,S14,H14,c1|1
-20504|3|52|47|0|208|135349|4|0||0|Lightforged Blade||s12,t12|1
+20504|3|52|47|0|208|135349|4|0||0|Lightforged Blade||s12,t12,L17|1
 22458|3|52|0|0|210|135165|1|0||0|Moonshadow Stave||c1|1
-20536|3|52|0|0|210|135358|4|0||0|Soul Harvester||t19,i16,h1|1
+20536|3|52|0|0|210|135358|4|0||0|Soul Harvester||t19,i16,D73,h1|1
 2915|4|52|47|0|205|133039|4|0||0|Taran Icebreaker||t14|2
 20556|3|52|0|0|210|135225|1|0||0|Wildstaff||s10,t10,i10,h1,c1|1
 10799|3|51|46|0|206|135129|1|0||0|Headspike||s15,t18,d7|1
@@ -13043,7 +13056,7 @@ FGT.GEARDB = {
 18082|3|48|43|0|210|135147|4|0||0|Zum'rah's Vexing Cane||t10,i10|1
 1604|3|47|42|0|208|135323|4|0||0|Chromatic Sword|||2
 12469|3|47|42|0|208|135272|1|0||0|Mutilator||d25|1
-9482|3|47|42|0|210|135168|4|0||0|Witch Doctor's Cane||p18|2
+9482|3|47|42|0|210|135168|4|0||0|Witch Doctor's Cane||p18,N66|2
 1680|2|46|41|0|201|132408|4|0||0|Headchopper||s10,c1|2
 7723|3|44|39|0|205|133488|4|0||0|Mograine's Might||s8,t14,i16|1
 9425|3|44|39|0|201|135578|4|0||0|Pendulum of Doom|||1
@@ -13054,9 +13067,9 @@ FGT.GEARDB = {
 870|4|40|35|0|201|132393|4|0||0|Fiery War Axe||s15|2
 13017|3|40|35|0|201|132418|1|0||0|Hellslayer Battle Axe||A34|2
 3856|2|40|35|0|201|132408|4|0||0|Shadow Crescent Axe||s11,S10,H10|2
-15106|2|40|0|256|210|135149|4|0||0|Staff of Dar'Orahil||t3,i11,h1|1
+15106|2|40|0|256|210|135149|4|0||0|Staff of Dar'Orahil||t3,i11,D39,h1|1
 873|4|40|35|0|210|135150|4|0||0|Staff of Jordan||i20,p10,h2|2
-15105|2|40|0|256|210|135151|4|0||0|Staff of Noh'Orahil||t3,i4,c1|1
+15105|2|40|0|256|210|135151|4|0||0|Staff of Noh'Orahil||t3,i4,F39,c1|1
 6975|3|40|0|1|201|132403|1|0||0|Whirlwind Axe||s16,t15|1
 6977|3|40|0|1|208|135313|1|0||0|Whirlwind Sword||s16,t15|1
 6976|3|40|0|1|205|133045|1|0||0|Whirlwind Warhammer||s16,t15|1
@@ -13064,7 +13077,7 @@ FGT.GEARDB = {
 10570|3|39|34|0|201|132395|1|0||0|Manslayer||t8,A30|2
 7758|3|39|34|0|206|135131|4|0||0|Ruthless Shiv||t8,A38|2
 10573|3|37|32|0|208|135351|4|0||0|Boneslasher||s16,t7|2
-7757|3|37|32|0|210|135469|4|0||0|Windweaver Staff||t17|2
+7757|3|37|32|0|210|135469|4|0||0|Windweaver Staff||t17,M51|2
 7710|3|36|31|0|210|135155|1|0||0|Loksey's Training Stick||A28|1
 3853|2|36|31|0|208|135326|4|0||0|Moonsteel Broadsword||s4,S12,H12|2
 9459|3|36|31|0|201|132394|4|0||0|Thermaplugg's Left Arm||s17,t5,i4|1
@@ -13083,14 +13096,14 @@ FGT.GEARDB = {
 1317|2|27|0|0|210|135153|4|0||0|Hardened Root Staff||s1,p9|1
 6641|3|27|22|0|208|135315|4|0||0|Haunting Blade||S11,H33|1
 6905|3|27|22|0|201|135576|4|0||0|Reef Axe||s8,S8,H24|1
-2549|3|27|22|0|210|135162|4|0||0|Staff of the Shade||t15|2
+2549|3|27|22|0|210|135162|4|0||0|Staff of the Shade||t15,D37|2
 3191|3|26|21|0|201|132397|4|0||0|Arced War Axe||s9,t9|1
 7957|2|26|21|0|208|135321|4|0||0|Bronze Greatsword||t6,S7,H7|2
 3415|3|26|21|0|210|135169|4|0||0|Staff of the Friar||t4,i3,p12|2
 7956|2|25|20|0|205|133055|4|0||0|Bronze Warhammer||s6,t6|2
 3227|2|25|20|0|210|135149|4|0||0|Nightbane Staff|||2
 5749|2|25|20|0|201|132397|4|0||0|Scythe Axe||a7,t3|2
-15109|3|25|0|256|210|135146|4|0||0|Staff of Soran'ruk||t14|1
+15109|3|25|0|256|210|135146|4|0||0|Staff of Soran'ruk||t14,F34,D34|1
 2271|3|25|20|0|210|135168|4|0||0|Staff of the Blessed Seer||t9,p10|2
 6505|3|24|0|0|210|135141|4|0||0|Crescent Staff||a7,t7,i7|1
 2042|3|24|0|0|210|135147|4|0||0|Staff of Westfall||i5,p6|1
@@ -13102,7 +13115,7 @@ FGT.GEARDB = {
 5201|3|22|17|0|210|135150|4|0||0|Emberstone Staff||t8|1
 5200|3|22|17|0|206|135130|4|0||0|Impaling Harpoon||a9,i5|1
 5182|2|22|17|0|208|135327|4|0||0|Shiver Blade|||2
-1484|3|22|17|0|210|135466|4|0||0|Witching Stave||t6,i5|2
+1484|3|22|17|0|210|135466|4|0||0|Witching Stave||t6,i5,D27|2
 1387|2|21|16|0|208|135277|4|0||0|Ghoulfang|||2
 1539|2|21|16|0|210|135154|4|0||0|Gnarled Hermit's Staff||p7|2
 5187|3|21|16|0|205|133046|4|0||0|Rhahk'Zor's Hammer||t8,S8,H8|1
@@ -13137,13 +13150,13 @@ FGT.GEARDB = {
 16688|3|63|58|0|401|132666|4|181||0|Magister's Robes||t9,i28,p8,S12,H12|1
 13346|3|63|58|0|401|132649|4|0||0|Robes of the Exalted||i8,p25,S13,H40|1
 13314|4|62|57|0|401|132653|4|0||0|Alanna's Embrace||t20,i20,S23,H23|1
-14340|3|62|57|0|401|132687|4|0||0|Freezing Lich Robes||t19|1
+14340|3|62|57|0|401|132687|4|0||0|Freezing Lich Robes||t19,O30|1
 18532|3|62|57|0|401|132670|1|0||0|Mindsurge Robe||t12,i13,S7,H20|1
 14153|4|62|57|31488|401|132692|4|0||0|Robe of the Void||t10,i9,S46,H46|1
 14154|4|62|57|31248|401|132672|4|0||0|Truefaith Vestments||t14,p16,S25,H73|1
 18486|3|61|56|0|401|132645|4|0||0|Mooncloth Robe||t12,i25,S9,H26|2
 14626|3|61|56|0|401|132684|1|122||0|Necropile Robe||t22,i12,p12,S15,H15|1
-13535|3|60|55|0|401|132688|4|0||0|Coldtouch Phantom Wraps||h1|1
+13535|3|60|55|0|401|132688|4|0||0|Coldtouch Phantom Wraps||O20,h1|1
 14128|2|60|55|0|401|132687|1|0||0|Wizardweave Robe||S20,H20|2
 15824|2|59|0|0|401|132648|4|0||0|Astoria Robes||i20,p10,S10,H10|1
 12462|4|55|50|0|401|132683|4|0||0|Embrace of the Wind Serpent||i10,p30,S11,H33|1
@@ -13151,13 +13164,14 @@ FGT.GEARDB = {
 11747|3|53|48|0|402|132648|4|0||0|Flamestrider Robes||t5,i4,p16,S20,H20|1
 13858|2|52|47|0|401|132645|4|0||0|Runecloth Robe||i17,S11,H11|2
 12542|3|51|46|0|401|132681|4|0||0|Funeral Pyre Vestment||t13,i13,S9,H26|2
+17741|3|51|46|0|401|132656|1|0||0|Nature's Embrace||L29,N29|1
 17775|2|49|0|0|401|132690|4|0||0|Acumen Robes||i15,S14,H14|1
 940|4|47|42|0|401|132667|4|0||0|Robes of Insight||i24,S11,H33|2
 8200|2|43|38|0|402|132666|4|0||0|Big Voodoo Robe||i14,S9,H9|2
-10762|3|43|38|0|401|132658|4|0||0|Robes of the Lich||t20|1
+10762|3|43|38|0|401|132658|4|0||0|Robes of the Lich||t20,O14,D14|1
 4746|2|42|0|0|401|132660|4|0||0|Doomsayer's Robe||p18,S6,H16|1
-7063|2|41|36|0|401|132666|4|0||0|Crimson Silk Robe||i15|2
-7711|2|39|34|0|401|132666|4|0||0|Robe of Doan||t4,p8|1
+7063|2|41|36|0|401|132666|4|0||0|Crimson Silk Robe||i15,F9|2
+7711|2|39|34|0|401|132666|4|0||0|Robe of Doan||t4,p8,F16|1
 17043|2|38|0|0|401|132647|4|0||0|Zealot's Robe||i7,p7,S11,H11|1
 9623|3|37|0|0|401|132659|4|0||0|Civinad Robes||t7,p12,S9,H26|1
 15455|2|37|0|0|401|132673|4|0||0|Dustfall Robes||t8,S13,H13|1
@@ -13169,7 +13183,7 @@ FGT.GEARDB = {
 6324|3|28|23|0|401|132672|4|0||0|Robes of Arugal||t5,p6,S6,H18|1
 5766|2|27|22|0|401|132658|4|0||0|Lesser Wizard's Robe||i8,S5,H5|2
 3569|2|26|21|0|401|132683|1|0||0|Vicar's Robe||t3,p7,S1,H4|2
-2292|3|25|20|0|401|132677|4|0||0|Necrology Robes||t3,i5|2
+2292|3|25|20|0|401|132677|4|0||0|Necrology Robes||t3,i5,D14|2
 2034|3|25|20|0|401|132645|4|0||0|Scholarly Robes||p12,S3,H3|2
 6226|3|24|19|0|401|132665|4|0||0|Bloody Apron||t10,S4,H13|1
 3461|2|24|0|0|401|132659|4|0||0|High Robe of the Adjudicator||i2,S8,H8|1
@@ -13205,8 +13219,9 @@ FGT.GEARDB = {
 22383|4|64|59|0|207|135361|1|0||0|Sageblade||t14,i6,h1|2
 13360|3|63|58|0|215|135651|4|0||0|Gift of the Elven Magi||t6,i10,p7|1
 12709|3|63|58|0|215|135343|1|0||0|Pip's Skinner||A20|1
+13349|3|63|58|0|204|133482|1|0||0|Scepter of the Unholy||t5,D88|1
 22332|3|62|57|0|207|135326|4|0||0|Blade of Necromancy|||1
-18372|3|62|57|0|215|135654|4|0||0|Blade of the New Moon||t15|1
+18372|3|62|57|0|215|135654|4|0||0|Blade of the New Moon||t15,D88|1
 18396|3|62|57|0|207|135658|4|0||0|Mind Carver|||1
 13964|3|62|57|0|215|135661|4|0||0|Witchblade||i8|1
 22315|3|61|56|0|204|133039|1|0||0|Hammer of Revitalization||t5|1
@@ -13220,7 +13235,7 @@ FGT.GEARDB = {
 18321|3|59|54|0|204|133488|1|0||0|Energetic Rod||i5|1
 15801|2|58|0|0|207|135326|4|0||0|Valiant Shortsword||i11|1
 11922|3|57|52|0|215|135651|4|0||0|Blood-Etched Blade||t12|1
-22266|3|57|52|0|215|135124|4|0||0|Flarethorn||i5|1
+22266|3|57|52|0|215|135124|4|0||0|Flarethorn||i5,F81|1
 18044|3|57|52|0|204|132791|4|0||0|Hurley's Tankard||a5,t12,p3|1
 11923|3|57|52|0|204|133044|1|0||0|The Hammer of Grace|||1
 10828|3|56|51|0|215|135652|4|0||0|Dire Nail|||1
@@ -13247,7 +13262,7 @@ FGT.GEARDB = {
 6804|2|38|0|0|204|133042|4|0||0|Windstorm Hammer||s3,t4|1
 9457|3|35|30|0|204|133483|4|0||0|Royal Diplomatic Scepter||t3,p7|1
 6691|3|35|30|0|215|133723|4|0||0|Swinetusk Shank||t6,p4|1
-2816|3|33|28|0|204|133482|4|0||0|Death Speaker Scepter||H68|1
+2816|3|33|28|0|204|133482|4|0||0|Death Speaker Scepter||H68,D28|1
 3414|3|29|24|0|204|133483|4|0||0|Crested Scepter||t6,i2|2
 11121|3|27|22|0|207|135346|4|0||0|Darkwater Talwar|||1
 3400|2|27|0|0|207|135321|4|0||0|Lucine Longsword||t3,p3|1
@@ -13276,6 +13291,7 @@ FGT.GEARDB = {
 ]==],
         [23] = [==[
 17067|4|70|60|0|400|133739|4|0||0|Ancient Cornerstone Grimoire||t8,i14,p7,S21,H21|1
+13353|4|63|58|0|400|133738|1|0||0|Book of the Dead||t8,i15,p10,D16|1
 18523|3|63|58|0|400|134333|4|0||0|Brightly Glowing Stone||t14,S10,H29|1
 22329|3|63|58|0|400|135469|4|0||0|Scepter of Interminable Focus||i8,p8,h1,c1|1
 22253|3|63|58|0|400|133738|4|0||0|Tome of the Lost||t8,i7,S18,H18|1
@@ -13286,17 +13302,17 @@ FGT.GEARDB = {
 13315|2|61|0|0|400|133738|4|0||0|Testament of Hope||p5,S6,H17|1
 22319|3|61|56|0|400|133739|4|0||0|Tome of Divine Right||t6,i6,S9,H26|1
 13385|3|61|56|0|400|133737|4|0||0|Tome of Knowledge||a8,s8,t8,i8|1
-18672|2|60|55|0|400|134337|4|0||0|Elemental Ember||t11|2
+18672|2|60|55|0|400|134337|4|0||0|Elemental Ember||t11,F14|2
 18425|3|60|55|0|400|132792|4|0||0|Kreeg's Mug||t10,p6|1
 19312|4|60|55|0|400|133941|4|0||1|Lei of the Lifegiver||t11,S12,H37|1
 11928|3|60|55|0|400|133488|4|0||0|Thaurissan's Royal Scepter||t7,i6,p10,S7,H22|1
 19315|4|60|55|0|400|133749|4|0||1|Therazane's Touch||S29,H29|1
-19308|4|60|55|0|400|133733|4|0||1|Tome of Arcane Domination|||1
-19311|4|60|55|0|400|133741|4|0||1|Tome of Fiery Arcana|||1
-18602|3|60|0|256|400|133738|4|0||1|Tome of Sacrifice||t12|1
-19309|4|60|55|0|400|133738|4|0||1|Tome of Shadow Force||t7|1
-19310|4|60|55|0|400|133743|4|0||1|Tome of the Ice Lord||i8|1
-13261|3|59|54|0|400|135471|4|0||0|Globe of D'sak||t5,i11|1
+19308|4|60|55|0|400|133733|4|0||1|Tome of Arcane Domination||M31|1
+19311|4|60|55|0|400|133741|4|0||1|Tome of Fiery Arcana||F37|1
+18602|3|60|0|256|400|133738|4|0||1|Tome of Sacrifice||t12,D13|1
+19309|4|60|55|0|400|133738|4|0||1|Tome of Shadow Force||t7,D31|1
+19310|4|60|55|0|400|133743|4|0||1|Tome of the Ice Lord||i8,O31|1
+13261|3|59|54|0|400|135471|4|0||0|Globe of D'sak||t5,i11,D14|1
 18536|3|59|0|0|400|133738|4|0||0|Milli's Lexicon||S11,H11|1
 11935|3|58|53|0|400|134337|4|0||0|Magmus Stone||t7,S3,H9|1
 18316|3|58|53|0|400|134336|4|0||0|Obsidian Bauble||i9,S15,H15|1
@@ -13312,15 +13328,15 @@ FGT.GEARDB = {
 6803|3|44|0|0|400|135138|4|0||0|Prophetic Cane||t5,i8,S6,H18|1
 9627|2|42|0|0|400|134249|4|0||0|Explorer's League Lodestar||t7,S5,H14|1
 6774|2|42|35|0|400|135465|4|0||0|Traitor's Finger||t5,i5,p5|1
-10770|3|41|36|0|400|133729|4|0||0|Mordresh's Lifeless Skull||p5|1
+10770|3|41|36|0|400|133729|4|0||0|Mordresh's Lifeless Skull||p5,D16|1
 7749|3|40|0|0|400|134335|4|0||0|Omega Orb||S9,H9|1
 9393|3|38|33|0|400|134249|1|0||0|Beacon of Hope||p4,S8,H22|2
 7685|3|37|32|0|400|134334|4|0||0|Orb of the Forgotten Seer||S14,H14|1
 16887|3|32|0|0|400|135474|4|0||0|Witch's Finger||t4,i8|1
-2944|2|31|26|0|400|134336|4|0||1|Cursed Eye of Paleth|||4
+2944|2|31|26|0|400|134336|4|0||1|Cursed Eye of Paleth||D10|4
 2943|2|31|0|0|400|134335|1|0||0|Eye of Paleth||S4,H13|1
-6898|3|25|0|31488|400|134335|4|0||0|Orb of Soran'ruk|||1
-5183|3|22|17|0|400|134336|4|0||0|Pulsating Hydra Heart||t2|1
+6898|3|25|0|31488|400|134335|4|0||0|Orb of Soran'ruk||F9,D9|1
+5183|3|22|17|0|400|134336|4|0||0|Pulsating Hydra Heart||t2,F8|1
 6341|3|21|19|0|400|134249|4|0||0|Eerie Stable Lantern||t4|1
 7559|2|19|14|0|400|135139|4|0||0|Runic Cane||t3|2
 ]==],
@@ -13340,12 +13356,12 @@ FGT.GEARDB = {
 16007|3|61|56|0|203|135612|4|0||0|Flawless Arcanite Rifle||t9,A10|2
 13380|3|61|56|0|203|135616|1|0||0|Willey's Portable Howitzer||t9,A10|1
 12605|3|60|51|0|219|133729|4|0||0|Serpentine Skuller|||1
-13396|3|60|55|0|219|133729|4|0||0|Skul's Ghastly Touch|||1
+13396|3|60|55|0|219|133729|4|0||0|Skul's Ghastly Touch||D14|1
 18301|3|58|53|0|219|135468|4|0||0|Lethtendris's Wand||S9,H9|1
 22254|3|57|52|0|219|135464|1|0||0|Wand of Eternal Light||i6,S3,H9|1
 13474|2|56|0|0|203|135613|4|0||0|Farmer Dalson's Shotgun||t8|1
 11629|3|53|48|0|203|135616|1|0||0|Houndmaster's Rifle||a3,A12|1
-11748|3|53|48|0|219|135150|4|0||0|Pyric Caduceus||p3|1
+11748|3|53|48|0|219|135150|4|0||0|Pyric Caduceus||p3,F13|1
 17745|3|51|46|0|219|135466|4|0||0|Noxious Shooter||t5,S5,H5|1
 9654|2|50|0|0|219|135469|4|0||0|Cairnstone Sliver||i5,p5|1
 2100|4|48|43|0|203|135615|4|0||0|Precisely Calibrated Boomstick||a7,c1|2
@@ -13373,8 +13389,9 @@ FGT.GEARDB = {
 16789|2|36|0|0|219|135145|4|0||0|Captain Rackmore's Tiller||p3,S2,H6|1
 9456|3|35|30|0|203|135611|1|0||0|Glass Shooter||A12|1
 7708|3|35|30|0|219|135466|1|0||0|Necrotic Wand||S3,H9|1
+5213|2|35|30|0|219|135468|1|0||0|Scorching Wand||F6|2
 13137|3|34|29|0|203|135617|4|0||0|Ironweaver||t4,d3|2
-13063|3|34|29|0|219|135139|4|0||0|Starfaller||i4|2
+13063|3|34|29|0|219|135139|4|0||0|Starfaller||i4,M6|2
 5245|2|34|29|0|219|135144|4|0||0|Summoner's Wand||i4|2
 3042|2|33|28|0|203|135610|4|0||0|BKP "Sparrow" Smallbore||a4|2
 7729|3|33|28|0|203|135615|4|0||0|Chesterfall Musket||t6|2
@@ -13386,7 +13403,8 @@ FGT.GEARDB = {
 5244|2|30|0|0|219|135464|4|0||0|Consecrated Wand||i2,p2|1
 5246|2|30|0|0|219|135139|4|0||0|Excavation Rod||t2,S2,H2|1
 5818|2|30|0|0|219|135473|4|0||0|Moonbeam Wand||i2,S2,H2|1
-7001|3|29|0|0|219|135466|4|0||0|Gravestone Scepter||p3|1
+8184|2|29|24|0|219|135473|1|0||0|Firestarter||F4|2
+7001|3|29|0|0|219|135466|4|0||0|Gravestone Scepter||p3,D6|1
 9487|3|29|24|0|203|135615|4|0||0|Hi-Tech Supergun||d3|2
 5250|2|28|0|0|219|135139|4|0||0|Charred Wand||i2,S2,H2|1
 15465|2|28|0|0|219|135469|4|0||0|Stingshot Wand||t2,i2|1
@@ -13404,8 +13422,10 @@ FGT.GEARDB = {
 7607|2|22|0|0|219|135139|4|0||0|Sable Wand||p2|1
 4369|2|21|16|0|203|135616|4|0||0|Deadly Blunderbuss||a2|2
 13136|3|21|16|0|203|135617|4|0||0|Lil Timmy's Peashooter||a4|2
+12984|3|21|16|0|219|135464|1|0||0|Skycaller||M6|2
 5240|2|21|0|0|219|135139|1|0||0|Torchlight Wand||S2,H2|1
 5252|2|21|0|0|219|135466|4|0||0|Wand of Decay||i2|1
+5207|2|20|15|0|219|135469|1|0||0|Opaque Wand||L3|2
 15205|2|20|0|0|203|135613|4|0||0|Owlsight Rifle||a2|1
 5309|2|20|0|0|203|135613|4|0||0|Privateer Musket||a2|1
 3567|2|19|0|0|203|135610|4|0||0|Dwarven Fishing Pole||s2|1
@@ -13413,12 +13433,15 @@ FGT.GEARDB = {
 5241|2|18|0|0|219|135139|4|0||0|Dwarven Flamestick||p2|1
 5326|2|18|0|0|219|135139|4|0||0|Flaring Baton||i2|1
 15204|2|18|0|0|219|135469|4|0||0|Moonstone Wand||i2|1
+5212|2|17|12|0|219|135139|1|0||0|Blazing Wand||F1|2
 12296|2|17|0|0|219|135139|1|0||0|Spark of the People's Militia||S1,H1|1
 5242|2|16|0|0|219|135139|1|0||0|Cinder Wand||S1,H1|1
 2904|2|16|0|0|203|135612|4|0||0|Daryl's Hunting Rifle||s1|1
 11287|2|15|5|0|219|135139|1|0||0|Lesser Magic Wand||S1,H1|2
+5071|2|14|9|0|219|135645|1|0||0|Shadow Wand||D1|2
 4577|2|13|8|0|203|135612|4|0||0|Compact Shotgun||t1|2
 5604|2|13|0|0|219|135139|4|0||0|Elven Wand||i1|1
+5069|2|12|7|0|219|135139|1|0||0|Fire Wand||F1|2
 3079|2|12|0|0|203|135610|4|0||0|Skorn's Rifle||a1|1
 4362|2|10|5|0|203|135612|4|0||0|Rough Boomstick||t1|2
 ]==],
