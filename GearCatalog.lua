@@ -1482,6 +1482,7 @@ end
 -- (who chose the items, shown in the window) and note (a tip on the goal). Only lists we may use.
 -- swaps = { [slot] = item id }: the next best item for a character without the profession the slot's
 -- item needs (Karl, 2026-12-17); false where nothing else at that level helps. Every such item has one.
+-- swapBonuses = { [slot] = random bonus id }: the roll planned for a swap that has random bonuses.
 C.PRESETS = {
     hunter_preraid_wowhead = {
         class = "HUNTER", faction = "Alliance", level = 60, name = "Hunter Pre-Raid BiS", credit = "Wowhead",
@@ -1571,15 +1572,17 @@ C.PRESETS = {
         slots = { [1] = 253953, [2] = 285331, [3] = 4315, [5] = 253905, [6] = 253929, [7] = 253941, [8] = 4320,
             [9] = 251486, [10] = 253917, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 6505, [18] = 8071 },
-        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 4317, [10] = 4331 },
+        swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 4331 },
+        swapBonuses = { [5] = 12757, [7] = 12757 }, -- of Fiery Wrath
     },
     mage_frost_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Frost", level = 20, name = "Frost Mage, level 20",
         specId = "frost",
         slots = { [1] = 253951, [2] = 285331, [3] = 4315, [5] = 253903, [6] = 253927, [7] = 253939, [8] = 4320,
             [9] = 251486, [10] = 253915, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
-            [16] = 6505, [18] = 8071 },
-        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 273289, [10] = 5970 },
+            [16] = 271215, [18] = 8071 },
+        swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
+        swapBonuses = { [5] = 12758, [7] = 12758, [10] = 12758 }, -- of Frozen Wrath
     },
     mage_arcane_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Arcane", level = 20, name = "Arcane Mage, level 20",
@@ -1587,7 +1590,8 @@ C.PRESETS = {
         slots = { [1] = 253957, [2] = 285331, [3] = 4315, [5] = 253909, [6] = 253933, [7] = 253945, [8] = 4320,
             [9] = 251486, [10] = 253921, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 276888, [17] = 274743, [18] = 8071 },
-        swaps = { [1] = false, [5] = 3461, [6] = 271210, [7] = 273289, [10] = 5970 },
+        swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
+        swapBonuses = { [5] = 12756, [7] = 12756, [10] = 12756 }, -- of Arcane Wrath
     },
 }
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart

@@ -27,6 +27,7 @@ do not accumulate history here.
   Druid (Feral DPS, Feral Tank, Balance, Restoration), Hunter (one per spec; check
   Venomstrike's damage in game) and Mage (one per spec). More need permission from foreverchanges.pro or our
   own approved lists: do not copy theirs, or Wowhead's in bulk.
+- A swap can plan a random bonus (`swapBonuses`): Mages without Tailoring get greens "of Fiery Wrath" and so on (Karl, 2026-12-17).
 - Spec (Karl, 2026-12-17): `Cat.SPECS` and `Cat.SpecOf`; a goal wears its set's spec icon, else the class icon. The
   player's choice is `build.spec` (an id, or false for Any), set from the set card's menu or the "..." menu.
 - Art (Karl, 2026-12-17): the DPS set has a cat banner and the Tank set a bear (`B:GearSetArt`); the bear's artist

@@ -3937,7 +3937,10 @@ function RM.Build(id, all)
             if needs then without = without + 1 end
             if needs and not all then
                 local swap = preset.swaps and preset.swaps[slot]
-                if swap and Cat.Get(swap) then build.slots[slot] = swap; instead[slot] = item
+                if swap and Cat.Get(swap) then
+                    build.slots[slot] = swap; instead[slot] = item
+                    local roll = preset.swapBonuses and preset.swapBonuses[slot]
+                    if roll then build.bonuses = build.bonuses or {}; build.bonuses[slot] = roll end
                 else left[#left + 1] = item.name end
             else
                 build.slots[slot] = itemId

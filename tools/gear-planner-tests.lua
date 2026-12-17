@@ -2159,13 +2159,24 @@ do
         assert(survival.slots[16] == 6504 and survival.slots[17] == 5191 and survival.slots[7] == 10410, "Survival wields two weapons, its legs swapped")
         local mages = Cat.PresetsFor("MAGE", "Horde")
         assert(#mages == 3 and mages[1].label == "Arcane" and mages[2].label == "Fire" and mages[3].label == "Frost", "Horde Mages have a set per spec")
-        assert(R.Build("mage_fire_20_horde").slots[7] == 4317 and R.Build("mage_frost_20_horde").slots[7] == 273289, "without Tailoring, Fire keeps fire damage")
+        for id, want in pairs({ mage_fire_20_horde = { "F", 67 }, mage_frost_20_horde = { "O", 99 }, mage_arcane_20_horde = { "M", 67 } }) do
+            local plan, total = R.Build(id), 0
+            for slot, item in pairs(plan.slots) do
+                total = total + Cat.StatWith(Cat.Get(item), want[1], plan.bonuses and plan.bonuses[slot])
+            end
+            for slot, roll in pairs(Cat.PRESETS[id].swapBonuses) do
+                assert(Cat.ItemBonus(Cat.Get(plan.slots[slot]), roll) and plan.bonuses[slot] == roll, id .. " plans a roll its item has, slot " .. slot)
+            end
+            assert(total == want[2], id .. " without Tailoring gives " .. total)
+            assert(not R.Build(id, true).bonuses, "the Tailoring set plans no rolls")
+        end
         for id, code in pairs({ mage_fire_20_horde = "F", mage_frost_20_horde = "O", mage_arcane_20_horde = "M" }) do
             local own, power = 0, 0
             for _, item in pairs(Cat.PRESETS[id].slots) do
                 own = own + Cat.SchoolOnly(Cat.Get(item), code); power = power + Cat.Stat(Cat.Get(item), "S")
             end
-            assert(own == 45 and power == 26, id .. " adds 45 damage of its own school to 26 spell power, got " .. own .. " and " .. power)
+            -- (Frost also has Coldspire Staff's 32)
+            assert(own == (code == "O" and 77 or 45) and power == 26, id .. " adds its own school's damage to 26 spell power, got " .. own .. " and " .. power)
         end
         -- each set's banner: the cat for DPS, the bear for Tank
         local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
