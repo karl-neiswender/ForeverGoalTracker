@@ -2151,7 +2151,7 @@ do
             for slot, item in pairs(swaps) do assert(caster.slots[slot] == item, id .. " swaps slot " .. slot) end
         end
         local tank, left = R.Build("druid_feral_tank_20_horde")
-        assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 6505, "the Tank set only waits on its hood too")
+        assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 12983, "the Tank set only waits on its hood too")
         local hunters = Cat.PresetsFor("HUNTER", "Horde")
         assert(#hunters == 3 and hunters[1].label == "Beast Mastery" and hunters[2].label == "Marksmanship" and hunters[3].label == "Survival",
             "Horde Hunters have a set per spec")

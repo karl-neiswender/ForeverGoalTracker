@@ -1512,12 +1512,13 @@ C.PRESETS = {
         swaps = { [1] = false }, -- (the only other helms before level 24 have no stats or can't be worn)
     },
     -- Its bear form twin (Karl approved the list 2026-12-17): Stamina first, then Agility for dodge, in leather
-    -- wherever it can be, since bear form multiplies the armor of what is worn.
+    -- wherever it can be, since bear form multiplies the armor of what is worn. Rakzur Club (Karl, 2026-12-17):
+    -- on Forever bear form hits with the weapon's damage, and caster staves hit softer in game.
     druid_feral_tank_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Feral Tank", level = 20, name = "Feral Tank Druid, level 20",
         specId = "feraltank",
         slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
-            [9] = 4795, [10] = 7285, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193, [16] = 6505 },
+            [9] = 4795, [10] = 7285, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193, [16] = 12983 },
         swaps = { [1] = false },
     },
     -- The casters (Karl approved both lists 2026-12-17): spell damage then Intellect for Balance, healing then
