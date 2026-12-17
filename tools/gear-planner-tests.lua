@@ -538,13 +538,25 @@ for _, parent in pairs(F.armorCollections) do
 end
 assert(missing == 0, missing .. " Library set pieces are missing from the database")
 for presetId, preset in pairs(Cat.PRESETS) do
-    for slot, id in pairs(preset.slots) do
+    assert(preset.class and preset.name and preset.level and preset.level >= 1 and preset.level <= 60, presetId .. " has a class, name and level")
+    local faction = preset.faction or "Alliance"
+    for slot, spell in pairs(preset.enchants or {}) do
+        assert(Cat.EnchantFits(spell, Cat.Get(preset.slots[slot])), presetId .. " enchant " .. spell .. " fits its item")
+    end
+    for slot, id in pairs((F.isForever or not preset.forever) and preset.slots or {}) do -- (a Forever list has Forever's own items)
+        local swap = preset.swaps and preset.swaps[slot]
+        assert(not Cat.Needs(Cat.Get(id)) or swap ~= nil, presetId .. " says what replaces the profession item in slot " .. slot)
+        if swap then
+            local item, fits = Cat.Get(swap), false
+            for _, inv in ipairs(Cat.SLOT_INV[Cat.SLOT_NAMES[slot]]) do if item and inv == item.inv then fits = true end end
+            assert(fits and not Cat.Needs(item) and Cat.Usable(item, preset.class, Cat.SLOT_NAMES[slot], faction, preset.level), presetId .. " swap " .. swap .. " can be worn without a profession")
+        end
         local item = Cat.Get(id)
         assert(item, presetId .. " item " .. id .. " exists")
         local fits = false
         for _, inv in ipairs(Cat.SLOT_INV[Cat.SLOT_NAMES[slot]]) do if inv == item.inv then fits = true end end
         assert(fits, item.name .. " fits its slot in " .. presetId)
-        assert(Cat.Usable(item, preset.class, Cat.SLOT_NAMES[slot], "Alliance", 60), item.name .. " is usable by a level 60 " .. preset.class .. " in " .. presetId)
+        assert(Cat.Usable(item, preset.class, Cat.SLOT_NAMES[slot], faction, preset.level), item.name .. " is usable by a level " .. preset.level .. " " .. preset.class .. " in " .. presetId)
     end
 end
 assert(Cat.PRESETS.rogue_preraid_wowhead.slots[16] == 12590 and Cat.PRESETS.rogue_preraid_wowhead.slots[17] == 12783, "the Rogue set dual wields Felstriker and Heartseeker")
@@ -1944,7 +1956,7 @@ end
 -- First visit: the welcome card over the character's scene, with a gold way in.
 do
     local W = T.welcome
-    Track(W.card); Track(W.import)
+    Track(W.card); Track(W.import); Track(W.ready)
     local oldName, oldClass, oldFaction = UnitName, UnitClass, UnitFactionGroup
     UnitName = function() return "WelcomeOwner" end
     UnitClass = function() return "Warrior", "WARRIOR" end
@@ -1953,7 +1965,7 @@ do
     F.ShowTab("gear")
     assert(#T.store().builds == 0 and W.card:IsShown(), "a first visit shows the welcome card")
     assert(unit == "player", "the scene shows your own character")
-    assert(W.import:IsShown() and W.preset == nil, "Import from Wowhead, and no third button")
+    assert(W.import:IsShown() and not W.ready:IsShown() and W.create.chosen, "a class with no ready-made sets: Create is the gold button, plus Import")
     assert(W.import:GetHeight() == W.create:GetHeight(), "the two buttons are the same height")
     assert(W.import:GetScript("OnClick") == T.wowhead.Open, "the card's import opens the Wowhead window")
     -- start from current gear (the "..." menu): a named set, filled and saved at once
@@ -1982,12 +1994,12 @@ do
         "every slot ends fully shown and the fade stops")
     assert(not W.card:IsShown(), "the card leaves once a set is open")
     T.slots.HeadSlot.SetAlpha, T.slots.HeadSlot.GetAlpha, T.slots.Trinket1Slot.SetAlpha, T.slots.Trinket1Slot.GetAlpha = nil, nil, nil, nil
-    -- an Alliance Hunter still gets only the two ways in (Karl, 2026-10-27: no preset button)
+    -- an Alliance Hunter has a ready-made set, so that leads (Karl, 2026-12-17)
     UnitName = function() return "WelcomeHunter" end
     UnitClass = function() return "Hunter", "HUNTER" end
     UnitFactionGroup = function() return "Alliance", "Alliance" end
     F.ShowTab("tracker"); F.ShowTab("gear")
-    assert(W.card:IsShown() and W.preset == nil, "an Alliance Hunter sees only Create and Import")
+    assert(W.card:IsShown() and W.ready:IsShown() and W.ready.chosen and not W.create.chosen, "a ready-made set is the one gold button")
     -- the import window fades the card away, Cancel brings it back, and an import opens without it
     local WI = T.wowhead
     Track(WI.frame)
@@ -2069,7 +2081,113 @@ do
     T.model.SetUnit = nil
     UnitName, UnitClass, UnitFactionGroup = oldName, oldClass, oldFaction
     F.ShowTab("tracker")
-    print("  welcome card: character scene, Wowhead import, current gear start, two buttons only")
+    print("  welcome card: character scene, Wowhead import, current gear start, ready-made sets lead where there are any")
+end
+
+-- Ready-made sets: a preview on the character that saves nothing until it is tracked.
+do
+    local R, W, SD, D, Cat = T.ready, T.welcome, T.drawer, ForeverGoalTrackerDB, F.GearCatalog
+    local oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet = UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting
+    F.Setting = function(key) if key == "celebrations" then return "off" end return oldSet(key) end
+    Track(R.left); Track(R.items); Track(R.prof); Track(R.track); Track(R.undo); Track(T.editName); Track(W.card)
+    for _, f in ipairs({ R.doneText, R.credit }) do f.GetScript = function() end; Track(f) end -- (text has no scripts)
+    UnitName = function() return "ReadyRogue" end
+    UnitClass = function() return "Rogue", "ROGUE" end
+    UnitFactionGroup = function() return "Horde", "Horde" end
+    UnitLevel = function() return 34 end
+    -- two extra lists: another level, and a spec of its own for the other side only
+    local base = Cat.PRESETS.rogue_preraid_wowhead
+    base.spec = "Test spec"
+    Cat.PRESETS.test_low = { class = "ROGUE", spec = "Test spec", level = 30, name = "Test rogue, level 30", slots = { [1] = 13404 } }
+    Cat.PRESETS.test_mid = { class = "ROGUE", spec = "Test spec", level = 40, name = "Test rogue, level 40", slots = { [1] = 13404, [7] = 15062 } }
+    Cat.PRESETS.test_side = { class = "ROGUE", spec = "Side", faction = "Alliance", level = 40, name = "Side", slots = { [1] = 13404 } }
+    Cat.PRESETS.test_forever = { class = "ROGUE", spec = "New", forever = true, level = 40, name = "New", slots = { [1] = 13404 } }
+    local groups = Cat.PresetsFor("ROGUE", "Horde")
+    assert(#groups == (F.isForever and 2 or 1) and #groups[#groups].levels == 3 and groups[#groups].levels[1].level == 30, "one row per spec this side and client can use, levels in order")
+    Cat.PRESETS.test_forever = nil
+    assert((Cat.PresetsFor("DRUID", "Horde")[1] ~= nil) == (F.isForever and true or false) and not Cat.PresetsFor("DRUID", "Alliance")[1],
+        "the Feral sets are for Horde Druids on Forever")
+    if F.isForever then
+        local feral, without = R.Build("druid_feral_20_horde")
+        assert(without == 1 and not feral.slots[1] and feral.slots[6] == 6468 and feral.slots[16] == 7230, "only its hood waits for Leatherworking")
+        assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
+        local specs = Cat.PresetsFor("DRUID", "Horde")
+        assert(#specs == 2 and specs[1].label == "Feral DPS" and specs[2].label == "Feral Tank", "cat and bear have a set each")
+        local tank, left = R.Build("druid_feral_tank_20_horde")
+        assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 6505, "the Tank set only waits on its hood too")
+        -- each set's banner: the cat for DPS, the bear for Tank
+        local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
+        local function Art(id)
+            local steps = {}
+            for slot, item in pairs(Cat.PRESETS[id].slots) do steps[#steps + 1] = { plannerSlot = slot, auto = { item = item } } end
+            return (B:GearSetArt({ plannerPreset = id, steps = steps }, tauren))
+        end
+        assert(Art("druid_feral_20_horde") == "planner_druid_feral_20_horde-banner.blp", "the DPS set shows the cat")
+        assert(Art("druid_feral_tank_20_horde") == "planner_druid_feral_tank_20_horde-banner.blp", "the Tank set shows the bear")
+    end
+    D.gearPlanner.prefs.setsClosed = true
+    F.ShowTab("gear")
+    local store = T.store()
+    assert(#store.builds == 0 and W.card:IsShown() and W.ready:IsShown(), "the welcome offers them")
+    click(W.ready)
+    assert(R.open and R.left:IsShown() and R.items:IsShown() and not W.card:IsShown(), "the window opens in place of the welcome")
+    assert(R.id == "test_low", "level 34 starts at the closest level")
+    assert(SD.open and SD.fraction == 1 and D.gearPlanner.prefs.setsClosed, "the items get the drawer's room without changing the saved choice")
+    assert(not T.editName:IsShown() and #store.builds == 0 and store.nextId == 1, "a preview is not saved and can't be renamed")
+    R.PickLevel({ id = "test_mid" })
+    assert(T.setTitle:GetText() == "Test rogue, level 40" and R.count:GetText() == "2 items", "another level shows its own items")
+    assert(not R.credit:IsShown(), "no credit line without a source")
+    -- gear that needs a profession the character lacks stays out until asked for
+    Cat.Needs = function(item) if item.id == 15062 then return { { name = "Engineering", rank = 200 } } end end
+    R.PickLevel({ id = "test_mid" })
+    assert(R.prof:IsShown() and not R.preview.slots[7] and R.preview.slots[1] and R.count:GetText() == "1 item", "it is left out, its slot empty")
+    click(R.prof)
+    assert(R.preview.slots[7] == 15062 and R.count:GetText() == "2 items", "ticking the box brings it back")
+    click(R.prof)
+    -- a list's next best takes its place, and says so
+    Cat.PRESETS.test_mid.swaps = { [7] = 1934 }
+    R.PickLevel({ id = "test_mid" })
+    assert(R.preview.slots[7] == 1934 and R.count:GetText() == "2 items" and #R.leftOut == 0, "the swap fills the slot")
+    assert(R.instead[7].id == 15062 and R.itemRows[2].instead:GetText() == "Instead of " .. Cat.Get(15062).name, "its row names the item it replaces")
+    click(R.prof)
+    assert(R.preview.slots[7] == 15062 and not next(R.instead), "ticking the box brings the original back")
+    click(R.prof); Cat.PRESETS.test_mid.swaps = nil
+    R.PickLevel({ id = "test_mid" })
+    -- track, undo, track again
+    click(R.track)
+    local build = store.builds[1]
+    assert(#store.builds == 1 and build.preset == "test_mid" and build.level == 40 and build.tracked and build.goalId and D.active[build.goalId], "tracking saves one goal")
+    assert(build ~= R.preview and build.slots ~= Cat.PRESETS.test_mid.slots and not build.slots[7], "the player's own copy, as previewed")
+    assert(R.doneText:IsShown() and R.undo:IsShown() and not R.track:IsShown(), "it says so and offers Undo")
+    local goalId = build.goalId
+    assert(F.GoalById(goalId).icon == "Interface\\Icons\\ClassIcon_Rogue", "the goal wears the class icon")
+    click(R.undo)
+    assert(#store.builds == 0 and not D.active[goalId] and store.selected == nil and R.track:IsShown(), "Undo takes it all back")
+    click(R.backBtn)
+    assert(not R.open and not R.left:IsShown() and W.card:IsShown() and not SD.open, "Back returns to the welcome, the drawer as it was")
+    click(W.ready); R.PickLevel({ id = "rogue_preraid_wowhead" })
+    assert(R.credit:IsShown(), "a list with a source names it")
+    click(R.track); click(R.backBtn)
+    assert(store.builds[1].preset == "rogue_preraid_wowhead" and T.setTitle:GetText() == store.builds[1].name and not W.card:IsShown(), "Back opens the set just tracked")
+    -- a set already there is opened, not doubled, and the player's changes stay
+    store.builds[1].slots[1] = nil
+    click(T.usePreset)
+    assert(R.open and R.id == "test_low", "the menu opens it too")
+    R.PickLevel({ id = "rogue_preraid_wowhead" })
+    assert(R.track.text:GetText() == "Open your set" and R.preview.slots[1], "the list is whole, the copy is the player's")
+    click(R.track)
+    assert(not R.open and #store.builds == 1 and not store.builds[1].slots[1], "the existing set opens as the player left it")
+    -- leaving the planner mid-preview leaves nothing behind
+    click(T.usePreset); F.ShowTab("tracker")
+    assert(not R.open and #store.builds == 1, "switching tabs closes the window")
+    F.ShowTab("gear")
+    assert(T.setTitle:GetText() == store.builds[1].name and T.editName:IsShown(), "and the set is back")
+    F.ShowTab("tracker")
+    base.spec, Cat.PRESETS.test_low, Cat.PRESETS.test_mid, Cat.PRESETS.test_side = nil, nil, nil, nil
+    D.active[store.builds[1].goalId] = nil
+    D.gearPlanner.prefs.setsClosed, D.gearPlanner.characters[F.MaterialsUI.charKey()] = nil, nil
+    UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting = oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet
+    print("  ready-made sets: preview saves nothing, level and spec choice, professions, track, undo, existing copy")
 end
 
 -- The 2026-10-23 layout: slot rows, the sets drawer and its cards, the switcher, the band, stage controls.

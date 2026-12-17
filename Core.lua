@@ -6823,6 +6823,12 @@ do -- Banner art lives behind the real widgets; no duplicate UI renderer.
         Horde = "set_forever_raid_horde-banner.blp",
     }
     function B:GearSetArt(goal, owner)
+        if goal.plannerPreset == "druid_feral_20_horde" then
+            return "planner_druid_feral_20_horde-banner.blp", 4/3, true
+        end
+        if goal.plannerPreset == "druid_feral_tank_20_horde" then
+            return "planner_druid_feral_tank_20_horde-banner.blp", 4/3, true
+        end
         local Cat, bySlot = FGT.GearCatalog, {}
         for _, step in ipairs(goal.steps or {}) do
             local item = step.plannerSlot and step.auto and step.auto.item
@@ -8561,6 +8567,7 @@ do -- Banner art lives behind the real widgets; no duplicate UI renderer.
     B.credit:SetTextColor(0.48, 0.48, 0.48)
     B.credit:SetPoint("BOTTOMRIGHT", detailPanel, "BOTTOMRIGHT", -38, 7)
     B.artArtists = {
+        ["planner_druid_feral_20_horde-banner.blp"] = "Lars Grant-West",
         ["allclasses_undead_priest_male-banner.blp"] = "Bob Larkin",
         ["allclasses_undead_priest_female-banner.blp"] = "Triston Elwell",
         ["allclasses_human_hunter_male-banner.blp"] = "Jim Nelson",

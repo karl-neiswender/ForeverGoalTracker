@@ -1452,26 +1452,73 @@ end
 -- ------------------------------------------------------------
 -- Ready-made sets
 -- ------------------------------------------------------------
--- Hunter pre-raid choices (slot number, item id), used by `/goals testhunterpreraid`.
+-- What the planner's Ready-made sets window offers. An entry: class, level (the level it plans for),
+-- name (the set's name once tracked), slots = { [slot number] = item id }, and optionally faction (nil:
+-- both), spec (the window's label, one row per spec with its levels; the name without one), forever
+-- (true: only there), enchants = { [slot] = spell }, bonuses = { [slot] = random bonus id }, credit
+-- (who chose the items, shown in the window) and note (a tip on the goal). Only lists we may use.
+-- swaps = { [slot] = item id }: the next best item for a character without the profession the slot's
+-- item needs (Karl, 2026-12-17); false where nothing else at that level helps. Every such item has one.
 C.PRESETS = {
     hunter_preraid_wowhead = {
-        class = "HUNTER", faction = "Alliance", name = "Hunter Pre-Raid BiS",
+        class = "HUNTER", faction = "Alliance", level = 60, name = "Hunter Pre-Raid BiS", credit = "Wowhead",
         slots = { [1] = 18421, [2] = 22340, [3] = 12927, [5] = 11726, [6] = 22232, [7] = 15062, [8] = 22061,
             [9] = 18375, [10] = 15063, [11] = 18500, [12] = 18500, [13] = 13965, [14] = 18473, [15] = 13340,
             [16] = 22314, [18] = 19107 },
         note = "Use both Devilsaur pieces for the set bonus.",
     },
     -- Wowhead's "[Classic] Dagger Rogue pre-raid *REALISTIC* BiS (Phase 1)" gear set (no gear under a 1%
-    -- drop chance), read 2026-10-24: the 17 items, not its enchants. Used by the gallery's Gear Planner shot;
-    -- the planner's "Use ..." menu entry is still the Hunter's alone.
+    -- drop chance), read 2026-10-24: the 17 items, not its enchants. Also the gallery's Gear Planner shot.
     rogue_preraid_wowhead = {
-        class = "ROGUE", name = "Rogue Pre-Raid BiS",
+        class = "ROGUE", level = 60, name = "Rogue Pre-Raid BiS", credit = "Wowhead",
         slots = { [1] = 13404, [2] = 15411, [3] = 12927, [5] = 14637, [6] = 13252, [7] = 15062, [8] = 12553,
             [9] = 13120, [10] = 15063, [11] = 17713, [12] = 13098, [13] = 13965, [14] = 11815, [15] = 13340,
             [16] = 12590, [17] = 12783, [18] = 12651 },
         note = "Use both Devilsaur pieces for the set bonus.",
     },
+    -- Our own picks from the addon's item data (Karl approved the list 2026-12-17): Strength and Agility for
+    -- cat form, then Stamina; named sources over random "of the Tiger" greens. Every leather helm worth having at 20
+    -- needs Leatherworking. Horde only: the best Alliance chest and bracers come from Alliance quests.
+    druid_feral_20_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Feral DPS", level = 20, name = "Feral DPS Druid, level 20",
+        slots = { [1] = 252447, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
+            [9] = 4794, [10] = 10413, [11] = 20429, [12] = 284715, [13] = 21566, [15] = 6449, [16] = 7230 },
+        swaps = { [1] = false }, -- (the only other helms before level 24 have no stats or can't be worn)
+    },
+    -- Its bear form twin (Karl approved the list 2026-12-17): Stamina first, then Agility for dodge, in leather
+    -- wherever it can be, since bear form multiplies the armor of what is worn.
+    druid_feral_tank_20_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Feral Tank", level = 20, name = "Feral Tank Druid, level 20",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
+            [9] = 4795, [10] = 7285, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193, [16] = 6505 },
+        swaps = { [1] = false },
+    },
 }
+-- The ready-made sets a character can use, as { { label, levels = { { level, id }, ... } }, ... }: labels
+-- by name, each one's levels from low to high.
+function C.PresetsFor(class, faction)
+    local out, byLabel = {}, {}
+    for id, preset in pairs(C.PRESETS) do
+        if preset.class == class and (not preset.faction or preset.faction == faction)
+            and (not preset.forever or FGT.isForever) then
+            local label = preset.spec or preset.name
+            local group = byLabel[label]
+            if not group then
+                group = { label = label, levels = {} }
+                byLabel[label] = group; out[#out + 1] = group
+            end
+            group.levels[#group.levels + 1] = { level = preset.level, id = id }
+        end
+    end
+    table.sort(out, function(a, b) return a.label < b.label end)
+    for _, group in ipairs(out) do
+        table.sort(group.levels, function(a, b)
+            if a.level ~= b.level then return a.level < b.level end
+            return a.id < b.id
+        end)
+    end
+    return out
+end
 
 -- ------------------------------------------------------------
 -- Wowhead's Classic Gear Planner links

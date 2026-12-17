@@ -129,7 +129,7 @@ local function SyncGoal(build, ownerKey)
         FGT.goals[#FGT.goals + 1] = goal
         FGT.goalIndex = nil
     end
-    goal.name, goal.plannerOwner = build.name, ownerKey
+    goal.name, goal.plannerOwner, goal.plannerPreset = build.name, ownerKey, build.preset
     goal.steps, goal.tips, build.goalItems = {}, {}, {}
     local nextProgress, copies, firstIcon, classic, unrevealed = {}, {}, nil, false, false
     -- Items with a Library goal link to it: a reward (Thunderfury) becomes "Complete the
@@ -198,7 +198,11 @@ local function SyncGoal(build, ownerKey)
         if unrevealed then goal.tips[#goal.tips + 1] = "Some of these items are not revealed in Forever yet." end
     end
     DB.progress[id] = nextProgress
-    goal.icon = firstIcon or "Interface\\Icons\\INV_Misc_QuestionMark"
+    -- a set wears its character's class icon (Karl, 2026-12-17: the first item's said nothing about the
+    -- set); an item tracked on its own keeps the item's
+    local class = not build.single and Who(ownerKey).class
+    goal.icon = class and ("Interface\\Icons\\ClassIcon_" .. class:sub(1, 1) .. class:sub(2):lower())
+        or firstIcon or "Interface\\Icons\\INV_Misc_QuestionMark"
     build.goalId = id
     FGT.EnsureGoalRow(goal)
     return goal
@@ -607,6 +611,7 @@ P:HookScript("OnShow", function()
 end)
 P:HookScript("OnHide", function() SD.driver:SetScript("OnUpdate", nil); if SD.onSlide then SD.onSlide(nil) end end)
 local ES -- the first-visit welcome card (built further down)
+local RM = {} -- the Ready-made sets window (built further down)
 local draftOwner
 local editingName = false
 
@@ -795,10 +800,10 @@ end
 
 -- The drawer's "..." menu: one button per action, laid out from what applies.
 local actions = CreateFrame("Frame", nil, SD.body, "BackdropTemplate")
-actions:SetSize(206, 112); actions:SetPoint("TOPRIGHT", options, "BOTTOMRIGHT", 0, -6)
+actions:SetSize(226, 112); actions:SetPoint("TOPRIGHT", options, "BOTTOMRIGHT", 0, -6)
 actions:SetFrameLevel(drawer:GetFrameLevel() + 30); actions:EnableMouse(true)
 U.etch(actions, styles.panel); actions:Hide()
-local MENU_W = 186
+local MENU_W = 206 -- fits "Remove all sets from My Goals" inside its button (Karl, 2026-12-17)
 local newSet = Button(actions, "New set", MENU_W)
 local newWorn = Button(actions, "New from what I'm wearing", MENU_W)
 local WI = { menu = Button(actions, "Import from Wowhead", MENU_W) } -- the Wowhead import (built further down)
@@ -806,7 +811,7 @@ local rename = Button(actions, "Rename", MENU_W)
 local fill = Button(actions, "Fill from equipped", MENU_W)
 local duplicate = Button(actions, "Duplicate selected set", MENU_W)
 local clear = Button(actions, "Clear selected set", MENU_W)
-local usePreset = Button(actions, "", MENU_W)
+local usePreset = Button(actions, "Ready-made sets", MENU_W)
 local remove = Button(actions, "Remove from My Goals", MENU_W)
 local removeAll = Button(actions, "Remove all sets from My Goals", MENU_W)
 local delete = Button(actions, "Delete set", MENU_W)
@@ -814,8 +819,9 @@ local deleteAll = Button(actions, "Delete all sets...", MENU_W)
 deleteAll.text:SetTextColor(1, 0.48, 0.40)
 actions.rule = actions:CreateTexture(nil, "ARTWORK")
 actions.rule:SetColorTexture(styles.row.edge[1], styles.row.edge[2], styles.row.edge[3], 0.8); actions.rule:SetHeight(1)
-for _, b in ipairs({ newSet, newWorn, WI.menu, rename, fill, duplicate, clear, usePreset, remove, removeAll, delete, deleteAll }) do
-    b.text:ClearAllPoints(); b.text:SetPoint("LEFT", 10, 0); b.text:SetJustifyH("LEFT")
+for _, b in ipairs({ newSet, usePreset, newWorn, WI.menu, rename, fill, duplicate, clear, remove, removeAll, delete, deleteAll }) do
+    b.text:ClearAllPoints(); b.text:SetPoint("LEFT", 10, 0); b.text:SetPoint("RIGHT", -8, 0)
+    b.text:SetJustifyH("LEFT"); b.text:SetWordWrap(false)
 end
 local cleared, clearedBuild, clearedItems, clearedProgress
 local deleteArmed, deleteAllArmed
@@ -1938,6 +1944,7 @@ local function OwnLook(who)
     return race == who.race and UnitSex ~= nil and UnitSex("player") == who.sex
 end
 local function Choose(build)
+    if RM.open and build ~= RM.preview then RM.Leave() end
     actions:Hide(); cleared, clearedBuild, clearedItems, clearedProgress = nil, nil, nil, nil
     selected = build; changing = true; name:SetText(build and build.name or ""); changing = false
     editingName = false
@@ -2680,17 +2687,15 @@ function SD.PaintMenu()
     for _, build in ipairs(store.builds) do
         if build.goalId and ForeverGoalTrackerDB.active[build.goalId] then anyTracked = true end
     end
-    local preset = Cat.PRESETS.hunter_preraid_wowhead
     menuY = 8
     Place(newSet, true)
+    Place(usePreset, RM.Has()) -- only a class with sets to offer
     Place(newWorn, who.me and true or false) -- only the logged-in character's worn gear can be read
     Place(WI.menu, true)
     Place(fill, (who.me and selected ~= nil) and true or false)
     Place(duplicate, selected ~= nil and selected.id ~= nil)
     clear.text:SetText(clearedBuild == selected and "Undo clear" or "Clear selected set")
     Place(clear, selected ~= nil)
-    usePreset.text:SetText("Use " .. preset.name)
-    Place(usePreset, who.class == preset.class and who.faction == preset.faction)
     Place(remove, tracked and true or false)
     Place(rename, false); Place(delete, false) -- on the set cards
     actions.rule:ClearAllPoints()
@@ -3106,6 +3111,7 @@ Refresh = function()
         left.count:SetPoint("TOPRIGHT", left, "TOPRIGHT", -16, -19)
     end
     band.FitTitle() -- now that the character's line and the Library link have their text
+    if RM.open then RM.Paint() end
 end
 
 -- The Library set behind the planned pieces (two or more from one set): a gold link under the
@@ -3241,7 +3247,6 @@ viewGoal:SetScript("OnClick", function()
 end)
 new:SetScript("OnClick", function() actions:Hide(); draft = { name = "", slots = {}, level = NewSetLevel() }; draftOwner = PlanKey(); Choose(draft); editingName = true; Refresh(); name:SetFocus() end)
 newSet:SetScript("OnClick", function() new:GetScript("OnClick")() end)
-usePreset:SetScript("OnClick", function() actions:Hide(); FGT.CreateHunterPreRaidBuild() end)
 
 -- ------------------------------------------------------------
 -- First visit: the welcome card
@@ -3249,8 +3254,8 @@ usePreset:SetScript("OnClick", function() actions:Hide(); FGT.CreateHunterPreRai
 -- With no set open, the planner leads with the character: the same lit, black-and-white scene,
 -- wearing what they wear now (the logged-in character; another character shows their race).
 -- A card on the left side (free of slots, already on the dark side fade) says what the planner
--- does once, and offers one gold way in, plus importing from Wowhead. Only those two, ever
--- (Karl, 2026-10-27: no preset button here).
+-- does once, and offers one gold way in, plus the others: a ready-made set where the class has any
+-- (Karl, 2026-12-17; his 2026-10-27 rule was no preset button here), a new set, and a Wowhead import.
 ES = ES or {}
 ES.card = CreateFrame("Frame", nil, right, "BackdropTemplate")
 ES.card:SetFrameLevel(header:GetFrameLevel() + 6); ES.card:EnableMouse(true)
@@ -3265,9 +3270,13 @@ ES.body:SetPoint("TOPLEFT", ES.title, "BOTTOMLEFT", 0, -10); ES.body:SetWidth(25
 ES.body:SetJustifyH("LEFT"); ES.body:SetWordWrap(true)
 ES.body:SetTextColor(colors.INK2[1], colors.INK2[2], colors.INK2[3])
 ES.create = Button(ES.card, "Create a gear set", 256, 32, 12)
-ES.create.chosen = true; PaintButton(ES.create) -- the gold border: the one obvious way in
-ES.create.text:SetTextColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
--- the second way in: a set from Wowhead (Karl, 2026-10-27; starting from worn gear stays in the "..." menu)
+ES.ready = Button(ES.card, "Use a ready-made set", 256, 32, 12)
+-- the gold border: the one obvious way in (ready-made, or Create for a class without any)
+function ES.Gold(b, on)
+    local c = on and colors.TITLE or colors.TEXT
+    b.chosen = on; PaintButton(b); b.text:SetTextColor(c[1], c[2], c[3])
+end
+-- another way in: a set from Wowhead (Karl, 2026-10-27; starting from worn gear stays in the "..." menu)
 ES.import = Button(ES.card, "Import from Wowhead", 256, 32, 11) -- as tall as Create (Karl, 2026-10-27)
 ES.create:SetScript("OnClick", function() new:GetScript("OnClick")() end)
 -- a set already filled from what you wear, named so it saves at once (rename it any time)
@@ -3505,11 +3514,13 @@ function ES.Away(away)
 end
 picker:HookScript("OnShow", function() ES.Away(true) end)
 picker:HookScript("OnHide", function() ES.Away(false) end)
--- Lay out the two ways in: create and import.
+-- Lay out the ways in: ready-made (when there are any), create and import.
 function ES.Layout()
+    local ready = RM.Has()
+    ES.ready:SetShown(ready); ES.Gold(ES.ready, ready); ES.Gold(ES.create, not ready)
     ES.import:Show() -- any character: a Wowhead set needs nothing worn
     local y = 22 + (ES.title:GetStringHeight() or 20) + 10 + (ES.body:GetStringHeight() or 30) + 18
-    for _, b in ipairs({ ES.create, ES.import }) do
+    for _, b in ipairs({ ES.ready, ES.create, ES.import }) do
         if b:IsShown() then
             b:ClearAllPoints(); b:SetPoint("TOPLEFT", 22, -y)
             y = y + b:GetHeight() + 8
@@ -3779,6 +3790,303 @@ P:HookScript("OnHide", function()
     Cat.Release(selected and selected.slots) -- the slot lists are rebuilt on demand
 end)
 
+-- ------------------------------------------------------------
+-- Ready-made sets: pick one, see it on the character, track it
+-- ------------------------------------------------------------
+-- (Karl, 2026-12-17, from the approved mockup.) The window is the planner itself: the choices take
+-- the Equipment column, the character wears the set, and its items take the sets drawer. The set
+-- shown is a preview (`selected`, with no id), so nothing is saved until Track this set, which
+-- makes the player's own copy; a later change to the list never touches it.
+RM.left = CreateFrame("Frame", nil, P, "BackdropTemplate")
+RM.left:SetAllPoints(left); RM.left:SetFrameLevel(picker:GetFrameLevel())
+RM.items = CreateFrame("Frame", nil, SD.clip, "BackdropTemplate")
+RM.items:SetPoint("TOPLEFT", SD.clip, "TOPLEFT"); RM.items:SetPoint("BOTTOMLEFT", SD.clip, "BOTTOMLEFT")
+RM.items:SetWidth(SD.width); RM.items:SetFrameLevel(drawer:GetFrameLevel() + 60)
+for _, panel in ipairs({ RM.left, RM.items }) do
+    U.etch(panel, styles.panel, 12)
+    -- nothing underneath takes a click or a scroll
+    panel:EnableMouse(true); panel:EnableMouseWheel(true); panel:SetScript("OnMouseWheel", function() end)
+    panel:Hide()
+end
+RM.title = U.title(RM.left, 16); RM.title:SetText("Ready-made sets"); RM.title:SetPoint("TOPLEFT", 16, -16)
+function RM.Small(parent, size)
+    local f = U.font(parent, size, "", colors.INK2[1], colors.INK2[2], colors.INK2[3])
+    f:SetJustifyH("LEFT"); f:SetWordWrap(true)
+    return f
+end
+RM.who = RM.Small(RM.left, 11)
+RM.setLabel, RM.levelLabel = Eyebrow(RM.left, "SET"), Eyebrow(RM.left, "LEVEL")
+RM.setRows, RM.levelRows, RM.itemRows = {}, {}, {}
+-- gear the character can't wear or make without a profession is left out unless ticked
+RM.prof = CreateFrame("Button", nil, RM.left)
+RM.prof.box = CreateFrame("Frame", nil, RM.prof, "BackdropTemplate")
+RM.prof.box:SetSize(16, 16); RM.prof.box:SetPoint("TOPLEFT", 0, 0); U.etch(RM.prof.box, styles.row, 8)
+RM.prof.check = RM.prof.box:CreateTexture(nil, "OVERLAY")
+RM.prof.check:SetTexture(FGT.Icon("check")); RM.prof.check:SetSize(11, 11); RM.prof.check:SetPoint("CENTER")
+RM.prof.check:SetVertexColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
+RM.prof.text = U.font(RM.prof, 11); RM.prof.text:SetPoint("TOPLEFT", 24, -1)
+RM.prof.text:SetJustifyH("LEFT"); RM.prof.text:SetWordWrap(true)
+RM.prof.text:SetText("Include gear that needs a profession")
+RM.prof.note = RM.Small(RM.left, 10)
+RM.prof:SetScript("OnEnter", function(self)
+    self.box:SetBackdropBorderColor(colors.GOLD2[1], colors.GOLD2[2], colors.GOLD2[3], 1)
+end)
+RM.prof:SetScript("OnLeave", function(self)
+    self.box:SetBackdropBorderColor(styles.row.edge[1], styles.row.edge[2], styles.row.edge[3], 1)
+end)
+RM.backBtn = Button(RM.left, "Back to Gear Planner", 180, 28, 11)
+RM.backBtn:SetPoint("BOTTOMLEFT", 14, 14); RM.backBtn:SetPoint("BOTTOMRIGHT", -14, 14)
+-- the items
+RM.itemsTitle = U.title(RM.items, 15); RM.itemsTitle:SetText("Items in this set"); RM.itemsTitle:SetPoint("TOPLEFT", 16, -16)
+RM.count = RM.Small(RM.items, 11); RM.count:SetPoint("TOPLEFT", RM.itemsTitle, "BOTTOMLEFT", 0, -6)
+RM.list = U.scroll(RM.items)
+RM.list.scroll:ClearAllPoints(); RM.list.scroll:SetPoint("TOPLEFT", 12, -62); RM.list.scroll:SetPoint("BOTTOMRIGHT", -18, 88)
+RM.list:Finalize()
+RM.track = Button(RM.items, "Track this set", 180, 34, 13)
+RM.track:SetPoint("BOTTOMLEFT", 14, 40); RM.track:SetPoint("BOTTOMRIGHT", -14, 40)
+RM.track.chosen = true; PaintButton(RM.track)
+RM.track.text:SetTextColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
+RM.hint = RM.Small(RM.items, 10); RM.hint:SetPoint("BOTTOMLEFT", 16, 18); RM.hint:SetPoint("BOTTOMRIGHT", -16, 18)
+RM.doneText = U.font(RM.items, 12); RM.doneText:SetPoint("BOTTOMLEFT", 16, 50); RM.doneText:SetText("Added to My Goals")
+RM.doneText:SetTextColor(colors.DONE[1], colors.DONE[2], colors.DONE[3])
+RM.undo = Button(RM.items, "Undo", 64, 26, 11); RM.undo:SetPoint("BOTTOMRIGHT", -14, 44)
+-- whose picks these are, under the character's line
+RM.credit = U.font(header, 10, "", colors.SUBTEXT[1], colors.SUBTEXT[2], colors.SUBTEXT[3]); RM.credit:Hide()
+
+-- A fresh copy of the set as a build. Items needing a profession the character doesn't have (or that
+-- the addon hasn't seen them have) give way to the list's next best; without: how many there are;
+-- left: the names of those with nothing to take their place; instead: { [slot] = the item replaced }.
+function RM.Build(id, all)
+    local preset, key, without, left, instead = Cat.PRESETS[id], Who().key, 0, {}, {}
+    local build = { name = preset.name, slots = {}, preset = id, level = preset.level }
+    for slot, itemId in pairs(preset.slots) do
+        local item = Cat.Get(itemId)
+        if item then
+            local needs = FGT.GearNeeds(item, key) ~= nil
+            if needs then without = without + 1 end
+            if needs and not all then
+                local swap = preset.swaps and preset.swaps[slot]
+                if swap and Cat.Get(swap) then build.slots[slot] = swap; instead[slot] = item
+                else left[#left + 1] = item.name end
+            else
+                build.slots[slot] = itemId
+                for _, kind in ipairs({ "enchants", "bonuses" }) do
+                    local value = preset[kind] and preset[kind][slot]
+                    if value then build[kind] = build[kind] or {}; build[kind][slot] = value end
+                end
+            end
+        end
+    end
+    return build, without, left, instead
+end
+-- The level closest to the character's own; between two, the higher.
+function RM.Nearest(group, level)
+    local best
+    for _, entry in ipairs(group.levels) do
+        if not best or math.abs(entry.level - level) <= math.abs(best.level - level) then best = entry end
+    end
+    return best.id
+end
+-- This character's own copy of the set shown, made here or earlier.
+function RM.Mine()
+    for _, build in ipairs(Store().builds) do if build.preset == RM.id then return build end end
+end
+-- Put a set on the character. The camera stays where the player left it.
+function RM.Show(id)
+    RM.id, RM.added = id, nil
+    RM.preview, RM.without, RM.leftOut, RM.instead = RM.Build(id, RM.all)
+    if RM.open then selected = RM.preview; Dress(true); Refresh() end
+    RM.list.scroll:SetVerticalScroll(0); RM.list:Update()
+end
+function RM.Choice(pool, i, onClick)
+    local b = pool[i]
+    if not b then
+        b = Button(RM.left, "", 60, 28, 11); pool[i] = b
+        b:SetScript("OnClick", function(self) if not self.chosen then onClick(self) end end)
+    end
+    b:Show()
+    return b
+end
+function RM.PickSet(b) RM.group = b.group; RM.Show(RM.Nearest(b.group, Cat.PRESETS[RM.id].level)) end
+function RM.PickLevel(b) RM.Show(b.id) end
+function RM.Row(i)
+    local row = RM.itemRows[i]
+    if row then return row end
+    row = CreateFrame("Frame", nil, RM.list.content); RM.itemRows[i] = row
+    row:EnableMouse(true)
+    row.icon = row:CreateTexture(nil, "ARTWORK"); row.icon:SetSize(30, 30); row.icon:SetPoint("TOPLEFT", 2, -4)
+    row.name = U.font(row, 11); row.name:SetPoint("TOPLEFT", 40, -4); row.name:SetPoint("RIGHT", row, "RIGHT", -4, 0)
+    row.source = RM.Small(row, 10); row.source:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -3); row.source:SetPoint("RIGHT", row, "RIGHT", -4, 0)
+    row.enchant = U.font(row, 10, "", 0.12, 1, 0); row.enchant:SetPoint("TOPLEFT", row.source, "BOTTOMLEFT", 0, -3)
+    row.enchant:SetPoint("RIGHT", row, "RIGHT", -4, 0)
+    row.instead = RM.Small(row, 10)
+    for _, f in ipairs({ row.name, row.source, row.enchant, row.instead }) do f:SetJustifyH("LEFT"); f:SetWordWrap(false) end
+    row:SetScript("OnEnter", function(self)
+        local item, bonusId = self.item, self.bonusId
+        if not item then return end
+        FGT.ShowItemTip(self, item.id, nil, Cat.BonusName(item, bonusId), false, function(tip)
+            for _, line in ipairs((FGT.GearNeeds(item, Who().key)) or {}) do tip:AddLine(line, 1, 0.35, 0.29, true) end
+            tip:AddLine(" "); tip:AddLine(Cat.SourceLabel(item), 0.8, 0.75, 0.65, true)
+        end, function(t) t:SetPoint("TOPRIGHT", self, "TOPLEFT", -14, 0) end, bonusId and Cat.BonusLink(item.id, bonusId))
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return row
+end
+function RM.PaintItems()
+    local y, n = 0, 0
+    for _, spec in ipairs(slots) do
+        local slot = slotIds[spec[1]]
+        local item = Cat.Get(RM.preview.slots[slot])
+        if item then
+            n = n + 1
+            local row = RM.Row(n)
+            row.item, row.bonusId = item, FGT.GearBonusOf(RM.preview, slot)
+            row.icon:SetTexture(item.icon); row.name:SetText(Cat.BonusName(item, row.bonusId))
+            local c = QUALITY[item.q] or QUALITY[1]
+            row.name:SetTextColor(c[1], c[2], c[3])
+            local _, _, short = FGT.GearNeeds(item, Who().key)
+            row.source:SetText((short and ("|cffff5a4a" .. short .. "|r · ") or "") .. Cat.SourceLabel(item))
+            local e = RM.preview.enchants and Cat.Enchant(RM.preview.enchants[slot])
+            row.enchant:SetText(e and e.short or ""); row.enchant:SetShown(e ~= nil)
+            local h = e and 54 or 40
+            local other = RM.instead[slot]
+            row.instead:SetShown(other ~= nil)
+            if other then
+                row.instead:SetText("Instead of " .. other.name)
+                row.instead:ClearAllPoints(); row.instead:SetPoint("TOPLEFT", e and row.enchant or row.source, "BOTTOMLEFT", 0, -3)
+                row.instead:SetPoint("RIGHT", row, "RIGHT", -4, 0); h = h + 14
+            end
+            row:ClearAllPoints(); row:SetPoint("TOPLEFT", 0, -y); row:SetPoint("TOPRIGHT", 0, -y); row:SetHeight(h); row:Show()
+            y = y + h + 4
+        end
+    end
+    for i = n + 1, #RM.itemRows do RM.itemRows[i]:Hide() end
+    RM.count:SetText(n .. (n == 1 and " item" or " items"))
+    RM.list.content:SetHeight(math.max(1, y)); RM.list:Update()
+end
+-- The choices, top to bottom, at the column's width.
+function RM.PaintChoices()
+    local who, width = Who(), math.max(180, (left:GetWidth() or 300) - 28)
+    local color = who.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[who.class]
+    RM.who:SetText("For " .. (color and color.colorStr and ("|c" .. color.colorStr) or "") .. (who.name or "") .. "|r, "
+        .. (who.level and ("level " .. who.level .. " ") or "") .. RaceClass(who))
+    RM.who:SetWidth(width)
+    RM.who:ClearAllPoints(); RM.who:SetPoint("TOPLEFT", 16, -42)
+    local y = 42 + (RM.who:GetStringHeight() or 12) + 18
+    RM.setLabel:ClearAllPoints(); RM.setLabel:SetPoint("TOPLEFT", 16, -y); y = y + 18
+    for _, pool in ipairs({ RM.setRows, RM.levelRows }) do for _, b in ipairs(pool) do b:Hide() end end
+    for i, group in ipairs(RM.groups) do
+        local b = RM.Choice(RM.setRows, i, RM.PickSet)
+        b.group, b.chosen = group, group == RM.group
+        b.text:SetText(group.label); PaintButton(b)
+        b:ClearAllPoints(); b:SetPoint("TOPLEFT", 14, -y); b:SetWidth(width); y = y + 32
+    end
+    y = y + 12
+    RM.levelLabel:ClearAllPoints(); RM.levelLabel:SetPoint("TOPLEFT", 16, -y); y = y + 18
+    for i, entry in ipairs(RM.group.levels) do
+        local b = RM.Choice(RM.levelRows, i, RM.PickLevel)
+        b.id, b.chosen = entry.id, entry.id == RM.id
+        b.text:SetText(entry.level); PaintButton(b)
+        local w = math.floor((width - 4 * 6) / 5)
+        b:ClearAllPoints(); b:SetPoint("TOPLEFT", 14 + ((i - 1) % 5) * (w + 6), -(y + math.floor((i - 1) / 5) * 34)); b:SetWidth(w)
+    end
+    y = y + math.ceil(#RM.group.levels / 5) * 34 + 14
+    -- only when the set has gear it applies to
+    local some = RM.without > 0
+    RM.prof:SetShown(some); RM.prof.note:SetShown(some and not RM.all and #RM.leftOut > 0); RM.prof.check:SetShown(RM.all and true or false)
+    if some then
+        RM.prof:ClearAllPoints(); RM.prof:SetPoint("TOPLEFT", 16, -y); RM.prof:SetWidth(width)
+        RM.prof.text:SetWidth(width - 28)
+        local h = math.max(16, (RM.prof.text:GetStringHeight() or 12) + 2)
+        RM.prof:SetHeight(h); y = y + h + 5
+        RM.prof.note:SetText("Left out: " .. table.concat(RM.leftOut, ", ") .. ". Nothing else at this level is a good swap.")
+        RM.prof.note:SetWidth(width - 24)
+        RM.prof.note:ClearAllPoints(); RM.prof.note:SetPoint("TOPLEFT", 40, -y)
+    end
+end
+-- Runs at the end of every Refresh while the window is open: the preview can't be renamed or
+-- switched from the stage, and the two panels show the set chosen.
+function RM.Paint()
+    editName:Hide(); switch:Hide(); switchMenu:Hide()
+    RM.PaintChoices(); RM.PaintItems()
+    local mine = not RM.added and RM.Mine()
+    RM.doneText:SetShown(RM.added ~= nil); RM.undo:SetShown(RM.added ~= nil); RM.track:SetShown(RM.added == nil)
+    RM.track.text:SetText(mine and "Open your set" or "Track this set")
+    local any = (mine or next(RM.preview.slots)) and true or false
+    RM.track:SetEnabled(any); RM.track:SetAlpha(any and 1 or 0.45)
+    RM.hint:SetText(mine and "You already have this set." or "You can change any item later.")
+    local credit = Cat.PRESETS[RM.id].credit
+    RM.credit:SetText(credit and ("Set from " .. credit) or ""); RM.credit:SetShown(credit ~= nil)
+    RM.credit:ClearAllPoints()
+    RM.credit:SetPoint("TOP", LG.header:IsShown() and LG.header or subline, "BOTTOM", 0, -5)
+end
+function RM.Has() local who = Who(); return Cat.PresetsFor(who.class, who.faction)[1] ~= nil end
+function RM.Open()
+    actions:Hide(); charMenu:Hide(); name:ClearFocus()
+    local who = Who()
+    RM.groups = Cat.PresetsFor(who.class, who.faction)
+    if RM.open or not RM.groups[1] then return end
+    if WI.frame:IsShown() then WI.Close(false, true) end
+    RM.origin, RM.originId, RM.all = selected, Store().selected, nil
+    RM.group = RM.groups[1]
+    RM.Show(RM.Nearest(RM.group, who.level or 60))
+    -- the items need the drawer's room, whether or not the sets are tucked away
+    SD.driver:SetScript("OnUpdate", nil); SD.onSlide(nil)
+    SD.open, SD.fraction = true, 1; SD.Place(); SD.handle:Hide()
+    RM.open = true
+    FadeIn(RM.left); FadeIn(RM.items)
+    Choose(RM.preview)
+end
+-- Take the window away; whoever calls it chooses what shows next.
+function RM.Leave()
+    if not RM.open then return end
+    RM.open = nil
+    for _, panel in ipairs({ RM.left, RM.items }) do panel:SetScript("OnUpdate", nil); panel:SetAlpha(1); panel:Hide() end
+    RM.credit:Hide(); GameTooltip:Hide(); SD.handle:Show()
+    SD.open = not Prefs().setsClosed; SD.fraction = SD.open and 1 or 0; SD.Place()
+end
+-- Back: the set tracked here, or whatever was open before (a set, an unnamed draft, the welcome).
+function RM.Back()
+    local store, target = Store(), RM.origin
+    if store.selected ~= RM.originId then
+        for _, build in ipairs(store.builds) do if build.id == store.selected then target = build end end
+    end
+    Choose(target)
+end
+function RM.Track()
+    if not RM.open or RM.added then return end
+    local store, mine = Store(), RM.Mine()
+    if mine then store.selected = mine.id; Choose(mine); return end
+    if not next(RM.preview.slots) then return end
+    local build = RM.Build(RM.id, RM.all)
+    build.id = store.nextId; store.nextId = store.nextId + 1
+    build.tracked = true
+    store.builds[#store.builds + 1] = build
+    RM.added, RM.before = build, store.selected
+    store.selected = build.id
+    local goal = SyncGoal(build, PlanKey())
+    if goal then ForeverGoalTrackerDB.active[goal.id] = true; FGT.RefreshPlannerGoals(goal) end
+    Refresh()
+    return build
+end
+function RM.Undo()
+    if not RM.added then return end
+    DropBuild(RM.added); Store().selected = RM.before
+    RM.added, RM.before = nil, nil
+    FGT.RefreshPlannerGoals(); Refresh()
+end
+RM.prof:SetScript("OnClick", function() RM.all = not RM.all or nil; RM.Show(RM.id) end)
+RM.backBtn:SetScript("OnClick", RM.Back)
+RM.track:SetScript("OnClick", function() RM.Track() end)
+RM.undo:SetScript("OnClick", RM.Undo)
+usePreset:SetScript("OnClick", RM.Open)
+ES.ready:SetScript("OnClick", RM.Open)
+left:HookScript("OnSizeChanged", function() if RM.open then RM.PaintChoices() end end)
+P:HookScript("OnHide", function()
+    if RM.open and selected == RM.preview then selected = RM.origin end
+    RM.Leave()
+end)
+
 -- Plan for another character on the roster (nil or the logged-in key: yourself).
 local function PlanFor(key)
     if key == U.charKey() then key = nil end
@@ -3843,7 +4151,7 @@ function FGT.OpenGearSet(goal)
 end
 
 -- ------------------------------------------------------------
--- Ready-made sets
+-- Test and gallery sets
 -- ------------------------------------------------------------
 -- Explicit test-build import; never changes another character or an existing set.
 function FGT.CreateHunterPreRaidBuild()
@@ -3940,4 +4248,4 @@ FGT.GearPlannerTest = { store = Store, new = function() new:GetScript("OnClick")
     goalMenu = LG.menuBtn, libraryHeader = LG.header, welcome = ES,
     drawer = SD, charMenu = charMenu, ownerButton = ownerBtn, slotList = slotList, switch = switch, switchMenu = switchMenu, subline = subline, band = band,
     newSet = newSet, newWorn = newWorn, usePreset = usePreset, removeAll = removeAll, deleteAll = deleteAll,
-    enhancement = EN, wowhead = WI }
+    enhancement = EN, wowhead = WI, ready = RM }

@@ -17,6 +17,18 @@ do not accumulate history here.
   [build plan](Gear-Planner-build-plan.md)).
 - Use the TOC for current modules/load order, not historical Core-only maps.
 
+## Ready-made sets window (2026-12-17, PC, unreleased, native review pending)
+
+- `RM` in `GearPlanner.lua`; lists in `Cat.PRESETS` (fields in its comment), offered through
+  `Cat.PresetsFor(class, faction)`. Opened from the welcome card's gold button and the "..." menu.
+  The set shown is an unsaved preview; Track this set saves the player's own copy.
+- Karl approved the third welcome button, which replaces his 2026-10-27 "only Create and Import".
+- Lists so far: Rogue and Alliance Hunter level 60, and our own Horde Feral DPS and Feral Tank Druid level 20
+  (Forever, approved 2026-12-17).
+- Art (Karl, 2026-12-17): the DPS set has a cat banner and the Tank set a bear (`B:GearSetArt`); the bear's artist is
+  not verified, so it has no credit yet. Tauren Balance and Restoration
+  sets, when added, use the Tauren leveling art, which a set without its own art already falls back to. More need permission from foreverchanges.pro or our own approved lists: do not copy theirs, or Wowhead's in bulk.
+
 ## Gear Planner (unreleased, awaiting in-game review)
 
 Read the [database report](Gear-Planner-database-2026-10-19.md) first, including

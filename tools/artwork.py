@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 ART = ROOT / "Media/artwork"
 FINAL = ROOT / "Media/final-images"
 FINAL_BANNERS = {
+    "planner_druid_feral_20_horde": "planner_druid_feral_20_horde-master.png",
+    "planner_druid_feral_tank_20_horde": "planner_druid_feral_tank_20_horde-master.png",
     "allclasses_gnome_rogue_female": "allclasses_gnome_rogue_female-master.png",
     "allclasses_orc_hunter_female": "allclasses_orc_hunter_female-master.png",
     "allclasses_troll_warrior_female": "allclasses_troll_warrior_female-master.png",

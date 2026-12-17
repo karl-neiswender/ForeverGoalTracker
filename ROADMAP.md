@@ -6,7 +6,7 @@ Have an idea or found a bug? Leave a comment on [CurseForge](https://www.cursefo
 
 ## Next: Gear Planner follow-ups
 
-Gear Planner has shipped. Next steps, in no fixed order: ready-made sets for more classes and for the Horde, a Source filter in the picker (boss, quest, vendor, crafted), share a set as a short text string, nested recipe materials, crafting patterns as steps, and Forever sources and items as Warcraft Forever reveals them. Armor kits and other enhancements beyond enchants stay planned once Forever's rules are verified.
+Gear Planner has shipped. Next steps, in no fixed order: ready-made sets for more classes, specs and levels 20 to 50 (the window is built; the lists need permission or our own picks), share a set as a short text string, nested recipe materials, crafting patterns as steps, and Forever sources and items as Warcraft Forever reveals them. Armor kits and other enhancements beyond enchants stay planned once Forever's rules are verified.
 
 The [Gear Planner build plan](reports/Gear-Planner-build-plan.md) records the agreed behavior and open decisions.
 
