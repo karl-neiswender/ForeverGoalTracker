@@ -2144,7 +2144,7 @@ do
         assert(count == 4, "four Druid sets have icons")
         assert(#specs == 4 and specs[1].label == "Balance" and specs[2].label == "Feral DPS" and specs[3].label == "Feral Tank"
             and specs[4].label == "Restoration", "every Druid spec has a set, cat and bear one each")
-        for id, swaps in pairs({ druid_balance_20_horde = { [5] = 3461, [7] = 273289, [10] = 5970 },
+        for id, swaps in pairs({ druid_balance_20_horde = { [5] = 6584, [7] = 14165, [10] = 5970 },
             druid_restoration_20_horde = { [5] = 5202, [7] = 273289, [10] = 286979 } }) do
             local caster, missing = R.Build(id)
             assert(not caster.slots[1], id .. " leaves out only its hood without Leatherworking, got " .. tostring(missing))
@@ -2159,7 +2159,7 @@ do
         assert(survival.slots[16] == 6504 and survival.slots[17] == 5191 and survival.slots[7] == 10410, "Survival wields two weapons, its legs swapped")
         local mages = Cat.PresetsFor("MAGE", "Horde")
         assert(#mages == 3 and mages[1].label == "Arcane" and mages[2].label == "Fire" and mages[3].label == "Frost", "Horde Mages have a set per spec")
-        for id, want in pairs({ mage_fire_20_horde = { "F", 67 }, mage_frost_20_horde = { "O", 99 }, mage_arcane_20_horde = { "M", 67 } }) do
+        for id, want in pairs({ mage_fire_20_horde = { "F", 89 }, mage_frost_20_horde = { "O", 99 }, mage_arcane_20_horde = { "M", 81 } }) do
             local plan, total = R.Build(id), 0
             for slot, item in pairs(plan.slots) do
                 total = total + Cat.StatWith(Cat.Get(item), want[1], plan.bonuses and plan.bonuses[slot])
@@ -2168,16 +2168,29 @@ do
                 assert(Cat.ItemBonus(Cat.Get(plan.slots[slot]), roll) and plan.bonuses[slot] == roll, id .. " plans a roll its item has, slot " .. slot)
             end
             assert(total == want[2], id .. " without Tailoring gives " .. total)
-            assert(not R.Build(id, true).bonuses, "the Tailoring set plans no rolls")
+            local full = R.Build(id, true).bonuses
+            if id == "mage_frost_20_horde" then assert(not full, "the Frost Tailoring set plans no rolls")
+            else assert(full and full[16] == 12917 and not next(full, next(full)), id .. " plans only its weapon's roll") end
         end
         for id, code in pairs({ mage_fire_20_horde = "F", mage_frost_20_horde = "O", mage_arcane_20_horde = "M" }) do
             local own, power = 0, 0
             for _, item in pairs(Cat.PRESETS[id].slots) do
                 own = own + Cat.SchoolOnly(Cat.Get(item), code); power = power + Cat.Stat(Cat.Get(item), "S")
             end
-            -- (Frost also has Coldspire Staff's 32)
-            assert(own == (code == "O" and 77 or 45) and power == 26, id .. " adds its own school's damage to 26 spell power, got " .. own .. " and " .. power)
+            -- (Frost also has Coldspire Staff's 32, Fire Pulsating Hydra Heart's 8)
+            assert(own == (code == "O" and 77 or code == "F" and 53 or 45) and power == 26, id .. " adds its own school's damage to 26 spell power, got " .. own .. " and " .. power)
         end
+        -- every planned roll is one its item can have
+        for id, preset in pairs(Cat.PRESETS) do
+            for _, kind in ipairs({ { "bonuses", preset.slots }, { "swapBonuses", preset.swaps or {} } }) do
+                for slot, roll in pairs(preset[kind[1]] or {}) do
+                    assert(Cat.ItemBonus(Cat.Get(kind[2][slot]), roll), id .. " " .. kind[1] .. " slot " .. slot .. " is a roll its item has")
+                end
+            end
+        end
+        local balance = R.Build("druid_balance_20_horde")
+        assert(balance.slots[16] == 15224 and balance.slots[17] == 274743 and balance.bonuses[16] == 12917
+            and balance.bonuses[5] == 12734 and balance.bonuses[7] == 12734, "Balance holds Battlesmasher of Magic and the Samophlange")
         -- each set's banner: the cat for DPS, the bear for Tank
         local B, tauren = F.goalBanner, { class = "DRUID", race = "Tauren", faction = "Horde", sex = 2 }
         local function Art(id)
