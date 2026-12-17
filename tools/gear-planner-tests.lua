@@ -2145,7 +2145,7 @@ do
         assert(#specs == 4 and specs[1].label == "Balance" and specs[2].label == "Feral DPS" and specs[3].label == "Feral Tank"
             and specs[4].label == "Restoration", "every Druid spec has a set, cat and bear one each")
         for id, swaps in pairs({ druid_balance_20_horde = { [5] = 6584, [7] = 14165, [10] = 5970 },
-            druid_restoration_20_horde = { [5] = 5202, [7] = 273289, [10] = 286979 } }) do
+            druid_restoration_20_horde = { [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 } }) do
             local caster, missing = R.Build(id)
             assert(not caster.slots[1], id .. " leaves out only its hood without Leatherworking, got " .. tostring(missing))
             for slot, item in pairs(swaps) do assert(caster.slots[slot] == item, id .. " swaps slot " .. slot) end
@@ -2184,6 +2184,10 @@ do
             local item = Cat.Get(id)
             assert(Cat.Stat(item, "S") == want[1] and Cat.Stat(item, "H") == want[2], item.name .. " has its spellcaster bonus")
         end
+        -- a quest Forever's site left sideless keeps Classic's side: no Alliance quest step for the Horde
+        assert(Cat.LinkQuest(166).side == "A", "The Defias Brotherhood is Alliance on Forever too")
+        assert(not Cat.Acquisition(Cat.Get(2042), "Horde"):find("{quest:166", 1, true)
+            and Cat.Acquisition(Cat.Get(2042), "Alliance"):find("{quest:166", 1, true), "Staff of Westfall's quest is the Alliance's")
         -- every planned roll is one its item can have
         for id, preset in pairs(Cat.PRESETS) do
             for _, kind in ipairs({ { "bonuses", preset.slots }, { "swapBonuses", preset.swaps or {} } }) do

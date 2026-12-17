@@ -1283,9 +1283,16 @@ function C.LinkNpc(id)
         unverifiedInForever = FGT.isForever and list == "GEARNPCS" or nil }
 end
 function C.LinkQuest(id)
-    local line = LinkLine("GEARQUESTS", id)
+    local line, list = LinkLine("GEARQUESTS", id)
     if not line then return nil end
     local name, side, start = line:match("^([^|]*)|([^|]*)|([^|]*)|")
+    -- Forever's site leaves most quests' side blank (read as both): Classic's side wins then
+    -- (430 quests; the two lists never name opposite sides). The Defias Brotherhood is Alliance.
+    if side == "AH" and list == "GEARQUESTS_FOREVER" then
+        local classic = LinkLine("GEARQUESTS", id, true)
+        local classicSide = classic and classic:match("^[^|]*|([^|]*)|")
+        if classicSide == "A" or classicSide == "H" then side = classicSide end
+    end
     return name and { id = id, name = name, side = side, start = tonumber(start) } or nil
 end
 local function NpcText(npc)
@@ -1522,7 +1529,8 @@ C.PRESETS = {
         swaps = { [1] = false },
     },
     -- The casters (Karl approved both lists 2026-12-17): spell damage then Intellect for Balance, healing then
-    -- Spirit and Intellect for Restoration. The best leather binds to its Leatherworker, so each has swaps.
+    -- Intellect for Restoration (Spirit helps little before an in-combat regen talent; redrafted with
+    -- tools/rank-gear.py, Karl approved 2026-12-17). The best leather binds to its Leatherworker, so each has swaps.
     druid_balance_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Balance", level = 20, name = "Balance Druid, level 20",
         specId = "balance",
@@ -1535,10 +1543,12 @@ C.PRESETS = {
     druid_restoration_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Restoration", level = 20, name = "Restoration Druid, level 20",
         specId = "restoration",
-        slots = { [1] = 252507, [2] = 285331, [3] = 5404, [5] = 252493, [6] = 271210, [7] = 252503, [8] = 271214,
-            [9] = 4796, [10] = 252499, [11] = 6332, [12] = 5313, [13] = 21566, [14] = 21568, [15] = 20427,
-            [16] = 272996, [17] = 274743 },
-        swaps = { [1] = false, [5] = 5202, [7] = 273289, [10] = 286979 },
+        slots = { [1] = 252507, [2] = 285331, [3] = 12998, [5] = 252493, [6] = 252433, [7] = 252503, [8] = 271214,
+            [9] = 15122, [10] = 252499, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 20427,
+            [16] = 6631 },
+        bonuses = { [9] = 12735 }, -- of Healing
+        swaps = { [1] = false, [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 },
+        swapBonuses = { [6] = 12735 }, -- of Healing
     },
     -- Hunters (Karl approved the three lists 2026-12-17): Marksmanship for Agility and attack power, Beast Mastery
     -- gives up the attack power for Intellect, Survival takes Stamina and Strength and two weapons (Wingblade is

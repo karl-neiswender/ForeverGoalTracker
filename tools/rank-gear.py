@@ -100,6 +100,9 @@ local function Blocked(item)
     if item.name:find("^QA") or item.name:find("Test") then return "test item" end
     if how:find("not revealed", 1, true) or how:find("Source unknown", 1, true) then return "no source" end
     if how:find((FACTION == "Horde" and "Alliance" or "Horde") .. " only", 1, true) then return "other faction" end
+    -- a quest reward whose quests are all the other faction's: no quest step for this one
+    local any = Cat.Acquisition(item, nil) or ""
+    if any:find("^Complete {quest") and not how:find("^Complete {quest") then return "other faction" end
     if not PROF and Cat.Needs(item) then return "profession" end
 end
 local SLOTS = { { 1, "HeadSlot" }, { 2, "NeckSlot" }, { 3, "ShoulderSlot" }, { 15, "BackSlot" }, { 5, "ChestSlot" },

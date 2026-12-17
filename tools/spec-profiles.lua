@@ -90,7 +90,8 @@ P.SPECS = {
         feraldps = { role = "physical", cat = true, hands = "two", stamina = 0.2, classic = { weaponless = true },
             note = "Forever: Cat Form attacks with the weapon's DPS; Classic: the weapon only adds its stats" },
         feraltank = { role = "tank", cat = true, hands = "two", classic = { weaponless = true } },
-        restoration = { role = "heal", hands = "any", int = 0.5, spirit = 0.45, schools = { N = 0.05 } },
+        restoration = { role = "heal", hands = "any", int = 0.8, spirit = 0.2, schools = { N = 0.05 },
+            note = "Intellect over Spirit until an in-combat regen talent (ForeverChanges agrees)" },
     },
 }
 
