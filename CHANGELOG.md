@@ -2,13 +2,18 @@
 
 ## Unreleased
 
+## 2.23.0
+
+- Added ready-made sets to the Gear Planner: level 20 and level 30 sets for every class and spec on Forever, on both factions.
+- Added a New menu to the Gear Planner: start a blank set, a ready-made set, what you're wearing, or a Wowhead import.
 - Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world.
-- Added the Show menu to the pop-out window for gear set goals.
-- Added ready-made sets to the Gear Planner: see a set on your character, then track it with one click. Rogues and Alliance Hunters have a level 60 set to start, and Horde Druids, Hunters and Mages have a level 20 set for each spec on Forever.
-- Added a Spec choice to gear sets, in the set's menu. Its goal shows the spec's icon, or your class icon when no spec is picked.
+- Added a Spec choice to gear sets. Its goal shows the spec's icon, or your class icon.
 - Added fire, frost and other single-school spell damage to the Gear Planner's stat filter and set totals.
 - Changed Import from Wowhead to keep random bonuses ("of Arcane Wrath") along with items and enchants.
 - Added a hint about Umbrinoth, the hidden ninth boss, to Clear the Barrow Deeps on Forever.
+- Changed Gear Planner items and sources to Forever's latest hotfixes.
+- Added the Show menu to the pop-out window for gear set goals.
+- UI improvements and bug fixes.
 
 ## 2.22.1
 

@@ -12,6 +12,17 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.23.0", date = "Dec 17, 2026", items = {
+        "Added ready-made sets to the Gear Planner: level 20 and level 30 sets for every class and spec on Forever, on both factions",
+        "Added a New menu to the Gear Planner: start a blank set, a ready-made set, what you're wearing, or a Wowhead import",
+        "Added a Source filter to the Gear Planner: show only items from dungeons and raids, quests, crafting, vendors, PvP or the open world",
+        "Added a Spec choice to gear sets. Its goal shows the spec's icon, or your class icon",
+        "Added fire, frost and other single-school spell damage to the Gear Planner's stat filter and set totals",
+        "Changed Import from Wowhead to keep random bonuses (\"of Arcane Wrath\") along with items and enchants",
+        "Added a hint about Umbrinoth, the hidden ninth boss, to Clear the Barrow Deeps on Forever",
+        "Changed Gear Planner items and sources to Forever's latest hotfixes",
+        "UI improvements and bug fixes",
+    } },
     { version = "2.22.1", date = "Dec 13, 2026", items = {
         "Changed the last Eluvi'tor the Dawn Waker step on Forever to the 40-player fight with Altairus that players found",
         "Changed Gear Planner items and sources to Forever's latest hotfixes",
