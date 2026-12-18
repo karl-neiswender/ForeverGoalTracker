@@ -1803,38 +1803,54 @@ C.PRESETS = {
         swaps = { [1] = false, [7] = 10410 },
     },
 }
--- The Alliance's sets: each Horde one (Shamans are Horde only) with the Alliance's own Warsong Gulch vendor
--- pieces, same stats, and an Alliance pick where the Horde one is a Horde quest (Karl asked 2026-12-17).
+-- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
+-- both. The copy takes that side's own Warsong Gulch vendor pieces, same stats, and its own pick where the
+-- set's is the other side's quest (Karl asked 2026-12-17).
 local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20442] = 20444, [20437] = 20438 }
-local ALLIANCE_SLOTS = {
-    druid_balance_20 = { [16] = 2271 }, -- Staff of the Blessed Seer for Crescent Staff
-    mage_arcane_20 = { [16] = 2271, [9] = { 9793, 12756 } }, -- and Ivycloth Bracelets for Tabitha's Cuffs
-    mage_fire_20 = { [16] = 2271, [9] = { 9793, 12757 } },
-    mage_frost_20 = { [9] = { 9793, 12758 } },
-    hunter_survival_20 = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
-    priest_shadow_20 = { [12] = 1449 }, -- Minor Channeling Ring for Sacred Band
-    warlock_destruction_20 = { [12] = 1449 },
-    warrior_arms_20 = { [16] = 7230 }, -- Smite's Mighty Hammer for Forsaken Greataxe
+local HORDE_VENDOR = {}
+for horde, alliance in pairs(ALLIANCE_VENDOR) do HORDE_VENDOR[alliance] = horde end
+local OTHER_SIDE_SLOTS = {
+    druid_balance_20_alliance = { [16] = 2271 }, -- Staff of the Blessed Seer for Crescent Staff
+    mage_arcane_20_alliance = { [16] = 2271, [9] = { 9793, 12756 } }, -- and Ivycloth Bracelets for Tabitha's Cuffs
+    mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 } },
+    mage_frost_20_alliance = { [9] = { 9793, 12758 } },
+    hunter_survival_20_alliance = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
+    priest_shadow_20_alliance = { [12] = 1449 }, -- Minor Channeling Ring for Sacred Band
+    warlock_destruction_20_alliance = { [12] = 1449 },
+    warrior_arms_20_alliance = { [16] = 7230 }, -- Smite's Mighty Hammer for Forsaken Greataxe
+    paladin_holy_20_horde = { [11] = 1156 }, -- Lavishly Jeweled Ring for Minor Channeling Ring
+    paladin_protection_20_horde = { [2] = 20442 }, -- Scout's Medallion for Tarnished Locket
+    paladin_retribution_20_horde = { [7] = 250493 }, -- Veteran's Chain Leggings for Chausses of Westfall
 }
+-- and the leggings' profession-free swap, as the Arms Warrior's
+local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 } } }
 do
     local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
-    local horde = {}
+    local made = {}
     for id, preset in pairs(C.PRESETS) do
-        if preset.faction == "Horde" and preset.class ~= "SHAMAN" then horde[id] = preset end
+        if preset.level == 20 and preset.forever and preset.faction then made[id] = preset end
     end
-    for id, preset in pairs(horde) do
-        local base = id:gsub("_horde$", "")
-        local copy = Copy(preset)
-        copy.faction, copy.slots, copy.swaps = "Alliance", Copy(preset.slots), Copy(preset.swaps)
-        copy.bonuses, copy.swapBonuses = Copy(preset.bonuses), Copy(preset.swapBonuses)
-        for _, list in ipairs({ copy.slots, copy.swaps }) do
-            for slot, item in pairs(list) do list[slot] = ALLIANCE_VENDOR[item] or item end
+    for id, preset in pairs(made) do
+        local toAlliance = preset.faction == "Horde"
+        local side = toAlliance and "alliance" or "horde"
+        local newId = id:gsub("_%a+$", "_" .. side)
+        if not made[newId] then
+            local vendor = toAlliance and ALLIANCE_VENDOR or HORDE_VENDOR
+            local copy = Copy(preset)
+            copy.faction, copy.slots, copy.swaps = toAlliance and "Alliance" or "Horde", Copy(preset.slots), Copy(preset.swaps)
+            copy.bonuses, copy.swapBonuses = Copy(preset.bonuses), Copy(preset.swapBonuses)
+            for _, list in ipairs({ copy.slots, copy.swaps }) do
+                for slot, item in pairs(list) do list[slot] = vendor[item] or item end
+            end
+            for slot, pick in pairs(OTHER_SIDE_SLOTS[newId] or {}) do
+                if type(pick) == "table" then copy.slots[slot], copy.bonuses[slot] = pick[1], pick[2]
+                else copy.slots[slot], copy.bonuses[slot] = pick, nil end
+            end
+            for slot, pick in pairs(OTHER_SIDE_SWAPS[newId] or {}) do
+                copy.swaps[slot], copy.swapBonuses[slot] = pick[1], pick[2]
+            end
+            C.PRESETS[newId] = copy
         end
-        for slot, pick in pairs(ALLIANCE_SLOTS[base] or {}) do
-            if type(pick) == "table" then copy.slots[slot], copy.bonuses[slot] = pick[1], pick[2]
-            else copy.slots[slot], copy.bonuses[slot] = pick, nil end
-        end
-        C.PRESETS[base .. "_alliance"] = copy
     end
 end
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart

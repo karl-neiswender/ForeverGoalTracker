@@ -1981,7 +1981,10 @@ do
     Track(W.card); Track(W.import); Track(W.ready)
     local oldName, oldClass, oldFaction = UnitName, UnitClass, UnitFactionGroup
     UnitName = function() return "WelcomeOwner" end
-    -- an Alliance Shaman: the one class and side with no ready-made sets
+    -- a Shaman whose sets wait outside: every class has some on Forever
+    local shamanSets = {}
+    for id, preset in pairs(Cat.PRESETS) do if preset.class == "SHAMAN" then shamanSets[id] = preset end end
+    for id in pairs(shamanSets) do Cat.PRESETS[id] = nil end
     UnitClass = function() return "Shaman", "SHAMAN" end
     UnitFactionGroup = function() return "Alliance", "Alliance" end
     local unit
@@ -1991,6 +1994,7 @@ do
     assert(unit == "player", "the scene shows your own character")
     assert(W.import:IsShown() and not W.ready:IsShown() and W.create.chosen, "a class with no ready-made sets: Create is the gold button, plus Import")
     UnitClass, UnitFactionGroup = function() return "Warrior", "WARRIOR" end, oldFaction
+    for id, preset in pairs(shamanSets) do Cat.PRESETS[id] = preset end
     assert(W.import:GetHeight() == W.create:GetHeight(), "the two buttons are the same height")
     assert(W.import:GetScript("OnClick") == T.wowhead.Open, "the card's import opens the Wowhead window")
     -- start from current gear (the "..." menu): a named set, filled and saved at once
@@ -2219,7 +2223,7 @@ do
                 if slot ~= 16 then assert(rsham.slots[slot] == id, "Restoration Shaman wears the Restoration Druid's list") end
             end
         end
-        -- the Alliance gets every Horde set but the Shaman's; no set needs the other side's sources
+        -- every set on both sides (Forever has Dwarf Shamans and Undead Paladins); none needs the other side's sources
         do
             -- (the real Rogue sets are set aside for this part of the run: put them back first)
             for id, preset in pairs(realRogue) do Cat.PRESETS[id] = preset end
@@ -2230,13 +2234,13 @@ do
                     count[key] = (count[key] or 0) + 1
                 end
             end
-            for _, class in ipairs({ "DRUID", "HUNTER", "MAGE", "PRIEST", "WARRIOR", "ROGUE", "WARLOCK" }) do
-                assert(count[class .. "Horde"] and count[class .. "Alliance"] == count[class .. "Horde"], class .. " sets for the Alliance")
+            for class in pairs(Cat.SPECS) do
+                assert(count[class .. "Horde"] and count[class .. "Alliance"] == count[class .. "Horde"], class .. " sets on both sides")
             end
-            -- every spec of every class has a level 20 set on its sides (Paladins Alliance, Shamans Horde)
+            -- every spec of every class has a level 20 set on each side
             for class, specs in pairs(Cat.SPECS) do
                 for _, side in ipairs({ "Horde", "Alliance" }) do
-                    if not (class == "PALADIN" and side == "Horde") and not (class == "SHAMAN" and side == "Alliance") then
+                    do
                         local labels = {}
                         for _, group in ipairs(Cat.PresetsFor(class, side)) do labels[group.label] = true end
                         for _, spec in ipairs(specs) do
@@ -2248,7 +2252,9 @@ do
                 end
             end
             for id in pairs(realRogue) do Cat.PRESETS[id] = nil end
-            assert(not Cat.PresetsFor("SHAMAN", "Alliance")[1], "no Alliance Shaman sets")
+            local hp = Cat.PRESETS.paladin_holy_20_horde
+            assert(hp.slots[11] == 1156 and hp.slots[12] == 20426 and Cat.PRESETS.paladin_retribution_20_horde.swaps[7] == 9815
+                and Cat.PRESETS.shaman_restoration_20_alliance.slots[11] == 20431, "the copies take their side's own picks")
             for id, preset in pairs(Cat.PRESETS) do
                 if preset.faction then
                     local other = preset.faction == "Horde" and "Alliance" or "Horde"
