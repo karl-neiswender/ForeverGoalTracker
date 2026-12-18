@@ -2144,7 +2144,7 @@ do
     base.spec = "Test spec"
     -- the real Rogue sets wait outside while the test ones stand in
     local realRogue = {}
-    for id, preset in pairs(Cat.PRESETS) do if preset.class == "ROGUE" and preset.level == 20 then realRogue[id] = preset end end
+    for id, preset in pairs(Cat.PRESETS) do if preset.class == "ROGUE" and preset.forever then realRogue[id] = preset end end
     for id in pairs(realRogue) do Cat.PRESETS[id] = nil end
     Cat.PRESETS.test_low = { class = "ROGUE", spec = "Test spec", level = 30, name = "Test rogue, level 30", slots = { [1] = 13404 } }
     Cat.PRESETS.test_mid = { class = "ROGUE", spec = "Test spec", level = 40, name = "Test rogue, level 40", slots = { [1] = 13404, [7] = 15062 } }
@@ -2163,7 +2163,7 @@ do
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
             local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
-            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[5].level == 60 and not steps[2].id,
+            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[5].level == 60 and not steps[3].id,
                 "Forever's sets: 20 to 60, the missing ones greyed")
             assert(#R.LevelChoices({ levels = { { level = 60, id = "rogue_preraid_wowhead" } } }) == 1,
                 "a level 60 list on its own gets no empty steps")
@@ -2285,6 +2285,26 @@ do
                     end
                 end
             end
+            -- and at level 30, where no set holds one unique item in both hands
+            ;(function() for class, specs in pairs(Cat.SPECS) do
+                for _, side in ipairs({ "Horde", "Alliance" }) do
+                    local at30 = {}
+                    for _, group in ipairs(Cat.PresetsFor(class, side)) do
+                        for _, entry in ipairs(group.levels) do if entry.level == 30 then at30[group.label] = entry.id end end
+                    end
+                    for _, spec in ipairs(specs) do
+                        local id = at30[spec[2]]
+                        assert(id, class .. " " .. spec[2] .. " has a level 30 " .. side .. " set")
+                        local slots = Cat.PRESETS[id].slots
+                        local main = slots[16] and Cat.Get(slots[16])
+                        assert(not (main and main.unique and slots[17] == slots[16]), id .. ": a unique item in both hands")
+                    end
+                end
+            end end)()
+            assert(Cat.PRESETS.warrior_fury_30_horde.slots[17] == 7683 and Cat.PRESETS.rogue_combat_30_horde.slots[17] == 7683,
+                "two-weapon sets take the Bloody Brass Knuckles, not a second Ironspine's Fist")
+            assert(Cat.PRESETS.druid_balance_30_alliance.swaps[18] == 263411 and Cat.PRESETS.shaman_elemental_30_alliance.swaps[18] == false,
+                "a quest relic where that side has the quest")
             for id in pairs(realRogue) do Cat.PRESETS[id] = nil end
             local hp = Cat.PRESETS.paladin_holy_20_horde
             assert(hp.slots[11] == 1156 and hp.slots[12] == 20426 and Cat.PRESETS.paladin_retribution_20_horde.swaps[7] == 9815

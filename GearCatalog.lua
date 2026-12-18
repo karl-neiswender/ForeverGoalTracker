@@ -1802,11 +1802,286 @@ C.PRESETS = {
         bonuses = { [5] = 12733, [9] = 12733, [12] = 12733, [15] = 12733 },
         swaps = { [1] = false, [7] = 10410 },
     },
+    -- Level 30 (Karl asked 2026-12-17): each spec's best from tools/rank-gear.py with its profile, ForeverChanges
+    -- read as a second opinion. Off hands that would need a second copy of a rare drop (or a unique) take the
+    -- next best; relics, which the profiles can't score, are the class's own (a quest one without Enchanting).
+    druid_balance_30_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Balance", level = 30, name = "Balance Druid, level 30",
+        specId = "balance",
+        slots = { [1] = 14200, [2] = 23169, [3] = 7684, [5] = 7407, [6] = 252522, [7] = 270031, [8] = 254001,
+            [9] = 9428, [10] = 9861, [11] = 281635, [12] = 6750, [13] = 21120, [14] = 274152, [15] = 7436,
+            [16] = 6691, [17] = 273027, [18] = 249396 },
+        bonuses = { [1] = 12734, [5] = 12734, [9] = 12734, [10] = 12734, [15] = 12734 },
+        swaps = { [6] = 20164, [8] = 15142, [18] = 263411 },
+        swapBonuses = { [8] = 12734 },
+    },
+    druid_feral_30_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Feral DPS", level = 30, name = "Feral DPS Druid, level 30",
+        specId = "feraldps",
+        slots = { [1] = 15339, [2] = 12019, [3] = 2278, [5] = 7407, [6] = 252459, [7] = 15358, [8] = 15142,
+            [9] = 9428, [10] = 9861, [11] = 19513, [12] = 7686, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 13045, [18] = 249396 },
+        bonuses = { [1] = 12727, [2] = 12727, [5] = 12727, [7] = 12727, [8] = 12727, [9] = 12727, [10] = 12727,
+            [15] = 12727 },
+        swaps = { [6] = 20152, [18] = 263411 },
+    },
+    druid_feral_tank_30_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Feral Tank", level = 30, name = "Feral Tank Druid, level 30",
+        specId = "feraltank",
+        slots = { [1] = 252512, [2] = 13087, [3] = 7727, [5] = 9406, [6] = 252460, [7] = 273022, [8] = 20157,
+            [9] = 9428, [10] = 7690, [11] = 274078, [12] = 281634, [13] = 21120, [14] = 21566, [15] = 13108,
+            [16] = 13045, [18] = 249396 },
+        bonuses = { [9] = 12721 },
+        swaps = { [1] = 252455, [6] = 273041, [18] = 263411 },
+    },
+    druid_restoration_30_horde = {
+        class = "DRUID", faction = "Horde", forever = true, spec = "Restoration", level = 30, name = "Restoration Druid, level 30",
+        specId = "restoration",
+        slots = { [1] = 2721, [2] = 23169, [3] = 15357, [5] = 7407, [6] = 252523, [7] = 15358, [8] = 254001,
+            [9] = 9428, [10] = 9861, [11] = 274746, [12] = 273031, [13] = 274152, [14] = 21120, [15] = 7436,
+            [16] = 9457, [17] = 7609, [18] = 249396 },
+        bonuses = { [3] = 12735, [5] = 12735, [7] = 12735, [9] = 12735, [10] = 12735, [15] = 12735, [17] = 12735 },
+        swaps = { [6] = 9855, [8] = 15142, [18] = 263411 },
+        swapBonuses = { [6] = 12735, [8] = 12735 },
+    },
+    hunter_beastmastery_30_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Beast Mastery", level = 30, name = "Beast Mastery Hunter, level 30",
+        specId = "beastmastery",
+        slots = { [1] = 15339, [2] = 19537, [3] = 2278, [5] = 7374, [6] = 20152, [7] = 9509, [8] = 15142, [9] = 9428,
+            [10] = 9861, [11] = 7686, [12] = 270052, [13] = 21120, [14] = 21566, [15] = 13108, [16] = 19545,
+            [17] = 16886, [18] = 9456 },
+        bonuses = { [1] = 12728, [8] = 12728, [9] = 12728, [10] = 12728 },
+    },
+    hunter_marksmanship_30_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Marksmanship", level = 30, name = "Marksmanship Hunter, level 30",
+        specId = "marksmanship",
+        slots = { [1] = 15339, [2] = 19537, [3] = 2278, [5] = 7374, [6] = 20152, [7] = 9509, [8] = 15142, [9] = 9428,
+            [10] = 9861, [11] = 7686, [12] = 270052, [13] = 21120, [14] = 21566, [15] = 13108, [16] = 19545,
+            [17] = 16886, [18] = 9456 },
+        bonuses = { [1] = 12728, [8] = 12728, [9] = 12728, [10] = 12728 },
+    },
+    hunter_survival_30_horde = {
+        class = "HUNTER", faction = "Horde", forever = true, spec = "Survival", level = 30, name = "Survival Hunter, level 30",
+        specId = "survival",
+        slots = { [1] = 15339, [2] = 7731, [3] = 15357, [5] = 7407, [6] = 20152, [7] = 15358, [8] = 15142,
+            [9] = 9428, [10] = 9861, [11] = 270052, [12] = 11985, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6692, [17] = 7683, [18] = 9456 },
+        bonuses = { [1] = 12733, [3] = 12733, [5] = 12733, [7] = 12733, [8] = 12733, [9] = 12733, [10] = 12733,
+            [12] = 12733, [15] = 12733 },
+    },
+    mage_arcane_30_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Arcane", level = 30, name = "Arcane Mage, level 30",
+        specId = "arcane",
+        slots = { [1] = 14200, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254009,
+            [9] = 9846, [10] = 273034, [11] = 281635, [12] = 6750, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 7609, [18] = 13063 },
+        bonuses = { [1] = 12756, [3] = 12756, [5] = 12756, [6] = 12756, [7] = 12756, [9] = 12756, [15] = 12756,
+            [17] = 12756 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12756 },
+    },
+    mage_fire_30_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Fire", level = 30, name = "Fire Mage, level 30",
+        specId = "fire",
+        slots = { [1] = 14200, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254005,
+            [9] = 210781, [10] = 14211, [11] = 281635, [12] = 6750, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 2565, [18] = 5213 },
+        bonuses = { [1] = 12757, [3] = 12757, [5] = 12757, [6] = 12757, [7] = 12757, [10] = 12757, [15] = 12757 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12757 },
+    },
+    mage_frost_30_horde = {
+        class = "MAGE", faction = "Horde", forever = true, spec = "Frost", level = 30, name = "Frost Mage, level 30",
+        specId = "frost",
+        slots = { [1] = 14200, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254003,
+            [9] = 9846, [10] = 14211, [11] = 281635, [12] = 6750, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 7609, [18] = 13062 },
+        bonuses = { [1] = 12758, [3] = 12758, [5] = 12758, [6] = 12758, [7] = 12758, [9] = 12758, [10] = 12758,
+            [15] = 12758, [17] = 12758 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12758 },
+    },
+    paladin_holy_30_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Holy", level = 30, name = "Holy Paladin, level 30",
+        specId = "holy",
+        slots = { [1] = 2721, [2] = 23169, [3] = 15553, [5] = 7418, [6] = 250559, [7] = 250526, [8] = 254001,
+            [9] = 9428, [10] = 9868, [11] = 274746, [12] = 273031, [13] = 274152, [14] = 21119, [15] = 7436,
+            [16] = 9457, [17] = 6694, [18] = 249397 },
+        bonuses = { [3] = 12735, [5] = 12735, [9] = 12735, [10] = 12735, [15] = 12735 },
+        swaps = { [6] = 9869, [7] = 15551, [8] = 7417, [18] = false },
+        swapBonuses = { [6] = 12735, [7] = 12735, [8] = 12735 },
+    },
+    paladin_protection_30_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Protection", level = 30, name = "Protection Paladin, level 30",
+        specId = "protection",
+        slots = { [1] = 13127, [2] = 7731, [3] = 273028, [5] = 7688, [6] = 250558, [7] = 274161, [8] = 10332,
+            [9] = 3228, [10] = 273810, [11] = 274078, [12] = 281320, [13] = 21119, [14] = 21566, [15] = 13108,
+            [16] = 2080, [17] = 7787, [18] = 249397 },
+        bonuses = { [16] = 12747 },
+        swaps = { [6] = 271768, [18] = false },
+    },
+    paladin_retribution_30_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Retribution", level = 30, name = "Retribution Paladin, level 30",
+        specId = "retribution",
+        slots = { [1] = 15550, [2] = 7731, [3] = 15553, [5] = 1488, [6] = 250556, [7] = 250523, [8] = 273042,
+            [9] = 9428, [10] = 3341, [11] = 13097, [12] = 19517, [13] = 21119, [14] = 21566, [15] = 7436,
+            [16] = 13045, [18] = 249397 },
+        bonuses = { [1] = 12733, [3] = 12733, [9] = 12733, [15] = 12733 },
+        swaps = { [6] = 20126, [7] = 15551, [18] = false },
+        swapBonuses = { [7] = 12733 },
+    },
+    priest_discipline_30_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Discipline", level = 30, name = "Discipline Priest, level 30",
+        specId = "discipline",
+        slots = { [1] = 2721, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254001,
+            [9] = 9846, [10] = 14211, [11] = 274746, [12] = 273031, [13] = 274152, [14] = 21120, [15] = 7436,
+            [16] = 9457, [17] = 7609, [18] = 7708 },
+        bonuses = { [3] = 12735, [5] = 12735, [6] = 12735, [7] = 12735, [9] = 12735, [10] = 12735, [15] = 12735,
+            [17] = 12735 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12735 },
+    },
+    priest_holy_30_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Holy", level = 30, name = "Holy Priest, level 30",
+        specId = "holy",
+        slots = { [1] = 2721, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254001,
+            [9] = 9846, [10] = 14211, [11] = 274746, [12] = 273031, [13] = 274152, [14] = 21120, [15] = 7436,
+            [16] = 9457, [17] = 7609, [18] = 7708 },
+        bonuses = { [3] = 12735, [5] = 12735, [6] = 12735, [7] = 12735, [9] = 12735, [10] = 12735, [15] = 12735,
+            [17] = 12735 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12735 },
+    },
+    priest_shadow_30_horde = {
+        class = "PRIEST", faction = "Horde", forever = true, spec = "Shadow", level = 30, name = "Shadow Priest, level 30",
+        specId = "shadow",
+        slots = { [1] = 14200, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 7709, [8] = 254007,
+            [9] = 9846, [10] = 14211, [11] = 281635, [12] = 19521, [13] = 21120, [14] = 274152, [15] = 7436,
+            [16] = 6691, [17] = 7609, [18] = 7001 },
+        bonuses = { [1] = 12761, [3] = 12761, [5] = 12761, [6] = 12761, [9] = 12761, [10] = 12761, [15] = 12761,
+            [17] = 12761 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12761 },
+    },
+    rogue_assassination_30_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Assassination", level = 30, name = "Assassination Rogue, level 30",
+        specId = "assassination",
+        slots = { [1] = 15339, [2] = 7731, [3] = 2278, [5] = 7407, [6] = 20152, [7] = 15358, [8] = 15142, [9] = 9428,
+            [10] = 9861, [11] = 270052, [12] = 7686, [13] = 21120, [14] = 21566, [15] = 7436, [16] = 7682,
+            [17] = 7687, [18] = 9456 },
+        bonuses = { [1] = 12733, [5] = 12733, [7] = 12733, [8] = 12733, [9] = 12733, [10] = 12733, [15] = 12733 },
+    },
+    rogue_combat_30_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Combat", level = 30, name = "Combat Rogue, level 30",
+        specId = "combat",
+        slots = { [1] = 15339, [2] = 7731, [3] = 2278, [5] = 7407, [6] = 20152, [7] = 15358, [8] = 15142, [9] = 9428,
+            [10] = 9861, [11] = 270052, [12] = 7686, [13] = 21120, [14] = 21566, [15] = 7436, [16] = 7687,
+            [17] = 7683, [18] = 9456 },
+        bonuses = { [1] = 12733, [5] = 12733, [7] = 12733, [8] = 12733, [9] = 12733, [10] = 12733, [15] = 12733 },
+    },
+    rogue_subtlety_30_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Subtlety", level = 30, name = "Subtlety Rogue, level 30",
+        specId = "subtlety",
+        slots = { [1] = 15339, [2] = 7731, [3] = 2278, [5] = 7407, [6] = 20152, [7] = 15358, [8] = 15142, [9] = 9428,
+            [10] = 9861, [11] = 270052, [12] = 7686, [13] = 21120, [14] = 21566, [15] = 7436, [16] = 7682,
+            [17] = 7687, [18] = 9456 },
+        bonuses = { [1] = 12733, [5] = 12733, [7] = 12733, [8] = 12733, [9] = 12733, [10] = 12733, [15] = 12733 },
+    },
+    shaman_elemental_30_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Elemental", level = 30, name = "Elemental Shaman, level 30",
+        specId = "elemental",
+        slots = { [1] = 15339, [2] = 23169, [3] = 7684, [5] = 7407, [6] = 252522, [7] = 15358, [8] = 15142,
+            [9] = 9428, [10] = 9861, [11] = 281635, [12] = 6750, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 274043, [18] = 249398 },
+        bonuses = { [1] = 12760, [5] = 12760, [7] = 12760, [8] = 12734, [9] = 12760, [10] = 12734, [15] = 12760 },
+        swaps = { [6] = 20164, [18] = 263412 },
+    },
+    shaman_enhancement_30_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Enhancement", level = 30, name = "Enhancement Shaman, level 30",
+        specId = "enhancement",
+        slots = { [1] = 252455, [2] = 7731, [3] = 15357, [5] = 7407, [6] = 20152, [7] = 6690, [8] = 15142,
+            [9] = 9428, [10] = 9861, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 13045, [18] = 249398 },
+        bonuses = { [3] = 12733, [5] = 12733, [8] = 12733, [9] = 12733, [10] = 12733, [15] = 12733 },
+        swaps = { [18] = 263412 },
+    },
+    shaman_restoration_30_horde = {
+        class = "SHAMAN", faction = "Horde", forever = true, spec = "Restoration", level = 30, name = "Restoration Shaman, level 30",
+        specId = "restoration",
+        slots = { [1] = 2721, [2] = 23169, [3] = 15357, [5] = 7407, [6] = 252523, [7] = 15358, [8] = 254001,
+            [9] = 9428, [10] = 9861, [11] = 274746, [12] = 273031, [13] = 274152, [14] = 21120, [15] = 7436,
+            [16] = 9457, [17] = 7609, [18] = 249398 },
+        bonuses = { [3] = 12735, [5] = 12735, [7] = 12735, [9] = 12735, [10] = 12735, [15] = 12735, [17] = 12735 },
+        swaps = { [6] = 9855, [8] = 15142, [18] = 263412 },
+        swapBonuses = { [6] = 12735, [8] = 12735 },
+    },
+    warlock_affliction_30_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Affliction", level = 30, name = "Affliction Warlock, level 30",
+        specId = "affliction",
+        slots = { [1] = 253981, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 9853, [7] = 14203, [8] = 254007,
+            [9] = 9846, [10] = 273034, [11] = 281635, [12] = 19521, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 273027, [18] = 7001 },
+        bonuses = { [3] = 12761, [5] = 12761, [6] = 12761, [7] = 12761, [9] = 12761, [15] = 12761 },
+        swaps = { [1] = 14200, [8] = 9845 },
+        swapBonuses = { [1] = 12761, [8] = 12761 },
+    },
+    warlock_demonology_30_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Demonology", level = 30, name = "Demonology Warlock, level 30",
+        specId = "demonology",
+        slots = { [1] = 253981, [2] = 23169, [3] = 14212, [5] = 253967, [6] = 20164, [7] = 2277, [8] = 254007,
+            [9] = 9448, [10] = 273034, [11] = 281635, [12] = 19521, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 273027, [18] = 13062 },
+        bonuses = { [3] = 12734, [15] = 12734 },
+        swaps = { [1] = 14200, [5] = 7353, [8] = 273024 },
+        swapBonuses = { [1] = 12734, [5] = 12734 },
+    },
+    warlock_destruction_30_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Destruction", level = 30, name = "Destruction Warlock, level 30",
+        specId = "destruction",
+        slots = { [1] = 14200, [2] = 23169, [3] = 14212, [5] = 7353, [6] = 20164, [7] = 14203, [8] = 254007,
+            [9] = 9448, [10] = 14211, [11] = 281635, [12] = 19521, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 6691, [17] = 273027, [18] = 13062 },
+        bonuses = { [1] = 12734, [3] = 12734, [5] = 12734, [7] = 12734, [10] = 12734, [15] = 12734 },
+        swaps = { [8] = 9845 },
+        swapBonuses = { [8] = 12734 },
+    },
+    warrior_arms_30_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Arms", level = 30, name = "Arms Warrior, level 30",
+        specId = "arms",
+        slots = { [1] = 250498, [2] = 7731, [3] = 15553, [5] = 1488, [6] = 250556, [7] = 250523, [8] = 273042,
+            [9] = 9428, [10] = 3341, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 13045, [18] = 9456 },
+        bonuses = { [3] = 12733, [9] = 12733, [15] = 12733 },
+        swaps = { [1] = 15550, [6] = 20207, [7] = 15551 },
+        swapBonuses = { [1] = 12733, [7] = 12733 },
+    },
+    warrior_fury_30_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Fury", level = 30, name = "Fury Warrior, level 30",
+        specId = "fury",
+        slots = { [1] = 250498, [2] = 7731, [3] = 15553, [5] = 1488, [6] = 250556, [7] = 250523, [8] = 273042,
+            [9] = 9428, [10] = 3341, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [16] = 7687, [17] = 7683, [18] = 9456 },
+        bonuses = { [3] = 12733, [9] = 12733, [15] = 12733 },
+        swaps = { [1] = 15550, [6] = 20207, [7] = 15551 },
+        swapBonuses = { [1] = 12733, [7] = 12733 },
+    },
+    warrior_protection_30_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Protection", level = 30, name = "Protection Warrior, level 30",
+        specId = "protection",
+        slots = { [1] = 13127, [2] = 7731, [3] = 273028, [5] = 7688, [6] = 250557, [7] = 274161, [8] = 10332,
+            [9] = 3228, [10] = 273810, [11] = 274078, [12] = 281634, [13] = 21120, [14] = 21566, [15] = 13108,
+            [16] = 19545, [17] = 7787, [18] = 7729 },
+        swaps = { [6] = 271768 },
+    },
 }
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
 -- both. The copy takes that side's own Warsong Gulch vendor pieces, same stats, and its own pick where the
 -- set's is the other side's quest (Karl asked 2026-12-17).
-local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20442] = 20444, [20437] = 20438 }
+local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20442] = 20444, [20437] = 20438,
+    -- level 28: Warsong Gulch's Scout's, Advisor's and Legionnaire's, Arathi Basin's Defiler's
+    [19537] = 19541, [19545] = 19549, [19521] = 19525, [19513] = 19517, [21120] = 21119,
+    [20152] = 20090, [20157] = 20093, [20162] = 20096, [20164] = 20099, [20178] = 20108, [20182] = 20111, [20188] = 20114,
+    [20191] = 20117, [20169] = 20102, [20172] = 20105, [20197] = 20120, [20201] = 20123, [20207] = 20126, [20210] = 20129 }
 local HORDE_VENDOR = {}
 for horde, alliance in pairs(ALLIANCE_VENDOR) do HORDE_VENDOR[alliance] = horde end
 local OTHER_SIDE_SLOTS = {
@@ -1821,14 +2096,23 @@ local OTHER_SIDE_SLOTS = {
     paladin_holy_20_horde = { [11] = 1156 }, -- Lavishly Jeweled Ring for Minor Channeling Ring
     paladin_protection_20_horde = { [2] = 20442 }, -- Scout's Medallion for Tarnished Locket
     paladin_retribution_20_horde = { [7] = 250493 }, -- Veteran's Chain Leggings for Chausses of Westfall
+    warrior_arms_30_alliance = { [11] = 19517 }, -- Protector's Band for Band of Allegiance
+    warrior_fury_30_alliance = { [11] = 19517 },
+    shaman_enhancement_30_alliance = { [11] = 19517 },
+    hunter_beastmastery_30_alliance = { [17] = 776 }, -- Vendetta for Outlaw Sabre
+    hunter_marksmanship_30_alliance = { [17] = 776 },
+    paladin_protection_30_horde = { [12] = 281634 }, -- Field Researcher's Loop for Rune-Etched Ring
 }
 -- and the leggings' profession-free swap, as the Arms Warrior's
-local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 } } }
+local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 } },
+    -- the Horde's fire totem quest has no Alliance twin: the totem waits for Enchanting
+    shaman_elemental_30_alliance = { [18] = { false } }, shaman_enhancement_30_alliance = { [18] = { false } },
+    shaman_restoration_30_alliance = { [18] = { false } } }
 do
     local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
     local made = {}
     for id, preset in pairs(C.PRESETS) do
-        if preset.level == 20 and preset.forever and preset.faction then made[id] = preset end
+        if preset.forever and preset.faction then made[id] = preset end
     end
     for id, preset in pairs(made) do
         local toAlliance = preset.faction == "Horde"
