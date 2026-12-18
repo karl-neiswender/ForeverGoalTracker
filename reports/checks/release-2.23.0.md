@@ -21,3 +21,13 @@ Karl authorized publishing in chat on 2026-12-17 ("release this version to curse
 - Gallery: the Gear Planner gained the New menu, Ready-made sets window and Source filter; a Gear Planner shot
   showing them would be worth a retake. Not retaken. Description: its latest releases list still needs 2.21.0
   to 2.23.0. Not updated.
+
+## Publication
+
+- Tag `v2.23.0` on a38e7fd. Release workflow run #37: success in 1m 29s (one warning: actions/checkout@v4 targets
+  Node.js 20 and was run on Node.js 24).
+- GitHub release v2.23.0 has `ForeverGoalTracker-v2.23.0.zip` (64.1 MB, 680 files, intact) and `release.json`. The ZIP's TOC
+  says 2.23.0. It holds both Horde Feral banners and the grey map pin, the 28 level 30 base sets, and nothing from
+  tools, reports, final-images or source art.
+- CurseForge: not confirmed. The public page showed a Cloudflare check and the author console was signed out in
+  Claude's browser. Karl to confirm the file there.
