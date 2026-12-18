@@ -1292,6 +1292,13 @@ function C.LinkQuest(id)
         local classic = LinkLine("GEARQUESTS", id, true)
         local classicSide = classic and classic:match("^[^|]*|([^|]*)|")
         if classicSide == "A" or classicSide == "H" then side = classicSide end
+        -- a quest only Forever has (none in Classic's list): its giver's side, when the giver has one
+        -- (44 quests; Deathguard Kristof's Tirisfal quest is the Horde's). Not for Classic's own quests,
+        -- whose neutral givers the site sometimes marks with one side.
+        if not classic and tonumber(start) then
+            local giver = C.LinkNpc(tonumber(start))
+            if giver and (giver.sides == "A" or giver.sides == "H") then side = giver.sides end
+        end
     end
     return name and { id = id, name = name, side = side, start = tonumber(start) } or nil
 end
@@ -1674,7 +1681,162 @@ C.PRESETS = {
         swaps = { [1] = false, [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 },
         swapBonuses = { [6] = 12735 }, -- of Healing
     },
+    -- Warriors, Paladins, Rogues and Warlocks (Karl asked for the rest 2026-12-17): tools/rank-gear.py's best set
+    -- per spec, profession pieces with swaps, checked against ForeverChanges. Fury: Butcher's Cleaver and Cruel
+    -- Barb, not two of one. Holy Paladin: Taskmaster Axe, and no Tailoring belt for a Blacksmith. Retribution:
+    -- Smite's Mighty Hammer (Forsaken Greataxe is a Horde quest). Subtlety wears Assassination's daggers.
+    -- Paladins are Alliance only.
+    warrior_arms_20_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Arms", level = 20, name = "Arms Warrior, level 20",
+        specId = "arms",
+        slots = { [1] = 250528, [2] = 285331, [3] = 15513, [5] = 6627, [6] = 10403, [7] = 250493, [8] = 271211,
+            [9] = 286981, [10] = 12994, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 251533, [18] = 285292 },
+        bonuses = { [3] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false, [7] = 9815 },
+        swapBonuses = { [7] = 12733 },
+    },
+    warrior_fury_20_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Fury", level = 20, name = "Fury Warrior, level 20",
+        specId = "fury",
+        slots = { [1] = 250528, [2] = 285331, [3] = 15513, [5] = 6627, [6] = 10403, [7] = 250493, [8] = 271211,
+            [9] = 286981, [10] = 12994, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 1292, [17] = 5191, [18] = 285292 },
+        bonuses = { [3] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false, [7] = 9815 },
+        swapBonuses = { [7] = 12733 },
+    },
+    warrior_protection_20_horde = {
+        class = "WARRIOR", faction = "Horde", forever = true, spec = "Protection", level = 20, name = "Protection Warrior, level 20",
+        specId = "protection",
+        slots = { [1] = 250530, [2] = 20442, [3] = 15513, [5] = 250489, [6] = 271201, [7] = 250494, [8] = 250504,
+            [9] = 273293, [10] = 250509, [11] = 284715, [12] = 4998, [13] = 21566, [14] = 21568, [15] = 2059,
+            [16] = 274744, [17] = 271213, [18] = 20437 },
+        bonuses = { [3] = 12731 },
+        swaps = { [1] = false, [5] = 9818, [7] = 9815, [8] = 12982, [10] = 9813 },
+        swapBonuses = { [5] = 12731, [7] = 12731, [10] = 12731 },
+    },
+    paladin_holy_20_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Holy", level = 20, name = "Holy Paladin, level 20",
+        specId = "holy",
+        slots = { [1] = 250531, [2] = 285331, [3] = 15513, [5] = 9818, [6] = 15515, [7] = 250496, [8] = 271214,
+            [9] = 15517, [10] = 250511, [11] = 1449, [12] = 20431, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 5194 },
+        bonuses = { [3] = 12735, [5] = 12735, [6] = 12735, [9] = 12735, [15] = 12735 },
+        swaps = { [1] = false, [7] = 9815, [10] = 9813 },
+        swapBonuses = { [7] = 12735, [10] = 12735 },
+    },
+    paladin_protection_20_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Protection", level = 20, name = "Protection Paladin, level 20",
+        specId = "protection",
+        slots = { [1] = 250530, [2] = 279870, [3] = 15513, [5] = 250489, [6] = 271201, [7] = 250494, [8] = 250505,
+            [9] = 273293, [10] = 250509, [11] = 284715, [12] = 4998, [13] = 21566, [14] = 21568, [15] = 2059,
+            [16] = 274744, [17] = 271213 },
+        bonuses = { [3] = 12731 },
+        swaps = { [1] = false, [5] = 9818, [7] = 9815, [8] = 12982, [10] = 9813 },
+        swapBonuses = { [5] = 12731, [7] = 12731, [10] = 12731 },
+    },
+    paladin_retribution_20_alliance = {
+        class = "PALADIN", faction = "Alliance", forever = true, spec = "Retribution", level = 20, name = "Retribution Paladin, level 20",
+        specId = "retribution",
+        slots = { [1] = 250528, [2] = 285331, [3] = 15513, [5] = 6627, [6] = 10403, [7] = 6087, [8] = 271211,
+            [9] = 286981, [10] = 12994, [11] = 20439, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 7230 },
+        bonuses = { [3] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false },
+    },
+    rogue_assassination_20_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Assassination", level = 20, name = "Assassination Rogue, level 20",
+        specId = "assassination",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 6584, [6] = 10403, [7] = 252500, [8] = 1121,
+            [9] = 15122, [10] = 10413, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 1935, [17] = 5191, [18] = 285292 },
+        bonuses = { [5] = 12733, [9] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false, [7] = 10410 },
+    },
+    rogue_combat_20_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Combat", level = 20, name = "Combat Rogue, level 20",
+        specId = "combat",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 6584, [6] = 10403, [7] = 252500, [8] = 1121,
+            [9] = 15122, [10] = 10413, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 5191, [17] = 1935, [18] = 285292 },
+        bonuses = { [5] = 12733, [9] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false, [7] = 10410 },
+    },
+    warlock_affliction_20_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Affliction", level = 20, name = "Affliction Warlock, level 20",
+        specId = "affliction",
+        slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 4998, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 15109, [18] = 8071 },
+        bonuses = { [9] = 12761, [15] = 12761 },
+        swaps = { [1] = false, [6] = 6570, [7] = 14165, [10] = 9771 },
+        swapBonuses = { [6] = 12761, [7] = 12761, [10] = 12761 },
+    },
+    warlock_demonology_20_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Demonology", level = 20, name = "Demonology Warlock, level 20",
+        specId = "demonology",
+        slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 4998, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 15109, [18] = 8071 },
+        bonuses = { [9] = 12734, [15] = 12734 },
+        swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 9771 },
+        swapBonuses = { [7] = 12734, [10] = 12761 },
+    },
+    warlock_destruction_20_horde = {
+        class = "WARLOCK", faction = "Horde", forever = true, spec = "Destruction", level = 20, name = "Destruction Warlock, level 20",
+        specId = "destruction",
+        slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 6669, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 15109, [18] = 8071 },
+        bonuses = { [9] = 12734, [15] = 12734 },
+        swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 5970 },
+        swapBonuses = { [7] = 12734 },
+    },
+    rogue_subtlety_20_horde = {
+        class = "ROGUE", faction = "Horde", forever = true, spec = "Subtlety", level = 20, name = "Subtlety Rogue, level 20",
+        specId = "subtlety",
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 6584, [6] = 10403, [7] = 252500, [8] = 1121,
+            [9] = 15122, [10] = 10413, [11] = 20429, [12] = 11994, [13] = 21566, [14] = 21568, [15] = 9794,
+            [16] = 1935, [17] = 5191, [18] = 285292 },
+        bonuses = { [5] = 12733, [9] = 12733, [12] = 12733, [15] = 12733 },
+        swaps = { [1] = false, [7] = 10410 },
+    },
 }
+-- The Alliance's sets: each Horde one (Shamans are Horde only) with the Alliance's own Warsong Gulch vendor
+-- pieces, same stats, and an Alliance pick where the Horde one is a Horde quest (Karl asked 2026-12-17).
+local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20442] = 20444, [20437] = 20438 }
+local ALLIANCE_SLOTS = {
+    druid_balance_20 = { [16] = 2271 }, -- Staff of the Blessed Seer for Crescent Staff
+    mage_arcane_20 = { [16] = 2271, [9] = { 9793, 12756 } }, -- and Ivycloth Bracelets for Tabitha's Cuffs
+    mage_fire_20 = { [16] = 2271, [9] = { 9793, 12757 } },
+    mage_frost_20 = { [9] = { 9793, 12758 } },
+    hunter_survival_20 = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
+    priest_shadow_20 = { [12] = 1449 }, -- Minor Channeling Ring for Sacred Band
+    warlock_destruction_20 = { [12] = 1449 },
+    warrior_arms_20 = { [16] = 7230 }, -- Smite's Mighty Hammer for Forsaken Greataxe
+}
+do
+    local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
+    local horde = {}
+    for id, preset in pairs(C.PRESETS) do
+        if preset.faction == "Horde" and preset.class ~= "SHAMAN" then horde[id] = preset end
+    end
+    for id, preset in pairs(horde) do
+        local base = id:gsub("_horde$", "")
+        local copy = Copy(preset)
+        copy.faction, copy.slots, copy.swaps = "Alliance", Copy(preset.slots), Copy(preset.swaps)
+        copy.bonuses, copy.swapBonuses = Copy(preset.bonuses), Copy(preset.swapBonuses)
+        for _, list in ipairs({ copy.slots, copy.swaps }) do
+            for slot, item in pairs(list) do list[slot] = ALLIANCE_VENDOR[item] or item end
+        end
+        for slot, pick in pairs(ALLIANCE_SLOTS[base] or {}) do
+            if type(pick) == "table" then copy.slots[slot], copy.bonuses[slot] = pick[1], pick[2]
+            else copy.slots[slot], copy.bonuses[slot] = pick, nil end
+        end
+        C.PRESETS[base .. "_alliance"] = copy
+    end
+end
 -- The specs a gear set can be for, as { id, label, icon }: the talent trees, with Feral's two jobs apart
 -- (they wear different gear). The id is saved with a player's set (build.spec), so never rename one.
 C.SPECS = {

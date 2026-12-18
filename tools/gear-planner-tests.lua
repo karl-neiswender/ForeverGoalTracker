@@ -1981,13 +1981,16 @@ do
     Track(W.card); Track(W.import); Track(W.ready)
     local oldName, oldClass, oldFaction = UnitName, UnitClass, UnitFactionGroup
     UnitName = function() return "WelcomeOwner" end
-    UnitClass = function() return "Warrior", "WARRIOR" end
+    -- an Alliance Shaman: the one class and side with no ready-made sets
+    UnitClass = function() return "Shaman", "SHAMAN" end
+    UnitFactionGroup = function() return "Alliance", "Alliance" end
     local unit
     T.model.SetUnit = function(_, u) unit = u end
     F.ShowTab("gear")
     assert(#T.store().builds == 0 and W.card:IsShown(), "a first visit shows the welcome card")
     assert(unit == "player", "the scene shows your own character")
     assert(W.import:IsShown() and not W.ready:IsShown() and W.create.chosen, "a class with no ready-made sets: Create is the gold button, plus Import")
+    UnitClass, UnitFactionGroup = function() return "Warrior", "WARRIOR" end, oldFaction
     assert(W.import:GetHeight() == W.create:GetHeight(), "the two buttons are the same height")
     assert(W.import:GetScript("OnClick") == T.wowhead.Open, "the card's import opens the Wowhead window")
     -- start from current gear (the "..." menu): a named set, filled and saved at once
@@ -2120,6 +2123,10 @@ do
     -- two extra lists: another level, and a spec of its own for the other side only
     local base = Cat.PRESETS.rogue_preraid_wowhead
     base.spec = "Test spec"
+    -- the real Rogue sets wait outside while the test ones stand in
+    local realRogue = {}
+    for id, preset in pairs(Cat.PRESETS) do if preset.class == "ROGUE" and preset.level == 20 then realRogue[id] = preset end end
+    for id in pairs(realRogue) do Cat.PRESETS[id] = nil end
     Cat.PRESETS.test_low = { class = "ROGUE", spec = "Test spec", level = 30, name = "Test rogue, level 30", slots = { [1] = 13404 } }
     Cat.PRESETS.test_mid = { class = "ROGUE", spec = "Test spec", level = 40, name = "Test rogue, level 40", slots = { [1] = 13404, [7] = 15062 } }
     Cat.PRESETS.test_side = { class = "ROGUE", spec = "Side", faction = "Alliance", level = 40, name = "Side", slots = { [1] = 13404 } }
@@ -2127,8 +2134,9 @@ do
     local groups = Cat.PresetsFor("ROGUE", "Horde")
     assert(#groups == (F.isForever and 2 or 1) and #groups[#groups].levels == 3 and groups[#groups].levels[1].level == 30, "one row per spec this side and client can use, levels in order")
     Cat.PRESETS.test_forever = nil
-    assert((Cat.PresetsFor("DRUID", "Horde")[1] ~= nil) == (F.isForever and true or false) and not Cat.PresetsFor("DRUID", "Alliance")[1],
-        "the Feral sets are for Horde Druids on Forever")
+    assert((Cat.PresetsFor("DRUID", "Horde")[1] ~= nil) == (F.isForever and true or false)
+        and (Cat.PresetsFor("DRUID", "Alliance")[1] ~= nil) == (F.isForever and true or false),
+        "the Druid sets are for Forever, both sides")
     if F.isForever then
         local feral, without = R.Build("druid_feral_20_horde")
         assert(without == 1 and not feral.slots[1] and feral.slots[6] == 6468 and feral.slots[16] == 7230, "only its hood waits for Leatherworking")
@@ -2211,8 +2219,60 @@ do
                 if slot ~= 16 then assert(rsham.slots[slot] == id, "Restoration Shaman wears the Restoration Druid's list") end
             end
         end
+        -- the Alliance gets every Horde set but the Shaman's; no set needs the other side's sources
+        do
+            -- (the real Rogue sets are set aside for this part of the run: put them back first)
+            for id, preset in pairs(realRogue) do Cat.PRESETS[id] = preset end
+            local count = {}
+            for _, preset in pairs(Cat.PRESETS) do
+                if preset.level == 20 and preset.faction then
+                    local key = preset.class .. preset.faction
+                    count[key] = (count[key] or 0) + 1
+                end
+            end
+            for _, class in ipairs({ "DRUID", "HUNTER", "MAGE", "PRIEST", "WARRIOR", "ROGUE", "WARLOCK" }) do
+                assert(count[class .. "Horde"] and count[class .. "Alliance"] == count[class .. "Horde"], class .. " sets for the Alliance")
+            end
+            -- every spec of every class has a level 20 set on its sides (Paladins Alliance, Shamans Horde)
+            for class, specs in pairs(Cat.SPECS) do
+                for _, side in ipairs({ "Horde", "Alliance" }) do
+                    if not (class == "PALADIN" and side == "Horde") and not (class == "SHAMAN" and side == "Alliance") then
+                        local labels = {}
+                        for _, group in ipairs(Cat.PresetsFor(class, side)) do labels[group.label] = true end
+                        for _, spec in ipairs(specs) do
+                            if spec[1] ~= "feraldps" and spec[1] ~= "feraltank" then
+                                assert(labels[spec[2]], class .. " " .. spec[2] .. " has a " .. side .. " set")
+                            end
+                        end
+                    end
+                end
+            end
+            for id in pairs(realRogue) do Cat.PRESETS[id] = nil end
+            assert(not Cat.PresetsFor("SHAMAN", "Alliance")[1], "no Alliance Shaman sets")
+            for id, preset in pairs(Cat.PRESETS) do
+                if preset.faction then
+                    local other = preset.faction == "Horde" and "Alliance" or "Horde"
+                    for _, list in ipairs({ preset.slots, preset.swaps or {} }) do
+                        for _, item in pairs(list) do
+                            local how = item and Cat.Acquisition(Cat.Get(item), preset.faction) or ""
+                            local any = item and Cat.Acquisition(Cat.Get(item), nil) or ""
+                            assert(not how:find(other .. " only", 1, true)
+                                and not (any:find("^Complete {quest") and not how:find("^Complete {quest")), id .. ": " .. any)
+                        end
+                    end
+                end
+            end
+            local resto = Cat.PRESETS.druid_restoration_20_alliance
+            assert(resto.slots[11] == 20431 and resto.slots[15] == 20428 and resto.slots[16] == 6631,
+                "Lorekeeper's Ring and Caretaker's Cape for Advisor's Ring and Battle Healer's Cloak")
+            local fire = Cat.PRESETS.mage_fire_20_alliance
+            assert(fire.slots[16] == 2271 and fire.slots[9] == 9793 and fire.bonuses[9] == 12757
+                and Cat.PRESETS.mage_fire_20_horde.slots[16] == 6505, "the Horde set keeps its own picks")
+        end
         -- a quest Forever's site left sideless keeps Classic's side: no Alliance quest step for the Horde
         assert(Cat.LinkQuest(166).side == "A", "The Defias Brotherhood is Alliance on Forever too")
+        assert(Cat.LinkQuest(92422).side == "H" and Cat.LinkQuest(95161).side == "A" and Cat.LinkQuest(1487).side == "AH",
+            "a Forever-only quest takes its giver's side; Classic's neutral quests stay open to both")
         assert(not Cat.Acquisition(Cat.Get(2042), "Horde"):find("{quest:166", 1, true)
             and Cat.Acquisition(Cat.Get(2042), "Alliance"):find("{quest:166", 1, true), "Staff of Westfall's quest is the Alliance's")
         -- every planned roll is one its item can have
@@ -2329,6 +2389,7 @@ do
     assert(T.setTitle:GetText() == store.builds[1].name and T.editName:IsShown(), "and the set is back")
     F.ShowTab("tracker")
     base.spec, Cat.PRESETS.test_low, Cat.PRESETS.test_mid, Cat.PRESETS.test_side = nil, nil, nil, nil
+    for id, preset in pairs(realRogue) do Cat.PRESETS[id] = preset end
     D.active[store.builds[1].goalId] = nil
     D.gearPlanner.prefs.setsClosed, D.gearPlanner.characters[F.MaterialsUI.charKey()] = nil, nil
     UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting = oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet
