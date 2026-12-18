@@ -828,10 +828,16 @@ for _, b in ipairs({ newSet, usePreset, newWorn, WI.menu, rename, fill, duplicat
 end
 local cleared, clearedBuild, clearedItems, clearedProgress
 local deleteArmed, deleteAllArmed
-options:SetScript("OnClick", function()
+-- One menu frame for both buttons: "+ New" lists the ways to start a set (Karl asked 2026-12-17: New
+-- alone gave a blank set), "..." what applies to the sets there are.
+function SD.ToggleMenu(mode)
     deleteArmed, deleteAllArmed = nil, nil
-    if actions:IsShown() then actions:Hide() else if SD.PaintMenu then SD.PaintMenu() end; actions:Show() end
-end)
+    if actions:IsShown() and SD.menuMode == mode then actions:Hide(); return end
+    SD.menuMode = mode
+    if SD.PaintMenu then SD.PaintMenu() end; actions:Show()
+end
+options:SetScript("OnClick", function() SD.ToggleMenu("options") end)
+actions:SetScript("OnHide", function() SD.menuMode = nil end) -- (closed, it paints as the "..." menu)
 options:HookScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText("Gear set options", 1, 1, 1); GameTooltip:Show()
 end)
@@ -1849,7 +1855,7 @@ local clickAway = CreateFrame("Frame", nil, P)
 P:HookScript("OnShow", function() clickAway:RegisterEvent("GLOBAL_MOUSE_DOWN") end)
 P:HookScript("OnHide", function() clickAway:UnregisterEvent("GLOBAL_MOUSE_DOWN") end)
 clickAway:SetScript("OnEvent", function()
-    if actions:IsShown() and not actions:IsMouseOver() and not options:IsMouseOver() then actions:Hide() end
+    if actions:IsShown() and not actions:IsMouseOver() and not options:IsMouseOver() and not new:IsMouseOver() then actions:Hide() end
     if FL.popup:IsShown() and not FL.popup:IsMouseOver() and not (FL.popup.owner and FL.popup.owner:IsMouseOver()) then
         FL.popup:Hide()
     end
@@ -2697,7 +2703,7 @@ local function Place(button, show)
     button:SetShown(show)
     if show then button:ClearAllPoints(); button:SetPoint("TOPLEFT", 10, -menuY); menuY = menuY + 30 end
 end
--- The drawer's "..." menu: new sets, the open set's actions, then the ones for every set.
+-- The drawer's menus: "+ New"'s ways to start a set; "..."'s the open set's actions, then the ones for every set.
 function SD.PaintMenu()
     local store, who = Store(), Who()
     local tracked = selected and selected.goalId and ForeverGoalTrackerDB.active[selected.goalId]
@@ -2706,10 +2712,18 @@ function SD.PaintMenu()
         if build.goalId and ForeverGoalTrackerDB.active[build.goalId] then anyTracked = true end
     end
     menuY = 8
-    Place(newSet, true)
-    Place(usePreset, RM.Has()) -- only a class with sets to offer
-    Place(newWorn, who.me and true or false) -- only the logged-in character's worn gear can be read
-    Place(WI.menu, true)
+    local starting = SD.menuMode == "new"
+    Place(newSet, starting)
+    Place(usePreset, starting and RM.Has()) -- only a class with sets to offer
+    Place(newWorn, starting and who.me and true or false) -- only the logged-in character's worn gear can be read
+    Place(WI.menu, starting)
+    actions.rule:SetShown(not starting)
+    if starting then
+        Place(fill, false); Place(duplicate, false); Place(SD.specBtn, false); Place(clear, false); Place(remove, false)
+        Place(rename, false); Place(delete, false); Place(removeAll, false); Place(deleteAll, false)
+        actions:SetHeight(menuY + 6)
+        return
+    end
     Place(fill, (who.me and selected ~= nil) and true or false)
     Place(duplicate, selected ~= nil and selected.id ~= nil)
     SD.specBtn.text:SetText(SD.SpecLabel(selected))
@@ -3123,7 +3137,8 @@ Refresh = function()
     add.chosen = canAdd
     PaintButton(add)
     add.text:SetAlpha(canAdd and 1 or 0.4)
-    options:SetShown(true)
+    -- (with no set open and none made, the "..." menu would be empty)
+    options:SetShown(selected ~= nil or #Store().builds > 0)
     if LG.PaintHeader then LG.PaintHeader() end
     LV.Show()
     SD.PaintMenu()
@@ -3314,8 +3329,9 @@ viewGoal:SetScript("OnClick", function()
     if not (selected and selected.goalId) then return end
     FGT.ShowTab("tracker"); FGT.SelectGoal(selected.goalId)
 end)
-new:SetScript("OnClick", function() actions:Hide(); draft = { name = "", slots = {}, level = NewSetLevel() }; draftOwner = PlanKey(); Choose(draft); editingName = true; Refresh(); name:SetFocus() end)
-newSet:SetScript("OnClick", function() new:GetScript("OnClick")() end)
+function SD.NewBlank() actions:Hide(); draft = { name = "", slots = {}, level = NewSetLevel() }; draftOwner = PlanKey(); Choose(draft); editingName = true; Refresh(); name:SetFocus() end
+new:SetScript("OnClick", function() SD.ToggleMenu("new") end)
+newSet:SetScript("OnClick", function() SD.NewBlank() end)
 
 -- ------------------------------------------------------------
 -- First visit: the welcome card
@@ -3347,10 +3363,10 @@ function ES.Gold(b, on)
 end
 -- another way in: a set from Wowhead (Karl, 2026-10-27; starting from worn gear stays in the "..." menu)
 ES.import = Button(ES.card, "Import from Wowhead", 256, 32, 11) -- as tall as Create (Karl, 2026-10-27)
-ES.create:SetScript("OnClick", function() new:GetScript("OnClick")() end)
+ES.create:SetScript("OnClick", function() SD.NewBlank() end)
 -- a set already filled from what you wear, named so it saves at once (rename it any time)
 function ES.StartWorn()
-    new:GetScript("OnClick")()
+    SD.NewBlank()
     name:SetText("Current gear"); name:ClearFocus()
     editingName = false
     Save(true)
@@ -3362,7 +3378,7 @@ newWorn:SetScript("OnClick", function() actions:Hide(); ES.StartWorn() end)
 -- Named so it saves at once; rename it any time. The slot being chosen carries over.
 function ES.StartFor()
     local slot, range = selectedSlot, LV.pending
-    new:GetScript("OnClick")()
+    SD.NewBlank()
     if range then selected.level, selected.minLevel = range.level, range.minLevel end
     LV.pending = nil
     name:SetText("New gear set"); name:ClearFocus()
@@ -4335,7 +4351,7 @@ function FGT.GearView.SetFor(goal)
     end
 end
 -- Expose only prototype operations needed by regression checks.
-FGT.GearPlannerTest = { store = Store, new = function() new:GetScript("OnClick")() end, isFavorite = SD.IsFavorite,
+FGT.GearPlannerTest = { store = Store, new = function() SD.NewBlank() end, newButton = new, isFavorite = SD.IsFavorite,
     name = name, setTitle = setTitle, editName = editName, add = add, viewGoal = viewGoal, options = options, actions = actions,
     clear = clear, remove = remove, rename = rename, fill = fill, duplicate = duplicate, delete = delete,
     camera = camera, turn = turn, appearance = appearance, menu = menu, replace = replace, rows = rows, head = head,

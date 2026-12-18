@@ -444,6 +444,21 @@ print("  front view on another set, independent wheel zoom and manual rotation t
 -- Set actions preserve identity and collection credit through clear/remove/restore.
 UnitName = function() return "PlannerOwner" end
 F.ShowTab("tracker"); F.ShowTab("gear")
+-- "+ New" opens the ways to start a set; "..." keeps the rest
+do
+    local count = #T.store().builds
+    for _, f in ipairs({ T.actions, T.newSet, T.newWorn, T.wowhead.menu, T.fill, T.deleteAll }) do Track(f) end
+    click(T.newButton)
+    assert(T.actions:IsShown() and T.newSet:IsShown() and T.newWorn:IsShown() and T.wowhead.menu:IsShown()
+        and not T.fill:IsShown() and not T.deleteAll:IsShown() and #T.store().builds == count, "New lists the ways to start, making nothing yet")
+    click(T.options)
+    assert(T.actions:IsShown() and not T.newSet:IsShown() and not T.wowhead.menu:IsShown(), "the options list leaves them out")
+    click(T.options)
+    assert(not T.actions:IsShown(), "a second click closes it")
+    click(T.newButton); click(T.newSet)
+    assert(not T.actions:IsShown() and T.name:GetText() == "", "New set starts a blank one, named first")
+end
+F.ShowTab("tracker"); F.ShowTab("gear")
 T.new(); text(T.name, "Workflow actions")
 Pick("HeadSlot", 16866); click(T.add)
 local actionBuild = T.store().builds[#T.store().builds]
