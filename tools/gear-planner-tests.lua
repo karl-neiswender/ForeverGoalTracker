@@ -2145,6 +2145,25 @@ do
         local feral, without = R.Build("druid_feral_20_horde")
         assert(without == 1 and not feral.slots[1] and feral.slots[6] == 6468 and feral.slots[16] == 7230, "only its hood waits for Leatherworking")
         assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
+        -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
+        do
+            local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
+            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[5].level == 60 and not steps[2].id,
+                "Forever's sets: 20 to 60, the missing ones greyed")
+            assert(#R.LevelChoices({ levels = { { level = 60, id = "rogue_preraid_wowhead" } } }) == 1,
+                "a level 60 list on its own gets no empty steps")
+            local b = R.Choice(R.levelRows, 9, R.PickLevel)
+            local oldTip, said = GameTooltip, nil
+            GameTooltip = { SetOwner = function() end, Show = function() end, Hide = function() end,
+                SetText = function(_, text) said = text end }
+            local on = true
+            b.SetEnabled, b.IsEnabled = function(_, value) on = value end, function() return on end
+            b:SetEnabled(false); b:GetScript("OnEnter")(b)
+            assert(said == "Coming soon", "a greyed level says it is coming")
+            said = nil; b:SetEnabled(true); b:GetScript("OnEnter")(b)
+            assert(said == nil, "a level with a set says nothing")
+            b:GetScript("OnLeave")(b); b:Hide(); GameTooltip = oldTip
+        end
         local specs = Cat.PresetsFor("DRUID", "Horde")
         local icons, count = {}, 0
         for _, group in ipairs(specs) do

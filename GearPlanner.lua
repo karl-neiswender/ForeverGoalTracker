@@ -3977,12 +3977,34 @@ function RM.Choice(pool, i, onClick)
     if not b then
         b = Button(RM.left, "", 60, 28, 11); pool[i] = b
         b:SetScript("OnClick", function(self) if not self.chosen then onClick(self) end end)
+        -- a greyed level still answers the mouse, to say why
+        if b.SetMotionScriptsWhileDisabled then b:SetMotionScriptsWhileDisabled(true) end
+        local enter, leave = b:GetScript("OnEnter"), b:GetScript("OnLeave")
+        b:SetScript("OnEnter", function(self)
+            if self:IsEnabled() then return enter(self) end
+            GameTooltip:SetOwner(self, "ANCHOR_TOP"); GameTooltip:SetText("Coming soon", 1, 1, 1); GameTooltip:Show()
+        end)
+        b:SetScript("OnLeave", function(self) GameTooltip:Hide(); leave(self) end)
     end
     b:Show()
     return b
 end
 function RM.PickSet(b) RM.group = b.group; RM.Show(RM.Nearest(b.group, Cat.PRESETS[RM.id].level)) end
-function RM.PickLevel(b) RM.Show(b.id) end
+function RM.PickLevel(b) if b.id then RM.Show(b.id) end end
+-- Forever's leveling sets show every ten levels to 60, those not made yet greyed (Karl asked 2026-12-17).
+RM.STEPS = { 20, 30, 40, 50, 60 }
+function RM.LevelChoices(group)
+    local out, seen, leveling = {}, {}, false
+    for _, entry in ipairs(group.levels) do
+        out[#out + 1] = entry; seen[entry.level] = true
+        if Cat.PRESETS[entry.id] and Cat.PRESETS[entry.id].forever then leveling = true end
+    end
+    if leveling then
+        for _, level in ipairs(RM.STEPS) do if not seen[level] then out[#out + 1] = { level = level } end end
+        table.sort(out, function(a, b) return a.level < b.level end)
+    end
+    return out
+end
 function RM.Row(i)
     local row = RM.itemRows[i]
     if row then return row end
@@ -4057,14 +4079,16 @@ function RM.PaintChoices()
     end
     y = y + 12
     RM.levelLabel:ClearAllPoints(); RM.levelLabel:SetPoint("TOPLEFT", 16, -y); y = y + 18
-    for i, entry in ipairs(RM.group.levels) do
+    local levels = RM.LevelChoices(RM.group)
+    for i, entry in ipairs(levels) do
         local b = RM.Choice(RM.levelRows, i, RM.PickLevel)
-        b.id, b.chosen = entry.id, entry.id == RM.id
+        b.id, b.chosen = entry.id, entry.id ~= nil and entry.id == RM.id
         b.text:SetText(entry.level); PaintButton(b)
+        b:SetEnabled(entry.id ~= nil); b:SetAlpha(entry.id and 1 or 0.4)
         local w = math.floor((width - 4 * 6) / 5)
         b:ClearAllPoints(); b:SetPoint("TOPLEFT", 14 + ((i - 1) % 5) * (w + 6), -(y + math.floor((i - 1) / 5) * 34)); b:SetWidth(w)
     end
-    y = y + math.ceil(#RM.group.levels / 5) * 34 + 14
+    y = y + math.ceil(#levels / 5) * 34 + 14
     -- only when the set has gear it applies to
     local some = RM.without > 0
     RM.prof:SetShown(some); RM.prof.note:SetShown(some and not RM.all and #RM.leftOut > 0); RM.prof.check:SetShown(RM.all and true or false)
