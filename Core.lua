@@ -6823,10 +6823,12 @@ do -- Banner art lives behind the real widgets; no duplicate UI renderer.
         Horde = "set_forever_raid_horde-banner.blp",
     }
     function B:GearSetArt(goal, owner)
-        if goal.plannerPreset == "druid_feral_20_horde" then
+        -- the Horde Feral sets, every level: the Tauren cat, the Tauren bear
+        local preset = goal.plannerPreset
+        if type(preset) == "string" and preset:match("^druid_feral_%d+_horde$") then
             return "planner_druid_feral_20_horde-banner.blp", 4/3, true
         end
-        if goal.plannerPreset == "druid_feral_tank_20_horde" then
+        if type(preset) == "string" and preset:match("^druid_feral_tank_%d+_horde$") then
             return "planner_druid_feral_tank_20_horde-banner.blp", 4/3, true
         end
         local Cat, bySlot = FGT.GearCatalog, {}

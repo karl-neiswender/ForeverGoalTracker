@@ -2355,6 +2355,8 @@ do
         end
         assert(Art("druid_feral_20_horde") == "planner_druid_feral_20_horde-banner.blp", "the DPS set shows the cat")
         assert(Art("druid_feral_tank_20_horde") == "planner_druid_feral_tank_20_horde-banner.blp", "the Tank set shows the bear")
+        assert(Art("druid_feral_30_horde") == "planner_druid_feral_20_horde-banner.blp"
+            and Art("druid_feral_tank_30_horde") == "planner_druid_feral_tank_20_horde-banner.blp", "and so do their level 30 sets")
         assert(Art("druid_balance_20_horde") == "allclasses_tauren_druid_male-banner.blp"
             and Art("druid_restoration_20_horde") == "allclasses_tauren_druid_male-banner.blp", "the caster sets show the leveling Tauren Druid")
     end
