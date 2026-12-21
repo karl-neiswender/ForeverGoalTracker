@@ -12,6 +12,11 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.24.1", date = "Dec 21, 2026", items = {
+        "Changed the level 30, 50 and 60 Protection Warrior ready-made sets to a sword or mace (was a dagger)",
+        "Fixed gear sets not checking off items already worn when the set was added",
+        "Fixed other characters' saved gear being cleared at logout. Each character's next login saves it again",
+    } },
     { version = "2.24.0", date = "Dec 21, 2026", items = {
         "Added ready-made sets to the Gear Planner at levels 40, 50 and 60 (pre-raid) for every class and spec on Forever, on both factions",
         "Added Include rare world drops to ready-made sets: untick it for a farmable pick in place of rare epics like Nightblade",

@@ -2,9 +2,11 @@
 
 ## Unreleased
 
+## 2.24.1
+
 - Changed the level 30, 50 and 60 Protection Warrior ready-made sets to a sword or mace (was a dagger).
-- Fixed gear sets not checking off items you were already wearing when you added the set.
-- Fixed your other characters' saved gear being cleared when they logged out. Log in to each one once to save it again.
+- Fixed gear sets not checking off items already worn when the set was added.
+- Fixed other characters' saved gear being cleared at logout. Each character's next login saves it again.
 
 ## 2.24.0
 
