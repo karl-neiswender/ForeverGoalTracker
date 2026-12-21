@@ -40,3 +40,13 @@ All of it was checked by the automated suite only. Karl chose to release.
   list. No per-frame paths changed. No native measurement.
 - Gallery: no shot shows the new button. Not retaken.
 - Description: its latest releases list still needs 2.21.0 to 2.24.0. Not updated.
+
+## Publication
+
+- Tag `v2.24.0` is on 908d0da. Release workflow run #38: success.
+- GitHub release v2.24.0 has two files:
+  - `ForeverGoalTracker-v2.24.0.zip`: 64.1 MB, 680 files, intact. Its TOC says 2.24.0, and it holds
+    `C.PRESET_CHANGES` and the 2.24.0 What's new entry. Nothing from tools or reports is in it.
+  - `release.json`.
+- CurseForge: not confirmed. Its files page showed a Cloudflare security check in Claude's browser. Karl to confirm
+  the file there.
