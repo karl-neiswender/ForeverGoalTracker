@@ -3156,6 +3156,21 @@ do
         panel:SetHeight(30 + (any and panel.body:GetStringHeight() or 0) + 46)
     end
 end
+function LG.PaintProgress()
+    local done, total = GoalProgressText(selected)
+    band.goalText:SetText((done or 0) .. " of " .. (total or 0) .. " collected")
+    band.bar:SetProgress(done or 0, total or 0, "")
+end
+function LG.PaintCheck(slot, button, item)
+    button.owned:SetAlpha(item and LG.Has(item.id, Cat.BonusName(item, FGT.GearBonusOf(selected, slotIds[slot]))) and 1 or 0)
+end
+-- After a scan (Core.lua) the open planner's checks and count follow what the character has now,
+-- without redrawing the model or the picker.
+function FGT.PaintGearOwned()
+    if not (P:IsShown() and selected) then return end
+    for slot, button in pairs(slotButtons) do LG.PaintCheck(slot, button, Cat.Get(selected.slots[slotIds[slot]])) end
+    if selected.goalId and ForeverGoalTrackerDB.active[selected.goalId] then LG.PaintProgress() end
+end
 Refresh = function()
     local store = Store()
     local who = Who()
@@ -3213,9 +3228,8 @@ Refresh = function()
         band.Paint(selected, summary and (summary
             .. (count > 0 and (" · " .. count .. (count == 1 and " enhancement" or " enhancements")) or "")))
         if tracked then
-            local done, total = GoalProgressText(selected)
-            band.goalText:SetText((done or 0) .. " of " .. (total or 0) .. " collected")
-            band.bar:Show(); band.bar:SetProgress(done or 0, total or 0, "")
+            LG.PaintProgress()
+            band.bar:Show()
         else
             -- short, to fit beside the Add button, which already names My Goals (Karl, 2026-10-28: cut off)
             band.goalText:SetText(selected.name ~= "" and "Not tracked" or "Name it first")
@@ -3261,7 +3275,7 @@ Refresh = function()
         end
         button.quality = item and item.q or nil
         PaintButton(button)
-        button.owned:SetAlpha(item and LG.Has(item.id, item and Cat.BonusName(item, FGT.GearBonusOf(selected, slotIds[slot]))) and 1 or 0)
+        LG.PaintCheck(slot, button, item)
         local ench = button.enchant
         local can = item ~= nil and Cat.CanEnchant(item)
         local e = can and selected and selected.enchants and Cat.Enchant(selected.enchants[slotIds[slot]])

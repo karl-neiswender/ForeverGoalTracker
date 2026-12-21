@@ -23,6 +23,16 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Worn gear, logout wipe and tank daggers (2026-12-21, PC, Claude, unreleased; circlet confirmed in game, logout and sword swaps not yet)
+
+- Logout: live Forever answers inventory, skill and money questions with nothing at `PLAYER_LOGOUT`, so the last save
+  emptied every character's `items`, `worn`, `skills` and `money` (all 16 in Karl's save). It now only notes `lastSeen`.
+  Each character's record returns at their next login; ticked steps were never lost.
+- `FGT.RefreshPlannerGoals` looks up the set's items itself: the last scan never watched a new set's items, so worn
+  gear stayed unticked until the next scan. `FGT.PaintGearOwned` updates the open planner's checks after a scan.
+- Protection Warrior sets at 30, 50 and 60 take Legionnaire's or Protector's Sword, Viking Warhammer and Timeworn Mace
+  for daggers (`noDagger` in spec-profiles.lua), with `PRESET_CHANGES` entries. Tests: `tools/gear-owned-tests.lua`.
+
 ## Ready-made set updates (2026-12-21, PC, Claude, uncommitted, native review pending)
 
 - A ready-made set is copied when added, so later list changes never reached it. `Cat.PRESET_CHANGES`

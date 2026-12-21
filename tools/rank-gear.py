@@ -151,7 +151,7 @@ for _, s in ipairs(SLOTS) do
     for _, item in ipairs(Cat.Search(s[2], { class = CLASS, faction = FACTION, level = LEVEL, usable = true,
         revealedOnly = CLIENT == "forever" or nil })) do
         local why = Blocked(item)
-        local mainOk = slot ~= 16 or not spec.dagger or item.sub == 215
+        local mainOk = slot ~= 16 or ((not spec.dagger or item.sub == 215) and not (spec.noDagger and item.sub == 215))
         if not why and mainOk then
             local rolls = Cat.Bonuses(item)
             if rolls and ROLLS then

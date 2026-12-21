@@ -2084,7 +2084,7 @@ C.PRESETS = {
         specId = "protection",
         slots = { [1] = 13127, [2] = 7731, [3] = 273028, [5] = 7688, [6] = 250557, [7] = 274161, [8] = 10332,
             [9] = 3228, [10] = 273810, [11] = 274078, [12] = 281634, [13] = 21120, [14] = 21566, [15] = 13108,
-            [16] = 19545, [17] = 7787, [18] = 7729 },
+            [16] = 19553, [17] = 7787, [18] = 7729 },
         swaps = { [6] = 271768 },
     },
     -- Level 40 (Karl asked 2026-12-21): each spec's best from tools/rank-gear.py, both sides ranked on their own, ForeverChanges
@@ -2665,7 +2665,7 @@ C.PRESETS = {
         specId = "protection",
         slots = { [1] = 10749, [2] = 19159, [3] = 14552, [5] = 10845, [6] = 276742, [7] = 274161, [8] = 14549,
             [9] = 19580, [10] = 272096, [11] = 274078, [12] = 10795, [13] = 4130, [14] = 19024, [15] = 11677,
-            [16] = 279474, [17] = 2040, [18] = 19559 },
+            [16] = 1721, [17] = 2040, [18] = 19559 },
         bonuses = { [12] = 13020 },
         rare = { [3] = 17779, [8] = 11872 },
     },
@@ -2674,7 +2674,7 @@ C.PRESETS = {
         specId = "protection",
         slots = { [1] = 10749, [2] = 9641, [3] = 14552, [5] = 10845, [6] = 276742, [7] = 274161, [8] = 14549,
             [9] = 19580, [10] = 271941, [11] = 274078, [12] = 10795, [13] = 4130, [14] = 19024, [15] = 11677,
-            [16] = 279474, [17] = 2040, [18] = 19563 },
+            [16] = 1721, [17] = 2040, [18] = 19563 },
         bonuses = { [12] = 13020 },
         rare = { [3] = 17779, [8] = 11872 },
     },
@@ -3184,7 +3184,7 @@ C.PRESETS = {
         specId = "protection",
         slots = { [1] = 18313, [2] = 11755, [3] = 20212, [5] = 12895, [6] = 280067, [7] = 12935, [8] = 13381,
             [9] = 19578, [10] = 20549, [11] = 2246, [12] = 22680, [13] = 17909, [14] = 4130, [15] = 18511,
-            [16] = 18372, [17] = 18499, [18] = 19558 },
+            [16] = 18376, [17] = 18499, [18] = 19558 },
         rare = { [11] = 274078 },
     },
     warrior_protection_60_alliance = {
@@ -3192,7 +3192,7 @@ C.PRESETS = {
         specId = "protection",
         slots = { [1] = 18313, [2] = 11755, [3] = 20057, [5] = 12895, [6] = 280067, [7] = 12935, [8] = 13381,
             [9] = 19578, [10] = 20549, [11] = 2246, [12] = 22680, [13] = 17904, [14] = 4130, [15] = 18511,
-            [16] = 18372, [17] = 18499, [18] = 19562 },
+            [16] = 18376, [17] = 18499, [18] = 19562 },
         rare = { [11] = 274078 },
     },
     paladin_holy_60_horde = {
@@ -3620,6 +3620,13 @@ C.PRESET_CHANGES = {
     { set = "shaman_enhancement_30_horde", slot = 11, from = 18585, to = 19513, why = "Its quest is level 45." },
     { set = "priest_shadow_20_horde", slot = 12, from = 6669, to = 6332, why = "Its quest is level 29." },
     { set = "warlock_destruction_20_horde", slot = 12, from = 6669, to = 3739, why = "Its quest is level 29." },
+    -- Protection Warriors take a mace or sword over a dagger (Karl, 2026-12-21; ForeverChanges leads with Timeworn Mace)
+    { set = "warrior_protection_30_horde", slot = 16, from = 19545, to = 19553, why = "A slower weapon hits harder per swing than a dagger." },
+    { set = "warrior_protection_30_alliance", slot = 16, from = 19549, to = 19557, why = "A slower weapon hits harder per swing than a dagger." },
+    { set = "warrior_protection_50_horde", slot = 16, from = 279474, to = 1721, why = "A slower weapon hits harder per swing than a dagger." },
+    { set = "warrior_protection_50_alliance", slot = 16, from = 279474, to = 1721, why = "A slower weapon hits harder per swing than a dagger." },
+    { set = "warrior_protection_60_horde", slot = 16, from = 18372, to = 18376, why = "A slower weapon hits harder per swing than a dagger." },
+    { set = "warrior_protection_60_alliance", slot = 16, from = 18372, to = 18376, why = "A slower weapon hits harder per swing than a dagger." },
 }
 for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. change.slot .. ":" .. change.to end
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
@@ -3627,7 +3634,7 @@ for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. c
 -- set's is the other side's quest (Karl asked 2026-12-17).
 local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20442] = 20444, [20437] = 20438,
     -- level 28: Warsong Gulch's Scout's, Advisor's and Legionnaire's, Arathi Basin's Defiler's
-    [19537] = 19541, [19545] = 19549, [19521] = 19525, [19513] = 19517, [21120] = 21119,
+    [19537] = 19541, [19545] = 19549, [19553] = 19557, [19521] = 19525, [19513] = 19517, [21120] = 21119,
     [20152] = 20090, [20157] = 20093, [20162] = 20096, [20164] = 20099, [20178] = 20108, [20182] = 20111, [20188] = 20114,
     [20191] = 20117, [20169] = 20102, [20172] = 20105, [20197] = 20120, [20201] = 20123, [20207] = 20126, [20210] = 20129 }
 local HORDE_VENDOR = {}

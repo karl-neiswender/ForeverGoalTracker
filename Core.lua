@@ -14911,6 +14911,22 @@ function FGT.RefreshPlannerGoals(goal)
     if row then row.name:SetText(goal.short or goal.name) end
     -- and its icon, which follows the set's spec
     if row then row.icon:SetIcon(FGT.GoalIcon(goal), FGT.categoryColors[goal.category] or C.ACCENT) end
+    if goal and goal.plannerOwner then
+        -- The last scan didn't look for a new set's items: watch them, and when the set is the
+        -- logged-in character's, count what they have now (Karl, 2026-12-21: a worn circlet wasn't
+        -- checked off). Only adds; the next scan is the full record.
+        local c = goal.plannerOwner == CharKey() and (ForeverGoalTrackerDB.characters or {})[goal.plannerOwner] or nil
+        if c then c.items = c.items or {} end
+        local named = false
+        for _, step in ipairs(goal.steps) do
+            local rule = step.auto
+            CollectRule(rule)
+            local n = c and rule and type(rule.item) == "number" and ItemCount(rule.item) or 0
+            if c and n > 0 then c.items[rule.item] = n end
+            named = named or (rule and rule.bonusName ~= nil)
+        end
+        if c and named then c.owned = c.owned or {}; ScanOwnedNames(c.owned) end
+    end
     ApplyAutoRules(goal)
     FGT.CheckGoalCompletions()
     LayoutGoalList()
@@ -14945,6 +14961,7 @@ local function RefreshOpenWindow()
     FGT.CheckGoalCompletions() -- announces goals finished while closed
     if FGT.RefreshPopout then FGT.RefreshPopout() end
     if not main:IsShown() then return end
+    if FGT.PaintGearOwned then FGT.PaintGearOwned() end
     if ForeverGoalTrackerDB and ForeverGoalTrackerDB.tab == "library" and FGT.LayoutLibrary then
         FGT.LayoutLibrary()
         if FGT.RefreshOverall then FGT.RefreshOverall() end
@@ -16163,13 +16180,14 @@ rosterWatcher:SetScript("OnEvent", function(_, event, arg1, arg2, arg3, arg4, ar
     if event == "BANKFRAME_OPENED" then bankOpen = true end
     if event == "BANKFRAME_CLOSED" then bankOpen = false; return end
     if event == "PLAYER_LOGOUT" then
-        -- last save on the way out. FGT.loggingOut skips the Statistics and
-        -- friends reads: the game tears down systems during logout, and
-        -- GetStatistic then hit ASSERT(s_lootInitialized) and crashed the
-        -- Forever beta client on exit (2.6.0). The values read while playing
-        -- are already saved.
+        -- The game tears down systems during logout: GetStatistic then hit
+        -- ASSERT(s_lootInitialized) and crashed the Forever beta client on exit (2.6.0),
+        -- and live Forever answers the inventory, skill and money questions with nothing,
+        -- which wiped every character's saved gear (2026-12-21). The values read while
+        -- playing are already saved, so only the time is noted here.
         FGT.loggingOut = true
-        RecordCharacter()
+        local me = Roster()[CharKey()]
+        if me then me.lastSeen = time and time() or me.lastSeen end
         return
     end
     if event == "DUEL_FINISHED" then

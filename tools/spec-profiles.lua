@@ -42,7 +42,7 @@ local AP = { WARRIOR = { 2, 0, 2 }, PALADIN = { 2, 0, 0 }, HUNTER = { 1, 1, 2 },
 
 -- The specs. role: physical, spell, heal or tank. Fields, all optional:
 --   ranged (physical: the damage comes from the ranged weapon), cat (Cat Form), hands ("two", "dual",
---   "shield", "single" (a shield or held item, never a second weapon), "any": what the weapon slots hold), dagger (main hand daggers only), schools (spell damage
+--   "shield", "single" (a shield or held item, never a second weapon), "any": what the weapon slots hold), dagger (main hand daggers only), noDagger (never one), schools (spell damage
 --   of one school, by code, as a share of the main unit), critBonus (extra damage of a crit, 1 = double),
 --   int / spirit / stamina (sustain, in the unit), mp5 (mana every 5 seconds, when the rule is wrong),
 --   forever / classic (fields that differ on that client),
@@ -51,7 +51,7 @@ P.SPECS = {
     WARRIOR = {
         arms = { role = "physical", hands = "two", stamina = 0.25 },
         fury = { role = "physical", hands = "any", stamina = 0.25, note = "two-handers until dual wield pays at higher levels" },
-        protection = { role = "tank", hands = "shield" },
+        protection = { role = "tank", hands = "shield", noDagger = true, note = "a slower weapon hits harder per swing (Karl, 2026-12-21)" },
     },
     PALADIN = {
         holy = { role = "heal", hands = "shield", int = 0.6, spirit = 0.2, schools = { L = 0.1 } },
