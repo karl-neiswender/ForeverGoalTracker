@@ -17,6 +17,12 @@ do not accumulate history here.
   [build plan](Gear-Planner-build-plan.md)).
 - Use the TOC for current modules/load order, not historical Core-only maps.
 
+## Faction mounts (2026-12-17, PC, unreleased, native review pending)
+
+- `frostsaber` is now `faction = "Alliance"` (it showed for Horde characters). New Forever goal `mount_venomhide` (Horde), suggested
+  under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
+  and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
+
 ## Ready-made sets window (2026-12-17, PC, unreleased, native review pending)
 
 - `RM` in `GearPlanner.lua`; lists in `Cat.PRESETS` (fields in its comment), offered through

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added Venomhide Ravasaur, the Horde mount from Un'Goro Crater, to the Goal Library on Forever.
+- Fixed Winterspring Frostsaber showing up for Horde characters. It is now marked Alliance only.
+
 ## 2.23.0
 
 - Added ready-made sets to the Gear Planner: level 20 and level 30 sets for every class and spec on Forever, on both factions.

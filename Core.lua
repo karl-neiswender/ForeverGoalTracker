@@ -17339,6 +17339,7 @@ local function Suggest(picked, rows)
                 push(list, Entry(me, "mount_raptor", nil, tag))
                 push(list, Entry(me, "mount_tiger", nil, tag))
                 if me.faction == "Alliance" then push(list, Entry(me, "frostsaber", nil, tag)) end
+                if me.faction == "Horde" then push(list, Entry(me, "mount_venomhide", nil, tag)) end
                 push(list, Entry(me, "mount_deathcharger", nil, tag))
                 push(list, Entry(me, "mount_qiraji", nil, tag))
                 for _, color in ipairs({"blue", "green", "yellow", "red"}) do

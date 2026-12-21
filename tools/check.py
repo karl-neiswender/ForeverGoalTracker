@@ -747,6 +747,8 @@ if ok_all:
         ("Darkspear Islands reputations on Forever", None, open(os.path.join(here, "darkspear-rep-tests.lua"), encoding="utf-8").read(), True),
         ("Wolfsbane on Era", None, open(os.path.join(here, "wolfsbane-tests.lua"), encoding="utf-8").read()),
         ("Wolfsbane on Forever", None, open(os.path.join(here, "wolfsbane-tests.lua"), encoding="utf-8").read(), True),
+        ("faction mounts on Era", None, open(os.path.join(here, "faction-mount-tests.lua"), encoding="utf-8").read()),
+        ("faction mounts on Forever", None, open(os.path.join(here, "faction-mount-tests.lua"), encoding="utf-8").read(), True),
         ("fishing tournament", None, open(os.path.join(here, "fishing-tests.lua"), encoding="utf-8").read()),
         ("Forever fishing tournament", None, open(os.path.join(here, "fishing-tests.lua"), encoding="utf-8").read(), True),
         ("Cozy Sleeping Bag on Era", None, open(os.path.join(here, "sleeping-bag-tests.lua"), encoding="utf-8").read()),

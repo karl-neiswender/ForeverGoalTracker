@@ -403,6 +403,38 @@ local library = {
         },
     },
 
+    {
+        -- Venomhide Ravasaur, the Horde's counterpart to the Winterspring Frostsaber (2026-12-17). From Forever's
+        -- client tables: item 46102 (Horde races, level 60, requires spell 10861 Raptor Riding, paired with item
+        -- 13086) and faction 630. Quests from player guides (pcgames.de, 2026-12-03). The guides disagree on the
+        -- Honored quest's name (Stomping Giants or Rampaging Giants) and the price, so neither is stated.
+        id = "mount_venomhide", library = true, forever = "new", needs = "forever",
+        faction = "Horde",
+        icon = "ability_mount_raptor",
+        name = "Venomhide Ravasaur",
+        short = "Venomhide",
+        category = "Mount", difficulty = "Hard",
+        timeEstimate = "1-2 Months",
+        note = "Horde-only mount from the Ravasaur Trainers in Un'Goro Crater. Non-Trolls also need Darkspear Trolls Exalted to learn Raptor Riding.",
+        foreverNote = "The Horde's own version of the Winterspring Frostsaber. The price is Unconfirmed.",
+        steps = {
+            { text = "Reach level 58.", auto = { level = 58 } },
+            { text = "Reach 1500/3000 Neutral with the Ravasaur Trainers.", auto = { rep = { faction = 630, standing = 4, value = 1500 } } },
+            { text = "Reach Friendly with the Ravasaur Trainers.", auto = { rep = { faction = 630, standing = 5 } } },
+            { text = "Reach Honored with the Ravasaur Trainers.", auto = { rep = { faction = 630, standing = 6 } } },
+            { text = "Reach Exalted with the Ravasaur Trainers.", auto = { rep = { faction = 630, standing = 8 } } },
+            { text = "Reach Exalted with the Darkspear Trolls (Trolls skip this).", auto = { rep = { faction = 530, standing = 8 } },
+              skipIfRace = "Troll" }, -- hidden while you play a Troll (FGT.PieceSkipped)
+            { text = "Reach level 60.", auto = { level = 60 } },
+            { text = "Get the {item:46102:Whistle of the Venomhide Ravasaur} from {npc:11701:Mor'vek}.", auto = { item = 46102, owned = { "Venomhide Ravasaur" } } },
+        },
+        completeWith = { item = 46102, owned = { "Venomhide Ravasaur" } },
+        tips = {
+            "Start with 'Ravasaur Provisions' from {npc:11701:Mor'vek}: 5 Dimetrodon Meat and 5 Pterrordax Meat, both from Un'Goro Crater. It is repeatable.",
+            "Mor'vek adds 'Silithid Intrusion' at 1500/3000 Neutral, and a quest for the elite stegodons in Terror Run at Honored.",
+        },
+    },
+
     -- ---------------- Weapons ----------------
     {
         -- Wowhead Forever item 267369 and its quest chain, checked 2026-10-11.

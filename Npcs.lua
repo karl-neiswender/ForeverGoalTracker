@@ -111,6 +111,7 @@ FGT.NPCS = {
     { id = 14535, name = "Artorius the Doombringer", disguise = "Artorius the Amiable", map = 1452, zone = "Winterspring", x = 51.4, y = 36.2 },
     { id = 14534, name = "Klinfran the Crazed", disguise = "Franklin the Friendly", map = 1428, zone = "Burning Steppes", x = 17.0, y = 54.0 },
     { id = 14530, name = "Solenor the Slayer", disguise = "Nelson the Nice", map = 1451, zone = "Silithus", x = 18.2, y = 78.2, f = { 1451, 20.2, 79.6 } },
+    { id = 11701, name = "Mor'vek", tag = "Ravasaur Trainers", forever = true, map = 1449, zone = "Un'Goro Crater", x = 71.6, y = 73.6 },
     { id = 14533, name = "Simone the Seductress", disguise = "Simone the Inconspicuous", wanders = true, map = 1449, zone = "Un'Goro Crater", x = 24.2, y = 54.6 },
     -- Classic PvP halls, researched 2026-10-17; pins show the hall approach, not an
     -- exact indoor vendor position. Forever positions still need native confirmation.

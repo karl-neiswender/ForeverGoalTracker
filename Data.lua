@@ -316,7 +316,7 @@ FGT.goals = {
     },
 
     {
-        id = "frostsaber",
+        id = "frostsaber", faction = "Alliance", -- (the Horde has mount_venomhide on Forever)
         completeWith = { item = 13086, owned = { "Winterspring Frostsaber" } },
         icon = "ability_mount_pinktiger",
         name = "Winterspring Frostsaber",

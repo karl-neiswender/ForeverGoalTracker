@@ -19,6 +19,8 @@ FGT.QUESTS = {
     { "Frostsaber Provisions", { 4970 }, start = 10618, startName = "Rivern Frostwind", daily = true },
     { "Winterfall Intrusion", { 5201 }, start = 10618, startName = "Rivern Frostwind", daily = true },
     { "Rampaging Giants", { 5981 }, start = 10618, startName = "Rivern Frostwind", daily = true },
+    -- Venomhide Ravasaur (Forever, Horde; 2026-12-17)
+    { "Ravasaur Provisions", { 94399 }, start = 11701, startName = "Mor'vek" },
     -- Rhok'delar and Lok'delar
     { "A Proper String", { 7635 }, start = 14525, startName = "Stoma the Ancient" },
     { "Stave of the Ancients", { 7636 }, start = 14524, startName = "Vartrus the Ancient" },
