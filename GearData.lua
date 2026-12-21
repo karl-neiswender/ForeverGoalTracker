@@ -9,7 +9,7 @@
 -- (only equip bonuses read differently). The Forever client uses them in place of blocks.
 local _, FGT = ...
 FGT.GEARDB = {
-    builds = { era = '1.15.9.70003', forever = '1.60.1.71427' },
+    builds = { era = '1.15.9.70003', forever = '1.60.1.71542' },
     sets = {
         [1] = "The Gladiator",
         [41] = "Dal'Rend's Arms",
@@ -1369,6 +1369,7 @@ FGT.GEARDB = {
 278481|4|72|60|0|403|133827|2|0||0|Final Bloom Spaulders||i20,S18,H55|1
 279482|4|72|60|0|402|135035|2|0||0|Mantle of Malignant Ascension||t12,i16,S27,H27,c1|1
 21453|4|72|60|0|404|135059|0|0||0|Mantle of the Horusath||s12,t19,i20,S14,H14|1
+278613|4|72|60|0|404|135051|2|0||0|Pit Lord Pauldrons||s22,t16,d8|1
 21454|4|72|60|0|403|135049|0|0||0|Runic Stone Shoulders||s12,t19,i20,S14,H14|1
 278925|4|72|60|0|403|135096|2|0||0|Skullforged Pauldrons||a22,t11,i20|1
 20633|4|72|60|0|402|135060|0|0||0|Unnatural Leather Spaulders||t19,p8,A18|1
@@ -2148,6 +2149,7 @@ FGT.GEARDB = {
 16577|4|74|60|64|403|132633|1|386|H|1|Warlord's Mail Armor|Requires PvP rank 13|s9,t35,i20,S9,H9,c2|1
 16541|4|74|60|1|404|132751|1|383|H|1|Warlord's Plate Armor|Requires PvP rank 13|a14,s16,t33,c1|1
 21814|4|73|60|0|404|132737|0|0||0|Breastplate of Annihilation||s37,t13,h1,c1|1
+278956|4|72|60|0|404|132743|2|0||0|Doomseer Breastplate||t13,p29,S20,H59,c1|1
 278429|4|72|60|0|402|132721|2|0||0|Dreambound Husk||a13,s33,t21,d12|1
 280988|4|72|60|1024|402|7699563|2|2113||0|Grovekeeper Armor||a13,s18,t29,d8|1
 280994|4|72|60|1024|402|7699563|2|2115||0|Grovekeeper Leathers||a22,s20,t23,i15|1
@@ -2913,6 +2915,7 @@ FGT.GEARDB = {
 19396|4|75|60|0|402|132505|0|0||0|Taut Dragonhide Belt||t17,A60,d25|1
 21692|4|75|60|0|404|132507|0|0||0|Triad Girdle||a19,s26,t17|1
 279497|4|75|60|0|403|132513|2|0||0|Warbelt of the Wildlord||s26,t18,i12,S9,H9,h1|1
+278951|4|72|60|0|403|132505|2|0||0|Darklash Girdle||a22,t15,i15,c1|1
 21463|4|72|60|0|403|132507|0|0||0|Ossirian's Binding||a20,t19,i10,h1,c1|1
 278944|4|72|60|0|404|132523|2|0||0|Waistguard of the Inexorable||s19,t17|1
 20625|4|71|60|0|401|132504|0|0||0|Belt of the Dark Bog||t16,i8,S14,H14|1
@@ -6356,6 +6359,7 @@ FGT.GEARDB = {
 21469|3|74|60|0|402|132939|0|0||0|Gauntlets of Southwind||t11,i13,S25,H25|1
 19369|4|73|60|0|401|132940|0|0||0|Gloves of Rapid Evolution||t12,i12,p32|1
 21480|3|73|60|0|403|132944|0|0||0|Scaled Silithid Gauntlets||a18,t18,i8,p7|1
+278655|4|72|60|0|403|132946|2|0||0|Felclaw Gauntlets||a22,t15,i14|1
 21458|4|72|60|0|402|132958|0|0||0|Gauntlets of New Life||s11,t19,i20,H26|1
 20630|4|72|60|0|404|132963|0|0||0|Gauntlets of the Shining Light||a12,s15,t15,i16,p10,H22|1
 278464|4|72|60|0|402|132955|2|0||0|Gloves of Bitter Service||s19,t15,h1,d10|1
@@ -6363,6 +6367,7 @@ FGT.GEARDB = {
 20618|4|72|60|0|401|132951|0|0||0|Gloves of Delusional Power||t14,i16,S27,H27|1
 280209|4|72|60|0|402|132959|2|0||0|Gloves of Stolen Divinity||a22,s13,t12,c1|1
 278988|4|72|60|0|403|7731375|2|0||0|Legionmaster's Handgrips||t12,S23,H23,h1,c1|1
+278924|4|72|60|0|402|132942|2|0||0|Mooncrusher Handguards||s17,t22,d8|1
 19869|3|71|60|0|402|132960|0|0||0|Blooddrenched Grips||t16,A34,c1|1
 19894|3|71|60|0|404|132948|0|0||0|Bloodsoaked Gauntlets||s17,t14,d30|1
 19929|3|71|60|0|401|132950|0|0||0|Bloodtinged Gloves||t10,i10,p10,S19,H19,h1|1
@@ -7296,6 +7301,7 @@ FGT.GEARDB = {
 18813|4|73|60|0|400|133355|1|0||1|Ring of Binding||d4|1
 21707|4|73|60|0|400|133426|1|0||1|Ring of Swarming Thought||S26,H26|1
 21483|3|73|60|0|400|133427|1|0||1|Ring of the Desert Winds||i9,S9,H9,c1|1
+280212|4|72|60|0|400|133427|2|0||0|Band of Fallen Ambition||a14,s16,h2|1
 278395|4|72|60|0|400|133383|2|0||0|Band of the Bound Wyrm||t8,S15,H15,h1|1
 280213|4|72|60|0|400|133387|2|0||0|Darkened Apotheosis Signet||t10,i9,S13,H40|1
 20600|4|72|60|0|400|133379|1|0||1|Malfurion's Signet Ring||t17|1
@@ -8046,6 +8052,7 @@ FGT.GEARDB = {
 278670|4|70|60|0|215|7869437|2|0||0|Edge of Obsession||a14,t6|1
 17070|4|70|60|0|215|135642|0|0||0|Fang of the Mystics||i10,S40,H40,c1|1
 21416|4|70|60|256|215|135663|1|500||0|Kris of Unspoken Names||t9,i7,S59,H59|1
+276786|4|70|60|0|207|7816729|2|0||0|Quel'Shalla, the Perfect Darkness||A20,c1|1
 278665|4|70|60|0|200|7816730|2|0||0|Riftbite|||1
 278218|4|70|60|0|207|7957676|2|0||0|Rumination||A24|1
 278447|4|70|60|0|207|135347|2|0||0|Sacred Glade Talwar||a9,s10,t5|1
@@ -9438,6 +9445,7 @@ FGT.GEARDB = {
 21703|4|73|60|0|205|133498|0|0||0|Hammer of Ji'zhi||s16,t26,i22,S30,H30|1
 19334|4|73|60|0|208|135360|0|0||0|The Untamed Blade||a22,t16|1
 21452|4|72|60|0|210|135149|0|0||0|Staff of the Ruins||t24,i23,p14,S60,H60,h1,c1|1
+266153|5|72|60|1104|210|7957679|2|0||0|Taldramir, the Whispering Wood||t11,i40,p16|1
 19354|4|71|60|0|201|132415|0|0||0|Draconic Avenger||s21,t18,d50|1
 21806|3|71|60|0|205|133041|0|0||0|Gavel of Qiraji Authority||s15,t15,i16,S19,H19|1
 21856|4|71|60|0|201|132400|0|0||0|Neretzek, The Blood Drinker||s21,t16|1
@@ -9445,6 +9453,7 @@ FGT.GEARDB = {
 280206|4|70|60|0|205|7816733|2|0||0|Abysswalker Greathammer||s27,t25|1
 19879|4|70|60|0|210|135168|0|0||1|Alex's Test Beatdown Staff||S840,H84|1
 278669|4|70|60|0|201|7816778|2|0||0|Blackmaw Chopper||a32,t23,i15,h1|1
+266152|4|70|60|1104|210|7957679|2|0||0|Bough of the World Tree||t11,i39,p16|1
 19358|4|70|60|0|205|133480|0|0||0|Draconic Maul||s27,t19,c2|1
 278678|4|70|60|0|206|135126|2|0||0|Drazhuul, Harvester of Empires||s25,t16,h2|1
 278202|4|70|60|0|206|5199689|2|0||0|Dreampiercer||s22,t19,p15|1
@@ -9489,7 +9498,6 @@ FGT.GEARDB = {
 19884|4|66|60|0|210|135170|1|0||0|Jin'do's Judgement||t10,i10,S27,H27,h2|1
 21492|4|66|60|0|208|135366|0|0||0|Manslayer of the Qiraji||a15,s35,t20|1
 211941|3|66|58|0|206|135574|1|0||0|Windwalker's Yari|||1
-266152|4|65|60|1104|210|7957679|2|0||0|Bough of the World Tree||t10,i38,p15|1
 19102|3|65|60|0|210|135157|1|0||1|Crackling Staff||t25,i16,S15,H15|1
 15258|2|65|60|0|208|135327|1|0||0|Divine Warblade|||2
 22348|3|65|0|0|205|133047|1|0||0|Doomulus Prime||s22,t22,h1|1
@@ -9498,8 +9506,8 @@ FGT.GEARDB = {
 20220|4|65|60|0|210|135466|1|0||0|Ironbark Staff|Requires Exalted with The Defilers|t19,i10,S41,H41,c2|1
 19918|4|65|60|0|205|133494|0|0||0|Jeklik's Crusher|||1
 19944|4|65|60|0|210|132932|0|0||1|Nat Pagle's Fish Terminator||s41,t19|1
-266153|5|65|60|1104|210|7957679|2|0||0|Taldramir, the Whispering Wood||t10,i38,p15|1
 19323|4|65|60|0|205|133050|1|0||1|The Unstoppable Force||s19,t15,c2|1
+266151|4|65|60|1104|210|7957679|2|0||0|Twisted Bough of the World Tree||t10,i38,p15|1
 19101|3|65|60|0|210|135167|1|0||1|Whiteout Staff||t25,i16,S15,H15|1
 19909|4|65|60|0|210|135172|0|0||1|Will of Arlokk||t15,i19,p35,H46|1
 20258|3|65|60|0|210|135171|0|0||1|Zulian Ceremonial Staff||t13,i16,S32,H32|2
@@ -9550,7 +9558,6 @@ FGT.GEARDB = {
 15257|2|62|57|0|208|135280|1|0||0|Shin Blade|||2
 13000|3|62|57|0|210|135160|1|0||0|Staff of Hale Magefire||i25,p22|2
 22394|3|62|57|0|210|135166|1|0||0|Staff of Metanoia||t15,i15,p13,H35|1
-266151|4|62|60|1104|210|7957679|2|0||0|Twisted Bough of the World Tree||t10,i36,p15|1
 18531|3|62|57|0|205|133059|1|0||0|Unyielding Maul||t12,d8|1
 14541|3|61|56|0|208|135273|1|0||0|Barovian Family Sword|||1
 13148|3|61|56|0|206|135128|0|0||0|Chillpike|||1
@@ -10396,6 +10403,7 @@ FGT.GEARDB = {
 21413|4|70|60|128|207|135367|1|504||0|Blade of Vaulted Secrets||t8,i16,S40,H40,h1|1
 278221|4|70|60|0|207|7957676|2|0||0|Eventide Blade||c1|1
 278223|4|70|60|0|215|135689|2|0||0|Fang of the Forlorn||t14,p13,S1,H1|1
+278985|4|70|60|0|207|135341|2|0||0|Felbrand||c1|1
 21410|4|70|60|16|204|133474|1|508||0|Gavel of Infinite Wisdom||t10,i11,H90|1
 21398|4|70|60|64|204|133474|1|502||0|Hammer of the Gathering Storm||s7,t10,i9,S53,H53|1
 21407|4|70|60|1024|204|133474|1|494||0|Mace of Unending Life||a7,s9,t10,i11,A140,S40,H40|1
@@ -16751,7 +16759,7 @@ FGT.GEARDB = {
 13947|930|4|1024|31|E|0|Enchant Gloves - Riding Skill|Minor Mount Speed Increase|11178:1,11176:2
 13948|931|4|1024|31|E|0|Enchant Gloves - Minor Haste|Haste +1%|11178:1,8153:1
 15340|1483|4|130|30|I|11622|Lesser Arcanum of Rumination|Mana +150|11622:1
-15389|1503|4|130|30|I|11642|Lesser Arcanum of Constitution|HP +100|11642:1
+15389|1503|4|130|30|I|11642|Lesser Arcanum of Constitution|HP +150|11642:1
 15391|1504|4|130|30|I|11643|Lesser Arcanum of Tenacity|Armor +125|11643:1
 15394|1505|4|130|30|I|11644|Lesser Arcanum of Resilience|+20 Fire Resistance|11644:1
 15397|1506|4|130|30|I|11645|Lesser Arcanum of Voracity|Strength +8|11645:1

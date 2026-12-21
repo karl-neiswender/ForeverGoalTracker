@@ -965,6 +965,16 @@ BOSS_PLACE["Seeping Wretch"] = "Hyjal Summit"
 -- Time-Lost Battalion bosses (Wowhead's NPC page, Mobalytics' boss guide).
 BOSS_PLACE["Kathris"] = "Hyjal Summit"
 BOSS_PLACE["Vaelorian"] = "Hyjal Summit"
+-- Placed by hand (2026-12-21): the Forever site gives these no zone. Valdrus Blackthorne (NPC 250079)
+-- is The Wild King's nameplate (Mobalytics' boss guide); Mave Whisperwind (NPC 250085) is in the
+-- Council of Thorns (warcraft.wiki.gg). Darlissa is half of Ravus and Darlissa, and Del'lynar's
+-- Effects is Del'lynar Songwood's loot, both Barrow Deeps bosses (Library raid goal, Icy Veins).
+-- Legashi Slayer is where GearSources.lua already puts it.
+BOSS_PLACE["Valdrus Blackthorne"] = "Hyjal Summit"
+BOSS_PLACE["Mave Whisperwind"] = "Hyjal Summit"
+BOSS_PLACE["Darlissa"] = "The Barrow Deeps"
+BOSS_PLACE["Del'lynar's Effects"] = "The Barrow Deeps"
+BOSS_PLACE["Legashi Slayer"] = "Blackmaw Hold"
 -- Placed by hand (2026-12-16) where GearSources.lua already puts them, so their drops get the
 -- dungeon's map pin. Keys match the drop text exactly, "or" pairs included.
 BOSS_PLACE["Sandarr Dunereaver"] = "Zul'Farrak"
