@@ -2,16 +2,17 @@
 
 ## Unreleased
 
-- Added Venomhide Ravasaur, the Horde mount from Un'Goro Crater, to the Goal Library on Forever.
-- Added level 40 ready-made sets to the Gear Planner for every class and spec on Forever, on both factions.
-- Added level 50 ready-made sets to the Gear Planner for every class and spec on Forever, on both factions.
-- Added level 60 pre-raid ready-made sets to the Gear Planner for every class and spec on Forever, on both factions. They replace the Wowhead Rogue and Hunter lists there; Classic Era keeps those.
-- Added Include rare world drops to ready-made sets. Rare epics like Nightblade are planned at first; untick it for a farmable pick in their place.
+## 2.24.0
+
+- Added ready-made sets to the Gear Planner at levels 40, 50 and 60 (pre-raid) for every class and spec on Forever, on both factions.
+- Added Include rare world drops to ready-made sets: untick it for a farmable pick in place of rare epics like Nightblade.
+- Added ready-made set updates: when we improve a set you already added, the Gear Planner offers the new items.
 - Added Mana per 5 sec to the Gear Planner's stat filter and set totals.
-- Added ready-made set updates: when we improve a ready-made set you already added, the Gear Planner offers the new items. Update takes them, Keep mine leaves your set as it is.
-- Changed the level 40, 50 and 60 ready-made sets after a full review, with better trinkets, caster weapons and relics.
-- Bug fixes.
+- Added Venomhide Ravasaur, the Horde mount from Un'Goro Crater, to the Goal Library on Forever.
+- Changed five level 20 and 30 Horde ready-made sets to rings you can get at their level (was Band of Allegiance or Sacred Band).
+- Fixed Gear Planner stats on Forever: equip bonuses like +42 attack power showed as +1, and epic caster weapons left out their spell damage.
 - Fixed Winterspring Frostsaber showing up for Horde characters. It is now marked Alliance only.
+- UI improvements and bug fixes.
 
 ## 2.23.0
 

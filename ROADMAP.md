@@ -6,7 +6,7 @@ Have an idea or found a bug? Leave a comment on [CurseForge](https://www.cursefo
 
 ## Next: Gear Planner follow-ups
 
-Gear Planner has shipped. Next steps, in no fixed order: ready-made sets for levels 40 and 50, share a set as a short text string, nested recipe materials, crafting patterns as steps, and Forever sources and items as Warcraft Forever reveals them. Armor kits and other enhancements beyond enchants stay planned once Forever's rules are verified.
+Gear Planner has shipped. Next steps, in no fixed order: share a set as a short text string, nested recipe materials, crafting patterns as steps, and Forever sources and items as Warcraft Forever reveals them. Armor kits and other enhancements beyond enchants stay planned once Forever's rules are verified.
 
 The [Gear Planner build plan](reports/Gear-Planner-build-plan.md) records the agreed behavior and open decisions.
 
@@ -62,6 +62,7 @@ The [release planning notes](reports/Release-plan-2026-10-17.md) describe the pr
 
 ## Recently shipped
 
+- **2.24.0:** Ready-made Gear Planner sets at levels 40, 50 and 60 (pre-raid) for every class and spec on Forever, a choice between rare world drops and farmable picks, updates offered to sets you already added, mana per 5 seconds, Venomhide Ravasaur, and fixed Forever equip bonuses.
 - **2.23.0:** Ready-made Gear Planner sets at levels 20 and 30 for every class and spec on Forever, a New menu, a Source filter, spec choice and icons, single-school spell damage, random bonuses from Wowhead imports, an Umbrinoth hint, and Forever's latest hotfix data.
 
 - **2.22.1:** The confirmed 40-player Altairus fight for Eluvi'tor's last step, and Gear Planner data from Forever's latest hotfixes.

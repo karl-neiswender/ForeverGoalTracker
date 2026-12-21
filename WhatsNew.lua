@@ -12,6 +12,17 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.24.0", date = "Dec 21, 2026", items = {
+        "Added ready-made sets to the Gear Planner at levels 40, 50 and 60 (pre-raid) for every class and spec on Forever, on both factions",
+        "Added Include rare world drops to ready-made sets: untick it for a farmable pick in place of rare epics like Nightblade",
+        "Added ready-made set updates: when we improve a set you already added, the Gear Planner offers the new items",
+        "Added Mana per 5 sec to the Gear Planner's stat filter and set totals",
+        "Added Venomhide Ravasaur, the Horde mount from Un'Goro Crater, to the Goal Library on Forever",
+        "Changed five level 20 and 30 Horde ready-made sets to rings you can get at their level (was Band of Allegiance or Sacred Band)",
+        "Fixed Gear Planner stats on Forever: equip bonuses like +42 attack power showed as +1, and epic caster weapons left out their spell damage",
+        "Fixed Winterspring Frostsaber showing up for Horde characters. It is now marked Alliance only",
+        "UI improvements and bug fixes",
+    } },
     { version = "2.23.0", date = "Dec 17, 2026", items = {
         "Added ready-made sets to the Gear Planner: level 20 and level 30 sets for every class and spec on Forever, on both factions",
         "Added a New menu to the Gear Planner: start a blank set, a ready-made set, what you're wearing, or a Wowhead import",

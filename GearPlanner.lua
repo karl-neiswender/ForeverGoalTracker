@@ -3124,11 +3124,12 @@ do
     panel.keep:SetPoint("LEFT", panel.take, "RIGHT", 8, 0)
     band.update, band.updates = upd, panel
     local function Settle(take)
-        local changes = selected and FGT.PresetUpdates(selected, PlanKey()) or {}
-        if #changes == 0 then panel:Hide(); return end
-        FGT.SettlePresetUpdates(selected, changes, take)
+        local build = selected
+        local changes = build and FGT.PresetUpdates(build, PlanKey()) or {}
+        if not build or #changes == 0 then panel:Hide(); return end
+        FGT.SettlePresetUpdates(build, changes, take)
         panel:Hide()
-        if selected.tracked then FGT.RefreshPlannerGoals(SyncGoal(selected, PlanKey())) end
+        if build.tracked then FGT.RefreshPlannerGoals(SyncGoal(build, PlanKey())) end
         Refresh()
         status:SetText(take and (#changes == 1 and "Updated 1 item from the ready-made set."
             or ("Updated " .. #changes .. " items from the ready-made set.")) or "Kept your items.")
