@@ -89,10 +89,14 @@ The committed level 60 Balance and Restoration Druid sets carried Idol of Feroci
 - **Restoration Shaman 60.** Tidal Totem (Healing Wave costs 5% less) over Polished Driftwood Icon (8% of mana
   regeneration continues while casting). Driftwood is worth more for a player who casts without pause.
 
-## Older sets this review would question (not changed)
+## Older sets this review questioned (fixed afterwards, Karl asked)
 
-- Band of Allegiance (quest level 45) in the level 30 Arms, Fury and Enhancement sets.
-- Sacred Band (quest level 29) in the level 20 Shadow Priest and Destruction Warlock sets.
+Both rings come from quests more than 8 levels above their sets. The Horde sets now take the next best ring each one
+can use; the Alliance copies already had their own picks.
+
+- Level 30 Arms, Fury and Enhancement: Legionnaire's Band (Warsong Gulch) for Band of Allegiance (quest level 45).
+- Level 20 Shadow Priest: Black Pearl Ring (Lady Vespira) for Sacred Band (quest level 29).
+- Level 20 Destruction Warlock: Skull Ring (Souvenirs of Death) for Sacred Band.
 
 ## Validation
 

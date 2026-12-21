@@ -59,8 +59,9 @@ do not accumulate history here.
   written out, `rare` picks for epic world drops, relics copied from the level 40 sets).
 - rank-gear.py now skips a quest reward with no level of its own when its quest is more than 8 levels above the set
   (Deathmist Wraps and Sorcerer's Gloves from the level 60 'Just Compensation' had topped caster hands at 50).
-  Older sets it would now question: Band of Allegiance (quest level 45) in level 30 Arms, Fury and Enhancement sets,
-  Sacred Band (quest level 29) in level 20 Shadow Priest and Destruction Warlock sets. Not changed; ask Karl.
+  Karl asked 2026-12-21 to fix the older sets it questioned: the Horde level 30 Arms, Fury and Enhancement sets take
+  Legionnaire's Band for Band of Allegiance (quest level 45), the level 20 Shadow Priest and Destruction Warlock sets
+  Black Pearl Ring and Skull Ring for Sacred Band (quest level 29). The Alliance copies keep their own picks.
 - ForeverChanges level 50 agrees on most slots (Fury Visor, Taran Icebreaker, Blackstone Ring, the Wrath caster greens,
   Atal'ai Gloves). They pick Diamond Flask and Six Demon Bag; our ranker scores on-use trinkets as nothing.
 

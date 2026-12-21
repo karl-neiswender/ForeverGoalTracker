@@ -1655,7 +1655,7 @@ C.PRESETS = {
         class = "PRIEST", faction = "Horde", forever = true, spec = "Shadow", level = 20, name = "Shadow Priest, level 20",
         specId = "shadow",
         slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
-            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 6669, [13] = 21566, [14] = 21568, [15] = 9794,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 6332, [13] = 21566, [14] = 21568, [15] = 9794,
             [16] = 2271, [18] = 8071 },
         bonuses = { [9] = 12761, [15] = 12761 }, -- of Shadow Wrath
         swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 9771 },
@@ -1801,7 +1801,7 @@ C.PRESETS = {
         class = "WARLOCK", faction = "Horde", forever = true, spec = "Destruction", level = 20, name = "Destruction Warlock, level 20",
         specId = "destruction",
         slots = { [1] = 253955, [2] = 285331, [3] = 12998, [5] = 2292, [6] = 253931, [7] = 253943, [8] = 4320,
-            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 6669, [13] = 21566, [14] = 21568, [15] = 9794,
+            [9] = 9793, [10] = 253919, [11] = 20426, [12] = 3739, [13] = 21566, [14] = 21568, [15] = 9794,
             [16] = 15109, [18] = 8071 },
         bonuses = { [9] = 12734, [15] = 12734 },
         swaps = { [1] = false, [6] = 271210, [7] = 14165, [10] = 5970 },
@@ -2014,7 +2014,7 @@ C.PRESETS = {
         class = "SHAMAN", faction = "Horde", forever = true, spec = "Enhancement", level = 30, name = "Enhancement Shaman, level 30",
         specId = "enhancement",
         slots = { [1] = 252455, [2] = 7731, [3] = 15357, [5] = 7407, [6] = 20152, [7] = 6690, [8] = 15142,
-            [9] = 9428, [10] = 9861, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [9] = 9428, [10] = 9861, [11] = 19513, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
             [16] = 13045, [18] = 249398 },
         bonuses = { [3] = 12733, [5] = 12733, [8] = 12733, [9] = 12733, [10] = 12733, [15] = 12733 },
         swaps = { [18] = 263412 },
@@ -2063,7 +2063,7 @@ C.PRESETS = {
         class = "WARRIOR", faction = "Horde", forever = true, spec = "Arms", level = 30, name = "Arms Warrior, level 30",
         specId = "arms",
         slots = { [1] = 250498, [2] = 7731, [3] = 15553, [5] = 1488, [6] = 250556, [7] = 250523, [8] = 273042,
-            [9] = 9428, [10] = 3341, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [9] = 9428, [10] = 3341, [11] = 19513, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
             [16] = 13045, [18] = 9456 },
         bonuses = { [3] = 12733, [9] = 12733, [15] = 12733 },
         swaps = { [1] = 15550, [6] = 20207, [7] = 15551 },
@@ -2073,7 +2073,7 @@ C.PRESETS = {
         class = "WARRIOR", faction = "Horde", forever = true, spec = "Fury", level = 30, name = "Fury Warrior, level 30",
         specId = "fury",
         slots = { [1] = 250498, [2] = 7731, [3] = 15553, [5] = 1488, [6] = 250556, [7] = 250523, [8] = 273042,
-            [9] = 9428, [10] = 3341, [11] = 18585, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
+            [9] = 9428, [10] = 3341, [11] = 19513, [12] = 13097, [13] = 21120, [14] = 21566, [15] = 7436,
             [16] = 7687, [17] = 7683, [18] = 9456 },
         bonuses = { [3] = 12733, [9] = 12733, [15] = 12733 },
         swaps = { [1] = 15550, [6] = 20207, [7] = 15551 },
@@ -3624,15 +3624,12 @@ local OTHER_SIDE_SLOTS = {
     mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 } },
     mage_frost_20_alliance = { [9] = { 9793, 12758 } },
     hunter_survival_20_alliance = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
-    priest_shadow_20_alliance = { [12] = 1449 }, -- Minor Channeling Ring for Sacred Band
-    warlock_destruction_20_alliance = { [12] = 1449 },
+    priest_shadow_20_alliance = { [12] = 1449 }, -- Minor Channeling Ring for Black Pearl Ring
+    warlock_destruction_20_alliance = { [12] = 1449 }, -- and for Skull Ring, a Horde quest
     warrior_arms_20_alliance = { [16] = 7230 }, -- Smite's Mighty Hammer for Forsaken Greataxe
     paladin_holy_20_horde = { [11] = 1156 }, -- Lavishly Jeweled Ring for Minor Channeling Ring
     paladin_protection_20_horde = { [2] = 20442 }, -- Scout's Medallion for Tarnished Locket
     paladin_retribution_20_horde = { [7] = 250493 }, -- Veteran's Chain Leggings for Chausses of Westfall
-    warrior_arms_30_alliance = { [11] = 19517 }, -- Protector's Band for Band of Allegiance
-    warrior_fury_30_alliance = { [11] = 19517 },
-    shaman_enhancement_30_alliance = { [11] = 19517 },
     hunter_beastmastery_30_alliance = { [17] = 776 }, -- Vendetta for Outlaw Sabre
     hunter_marksmanship_30_alliance = { [17] = 776 },
     paladin_protection_30_horde = { [12] = 281634 }, -- Field Researcher's Loop for Rune-Etched Ring
