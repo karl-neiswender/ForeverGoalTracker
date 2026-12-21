@@ -1083,25 +1083,25 @@ FGT.GEARBONUSES = [==[
 2053|of Healing|+59 Healing Spells|H59
 2054|of Healing|+62 Healing Spells|H62
 2055|of Healing|+64 Healing Spells|H64
-2067|of Concentration|+1 mana every 5 sec.|
-2068|of Concentration|+1 mana every 5 sec.|
-2069|of Concentration|+1 mana every 5 sec.|
-2070|of Concentration|+2 mana every 5 sec.|
-2071|of Concentration|+2 mana every 5 sec.|
-2072|of Concentration|+2 mana every 5 sec.|
-2073|of Concentration|+3 mana every 5 sec.|
-2074|of Concentration|+3 mana every 5 sec.|
-2075|of Concentration|+4 mana every 5 sec.|
-2076|of Concentration|+4 mana every 5 sec.|
-2077|of Concentration|+4 mana every 5 sec.|
-2078|of Concentration|+5 mana every 5 sec.|
-2079|of Concentration|+5 mana every 5 sec.|
-2080|of Concentration|+6 mana every 5 sec.|
-2081|of Concentration|+6 mana every 5 sec.|
-2082|of Concentration|+6 mana every 5 sec.|
-2090|of Concentration|+10 mana every 5 sec.|
-2091|of Concentration|+10 mana every 5 sec.|
-2092|of Concentration|+10 mana every 5 sec.|
+2067|of Concentration|+1 mana every 5 sec.|m1
+2068|of Concentration|+1 mana every 5 sec.|m1
+2069|of Concentration|+1 mana every 5 sec.|m1
+2070|of Concentration|+2 mana every 5 sec.|m2
+2071|of Concentration|+2 mana every 5 sec.|m2
+2072|of Concentration|+2 mana every 5 sec.|m2
+2073|of Concentration|+3 mana every 5 sec.|m3
+2074|of Concentration|+3 mana every 5 sec.|m3
+2075|of Concentration|+4 mana every 5 sec.|m4
+2076|of Concentration|+4 mana every 5 sec.|m4
+2077|of Concentration|+4 mana every 5 sec.|m4
+2078|of Concentration|+5 mana every 5 sec.|m5
+2079|of Concentration|+5 mana every 5 sec.|m5
+2080|of Concentration|+6 mana every 5 sec.|m6
+2081|of Concentration|+6 mana every 5 sec.|m6
+2082|of Concentration|+6 mana every 5 sec.|m6
+2090|of Concentration|+10 mana every 5 sec.|m10
+2091|of Concentration|+10 mana every 5 sec.|m10
+2092|of Concentration|+10 mana every 5 sec.|m10
 2105|of Regeneration|+1 health every 5 sec.|
 2106|of Regeneration|+1 health every 5 sec.|
 2107|of Regeneration|+1 health every 5 sec.|
@@ -1126,23 +1126,23 @@ FGT.GEARBONUSES = [==[
 2143|of Sorcery|+11 Stamina, +10 Intellect, +12 Damage and Healing Spells|t11i10S12H12
 2144|of Sorcery|+11 Stamina, +10 Intellect, +12 Damage and Healing Spells|t11i10S12H12
 2145|of Sorcery|+10 Stamina, +10 Intellect, +13 Damage and Healing Spells|t10i10S13H13
-2146|of Restoration|+10 Stamina, +22 Healing Spells, +4 mana every 5 sec.|t10H22
-2147|of Restoration|+11 Stamina, +22 Healing Spells, +4 mana every 5 sec.|t11H22
-2148|of Restoration|+10 Stamina, +24 Healing Spells, +4 mana every 5 sec.|t10H24
+2146|of Restoration|+10 Stamina, +22 Healing Spells, +4 mana every 5 sec.|t10H22m4
+2147|of Restoration|+11 Stamina, +22 Healing Spells, +4 mana every 5 sec.|t11H22m4
+2148|of Restoration|+10 Stamina, +24 Healing Spells, +4 mana every 5 sec.|t10H24m4
 2149|of Striking|+11 Strength, +10 Agility, +10 Stamina|s11a10t10
 2150|of Striking|+10 Strength, +11 Agility, +10 Stamina|s10a11t10
 2151|of Striking|+10 Strength, +10 Agility, +11 Stamina|s10a10t11
 2152|of Sorcery|+11 Stamina, +11 Intellect, +13 Damage and Healing Spells|t11i11S13H13
-2153|of Restoration|+11 Stamina, +24 Healing Spells, +4 mana every 5 sec.|t11H24
+2153|of Restoration|+11 Stamina, +24 Healing Spells, +4 mana every 5 sec.|t11H24m4
 2154|of Striking|+11 Strength, +11 Agility, +11 Stamina|s11a11t11
 2155|of Sorcery|+15 Stamina, +15 Intellect, +18 Damage and Healing Spells|t15i15S18H18
-2156|of Restoration|+15 Stamina, +33 Healing Spells, +6 mana every 5 sec.|t15H33
+2156|of Restoration|+15 Stamina, +33 Healing Spells, +6 mana every 5 sec.|t15H33m6
 2157|of Striking|+15 Strength, +15 Agility, +15 Stamina|s15a15t15
 2158|of Striking|+13 Strength, +13 Agility, +13 Stamina|s13a13t13
 2159|of Sorcery|+13 Stamina, +13 Intellect, +15 Damage and Healing Spells|t13i13S15H15
-2160|of Restoration|+13 Stamina, +29 Healing Spells, +5 mana every 5 sec.|t13H29
+2160|of Restoration|+13 Stamina, +29 Healing Spells, +5 mana every 5 sec.|t13H29m5
 2161|of Sorcery|+11 Stamina, +11 Intellect, +14 Damage and Healing Spells|t11i11S14H14
-2162|of Restoration|+11 Stamina, +26 Healing Spells, +4 mana every 5 sec.|t11H26
+2162|of Restoration|+11 Stamina, +26 Healing Spells, +4 mana every 5 sec.|t11H26m4
 2163|of Striking|+11 Strength, +11 Agility, +12 Stamina|s11a11t12
 ]==]
 FGT.GEARBONUSITEMS = [==[
@@ -2867,7 +2867,7 @@ FGT.GEARBONUSES_FOREVER = [==[
 12735|of Healing|22000:Healing Spells:H,7333:Spell Damage:S
 12736|of Defense|6667:Defense:d
 12737|of Regeneration|8000:health every 5 sec.:
-12738|of Concentration|4000:mana every 5 sec.:
+12738|of Concentration|4000:mana every 5 sec.:m
 12739|of Eluding|3333:Agility:a
 12740|of Arcane Protection|6666:Arcane Resistance:,6666:Stamina:t
 12741|of Fire Protection|6666:Fire Resistance:,6666:Stamina:t
@@ -3022,7 +3022,7 @@ FGT.GEARBONUSES_FOREVER = [==[
 13061|of Nature's Wrath|12155:Nature Spell Damage:
 13062|of Shadow Wrath|12155:Shadow Spell Damage:
 13063|of Regeneration|6800:health every 5 sec.:
-13064|of Concentration|3400:mana every 5 sec.:
+13064|of Concentration|3400:mana every 5 sec.:m
 13084|of Arcane Wrath|10725:Arcane Spell Damage:
 13085|of Fiery Wrath|10725:Fire Spell Damage:
 13086|of Frozen Wrath|10725:Frost Spell Damage:

@@ -14,6 +14,10 @@
 --   * Agility per 1% crit at level 60: Rogue 29, Hunter 53, others 20; Intellect per 1% spell crit: about 60.
 --     Below 60 both scale down with level (estimate: in proportion to level).
 --   * The size of 1% crit or hit: 1% of a typical character's damage at that level (estimate, table BASE).
+--   * Mana every 5 seconds (m): tied to the spec's Intellect weight, its sustain share. 1 Intellect is
+--     15 mana once; 1 mana per 5 is 12 a minute, so over a few pulls it is worth a few Intellect:
+--     healers 2.5 times it, others 2 times (estimate; healers about 1.5 to 2 healing, casters about
+--     0.5 to 0.9 spell damage, near common Classic weights). Specs without mana (or tanks) give it 0.
 local P = {}
 
 -- A typical character's damage at levels 20, 40 and 60, in the role's unit: physical in attack power
@@ -40,7 +44,8 @@ local AP = { WARRIOR = { 2, 0, 2 }, PALADIN = { 2, 0, 0 }, HUNTER = { 1, 1, 2 },
 --   ranged (physical: the damage comes from the ranged weapon), cat (Cat Form), hands ("two", "dual",
 --   "shield", "single" (a shield or held item, never a second weapon), "any": what the weapon slots hold), dagger (main hand daggers only), schools (spell damage
 --   of one school, by code, as a share of the main unit), critBonus (extra damage of a crit, 1 = double),
---   int / spirit / stamina (sustain, in the unit), forever / classic (fields that differ on that client),
+--   int / spirit / stamina (sustain, in the unit), mp5 (mana every 5 seconds, when the rule is wrong),
+--   forever / classic (fields that differ on that client),
 --   note (why, for the people reading this).
 P.SPECS = {
     WARRIOR = {
@@ -129,6 +134,7 @@ function P.Weights(class, specId, level, client)
             w.W, w.w, w.R = 14, spec.hands == "dual" and 7 or (spec.hands == "any" and 6 or 0), 0
         end
         w.i = (spec.int or 0) + (spec.intAp and Along(spec.intAp, level) or 0)
+        w.m = spec.mp5 or 2 * (spec.int or 0)
         w.p = spec.spirit or 0.05
         w.S = spec.spell or 0
         for code, share in pairs(spec.schools or {}) do w[code] = share end
@@ -140,6 +146,7 @@ function P.Weights(class, specId, level, client)
         for code, share in pairs(spec.schools or {}) do w[code] = share end
         w.c, w.h = base * 0.01 * (spec.critBonus or 0.5), base * 0.01
         w.i = (spec.int or 0.3) + w.c / IntPerCrit(level)
+        w.m = spec.mp5 or 2 * (spec.int or 0.3)
         w.p, w.t = spec.spirit or 0.1, spec.stamina or 0.15
         w.W, w.w, w.R, w.X = 0, 0, 0, 0.002
         if forever then w.t = w.t * 1.5 end
@@ -149,6 +156,7 @@ function P.Weights(class, specId, level, client)
         for code, share in pairs(spec.schools or {}) do w[code] = share end
         w.c = base * 0.01 * 0.5
         w.i = (spec.int or 0.5) + w.c / IntPerCrit(level)
+        w.m = spec.mp5 or 2.5 * (spec.int or 0.5)
         w.p, w.t = spec.spirit or 0.3, 0.1
         w.W, w.w, w.R, w.X = 0, 0, 0, 0.002
     else -- tank: Stamina first, then armor, defense, avoidance and threat

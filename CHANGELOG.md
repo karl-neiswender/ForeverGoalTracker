@@ -7,6 +7,9 @@
 - Added level 50 ready-made sets to the Gear Planner for every class and spec on Forever, on both factions.
 - Added level 60 pre-raid ready-made sets to the Gear Planner for every class and spec on Forever, on both factions. They replace the Wowhead Rogue and Hunter lists there; Classic Era keeps those.
 - Added Include rare world drops to ready-made sets. Rare epics like Nightblade are planned at first; untick it for a farmable pick in their place.
+- Added Mana per 5 sec to the Gear Planner's stat filter and set totals.
+- Changed the level 40, 50 and 60 ready-made sets after a full review, with better trinkets, caster weapons and relics.
+- Bug fixes.
 - Fixed Winterspring Frostsaber showing up for Horde characters. It is now marked Alliance only.
 
 ## 2.23.0

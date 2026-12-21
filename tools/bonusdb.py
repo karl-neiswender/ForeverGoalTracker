@@ -52,7 +52,7 @@ CODES = [
     (r"^Agility$", "a"), (r"^Strength$", "s"), (r"^Stamina$", "t"), (r"^Intellect$", "i"),
     (r"^Spirit$", "p"), (r"^Attack Power$", "A"), (r"^Defense$", "d"),
     (r"^Damage and Healing Spells$", "SH"), (r"^Spell Damage and Healing$", "SH"),
-    (r"^Healing Spells$", "H"), (r"^Healing$", "H"),
+    (r"^Healing Spells$", "H"), (r"^Healing$", "H"), (r"^mana every 5 sec\.$", "m"),
 ]
 
 
@@ -126,7 +126,7 @@ TABLES = os.path.join(ROOT, "tools", ".cache")
 FOREVER_STATS = {
     3: ("Agility", "a"), 4: ("Strength", "s"), 5: ("Intellect", "i"), 6: ("Spirit", "p"), 7: ("Stamina", "t"),
     12: ("Defense", "d"), 38: ("Attack Power", "A"), 41: ("Healing Spells", "H"), 42: ("Spell Damage", "S"),
-    45: ("Damage and Healing Spells", "SH"), 43: ("mana every 5 sec.", ""), 46: ("health every 5 sec.", ""),
+    45: ("Damage and Healing Spells", "SH"), 43: ("mana every 5 sec.", "m"), 46: ("health every 5 sec.", ""),
     51: ("Fire Resistance", ""), 52: ("Frost Resistance", ""), 54: ("Shadow Resistance", ""),
     55: ("Nature Resistance", ""), 56: ("Arcane Resistance", ""),
     84: ("Holy Spell Damage", ""), 85: ("Fire Spell Damage", ""), 86: ("Nature Spell Damage", ""),

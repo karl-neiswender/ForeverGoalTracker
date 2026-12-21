@@ -231,9 +231,9 @@ items, sets_used = {}, {}
 # 124), S spell power (13 on all schools), H healing (135), h hit (54, 55), c crit (52, 57),
 # L F N O D M one school's spell damage (13 on that school alone: holy, fire, nature, frost,
 # shadow, arcane), d defense (skill 95 via aura 30, plus 25 per 1% dodge 49, parry 47 or block 51, the
-# game's own rate).
+# game's own rate), m mana every 5 seconds (85 on mana).
 PRIMARY = {3: "a", 4: "s", 7: "t", 5: "i", 6: "p"}
-STAT_ORDER = "astipASHLFNODMhcd"
+STAT_ORDER = "astipASHLFNODMhcdm"
 SCHOOL = {2: "L", 4: "F", 8: "N", 16: "O", 32: "D", 64: "M"}  # the game's school mask bit -> code
 
 
@@ -258,6 +258,8 @@ def spell_stats(client):
         if r["Effect"] != "6":
             continue
         aura, value, misc = num(r, "EffectAura"), num(r, "EffectBasePoints") + 1, num(r, "EffectMiscValue_0")
+        if client == "forever" and float(r.get("EffectBasePointsF") or 0) > 0:
+            value = int(float(r["EffectBasePointsF"]) + 0.5)  # Forever keeps the amount here (Briarwood Reed: 15)
         if value <= 0:
             continue
         st = out.setdefault(r["SpellID"], {})
@@ -281,6 +283,8 @@ def spell_stats(client):
             st["d"] = st.get("d", 0) + value
         elif aura in (47, 49, 51):
             st["d"] = st.get("d", 0) + 25 * value
+        elif aura == 85 and misc == 0:
+            st["m"] = st.get("m", 0) + value
     return out
 
 
@@ -315,7 +319,7 @@ BUDGET_SLOT = {1: 0, 5: 0, 7: 0, 17: 0, 20: 0, 3: 1, 6: 1, 8: 1, 10: 1, 12: 1,
 FOREVER_STAT = {3: ("a", 1), 4: ("s", 1), 7: ("t", 1), 5: ("i", 1), 6: ("p", 1), 38: ("A", 1),
                 84: ("L", 1), 85: ("F", 1), 86: ("N", 1), 87: ("O", 1), 88: ("D", 1), 89: ("M", 1),
                 45: ("SH", 1), 42: ("S", 1), 41: ("H", 1), 31: ("h", 0.1), 32: ("c", 1 / 14.0),
-                12: ("d", 1), 13: ("d", 25 / 12.0), 14: ("d", 25 / 15.0), 15: ("d", 25 / 5.0)}
+                12: ("d", 1), 13: ("d", 25 / 12.0), 14: ("d", 25 / 15.0), 15: ("d", 25 / 5.0), 43: ("m", 1)}
 
 
 def forever_stats(item_id, row, game_inv):
@@ -342,11 +346,12 @@ def forever_stats(item_id, row, game_inv):
     # Spellcaster weapons: the server adds spell damage the tables do not list, from the item level's
     # top budget (Flags_4 0x200: damage and healing, twice it; 0x400: healing, 3.72 times it, with a
     # third as much damage). Fitted to 10 weapons seen in game (foreverchanges.pro item pages,
-    # 2026-12-17), green and blue only: the one epic seen (Twisted Bough) shows none. 0x100 alone
-    # marks one school's damage, already a stat.
+    # 2026-12-17). Epics follow the damage and healing rule too (Headmaster's Charge and Hand of
+    # Edward the Odd show 91, Staff of Jordan 60; 2026-12-21) but not the healing one (Twisted Bough
+    # and Glowing Brightwood Staff show none). 0x100 alone marks one school's damage, already a stat.
     caster = num(row, "Flags_4") & 0x600
     top = float(level["%sF_0" % column]) if level else 0
-    if caster and quality in (2, 3) and top:
+    if caster and top and (quality in (2, 3) or (quality == 4 and caster & 0x200)):
         if caster & 0x200:
             gain = int(2 * top + 0.5)
             out["S"], out["H"] = out.get("S", 0) + gain, out.get("H", 0) + gain
@@ -355,7 +360,11 @@ def forever_stats(item_id, row, game_inv):
             out["S"], out["H"] = out.get("S", 0) + int(heal / 3.0 + 0.5), out.get("H", 0) + heal
     # equip spells Forever kept (rare) add to the stats
     spells, effects = equip["forever"]
+    counted = []
     for spell in spells.get(item_id, []):
+        if effects.get(spell) in counted:
+            continue  # the same bonus twice (Briarwood Reed's second one only counts in swamps)
+        counted.append(effects.get(spell))
         for code, value in effects.get(spell, {}).items():
             code = "A" if code == "R" and not out.get("A") else (None if code == "R" else code)
             if code:

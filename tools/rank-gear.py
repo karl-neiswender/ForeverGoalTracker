@@ -79,7 +79,7 @@ local Cat, P = STUB_NS.GearCatalog, loadstring(PROFILES)()
 local W, spec = P.Weights(CLASS, SPEC, LEVEL, CLIENT)
 assert(W, "no profile for " .. CLASS .. " " .. SPEC)
 local SCHOOL = { L = 1, F = 1, N = 1, O = 1, D = 1, M = 1 }
-local CODES = { "a", "s", "t", "i", "p", "A", "S", "H", "L", "F", "N", "O", "D", "M", "h", "c", "d" }
+local CODES = { "a", "s", "t", "i", "p", "A", "S", "H", "L", "F", "N", "O", "D", "M", "h", "c", "d", "m" }
 local function Raw(item, code) return SCHOOL[code] and Cat.SchoolOnly(item, code) or Cat.Stat(item, code) end
 -- the item's score in this slot, with a random bonus or none
 local function Score(item, slot, bonus)
@@ -113,9 +113,10 @@ end
 local RAIDS = { "Molten Core", "Onyxia", "Blackwing Lair", "Zul'Gurub", "Ahn'Qiraj", "Naxxramas", "Hyjal Summit",
     "Barrow Deeps", "Well of Eternity", "Stormrage Barrow Dens", "Azuregos", "Kazzak", "Emeriss", "Lethon", "Taerar", "Ysondre" }
 -- raid materials: Fiery Core, Lava Core, Core Leather, Elementium Ore, Primal Tiger and Bat Leather, Bloodvine,
--- Souldarite, Powerful Mojo (Molten Core, Blackwing Lair, Zul'Gurub)
+-- Souldarite, Powerful Mojo (Molten Core, Blackwing Lair, Zul'Gurub); Forever's Malleable Essence of Nature
+-- (disenchanted from Hyjal Summit and Barrow Deeps items)
 local RAID_REAGENTS = { [17010] = true, [17011] = true, [17012] = true, [18562] = true, [19767] = true, [19768] = true,
-    [19726] = true, [19774] = true, [19943] = true }
+    [19726] = true, [19774] = true, [19943] = true, [274030] = true }
 local function Raid(item, how)
     if (item.ilvl or 0) > 66 or Cat.SourceKind(item) == "pvp" then return true end
     -- the Ahn'Qiraj rings (The Path of the Conqueror and its kin, Anachronos in Tanaris)
@@ -196,7 +197,7 @@ for _, pair in ipairs({ { 11, 12 }, { 13, 14 } }) do
 end
 local function Short(w)
     local out = {}
-    for _, c in ipairs({ "W", "w", "R", "A", "S", "H", "L", "F", "N", "O", "D", "M", "a", "s", "i", "p", "t", "c", "h", "d", "X" }) do
+    for _, c in ipairs({ "W", "w", "R", "A", "S", "H", "L", "F", "N", "O", "D", "M", "a", "s", "i", "p", "t", "c", "h", "d", "m", "X" }) do
         if (w[c] or 0) ~= 0 then out[#out + 1] = c .. "=" .. string.format("%.2f", w[c]):gsub("%.?0+$", "") end
     end
     return table.concat(out, " ")

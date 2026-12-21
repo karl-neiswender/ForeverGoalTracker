@@ -2227,10 +2227,14 @@ do
         end
         -- spellcaster weapons carry the spell damage Forever's server adds (as seen in game)
         for id, want in pairs({ [6505] = { 26, 26 }, [276888] = { 16, 16 }, [274420] = { 66, 66 }, [2042] = { 16, 48 },
-            [3902] = { 7, 22 }, [272996] = { 11, 33 }, [266151] = { 0, 0 }, [15211] = { 0, 0 } }) do
+            [3902] = { 7, 22 }, [272996] = { 11, 33 }, [266151] = { 0, 0 }, [15211] = { 0, 0 },
+            [13937] = { 90, 90 }, [873] = { 60, 60 } }) do
             local item = Cat.Get(id)
             assert(Cat.Stat(item, "S") == want[1] and Cat.Stat(item, "H") == want[2], item.name .. " has its spellcaster bonus")
         end
+        -- Forever's equip bonuses keep their amounts, mana every 5 seconds counts, a bonus listed twice counts once
+        assert(Cat.Stat(Cat.Get(12930), "S") == 15, "Briarwood Reed has Forever's 15 spell power, once")
+        assert(Cat.Stat(Cat.Get(11832), "m") == 8, "Burst of Knowledge restores 8 mana every 5 seconds")
         do
             -- the Priest sets: one per spec, healers sharing a list, swaps for every Tailoring piece
             local priestSpecs = Cat.PresetsFor("PRIEST", "Horde")
