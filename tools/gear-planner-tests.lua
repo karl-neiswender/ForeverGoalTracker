@@ -2163,7 +2163,7 @@ do
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
             local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
-            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[3].id and steps[5].level == 60 and not steps[4].id,
+            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[3].id and steps[4].id and steps[5].level == 60 and not steps[5].id,
                 "Forever's sets: 20 to 60, the missing ones greyed")
             assert(#R.LevelChoices({ levels = { { level = 60, id = "rogue_preraid_wowhead" } } }) == 1,
                 "a level 60 list on its own gets no empty steps")
@@ -2343,23 +2343,26 @@ do
                 end
             end
         end
-        -- level 40: a rare pick only stands in for an epic world drop (or the off hand that drop's pick would double),
-        -- and is never one itself; no set needs a second copy of an item in its hands
+        -- levels 40 and 50: a rare pick only stands in for an epic world drop (or the off hand that drop's pick would
+        -- double), and is never one itself; no set needs a second copy of an item in its hands
         for id, preset in pairs(Cat.PRESETS) do
-            if preset.level == 40 and preset.forever then
+            if (preset.level == 40 or preset.level == 50) and preset.forever then
                 assert(preset.slots[16] ~= preset.slots[17], id .. ": the same item in both hands")
                 local farm = {}
                 for slot, item in pairs(preset.slots) do farm[slot] = (preset.rare or {})[slot] or item end
                 assert(not farm[16] or farm[16] ~= farm[17], id .. ": its farmable picks double the weapon")
                 for slot, pick in pairs(preset.rare or {}) do
                     local main, swap = Cat.Get(preset.slots[slot]), Cat.Get(pick)
-                    assert(swap and (swap.q or 0) < 4, id .. " slot " .. slot .. ": a farmable pick")
+                    assert(swap and ((swap.q or 0) < 4 or not (Cat.Acquisition(swap, preset.faction) or ""):find("world drop", 1, true)),
+                        id .. " slot " .. slot .. ": a farmable pick")
                     assert(main.q == 4 or slot == 17, id .. " slot " .. slot .. ": only an epic gives way")
                 end
             end
         end
         assert(Cat.PRESETS.warrior_fury_40_horde.rare[16] and Cat.PRESETS.hunter_survival_40_alliance.rare[5]
             and Cat.PRESETS.druid_feral_40_horde and Cat.PRESETS.paladin_holy_40_horde, "level 40 sets for every class and side")
+        assert(Cat.PRESETS.warrior_fury_50_horde.rare[16] and Cat.PRESETS.mage_fire_50_alliance.rare[1]
+            and Cat.PRESETS.druid_feral_tank_50_alliance and Cat.PRESETS.shaman_restoration_50_horde, "level 50 sets for every class and side")
         local balance = R.Build("druid_balance_20_horde")
         assert(balance.slots[16] == 6505 and not balance.slots[17] and not balance.bonuses[16]
             and balance.bonuses[5] == 12734 and balance.bonuses[7] == 12734, "Balance holds Crescent Staff, its swaps rolled of Magic")

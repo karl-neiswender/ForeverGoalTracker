@@ -23,7 +23,18 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
-## Level 40 ready-made sets (2026-12-21, PC, Claude, uncommitted, native review pending)
+## Level 50 ready-made sets (2026-12-21, PC, Claude, committed, native review pending)
+
+- 56 presets (`<class>_<spec>_50_<side>`), made the same way as level 40 (rank-gear.py best and `--farm`, both sides
+  written out, `rare` picks for epic world drops, relics copied from the level 40 sets).
+- rank-gear.py now skips a quest reward with no level of its own when its quest is more than 8 levels above the set
+  (Deathmist Wraps and Sorcerer's Gloves from the level 60 'Just Compensation' had topped caster hands at 50).
+  Older sets it would now question: Band of Allegiance (quest level 45) in level 30 Arms, Fury and Enhancement sets,
+  Sacred Band (quest level 29) in level 20 Shadow Priest and Destruction Warlock sets. Not changed; ask Karl.
+- ForeverChanges level 50 agrees on most slots (Fury Visor, Taran Icebreaker, Blackstone Ring, the Wrath caster greens,
+  Atal'ai Gloves). They pick Diamond Flask and Six Demon Bag; our ranker scores on-use trinkets as nothing.
+
+## Level 40 ready-made sets (2026-12-21, PC, Claude, committed 872b09e, native review pending)
 
 - 56 presets (`<class>_<spec>_40_<side>`, both sides written out, not mirrored) generated from `tools/rank-gear.py`
   best sets, `--farm` runs for the swaps. Karl chose: epic world drops are the main pick with a farmable pick

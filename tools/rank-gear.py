@@ -94,9 +94,25 @@ local function Score(item, slot, bonus)
     end
     return total
 end
+-- the lowest level of the quests that reward an item (GearLinks.lua, either list), nil when none says
+local function QuestLevel(id)
+    local low
+    for _, list in ipairs({ "GEARLINKS_FOREVER", "GEARLINKS" }) do
+        local ids = ("\n" .. (STUB_NS[list] or "")):match("\n" .. id .. "|Q|([^\n]*)")
+        for q in (ids or ""):gmatch("%d+") do
+            for _, ql in ipairs({ "GEARQUESTS_FOREVER", "GEARQUESTS" }) do
+                local lv = tonumber(("\n" .. (STUB_NS[ql] or "")):match("\n" .. q .. "|[^\n]*|(%d+)\n"))
+                if lv and (not low or lv < low) then low = lv end
+            end
+        end
+    end
+    return low
+end
 local function Blocked(item)
     local how = Cat.Acquisition(item, FACTION) or ""
     if (item.req or 0) > LEVEL or (CLIENT == "classic" and (item.ilvl or 0) > 92) then return "too high" end
+    -- a quest reward with no level of its own (Deathmist Wraps): not when its quest is far above the level
+    if (item.req or 0) == 0 and how:find("^Complete") and (QuestLevel(item.id) or 0) > LEVEL + 8 then return "too high" end
     if item.name:find("^QA") or item.name:find("Test") then return "test item" end
     if how:find("not revealed", 1, true) or how:find("Source unknown", 1, true) then return "no source" end
     if how:find((FACTION == "Horde" and "Alliance" or "Horde") .. " only", 1, true) then return "other faction" end
