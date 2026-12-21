@@ -2142,6 +2142,7 @@ do
     -- two extra lists: another level, and a spec of its own for the other side only
     local base = Cat.PRESETS.rogue_preraid_wowhead
     base.spec = "Test spec"
+    local baseForever = base.forever; base.forever = nil -- (a Classic Era list; here on both clients)
     -- the real Rogue sets wait outside while the test ones stand in
     local realRogue = {}
     for id, preset in pairs(Cat.PRESETS) do if preset.class == "ROGUE" and preset.forever then realRogue[id] = preset end end
@@ -2163,7 +2164,7 @@ do
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
             local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
-            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[3].id and steps[4].id and steps[5].level == 60 and not steps[5].id,
+            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[3].id and steps[4].id and steps[5].level == 60 and steps[5].id,
                 "Forever's sets: 20 to 60, the missing ones greyed")
             assert(#R.LevelChoices({ levels = { { level = 60, id = "rogue_preraid_wowhead" } } }) == 1,
                 "a level 60 list on its own gets no empty steps")
@@ -2343,10 +2344,10 @@ do
                 end
             end
         end
-        -- levels 40 and 50: a rare pick only stands in for an epic world drop (or the off hand that drop's pick would
+        -- levels 40 to 60: a rare pick only stands in for an epic world drop (or the off hand that drop's pick would
         -- double), and is never one itself; no set needs a second copy of an item in its hands
         for id, preset in pairs(Cat.PRESETS) do
-            if (preset.level == 40 or preset.level == 50) and preset.forever then
+            if (preset.level or 0) >= 40 and preset.forever then
                 assert(preset.slots[16] ~= preset.slots[17], id .. ": the same item in both hands")
                 local farm = {}
                 for slot, item in pairs(preset.slots) do farm[slot] = (preset.rare or {})[slot] or item end
@@ -2363,6 +2364,12 @@ do
             and Cat.PRESETS.druid_feral_40_horde and Cat.PRESETS.paladin_holy_40_horde, "level 40 sets for every class and side")
         assert(Cat.PRESETS.warrior_fury_50_horde.rare[16] and Cat.PRESETS.mage_fire_50_alliance.rare[1]
             and Cat.PRESETS.druid_feral_tank_50_alliance and Cat.PRESETS.shaman_restoration_50_horde, "level 50 sets for every class and side")
+        assert(Cat.PRESETS.warrior_fury_60_horde.rare[18] and Cat.PRESETS.mage_fire_60_alliance.rare[1]
+            and Cat.PRESETS.druid_feral_60_horde and Cat.PRESETS.hunter_beastmastery_60_alliance, "level 60 sets for every class and side")
+        -- on Forever, its own level 60 sets stand where the Wowhead lists do on Classic Era
+        for _, group in ipairs(Cat.PresetsFor("HUNTER", "Alliance")) do
+            for _, entry in ipairs(group.levels) do assert(entry.id ~= "hunter_preraid_wowhead", "no Wowhead list on Forever") end
+        end
         local balance = R.Build("druid_balance_20_horde")
         assert(balance.slots[16] == 6505 and not balance.slots[17] and not balance.bonuses[16]
             and balance.bonuses[5] == 12734 and balance.bonuses[7] == 12734, "Balance holds Crescent Staff, its swaps rolled of Magic")
@@ -2484,7 +2491,7 @@ do
     F.ShowTab("gear")
     assert(T.setTitle:GetText() == store.builds[1].name and T.editName:IsShown(), "and the set is back")
     F.ShowTab("tracker")
-    base.spec, Cat.PRESETS.test_low, Cat.PRESETS.test_mid, Cat.PRESETS.test_side = nil, nil, nil, nil
+    base.spec, base.forever, Cat.PRESETS.test_low, Cat.PRESETS.test_mid, Cat.PRESETS.test_side = nil, baseForever, nil, nil, nil
     for id, preset in pairs(realRogue) do Cat.PRESETS[id] = preset end
     D.active[store.builds[1].goalId] = nil
     D.gearPlanner.prefs.setsClosed, D.gearPlanner.characters[F.MaterialsUI.charKey()] = nil, nil

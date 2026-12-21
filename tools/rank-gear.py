@@ -7,7 +7,8 @@ ready-made sets: the best items per slot, the best whole set, and an existing se
   python tools/rank-gear.py ROGUE combat 60 --client classic --rolls
 
 Options: --client forever|classic, --faction Alliance|Horde, --rolls (count random bonuses, best roll),
---prof (count profession-only items; on with --compare), --top N (items listed per slot), --compare <preset id>.
+--prof (count profession-only items; on with --compare), --top N (items listed per slot), --compare <preset id>,
+--farm (no epic world drops), --preraid (no raids, world bosses, PvP ranks or item level 67 up).
 
 Weapon DPS and armor are not in GearData.lua: they come from the client tables in tools/.cache
 (Classic's ItemSparse has them; Forever works them out from its ItemDamage and ItemArmor tables, which
@@ -108,6 +109,22 @@ local function QuestLevel(id)
     end
     return low
 end
+-- pre-raid (Karl, 2026-12-21): no raid, world boss or PvP rank gear; nothing above item level 66 (Molten Core's floor)
+local RAIDS = { "Molten Core", "Onyxia", "Blackwing Lair", "Zul'Gurub", "Ahn'Qiraj", "Naxxramas", "Hyjal Summit",
+    "Barrow Deeps", "Well of Eternity", "Stormrage Barrow Dens", "Azuregos", "Kazzak", "Emeriss", "Lethon", "Taerar", "Ysondre" }
+-- raid materials: Fiery Core, Lava Core, Core Leather, Elementium Ore, Primal Tiger and Bat Leather, Bloodvine,
+-- Souldarite, Powerful Mojo (Molten Core, Blackwing Lair, Zul'Gurub)
+local RAID_REAGENTS = { [17010] = true, [17011] = true, [17012] = true, [18562] = true, [19767] = true, [19768] = true,
+    [19726] = true, [19774] = true, [19943] = true }
+local function Raid(item, how)
+    if (item.ilvl or 0) > 66 or Cat.SourceKind(item) == "pvp" then return true end
+    -- the Ahn'Qiraj rings (The Path of the Conqueror and its kin, Anachronos in Tanaris)
+    if item.name:find("Bronze Dragonflight", 1, true) then return true end
+    for _, r in ipairs(Cat.Reagents(item.id) or {}) do if RAID_REAGENTS[r[1]] then return true end end
+    local s = Cat.Source(item) or {}
+    local text = table.concat({ how, s.place or "", s.where or "", s.label or "" }, " ")
+    for _, name in ipairs(RAIDS) do if text:find(name, 1, true) then return true end end
+end
 local function Blocked(item)
     local how = Cat.Acquisition(item, FACTION) or ""
     if (item.req or 0) > LEVEL or (CLIENT == "classic" and (item.ilvl or 0) > 92) then return "too high" end
@@ -121,6 +138,7 @@ local function Blocked(item)
     if any:find("^Complete {quest") and not how:find("^Complete {quest") then return "other faction" end
     if not PROF and Cat.Needs(item) then return "profession" end
     if FARM and (item.q or 0) >= 4 and how:find("world drop", 1, true) then return "rare drop" end
+    if PRERAID and Raid(item, how) then return "raid" end
 end
 local SLOTS = { { 1, "HeadSlot" }, { 2, "NeckSlot" }, { 3, "ShoulderSlot" }, { 15, "BackSlot" }, { 5, "ChestSlot" },
     { 9, "WristSlot" }, { 10, "HandsSlot" }, { 6, "WaistSlot" }, { 7, "LegsSlot" }, { 8, "FeetSlot" },
@@ -230,6 +248,7 @@ def main():
     ap.add_argument("--rolls", action="store_true"); ap.add_argument("--prof", action="store_true")
     ap.add_argument("--top", type=int, default=6); ap.add_argument("--compare")
     ap.add_argument("--farm", action="store_true", help="leave out epic world drops (for a set's rare swaps)")
+    ap.add_argument("--preraid", action="store_true", help="leave out raids, world bosses, PvP ranks and item level 67 up")
     a = ap.parse_args()
     if a.compare:
         a.prof = True  # the ready-made sets use profession items, so the best set must be able to as well
@@ -239,9 +258,9 @@ def main():
         profiles = f.read()
     def q(s):
         return '"%s"' % s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
-    setup = ("CLASS, SPEC, LEVEL, CLIENT, FACTION = %s, %s, %d, %s, %s\nROLLS, PROF, TOP, COMPARE, FARM = %s, %s, %d, %s, %s\nPROFILES = %s\n"
+    setup = ("CLASS, SPEC, LEVEL, CLIENT, FACTION = %s, %s, %d, %s, %s\nROLLS, PROF, TOP, COMPARE, FARM, PRERAID = %s, %s, %d, %s, %s, %s\nPROFILES = %s\n"
              % (q(a.cls.upper()), q(a.spec), a.level, q(a.client), q(a.faction), str(a.rolls).lower(), str(a.prof).lower(),
-                a.top, q(a.compare) if a.compare else "false", str(a.farm).lower(), q(profiles)))
+                a.top, q(a.compare) if a.compare else "false", str(a.farm).lower(), str(a.preraid).lower(), q(profiles)))
     os.chdir(os.path.join(HERE, ".."))
     src = open("tools/check.py", encoding="utf-8").read()
     src = src[:src.index("ok_all = True")]

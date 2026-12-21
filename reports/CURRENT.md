@@ -23,6 +23,21 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Level 60 ready-made sets (2026-12-21, PC, Claude, committed, native review pending)
+
+- 56 pre-raid presets (`<class>_<spec>_60_<side>`, Karl chose pre-raid), made like level 50 with
+  `rank-gear.py --preraid`: no raid, world boss (Azuregos, Kazzak, the green dragons) or PvP rank gear, no item above
+  level 66, no Ahn'Qiraj Bronze Dragonflight rings, nothing crafted from raid materials (Fiery and Lava Core, Core
+  Leather, Elementium, Zul'Gurub's leathers, Bloodvine, Souldarite, Powerful Mojo). Forever's raids count: Hyjal
+  Summit, The Barrow Deeps, Well of Eternity, Stormrage Barrow Dens.
+- Karl chose "replace" for the Wowhead Rogue and Alliance Hunter lists. Done as `forever = false` (Classic Era only,
+  new meaning in `C.PresetsFor`): Forever shows ours, Classic Era keeps the only level 60 lists it has, saved sets
+  and the gallery shot keep their ids.
+- ForeverChanges' level 60 list is pre-raid too and agrees on Darkmantle Cap and Blackstone Ring; it favors proc and
+  on-use trinkets (Hand of Justice, Royal Seal of Eldre'Thalas) that rank-gear.py scores as nothing.
+- Kept on purpose: Argent Dawn exalted rewards (Medallion of the Dawn, Bracers of Subterfuge), Silithus and
+  battleground reputation gear, Dungeon set 2 quest pieces, epic crafts sold at the Auction House (Lionheart Helm).
+
 ## Level 50 ready-made sets (2026-12-21, PC, Claude, committed, native review pending)
 
 - 56 presets (`<class>_<spec>_50_<side>`), made the same way as level 40 (rank-gear.py best and `--farm`, both sides
