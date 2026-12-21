@@ -2937,3 +2937,60 @@ do
     assert(F.LinkText("{spell:20025:Greater Stats}"):find("|Hfgtspell:20025|h", 1, true), "an enchant tag becomes a spell link")
     print("  gear links: vendors, quest givers, quests and enchants link by id")
 end
+
+-- A ready-made set changed after a release: copies made before are offered each change (Cat.PRESET_CHANGES)
+if F.isForever then
+    local Cat, DB = F.GearCatalog, ForeverGoalTrackerDB
+    for _, change in ipairs(Cat.PRESET_CHANGES) do
+        local preset = Cat.PRESETS[change.set]
+        assert(preset and preset.slots[change.slot] == change.to and Cat.Get(change.from),
+            change.key .. ": the set plans the new item now, and the old one is still in the data")
+    end
+    local function Copy(slots, extra)
+        local build = { preset = "warrior_fury_30_horde", slots = slots }
+        for k, v in pairs(extra or {}) do build[k] = v end
+        return build
+    end
+    local other = "Somebody-Elsewhere"
+    local offered = F.PresetUpdates(Copy({ [11] = 18585, [12] = 13097 }), other)
+    assert(#offered == 1 and offered[1].to == 19513, "a copy still planning Band of Allegiance is offered Legionnaire's Band")
+    assert(#F.PresetUpdates(Copy({ [11] = 7686 }), other) == 0, "a ring the player chose themselves stays theirs")
+    assert(#F.PresetUpdates({ preset = "warrior_fury_30_alliance", slots = { [11] = 18585 } }, other) == 0,
+        "the other side's copy follows its own list")
+    DB.progress.presetTest = { true }
+    assert(#F.PresetUpdates(Copy({ [11] = 18585 }, { goalId = "presetTest", goalItems = { { slot = 11, id = 18585 } } }), other) == 0,
+        "a ring already collected isn't swapped away")
+    DB.progress.presetTest = nil
+    local kept = Copy({ [11] = 18585 })
+    F.SettlePresetUpdates(kept, F.PresetUpdates(kept, other), false)
+    assert(kept.slots[11] == 18585 and #F.PresetUpdates(kept, other) == 0, "Keep mine leaves the ring and doesn't ask again")
+    local taken = Copy({ [11] = 18585 }, { bonuses = { [11] = 1 } })
+    F.SettlePresetUpdates(taken, F.PresetUpdates(taken, other), true)
+    assert(taken.slots[11] == 19513 and not taken.bonuses[11] and #F.PresetUpdates(taken, other) == 0,
+        "Update plans the new ring, drops the old one's roll and doesn't ask again")
+
+    -- in the Gear Planner and on the goal
+    local T, store = F.GearPlannerTest, F.GearPlannerTest.store()
+    local oldBuilds, oldSelected, oldNext = store.builds, store.selected, store.nextId
+    local build = Copy({ [11] = 18585, [12] = 13097 }, { id = 900, name = "Fury Warrior, level 30", tracked = true })
+    store.builds, store.selected = { build }, 900
+    F.LoadPlannerGoals()
+    local goal = F.GoalById(build.goalId)
+    assert(goal and goal.tips[1]:find("Legionnaire's Band", 1, true) and goal.tips[1]:find("Band of Allegiance", 1, true)
+        and goal.tips[1]:find("Gear Planner", 1, true), "the set's goal says what changed, first among its tips")
+    Track(T.band.update); Track(T.band.updates)
+    F.ShowTab("tracker"); F.ShowTab("gear")
+    local band = T.band
+    assert(band.update:IsShown() and not band.updates:IsShown(), "the planner shows the update button, closed")
+    band.update:GetScript("OnClick")(band.update)
+    assert(band.updates:IsShown() and band.updates.body:GetText():find("Legionnaire's Band", 1, true), "it opens what changed")
+    band.updates.take:GetScript("OnClick")(band.updates.take)
+    assert(build.slots[11] == 19513 and not band.update:IsShown() and T.status:GetText():find("Updated 1 item", 1, true),
+        "Update takes the ring and says so")
+    goal = F.GoalById(build.goalId)
+    assert(not goal.tips[1] or not goal.tips[1]:find("Ready-made set update", 1, true), "and the goal's tip goes")
+    F.ShowTab("tracker")
+    store.builds, store.selected, store.nextId = oldBuilds, oldSelected, oldNext
+    F.LoadPlannerGoals()
+    print("  ready-made set updates: offered where safe, taken or kept once, on the goal and in the planner")
+end

@@ -23,6 +23,22 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Ready-made set updates (2026-12-21, PC, Claude, uncommitted, native review pending)
+
+- A ready-made set is copied when added, so later list changes never reached it. `Cat.PRESET_CHANGES`
+  (GearCatalog.lua) now records each change to a released set: set, slot, from, to, why.
+- Every change to a released set needs a line there. Leave old entries in place: the key (set:slot:to) is
+  how a copy remembers it.
+- `FGT.PresetUpdates(build, owner)` offers a change only if all of these hold:
+  - the copy still plans the old item;
+  - it isn't collected on the goal, and isn't in the logged-in character's bags or bank;
+  - the new item suits the character.
+- `FGT.SettlePresetUpdates` takes the changes or keeps the old items, and records them in `build.presetSeen`.
+- The set's goal leads its tips with the change. The Gear Planner shows a gold "Ready-made set update" button
+  beside Set totals; its panel has Update and Keep mine.
+- First entries: the five Horde ring fixes (7b485fc). Tests: the end of `tools/gear-planner-tests.lua`.
+- Not yet seen in game: the button's width beside Set totals, and the panel's height with two changes.
+
 ## ForeverChanges review of the 40, 50 and 60 sets (2026-12-21, PC, Claude, uncommitted, native review pending)
 
 - Karl asked for a full ForeverChanges review of every class and spec at levels 40, 50 and 60. Decisions and reasons:

@@ -130,6 +130,7 @@ local function SyncGoal(build, ownerKey)
         FGT.goalIndex = nil
     end
     goal.name, goal.plannerOwner, goal.plannerPreset = build.name, ownerKey, build.preset
+    local updates = FGT.PresetUpdates(build, ownerKey) -- (before the steps change: it reads the collected ones)
     goal.steps, goal.tips, build.goalItems = {}, {}, {}
     local nextProgress, copies, firstIcon, classic, unrevealed = {}, {}, nil, false, false
     -- Items with a Library goal link to it: a reward (Thunderfury) becomes "Complete the
@@ -194,6 +195,13 @@ local function SyncGoal(build, ownerKey)
     end
     local preset = build.preset and Cat.PRESETS[build.preset]
     if preset and preset.note then goal.tips[#goal.tips + 1] = preset.note end
+    -- a change to the ready-made list this copy came from leads the tips (the Gear Planner takes it)
+    for i = #updates, 1, -1 do
+        local change, new, old = updates[i], Cat.Get(updates[i].to), Cat.Get(updates[i].from)
+        table.insert(goal.tips, 1, "Ready-made set update: {item:" .. new.id .. ":" .. new.name .. "} in place of {item:"
+            .. old.id .. ":" .. old.name .. "}. " .. (change.why and (change.why .. " ") or "")
+            .. "Edit the set in the Gear Planner to update it.")
+    end
     if FGT.isForever then
         if unrevealed then goal.tips[#goal.tips + 1] = "Some of these items are not revealed in Forever yet." end
     end
@@ -315,6 +323,40 @@ function FGT.GearBlocked(item, key, done)
     return false
 end
 
+-- A ready-made set changed after this copy was made (Cat.PRESET_CHANGES): the changes to offer. Only
+-- where the copy still plans the old item, the character doesn't have it (a collected step, or the
+-- bags and bank of the one logged in), the new item suits them and the change hasn't been taken or kept.
+function FGT.PresetUpdates(build, ownerKey)
+    local out = {}
+    if not (build and build.preset and build.slots) then return out end
+    local seen, DB = build.presetSeen or {}, ForeverGoalTrackerDB
+    local progress = build.goalId and DB.progress and DB.progress[build.goalId] or {}
+    for _, change in ipairs(Cat.PRESET_CHANGES or {}) do
+        local item = change.set == build.preset and not seen[change.key] and build.slots[change.slot] == change.from
+            and Cat.Get(change.from) and Cat.Get(change.to)
+        if item and not FGT.GearNeeds(item, ownerKey) then
+            local has = false
+            for i, entry in ipairs(build.goalItems or {}) do
+                if entry.slot == change.slot and entry.id == change.from and progress[i] then has = true end
+            end
+            local count = (C_Item and C_Item.GetItemCount) or rawget(_G, "GetItemCount")
+            if not has and ownerKey == U.charKey() and count and (count(change.from, true) or 0) > 0 then has = true end
+            if not has then out[#out + 1] = change end
+        end
+    end
+    return out
+end
+-- Take the changes (take: true) or keep the planned items; either way they aren't offered again.
+function FGT.SettlePresetUpdates(build, changes, take)
+    build.presetSeen = build.presetSeen or {}
+    for _, change in ipairs(changes) do
+        if take then
+            build.slots[change.slot] = change.to
+            if build.bonuses then build.bonuses[change.slot] = change.bonus end
+        end
+        build.presetSeen[change.key] = true
+    end
+end
 -- The gear set goal's Show menu (Core.lua): whether a step's item comes from that kind of place
 -- (Cat.FOCUS_KINDS). An item the character can't have never counts. nil for a step with no item.
 function FGT.GearFocusMatch(goal, entry, kind, done)
@@ -3064,6 +3106,55 @@ band.weapons:SetScript("OnClick", function(self)
     prefs.weapons[Who().class or ""] = VIEW.Ranged() and "melee" or "ranged"
     Toggled(self)
 end)
+-- A ready-made set this one was copied from changed since (FGT.PresetUpdates): a gold button beside
+-- the Set totals tab opens what changed and why, upward like the totals. Update takes the new items,
+-- Keep mine leaves the set as it is; neither asks again (Karl asked 2026-12-21).
+do
+    local upd = Button(band, "Ready-made set update", 156, 24, 11)
+    upd:SetPoint("LEFT", band.tab, "RIGHT", 10, 0); upd.chosen = true; upd:Hide()
+    local panel = CreateFrame("Frame", nil, band, "BackdropTemplate")
+    panel:SetPoint("BOTTOMLEFT", upd, "TOPLEFT", 0, 6); panel:SetWidth(320)
+    U.etch(panel, styles.panel); panel:EnableMouse(true); panel:Hide()
+    panel.label = Eyebrow(panel, "READY-MADE SET UPDATE"); panel.label:SetPoint("TOPLEFT", 12, -12)
+    panel.body = U.font(panel, 11); panel.body:SetPoint("TOPLEFT", 12, -30); panel.body:SetWidth(296)
+    panel.body:SetJustifyH("LEFT"); panel.body:SetTextColor(colors.TEXT[1], colors.TEXT[2], colors.TEXT[3])
+    panel.take = Button(panel, "Update", 96, 22, 10); panel.take.chosen = true
+    panel.take:SetPoint("BOTTOMLEFT", 12, 12)
+    panel.keep = Button(panel, "Keep mine", 96, 22, 10)
+    panel.keep:SetPoint("LEFT", panel.take, "RIGHT", 8, 0)
+    band.update, band.updates = upd, panel
+    local function Settle(take)
+        local changes = selected and FGT.PresetUpdates(selected, PlanKey()) or {}
+        if #changes == 0 then panel:Hide(); return end
+        FGT.SettlePresetUpdates(selected, changes, take)
+        panel:Hide()
+        if selected.tracked then FGT.RefreshPlannerGoals(SyncGoal(selected, PlanKey())) end
+        Refresh()
+        status:SetText(take and (#changes == 1 and "Updated 1 item from the ready-made set."
+            or ("Updated " .. #changes .. " items from the ready-made set.")) or "Kept your items.")
+    end
+    panel.take:SetScript("OnClick", function() Settle(true) end)
+    panel.keep:SetScript("OnClick", function() Settle(false) end)
+    upd:SetScript("OnClick", function() panel:SetShown(not panel:IsShown()) end)
+    -- (Refresh) the button, the panel's lines and where the short messages start
+    function band.PaintUpdates(build)
+        local changes = build and FGT.PresetUpdates(build, PlanKey()) or {}
+        local any = #changes > 0
+        upd:SetShown(any); PaintButton(upd)
+        if not any then panel:Hide() end
+        status:ClearAllPoints()
+        status:SetPoint("LEFT", any and upd or band.tab, "RIGHT", 10, 0); status:SetPoint("RIGHT", right, "RIGHT", -16, 0)
+        local lines = {}
+        for _, change in ipairs(changes) do
+            local new, old = Cat.Get(change.to), Cat.Get(change.from)
+            local q = QUALITY[new.q] or QUALITY[1]
+            lines[#lines + 1] = string.format("|cff%02x%02x%02x%s|r in place of %s.", q[1] * 255, q[2] * 255, q[3] * 255,
+                new.name, old.name) .. (change.why and ("\n|cffa8a8a8" .. change.why .. "|r") or "")
+        end
+        panel.body:SetText(table.concat(lines, "\n\n"))
+        panel:SetHeight(30 + (any and panel.body:GetStringHeight() or 0) + 46)
+    end
+end
 Refresh = function()
     local store = Store()
     local who = Who()
@@ -3112,6 +3203,7 @@ Refresh = function()
     slotList.scroll:SetPoint("TOPLEFT", 10, selected and -(42 + band.GOAL_H) or -42)
     local tracked = selected and selected.goalId and ForeverGoalTrackerDB.active[selected.goalId]
     status:SetAlpha(1); status:SetText("")
+    band.PaintUpdates(selected)
     if selected then
         local summary = Summary(selected)
         local count = 0

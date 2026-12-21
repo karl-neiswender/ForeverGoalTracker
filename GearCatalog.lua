@@ -3608,6 +3608,20 @@ C.PRESETS = {
         rare = { [6] = 18327 },
     },
 }
+-- Changes to a ready-made set after a release. A copy someone added earlier is offered each one
+-- (FGT.PresetUpdates) while its slot still plans `from`, the character doesn't have that item yet and
+-- `to` suits them; taking or keeping it is remembered by set, slot and new item, so add an entry for
+-- every change to a released set (its own line in the set's goal and in the Gear Planner) and leave
+-- the old ones. Only the side that changed: the other side's copy follows its own list.
+-- (Karl asked 2026-12-21; the 2.23.0 sets' rings came from quests over 8 levels above the set)
+C.PRESET_CHANGES = {
+    { set = "warrior_arms_30_horde", slot = 11, from = 18585, to = 19513, why = "Its quest is level 45." },
+    { set = "warrior_fury_30_horde", slot = 11, from = 18585, to = 19513, why = "Its quest is level 45." },
+    { set = "shaman_enhancement_30_horde", slot = 11, from = 18585, to = 19513, why = "Its quest is level 45." },
+    { set = "priest_shadow_20_horde", slot = 12, from = 6669, to = 6332, why = "Its quest is level 29." },
+    { set = "warlock_destruction_20_horde", slot = 12, from = 6669, to = 3739, why = "Its quest is level 29." },
+}
+for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. change.slot .. ":" .. change.to end
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
 -- both. The copy takes that side's own Warsong Gulch vendor pieces, same stats, and its own pick where the
 -- set's is the other side's quest (Karl asked 2026-12-17).
