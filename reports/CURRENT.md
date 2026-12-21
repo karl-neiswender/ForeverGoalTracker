@@ -23,6 +23,17 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Level 40 ready-made sets (2026-12-21, PC, Claude, uncommitted, native review pending)
+
+- 56 presets (`<class>_<spec>_40_<side>`, both sides written out, not mirrored) generated from `tools/rank-gear.py`
+  best sets, `--farm` runs for the swaps. Karl chose: epic world drops are the main pick with a farmable pick
+  (`rare`/`rareBonuses`). The new Include rare world drops box (`RM.rare`, state `RM.rareOn`) starts ticked (Karl,
+  2026-12-21: epic first); unticked, the farmable picks take their place. Relics copied from the level 30 sets.
+- rank-gear.py now prints ids, quality and bonus ids; `--farm` leaves out epic world drops. Its Forever damage and armor
+  tables were missing on this PC and were downloaded into `tools/.cache`.
+- Open with Karl: Staff of Jordan (ForeverChanges' caster staff; our data gives it no spell damage), Wyvern Heart Band
+  and Gill's Gills (no source in our data), Uldaman's Revelosh pieces (ranked below world "of" greens), no profession items.
+
 ## Ready-made sets window (2026-12-17, PC, unreleased, native review pending)
 
 - `RM` in `GearPlanner.lua`; lists in `Cat.PRESETS` (fields in its comment), offered through

@@ -2133,7 +2133,7 @@ do
     local R, W, SD, D, Cat = T.ready, T.welcome, T.drawer, ForeverGoalTrackerDB, F.GearCatalog
     local oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet = UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting
     F.Setting = function(key) if key == "celebrations" then return "off" end return oldSet(key) end
-    Track(R.left); Track(R.items); Track(R.prof); Track(R.track); Track(R.undo); Track(T.editName); Track(W.card)
+    Track(R.left); Track(R.items); Track(R.prof); Track(R.rare); Track(R.track); Track(R.undo); Track(T.editName); Track(W.card)
     for _, f in ipairs({ R.doneText, R.credit }) do f.GetScript = function() end; Track(f) end -- (text has no scripts)
     UnitName = function() return "ReadyRogue" end
     UnitClass = function() return "Rogue", "ROGUE" end
@@ -2163,7 +2163,7 @@ do
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
             local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
-            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[5].level == 60 and not steps[3].id,
+            assert(#steps == 5 and steps[1].level == 20 and steps[1].id and steps[2].id and steps[3].id and steps[5].level == 60 and not steps[4].id,
                 "Forever's sets: 20 to 60, the missing ones greyed")
             assert(#R.LevelChoices({ levels = { { level = 60, id = "rogue_preraid_wowhead" } } }) == 1,
                 "a level 60 list on its own gets no empty steps")
@@ -2312,7 +2312,7 @@ do
             for id, preset in pairs(Cat.PRESETS) do
                 if preset.faction then
                     local other = preset.faction == "Horde" and "Alliance" or "Horde"
-                    for _, list in ipairs({ preset.slots, preset.swaps or {} }) do
+                    for _, list in ipairs({ preset.slots, preset.swaps or {}, preset.rare or {} }) do
                         for _, item in pairs(list) do
                             local how = item and Cat.Acquisition(Cat.Get(item), preset.faction) or ""
                             local any = item and Cat.Acquisition(Cat.Get(item), nil) or ""
@@ -2337,12 +2337,29 @@ do
             and Cat.Acquisition(Cat.Get(2042), "Alliance"):find("{quest:166", 1, true), "Staff of Westfall's quest is the Alliance's")
         -- every planned roll is one its item can have
         for id, preset in pairs(Cat.PRESETS) do
-            for _, kind in ipairs({ { "bonuses", preset.slots }, { "swapBonuses", preset.swaps or {} } }) do
+            for _, kind in ipairs({ { "bonuses", preset.slots }, { "swapBonuses", preset.swaps or {} }, { "rareBonuses", preset.rare or {} } }) do
                 for slot, roll in pairs(preset[kind[1]] or {}) do
                     assert(Cat.ItemBonus(Cat.Get(kind[2][slot]), roll), id .. " " .. kind[1] .. " slot " .. slot .. " is a roll its item has")
                 end
             end
         end
+        -- level 40: a rare pick only stands in for an epic world drop (or the off hand that drop's pick would double),
+        -- and is never one itself; no set needs a second copy of an item in its hands
+        for id, preset in pairs(Cat.PRESETS) do
+            if preset.level == 40 and preset.forever then
+                assert(preset.slots[16] ~= preset.slots[17], id .. ": the same item in both hands")
+                local farm = {}
+                for slot, item in pairs(preset.slots) do farm[slot] = (preset.rare or {})[slot] or item end
+                assert(not farm[16] or farm[16] ~= farm[17], id .. ": its farmable picks double the weapon")
+                for slot, pick in pairs(preset.rare or {}) do
+                    local main, swap = Cat.Get(preset.slots[slot]), Cat.Get(pick)
+                    assert(swap and (swap.q or 0) < 4, id .. " slot " .. slot .. ": a farmable pick")
+                    assert(main.q == 4 or slot == 17, id .. " slot " .. slot .. ": only an epic gives way")
+                end
+            end
+        end
+        assert(Cat.PRESETS.warrior_fury_40_horde.rare[16] and Cat.PRESETS.hunter_survival_40_alliance.rare[5]
+            and Cat.PRESETS.druid_feral_40_horde and Cat.PRESETS.paladin_holy_40_horde, "level 40 sets for every class and side")
         local balance = R.Build("druid_balance_20_horde")
         assert(balance.slots[16] == 6505 and not balance.slots[17] and not balance.bonuses[16]
             and balance.bonuses[5] == 12734 and balance.bonuses[7] == 12734, "Balance holds Crescent Staff, its swaps rolled of Magic")
@@ -2387,6 +2404,20 @@ do
     click(R.prof)
     assert(R.preview.slots[7] == 15062 and not next(R.instead), "ticking the box brings the original back")
     click(R.prof); Cat.PRESETS.test_mid.swaps = nil
+    R.PickLevel({ id = "test_mid" })
+    -- a rare world drop is planned at first; unticking the second box puts its farmable pick in its place
+    assert(not R.rare:IsShown(), "no rare drops box for a list without them")
+    Cat.PRESETS.test_mid.rare, Cat.PRESETS.test_mid.rareBonuses = { [1] = 1934 }, { [1] = 12733 }
+    local rareItem = Cat.PRESETS.test_mid.slots[1]
+    R.PickLevel({ id = "test_mid" })
+    assert(R.rare:IsShown() and R.rareOn and R.preview.slots[1] == rareItem and not R.instead[1], "the rare drop is planned at first")
+    click(R.rare)
+    assert(R.rare:IsShown() and not R.rareOn and R.preview.slots[1] == 1934 and R.preview.bonuses[1] == 12733,
+        "unticked, the farmable pick and its roll fill the slot")
+    assert(R.instead[1].id == rareItem, "its row names the rare drop it replaces")
+    click(R.rare)
+    assert(R.rareOn and R.preview.slots[1] == rareItem and not R.instead[1], "ticking the box brings the rare drop back")
+    Cat.PRESETS.test_mid.rare, Cat.PRESETS.test_mid.rareBonuses = nil, nil
     R.PickLevel({ id = "test_mid" })
     -- track, undo, track again
     click(R.track)

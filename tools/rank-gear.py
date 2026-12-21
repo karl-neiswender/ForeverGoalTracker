@@ -104,6 +104,7 @@ local function Blocked(item)
     local any = Cat.Acquisition(item, nil) or ""
     if any:find("^Complete {quest") and not how:find("^Complete {quest") then return "other faction" end
     if not PROF and Cat.Needs(item) then return "profession" end
+    if FARM and (item.q or 0) >= 4 and how:find("world drop", 1, true) then return "rare drop" end
 end
 local SLOTS = { { 1, "HeadSlot" }, { 2, "NeckSlot" }, { 3, "ShoulderSlot" }, { 15, "BackSlot" }, { 5, "ChestSlot" },
     { 9, "WristSlot" }, { 10, "HandsSlot" }, { 6, "WaistSlot" }, { 7, "LegsSlot" }, { 8, "FeetSlot" },
@@ -175,9 +176,10 @@ for _, s in ipairs(SLOTS) do
     for i = 1, math.min(TOP, #list) do
         local e = list[i]
         local x = EXTRA[e.item.id]
-        io.write(("  %5.1f %3d%%  %s  [%s%s%s]  %s\n"):format(e.score, top > 0 and math.floor(e.score / top * 100 + 0.5) or 0, Name(e),
+        io.write(("  %5.1f %3d%%  %s  [%s%s%s]  %s  #%d q%d%s\n"):format(e.score, top > 0 and math.floor(e.score / top * 100 + 0.5) or 0, Name(e),
             e.item.stats or "", e.bonus and (" +" .. e.bonus.text) or "", x and x[1] > 0 and (" dps " .. x[1]) or "",
-            (Cat.Acquisition(e.item, FACTION) or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):sub(1, 90)))
+            ((Cat.Acquisition(e.item, FACTION) or ""):gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):sub(1, 90)), e.item.id, e.item.q or 0,
+            e.bonus and (" b" .. e.bonus.id) or ""))
     end
 end
 local function Total(set)
@@ -186,7 +188,8 @@ local function Total(set)
     return t
 end
 io.write(("\nBest set: %.1f\n"):format(Total(best)))
-for slot = 1, 18 do if best[slot] then io.write(("  [%d] = %d, -- %s %.1f\n"):format(slot, best[slot].item.id, Name(best[slot]), best[slot].score)) end end
+for slot = 1, 18 do if best[slot] then io.write(("  [%d] = %d, -- %s %.1f%s\n"):format(slot, best[slot].item.id, Name(best[slot]),
+    best[slot].score, best[slot].bonus and ("  bonus " .. best[slot].bonus.id) or "")) end end
 if COMPARE then
     local preset = Cat.PRESETS[COMPARE]
     assert(preset, "no preset " .. COMPARE)
@@ -210,6 +213,7 @@ def main():
     ap.add_argument("--faction", default="Horde", choices=("Horde", "Alliance"))
     ap.add_argument("--rolls", action="store_true"); ap.add_argument("--prof", action="store_true")
     ap.add_argument("--top", type=int, default=6); ap.add_argument("--compare")
+    ap.add_argument("--farm", action="store_true", help="leave out epic world drops (for a set's rare swaps)")
     a = ap.parse_args()
     if a.compare:
         a.prof = True  # the ready-made sets use profession items, so the best set must be able to as well
@@ -219,9 +223,9 @@ def main():
         profiles = f.read()
     def q(s):
         return '"%s"' % s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
-    setup = ("CLASS, SPEC, LEVEL, CLIENT, FACTION = %s, %s, %d, %s, %s\nROLLS, PROF, TOP, COMPARE = %s, %s, %d, %s\nPROFILES = %s\n"
+    setup = ("CLASS, SPEC, LEVEL, CLIENT, FACTION = %s, %s, %d, %s, %s\nROLLS, PROF, TOP, COMPARE, FARM = %s, %s, %d, %s, %s\nPROFILES = %s\n"
              % (q(a.cls.upper()), q(a.spec), a.level, q(a.client), q(a.faction), str(a.rolls).lower(), str(a.prof).lower(),
-                a.top, q(a.compare) if a.compare else "false", q(profiles)))
+                a.top, q(a.compare) if a.compare else "false", str(a.farm).lower(), q(profiles)))
     os.chdir(os.path.join(HERE, ".."))
     src = open("tools/check.py", encoding="utf-8").read()
     src = src[:src.index("ok_all = True")]

@@ -3904,23 +3904,31 @@ end
 RM.who = RM.Small(RM.left, 11)
 RM.setLabel, RM.levelLabel = Eyebrow(RM.left, "SET"), Eyebrow(RM.left, "LEVEL")
 RM.setRows, RM.levelRows, RM.itemRows = {}, {}, {}
+-- A tick box with a wrapping label.
+function RM.Box(label)
+    local b = CreateFrame("Button", nil, RM.left)
+    b.box = CreateFrame("Frame", nil, b, "BackdropTemplate")
+    b.box:SetSize(16, 16); b.box:SetPoint("TOPLEFT", 0, 0); U.etch(b.box, styles.row, 8)
+    b.check = b.box:CreateTexture(nil, "OVERLAY")
+    b.check:SetTexture(FGT.Icon("check")); b.check:SetSize(11, 11); b.check:SetPoint("CENTER")
+    b.check:SetVertexColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
+    b.text = U.font(b, 11); b.text:SetPoint("TOPLEFT", 24, -1)
+    b.text:SetJustifyH("LEFT"); b.text:SetWordWrap(true)
+    b.text:SetText(label)
+    b:SetScript("OnEnter", function(self)
+        self.box:SetBackdropBorderColor(colors.GOLD2[1], colors.GOLD2[2], colors.GOLD2[3], 1)
+    end)
+    b:SetScript("OnLeave", function(self)
+        self.box:SetBackdropBorderColor(styles.row.edge[1], styles.row.edge[2], styles.row.edge[3], 1)
+    end)
+    return b
+end
 -- gear the character can't wear or make without a profession is left out unless ticked
-RM.prof = CreateFrame("Button", nil, RM.left)
-RM.prof.box = CreateFrame("Frame", nil, RM.prof, "BackdropTemplate")
-RM.prof.box:SetSize(16, 16); RM.prof.box:SetPoint("TOPLEFT", 0, 0); U.etch(RM.prof.box, styles.row, 8)
-RM.prof.check = RM.prof.box:CreateTexture(nil, "OVERLAY")
-RM.prof.check:SetTexture(FGT.Icon("check")); RM.prof.check:SetSize(11, 11); RM.prof.check:SetPoint("CENTER")
-RM.prof.check:SetVertexColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
-RM.prof.text = U.font(RM.prof, 11); RM.prof.text:SetPoint("TOPLEFT", 24, -1)
-RM.prof.text:SetJustifyH("LEFT"); RM.prof.text:SetWordWrap(true)
-RM.prof.text:SetText("Include gear that needs a profession")
+RM.prof = RM.Box("Include gear that needs a profession")
 RM.prof.note = RM.Small(RM.left, 10)
-RM.prof:SetScript("OnEnter", function(self)
-    self.box:SetBackdropBorderColor(colors.GOLD2[1], colors.GOLD2[2], colors.GOLD2[3], 1)
-end)
-RM.prof:SetScript("OnLeave", function(self)
-    self.box:SetBackdropBorderColor(styles.row.edge[1], styles.row.edge[2], styles.row.edge[3], 1)
-end)
+-- and a rare world drop (an epic few will find) gives way to its farmable pick when unticked; ticked at first
+-- (Karl, 2026-12-21: the epic is the set's main pick)
+RM.rare = RM.Box("Include rare world drops")
 RM.backBtn = Button(RM.left, "Back to Gear Planner", 180, 28, 11)
 RM.backBtn:SetPoint("BOTTOMLEFT", 14, 14); RM.backBtn:SetPoint("BOTTOMRIGHT", -14, 14)
 -- the items
@@ -3943,7 +3951,8 @@ RM.credit = U.font(header, 10, "", colors.SUBTEXT[1], colors.SUBTEXT[2], colors.
 -- A fresh copy of the set as a build. Items needing a profession the character doesn't have (or that
 -- the addon hasn't seen them have) give way to the list's next best; without: how many there are;
 -- left: the names of those with nothing to take their place; instead: { [slot] = the item replaced }.
-function RM.Build(id, all)
+-- Rare world drops give way to the list's farmable pick (preset.rare) unless `rare` is set (the window's default).
+function RM.Build(id, all, rare)
     local preset, key, without, left, instead = Cat.PRESETS[id], Who().key, 0, {}, {}
     local build = { name = preset.name, slots = {}, preset = id, level = preset.level }
     for slot, itemId in pairs(preset.slots) do
@@ -3951,7 +3960,12 @@ function RM.Build(id, all)
         if item then
             local needs = FGT.GearNeeds(item, key) ~= nil
             if needs then without = without + 1 end
-            if needs and not all then
+            local drop = not rare and preset.rare and preset.rare[slot]
+            if drop and Cat.Get(drop) then
+                build.slots[slot] = drop; instead[slot] = item
+                local roll = preset.rareBonuses and preset.rareBonuses[slot]
+                if roll then build.bonuses = build.bonuses or {}; build.bonuses[slot] = roll end
+            elseif needs and not all then
                 local swap = preset.swaps and preset.swaps[slot]
                 if swap and Cat.Get(swap) then
                     build.slots[slot] = swap; instead[slot] = item
@@ -3984,7 +3998,7 @@ end
 -- Put a set on the character. The camera stays where the player left it.
 function RM.Show(id)
     RM.id, RM.added = id, nil
-    RM.preview, RM.without, RM.leftOut, RM.instead = RM.Build(id, RM.all)
+    RM.preview, RM.without, RM.leftOut, RM.instead = RM.Build(id, RM.all, RM.rareOn)
     if RM.open then selected = RM.preview; Dress(true); Refresh() end
     RM.list.scroll:SetVerticalScroll(0); RM.list:Update()
 end
@@ -4116,6 +4130,14 @@ function RM.PaintChoices()
         RM.prof.note:SetText("Left out: " .. table.concat(RM.leftOut, ", ") .. ". Nothing else at this level is a good swap.")
         RM.prof.note:SetWidth(width - 24)
         RM.prof.note:ClearAllPoints(); RM.prof.note:SetPoint("TOPLEFT", 40, -y)
+        if RM.prof.note:IsShown() then y = y + (RM.prof.note:GetStringHeight() or 12) + 8 end
+    end
+    local rare = Cat.PRESETS[RM.id].rare
+    RM.rare:SetShown(rare and next(rare) and true or false); RM.rare.check:SetShown(RM.rareOn and true or false)
+    if RM.rare:IsShown() then
+        RM.rare:ClearAllPoints(); RM.rare:SetPoint("TOPLEFT", 16, -y); RM.rare:SetWidth(width)
+        RM.rare.text:SetWidth(width - 28)
+        RM.rare:SetHeight(math.max(16, (RM.rare.text:GetStringHeight() or 12) + 2))
     end
 end
 -- Runs at the end of every Refresh while the window is open: the preview can't be renamed or
@@ -4141,7 +4163,7 @@ function RM.Open()
     RM.groups = Cat.PresetsFor(who.class, who.faction)
     if RM.open or not RM.groups[1] then return end
     if WI.frame:IsShown() then WI.Close(false, true) end
-    RM.origin, RM.originId, RM.all = selected, Store().selected, nil
+    RM.origin, RM.originId, RM.all, RM.rareOn = selected, Store().selected, nil, true
     RM.group = RM.groups[1]
     RM.Show(RM.Nearest(RM.group, who.level or 60))
     -- the items need the drawer's room, whether or not the sets are tucked away
@@ -4172,7 +4194,7 @@ function RM.Track()
     local store, mine = Store(), RM.Mine()
     if mine then store.selected = mine.id; Choose(mine); return end
     if not next(RM.preview.slots) then return end
-    local build = RM.Build(RM.id, RM.all)
+    local build = RM.Build(RM.id, RM.all, RM.rareOn)
     build.id = store.nextId; store.nextId = store.nextId + 1
     build.tracked = true
     store.builds[#store.builds + 1] = build
@@ -4190,6 +4212,7 @@ function RM.Undo()
     FGT.RefreshPlannerGoals(); Refresh()
 end
 RM.prof:SetScript("OnClick", function() RM.all = not RM.all or nil; RM.Show(RM.id) end)
+RM.rare:SetScript("OnClick", function() RM.rareOn = not RM.rareOn or nil; RM.Show(RM.id) end)
 RM.backBtn:SetScript("OnClick", RM.Back)
 RM.track:SetScript("OnClick", function() RM.Track() end)
 RM.undo:SetScript("OnClick", RM.Undo)

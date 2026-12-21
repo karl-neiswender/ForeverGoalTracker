@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Added Venomhide Ravasaur, the Horde mount from Un'Goro Crater, to the Goal Library on Forever.
+- Added level 40 ready-made sets to the Gear Planner for every class and spec on Forever, on both factions.
+- Added Include rare world drops to ready-made sets. Rare epics like Nightblade are planned at first; untick it for a farmable pick in their place.
 - Fixed Winterspring Frostsaber showing up for Horde characters. It is now marked Alliance only.
 
 ## 2.23.0
