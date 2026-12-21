@@ -23,7 +23,7 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
-## Worn gear, logout wipe and tank daggers (2026-12-21, PC, Claude, 2.24.1 candidate; circlet and logout confirmed in game by Karl, sword swaps not yet)
+## Worn gear, logout wipe and tank daggers (2026-12-21, PC, Claude, released in 2.24.1; circlet and logout confirmed in game by Karl, sword swaps not yet)
 
 - Logout: live Forever answers inventory, skill and money questions with nothing at `PLAYER_LOGOUT`, so the last save
   emptied every character's `items`, `worn`, `skills` and `money` (all 16 in Karl's save). It now only notes `lastSeen`.

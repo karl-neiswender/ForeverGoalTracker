@@ -1,6 +1,6 @@
-# Release 2.24.1 candidate (2026-12-21, PC, Claude)
+# Release 2.24.1 (2026-12-21, PC, Claude)
 
-Karl asked in chat on 2026-12-21 to prepare this release. Tagging and publishing still need his go-ahead.
+Karl authorized publishing in chat on 2026-12-21 ("Publish 2.24.1").
 
 ## Candidate
 
@@ -28,3 +28,12 @@ Karl asked in chat on 2026-12-21 to prepare this release. Tagging and publishing
   in game.
 - Gallery: nothing to update, no layout changed.
 - Description: ready in `reports/CurseForge-description-2.24.1.md`, not posted.
+
+## Publication
+
+- Tag `v2.24.1` is on 2b58e0b. Release workflow run #39: success.
+- GitHub release v2.24.1 has two files:
+  - `ForeverGoalTracker-v2.24.1.zip`: 64.1 MB, 674 files (680 entries with folders, as in 2.24.0), intact. Its TOC says
+    2.24.1, all 30 TOC files match the tag, and nothing from tools or reports is in it.
+  - `release.json`: Classic Era 11509 and Forever 16001.
+- CurseForge: the upload step succeeded; public availability not confirmed. Karl to confirm the file there.
