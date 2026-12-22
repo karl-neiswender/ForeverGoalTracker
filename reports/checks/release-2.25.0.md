@@ -35,4 +35,7 @@ Karl authorized publishing in chat on 2026-12-22 ("release it").
 
 ## Publication
 
-- Recorded after the tag.
+- Tag `v2.25.0` is on 45c6672. Release workflow run #40: success.
+- GitHub release v2.25.0 has `ForeverGoalTracker-v2.25.0.zip` (64.2 MB, 675 files, intact) and `release.json`
+  (Classic Era 11509, Forever 16001). All 31 TOC files match the tag, and nothing from tools or reports is in it.
+- CurseForge: the packager step succeeded; public availability not confirmed. Karl to confirm the file there.
