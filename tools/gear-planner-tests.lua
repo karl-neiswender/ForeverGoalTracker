@@ -2158,9 +2158,13 @@ do
         and (Cat.PresetsFor("DRUID", "Alliance")[1] ~= nil) == (F.isForever and true or false),
         "the Druid sets are for Forever, both sides")
     if F.isForever then
-        local feral, without = R.Build("druid_feral_20_horde")
-        assert(without == 1 and not feral.slots[1] and feral.slots[6] == 6468 and feral.slots[16] == 7230, "only its hood waits for Leatherworking")
-        assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
+        do
+            local feral, without, bare = R.Build("druid_feral_20_horde")
+            assert(without == 4 and #bare == 1 and not feral.slots[1] and feral.slots[6] == 10403 and feral.slots[16] == 7230
+                and feral.slots[5] == 10399 and feral.slots[7] == 10410 and feral.slots[8] == 10411,
+                "only its hood waits for Leatherworking, the other crafts have a swap")
+            assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
+        end
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
             local steps = R.LevelChoices(Cat.PresetsFor("DRUID", "Horde")[1])
@@ -2328,8 +2332,8 @@ do
                 end
             end
             local resto = Cat.PRESETS.druid_restoration_20_alliance
-            assert(resto.slots[11] == 20431 and resto.slots[15] == 20428 and resto.slots[16] == 6631,
-                "Lorekeeper's Ring and Caretaker's Cape for Advisor's Ring and Battle Healer's Cloak")
+            assert(resto.slots[11] == 20431 and resto.slots[15] == 20428 and resto.slots[16] == 2042 and resto.slots[12] == 1449,
+                "Lorekeeper's Ring and Caretaker's Cape for Advisor's Ring and Battle Healer's Cloak, and the Alliance's own quest rewards")
             local fire = Cat.PRESETS.mage_fire_20_alliance
             assert(fire.slots[16] == 2271 and fire.slots[9] == 9793 and fire.bonuses[9] == 12757
                 and Cat.PRESETS.mage_fire_20_horde.slots[16] == 6505, "the Horde set keeps its own picks")

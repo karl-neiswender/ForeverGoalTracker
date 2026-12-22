@@ -23,6 +23,13 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Other level 20 sets (2026-12-22, PC, Claude, committed, native review pending)
+
+- All 25 other specs scored on both sides. Changed: Feral DPS (chest, belt, legs, boots; Alliance bracers), and Alliance
+  casters and healers (Minor Channeling Ring; Staff of Westfall for Priests and Restoration), with `PRESET_CHANGES`.
+- Mage and Balance: Magician's Mantle for the shoulders on both sides (Karl's choice; other caster sets already use it).
+- Left on purpose: gaps mostly closed by random-bonus greens (Mage cloaks and Horde bracers), and Feral Tank (97%).
+
 ## Level 20 Hunter sets (2026-12-22, PC, Claude, committed, native review pending)
 
 - Beast Mastery gets Careful Aim only in the 50s: its sets drop the Intellect pieces for Agility and attack power.

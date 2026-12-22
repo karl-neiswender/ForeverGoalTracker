@@ -5,6 +5,9 @@
 - Changed the level 20 Marksmanship Hunter ready-made sets to gear with more Intellect, which Careful Aim turns into attack power.
 - Changed the level 20 Beast Mastery Hunter ready-made sets to gear with more Agility and attack power (was Intellect).
 - Changed the level 20 Survival Hunter ready-made sets to gear with more Agility, Strength and attack power.
+- Changed the level 20 Feral DPS Druid ready-made sets to gear with more Strength and attack power.
+- Changed the level 20 Alliance caster and healer ready-made sets to better quest rewards: Minor Channeling Ring, and Staff of Westfall for most healers.
+- Changed the level 20 Mage and Balance Druid ready-made sets to Magician's Mantle for more Intellect.
 
 ## 2.24.1
 

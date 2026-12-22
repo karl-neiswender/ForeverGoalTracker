@@ -1540,9 +1540,9 @@ C.PRESETS = {
     druid_feral_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Feral DPS", level = 20, name = "Feral DPS Druid, level 20",
         specId = "feraldps",
-        slots = { [1] = 252447, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 10410, [8] = 10411,
+        slots = { [1] = 252447, [2] = 20442, [3] = 5404, [5] = 252490, [6] = 10403, [7] = 252500, [8] = 252439,
             [9] = 4794, [10] = 10413, [11] = 20429, [12] = 284715, [13] = 21566, [15] = 6449, [16] = 7230 },
-        swaps = { [1] = false }, -- (the only other helms before level 24 have no stats or can't be worn)
+        swaps = { [1] = false, [5] = 10399, [7] = 10410, [8] = 10411 }, -- (the only other helms before level 24 have no stats or can't be worn)
     },
     -- Its bear form twin (Karl approved the list 2026-12-17): Stamina first, then Agility for dodge, in leather
     -- wherever it can be, since bear form multiplies the armor of what is worn. Rakzur Club (Karl, 2026-12-17):
@@ -1560,7 +1560,7 @@ C.PRESETS = {
     druid_balance_20_horde = {
         class = "DRUID", faction = "Horde", forever = true, spec = "Balance", level = 20, name = "Balance Druid, level 20",
         specId = "balance",
-        slots = { [1] = 252448, [2] = 285331, [3] = 4315, [5] = 252492, [6] = 271210, [7] = 252502, [8] = 4320,
+        slots = { [1] = 252448, [2] = 285331, [3] = 12998, [5] = 252492, [6] = 271210, [7] = 252502, [8] = 4320,
             [9] = 271202, [10] = 252498, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 6505 },
         swaps = { [1] = false, [5] = 6584, [7] = 14165, [10] = 5970 },
@@ -1610,7 +1610,7 @@ C.PRESETS = {
     mage_fire_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Fire", level = 20, name = "Fire Mage, level 20",
         specId = "fire",
-        slots = { [1] = 253953, [2] = 285331, [3] = 4315, [5] = 253905, [6] = 253929, [7] = 253941, [8] = 4320,
+        slots = { [1] = 253953, [2] = 285331, [3] = 12998, [5] = 253905, [6] = 253929, [7] = 253941, [8] = 4320,
             [9] = 251486, [10] = 253917, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 6505, [18] = 8071 },
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 4331 },
@@ -1619,7 +1619,7 @@ C.PRESETS = {
     mage_frost_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Frost", level = 20, name = "Frost Mage, level 20",
         specId = "frost",
-        slots = { [1] = 253951, [2] = 285331, [3] = 4315, [5] = 253903, [6] = 253927, [7] = 253939, [8] = 4320,
+        slots = { [1] = 253951, [2] = 285331, [3] = 12998, [5] = 253903, [6] = 253927, [7] = 253939, [8] = 4320,
             [9] = 251486, [10] = 253915, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 271215, [18] = 8071 },
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
@@ -1628,7 +1628,7 @@ C.PRESETS = {
     mage_arcane_20_horde = {
         class = "MAGE", faction = "Horde", forever = true, spec = "Arcane", level = 20, name = "Arcane Mage, level 20",
         specId = "arcane",
-        slots = { [1] = 253957, [2] = 285331, [3] = 4315, [5] = 253909, [6] = 253933, [7] = 253945, [8] = 4320,
+        slots = { [1] = 253957, [2] = 285331, [3] = 12998, [5] = 253909, [6] = 253933, [7] = 253945, [8] = 4320,
             [9] = 251486, [10] = 253921, [11] = 20426, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 4311,
             [16] = 6505, [18] = 8071 },
         swaps = { [1] = false, [5] = 6567, [6] = 271210, [7] = 14165, [10] = 14162 },
@@ -3679,6 +3679,39 @@ C.PRESET_CHANGES = {
     { set = "hunter_survival_20_alliance", slot = 8, from = 10411, to = 252439, why = "More Strength." },
     { set = "hunter_survival_20_alliance", slot = 12, from = 284715, to = 285330, why = "Agility over Stamina." },
     { set = "hunter_survival_20_alliance", slot = 18, from = 6469, to = 20438, why = "Survival fights in melee: this bow adds Agility and Stamina." },
+    -- the other level 20 sets (Karl, 2026-12-22): Feral DPS armor, and Alliance quest rewards for casters and healers
+    { set = "druid_balance_20_horde", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "druid_balance_20_alliance", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_arcane_20_horde", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_arcane_20_alliance", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_fire_20_horde", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_fire_20_alliance", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_frost_20_horde", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "mage_frost_20_alliance", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
+    { set = "druid_feral_20_horde", slot = 5, from = 10399, to = 252490, why = "More Agility and Strength." },
+    { set = "druid_feral_20_horde", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "druid_feral_20_horde", slot = 7, from = 10410, to = 252500, why = "More Strength." },
+    { set = "druid_feral_20_horde", slot = 8, from = 10411, to = 252439, why = "More Strength." },
+    { set = "druid_feral_20_alliance", slot = 5, from = 10399, to = 252490, why = "More Agility and Strength." },
+    { set = "druid_feral_20_alliance", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "druid_feral_20_alliance", slot = 7, from = 10410, to = 252500, why = "More Strength." },
+    { set = "druid_feral_20_alliance", slot = 8, from = 10411, to = 252439, why = "More Strength." },
+    { set = "druid_feral_20_alliance", slot = 9, from = 4794, to = 270015, why = "More Strength, and an Alliance quest gives it." },
+    { set = "druid_balance_20_alliance", slot = 12, from = 1156, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "druid_restoration_20_alliance", slot = 12, from = 1156, to = 1449, why = "More healing, and an Alliance quest gives it." },
+    { set = "mage_arcane_20_alliance", slot = 12, from = 1156, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "mage_fire_20_alliance", slot = 12, from = 1156, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "mage_frost_20_alliance", slot = 12, from = 1156, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "priest_discipline_20_alliance", slot = 12, from = 1156, to = 1449, why = "More healing, and an Alliance quest gives it." },
+    { set = "priest_holy_20_alliance", slot = 12, from = 1156, to = 1449, why = "More healing, and an Alliance quest gives it." },
+    { set = "shaman_elemental_20_alliance", slot = 12, from = 1156, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "shaman_restoration_20_alliance", slot = 12, from = 1156, to = 1449, why = "More healing, and an Alliance quest gives it." },
+    { set = "warlock_affliction_20_alliance", slot = 12, from = 4998, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "warlock_demonology_20_alliance", slot = 12, from = 4998, to = 1449, why = "More spell damage, and an Alliance quest gives it." },
+    { set = "druid_restoration_20_alliance", slot = 16, from = 6631, to = 2042, why = "More healing, and an Alliance quest gives it." },
+    { set = "priest_discipline_20_alliance", slot = 16, from = 6631, to = 2042, why = "More healing, and an Alliance quest gives it." },
+    { set = "priest_holy_20_alliance", slot = 16, from = 6631, to = 2042, why = "More healing, and an Alliance quest gives it." },
+    { set = "shaman_restoration_20_alliance", slot = 16, from = 5194, to = 2042, why = "More healing, and an Alliance quest gives it." },
 }
 for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. change.slot .. ":" .. change.to end
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
@@ -3692,10 +3725,19 @@ local ALLIANCE_VENDOR = { [20426] = 20431, [20427] = 20428, [20429] = 20439, [20
 local HORDE_VENDOR = {}
 for horde, alliance in pairs(ALLIANCE_VENDOR) do HORDE_VENDOR[alliance] = horde end
 local OTHER_SIDE_SLOTS = {
-    druid_balance_20_alliance = { [16] = 2271 }, -- Staff of the Blessed Seer for Crescent Staff
-    mage_arcane_20_alliance = { [16] = 2271, [9] = { 9793, 12756 } }, -- and Ivycloth Bracelets for Tabitha's Cuffs
-    mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 } },
-    mage_frost_20_alliance = { [9] = { 9793, 12758 } },
+    -- Minor Channeling Ring (1449, an Alliance quest) for the casters' and healers' second ring
+    druid_balance_20_alliance = { [16] = 2271, [12] = 1449 }, -- Staff of the Blessed Seer for Crescent Staff
+    mage_arcane_20_alliance = { [16] = 2271, [9] = { 9793, 12756 }, [12] = 1449 }, -- and Ivycloth Bracelets for Tabitha's Cuffs
+    mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 }, [12] = 1449 },
+    mage_frost_20_alliance = { [9] = { 9793, 12758 }, [12] = 1449 },
+    druid_restoration_20_alliance = { [12] = 1449, [16] = 2042 }, -- Staff of Westfall for Living Root
+    priest_discipline_20_alliance = { [12] = 1449, [16] = 2042 },
+    priest_holy_20_alliance = { [12] = 1449, [16] = 2042 },
+    shaman_restoration_20_alliance = { [12] = 1449, [16] = 2042 }, -- and for Taskmaster Axe
+    shaman_elemental_20_alliance = { [12] = 1449 },
+    warlock_affliction_20_alliance = { [12] = 1449 }, -- for Blood Ring
+    warlock_demonology_20_alliance = { [12] = 1449 },
+    druid_feral_20_alliance = { [9] = 270015 }, -- Bravo's Armbands for Wolf Bracers
     hunter_survival_20_alliance = { [16] = 1292, [5] = 2041 }, -- Butcher's Cleaver for Wingblade, Tunic of Westfall
     hunter_beastmastery_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
     hunter_marksmanship_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
@@ -3714,6 +3756,7 @@ local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 
     -- the Horde's fire totem quest has no Alliance twin: the totem waits for Enchanting
     shaman_elemental_30_alliance = { [18] = { false } }, shaman_enhancement_30_alliance = { [18] = { false } },
     shaman_restoration_30_alliance = { [18] = { false } },
+    druid_feral_20_alliance = { [5] = { 2041 } }, -- Tunic of Westfall without Leatherworking
     hunter_beastmastery_20_alliance = { [5] = {} }, hunter_survival_20_alliance = { [5] = {} }, hunter_marksmanship_20_alliance = { [5] = {} } } -- the tunic needs no profession, so no swap
 do
     local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
