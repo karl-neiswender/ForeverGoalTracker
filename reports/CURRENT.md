@@ -23,6 +23,22 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Level 60 sets (2026-12-22, PC, Claude, committed, native review pending)
+
+- All 28 specs scored on both sides (`--preraid`), totals and slots, crafted gear included. Changed: Robe of the Archmage
+  (Mages), Robe of the Void (Warlocks), Truefaith Vestments (Discipline, Holy), each with the old chest as its swap;
+  Black Dragonscale Helm and Legionite Glaive (Beast Mastery, Marksmanship).
+- Left on purpose: Black Dragonscale Helm for Survival (only better with Careful Aim, which about a third of Survival
+  builds skip), and a second Persuader (an off hand never needs a second copy).
+
+## Level 50 sets (2026-12-22, PC, Claude, committed, native review pending)
+
+- All 28 specs scored on both sides, totals and slots: 98% or better. Changed: Marksmanship boots (Fleetfoot Greaves).
+- Profession items are allowed at every level, each with a swap (Karl, 2026-12-22; the review's "left out by design" was
+  not Karl's rule). Added at 50: Tailoring sandals (Mage, Warlock, Priest) and Black Gloves (Demonology); Blacksmithing
+  waistguards (Protection), Prefect's Gloves (Holy Paladin) and Thorium Greatmace (Horde Retribution and Enhancement;
+  its swap is the farmable Darkspear Raider's Reaper, so no `rare` weapon there).
+
 ## Level 40 sets, and a slot check of 20 to 40 (2026-12-22, PC, Claude, committed, native review pending)
 
 - All 28 specs scored on both sides at 40: 99% or better. Totals over 100% (epic world drops the ranking leaves out)

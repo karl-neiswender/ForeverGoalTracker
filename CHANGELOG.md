@@ -11,6 +11,9 @@
 - Changed the level 30 Marksmanship Hunter ready-made sets to gear with more Intellect and attack power.
 - Changed the trinket in the level 30 healer ready-made sets to Worgenbane Talisman for mana regeneration.
 - Changed the boots in the level 40 Arms and Fury Warrior, Holy Paladin and Balance Druid ready-made sets, and the bracers in the Marksmanship Hunter ones.
+- Changed the boots in the level 50 Marksmanship Hunter ready-made sets to Fleetfoot Greaves for more Intellect.
+- Added crafted gear to the level 50 Mage, Warlock, Priest, Paladin, Protection Warrior and Horde Enhancement Shaman ready-made sets, with the next best item for characters without the profession.
+- Added Tailoring robes to the level 60 Mage, Warlock, Discipline and Holy Priest ready-made sets, and a new helm and weapon to the Beast Mastery and Marksmanship Hunter ones.
 
 ## 2.24.1
 

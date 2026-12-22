@@ -77,8 +77,9 @@ The committed level 60 Balance and Restoration Druid sets carried Idol of Feroci
 - **"of the Tiger" and "of the Monkey" blues.** Our weights rate items like Berserker Bracers and the Theramore
   pieces higher. ForeverChanges also leans on on-use trinkets (Diamond Flask, Six Demon Bag), which our scoring
   values at nothing; that is a known limit.
-- **Profession items** (Robe of the Archmage, Fiery Sandals and others) are left out by design, because a set should
-  not need a profession.
+- **Profession items** (Robe of the Archmage, Fiery Sandals and others) were left out in this review. That was Claude's
+  choice, not Karl's rule, and Karl dropped it on 2026-12-22: use them at every level, with a swap for characters
+  without the profession.
 - **Smotts' Compass** is not in the level 40 sets, because its quest (Facing Negolash) is level 50. It is in the level
   50 sets.
 - **Items we cannot source.** Some ForeverChanges items have no source in our data: Wyvern Heart Band, Gill's Gills,
