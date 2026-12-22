@@ -774,6 +774,13 @@ function C.RecipeItem(id)
     local name, q, bind = line:match("^(.-)|(%d+)|?(%d*)$")
     return name and { id = id, name = name, q = tonumber(q), bind = tonumber(bind) or 0 } or nil
 end
+-- The profession that makes an item, whether or not it can be sold; nil for one nobody crafts.
+function C.CraftSkill(item)
+    local source = item and C.Source(item)
+    if source and source.skill then return source.skill end
+    local recipe = item and C.Recipe(item.id)
+    return recipe and recipe.skill or nil
+end
 -- The professions a character needs besides the item: one to use it (the game's "Requires
 -- Engineering (125)") and, for a crafted item that binds on pickup, the one to make it, since no
 -- one else's copy can reach them. { { name = "Engineering", rank = 125, craft = true? }, ... }
@@ -4004,6 +4011,168 @@ function C.PresetsFor(class, faction)
         end)
     end
     return out
+end
+
+-- ------------------------------------------------------------
+-- Gear sources: a ready-made set from only the places a player goes
+-- ------------------------------------------------------------
+-- (Karl, 2026-12-22, from the approved mockup.) The generated lists (GearFallbacks.lua, tools/fallbackdb.py) say how
+-- each item can be had and rank every set's next best items, so a source can be turned off without leaving holes.
+-- A choice is { off = { P = true, ... }, noRare = true, all = true, has = function(profession) }: the sources turned
+-- off (P PvP, R Raiding, D Dungeons, O Questing and open world, C Crafting), no epic world drops, crafts from every
+-- profession rather than the character's own, and which professions it has.
+C.SOURCES = { { "P", "PvP" }, { "R", "Raiding" }, { "D", "Dungeons" }, { "O", "Questing and open world" }, { "C", "Crafting" } }
+C.RAID_LEVEL = 60
+local itemWays, waysText = {}, nil
+function C.Ways(item)
+    local ways = itemWays[item.id]
+    if ways then return ways end
+    waysText = waysText or (" " .. ((FGT.GEARWAYS or ""):gsub("%s+", " ")) .. " ")
+    ways = waysText:match(" " .. item.id .. ":(%a+)")
+    if not ways then -- not in the lists: read it from where the planner says it comes from
+        local kind = C.SourceKind(item)
+        ways = kind == "pvp" and "P" or kind == "craft" and "C" or kind == "instance" and "D" or "O"
+    end
+    itemWays[item.id] = ways
+    return ways
+end
+-- Whether one of its ways is open to this choice; the second answer is that way.
+function C.Allowed(item, choice)
+    local off, has = choice.off or {}, choice.has or function() return false end
+    local anyCraft = choice.all and not off.C
+    if not anyCraft then
+        for _, need in ipairs(C.Needs(item) or {}) do if not has(need.name) then return false end end
+    end
+    for way in C.Ways(item):gmatch("%a") do
+        local open
+        if way == "W" then open = not off.O and not choice.noRare
+        elseif way == "C" or way == "X" then
+            open = not off.C and not (way == "X" and off.R) and (anyCraft or has(C.CraftSkill(item) or ""))
+        else open = not off[way] end
+        if open then return true, way end
+    end
+    return false
+end
+-- A set's ranked items: { [slot] = { { id, score, bonus }, ... } }, best first. Only the last set is kept.
+local rankedFor, ranked, rankedText
+local function Ranked(id)
+    if rankedFor == id then return ranked end
+    rankedText = rankedText or ("\n" .. (FGT.GEARFALLBACKS or "") .. "\n")
+    local function Line(name)
+        local _, at = rankedText:find("\n" .. name .. "|", 1, true)
+        return at and rankedText:sub(at + 1, (rankedText:find("\n", at + 1, true) or 0) - 1)
+    end
+    local line = Line(id)
+    if line and line:sub(1, 1) == "=" then line = Line(line:sub(2)) end
+    rankedFor, ranked = id, {}
+    for slot, list in (line or ""):gmatch("(%d+)=([^|]+)") do
+        local out = {}
+        for entry in list:gmatch("[^,]+") do
+            local item, score, bonus = entry:match("^(%d+):(%d+):?(%d*)$")
+            if item then out[#out + 1] = { tonumber(item), tonumber(score), tonumber(bonus) } end
+        end
+        ranked[tonumber(slot)] = out
+    end
+    return ranked
+end
+-- Raid gear takes a slot from the set's own pick only when it is clearly better: the scores are estimates.
+local RAID_MARGIN = 1.02
+-- The set this choice gives: { [slot] = item id }, { [slot] = random bonus id }. The set's own picks come first, then
+-- its hand-picked next best (rare, swaps), then the ranked items; at level 60 better raid gear replaces a pick.
+-- Slots the set itself leaves empty stay empty.
+function C.FillSet(id, choice)
+    local preset, lists, slots, bonuses = C.PRESETS[id], Ranked(id), {}, {}
+    local own = preset.slots
+    local function List(slot) return lists[slot == 12 and 11 or slot == 14 and 13 or slot] or {} end
+    local function Fits(itemId)
+        local item = itemId and C.Get(itemId)
+        if item and C.Allowed(item, choice) then return item end
+    end
+    local function Put(slot, itemId, bonus) slots[slot], bonuses[slot] = itemId, bonus end
+    local OTHER = { [11] = 12, [12] = 11, [13] = 14, [14] = 13 }
+    local function Taken(slot, itemId) return OTHER[slot] ~= nil and slots[OTHER[slot]] == itemId end
+    local function Best(slot, test)
+        for _, e in ipairs(List(slot)) do
+            local item = Fits(e[1])
+            if item and (not test or test(item)) then return e end
+        end
+    end
+    local function Entry(slot, itemId)
+        for _, e in ipairs(List(slot)) do if e[1] == itemId then return e end end
+        return itemId and { itemId, 0 }
+    end
+    local function Value(e) return e and e[2] or 0 end
+    local function Two(itemId) local item = itemId and C.Get(itemId); return item and item.twoHand end
+    for slot, itemId in pairs(own) do
+        if Fits(itemId) then Put(slot, itemId, preset.bonuses and preset.bonuses[slot]) end
+    end
+    for slot = 1, 18 do
+        if own[slot] and not slots[slot] and C.Get(own[slot]) then
+            local rare = { preset.rare, preset.rareBonuses }
+            local swap = { preset.swaps, preset.swapBonuses }
+            local dropped = C.Ways(C.Get(own[slot])):find("W", 1, true) and choice.noRare
+            for _, from in ipairs(dropped and { rare, swap } or { swap, rare }) do
+                local itemId = from[1] and from[1][slot]
+                if itemId and not slots[slot] and Fits(itemId) and not Taken(slot, itemId) then
+                    Put(slot, itemId, from[2] and from[2][slot])
+                end
+            end
+            if not slots[slot] and slot ~= 16 and slot ~= 17 then
+                local e = Best(slot, function(item) return not Taken(slot, item.id) end)
+                if e then Put(slot, e[1], e[3]) end
+            end
+        end
+    end
+    -- weapons: a two-hander alone, or a main hand and an off hand that is never a second copy of it
+    local function Hold(main, off)
+        for slot, e in pairs({ [16] = main or false, [17] = off or false }) do
+            if not e then Put(slot, nil, nil)
+            elseif slots[slot] ~= e[1] then Put(slot, e[1], e[3]) end
+        end
+    end
+    if Two(slots[16]) then Put(17, nil, nil)
+    elseif own[16] and (not slots[16] or (not slots[17] and (own[17] or Two(own[16])))) then
+        local main = slots[16] and Entry(16, slots[16]) or Best(16, function(item) return not item.twoHand end)
+        local off = slots[17] and not (main and main[1] == slots[17]) and Entry(17, slots[17])
+            or Best(17, function(item) return not (main and main[1] == item.id) end)
+        local two = Best(16, function(item) return item.twoHand end)
+        if two and not (slots[16] and off) and Value(two) >= Value(main) + Value(off) then Hold(two) else Hold(main, off) end
+    end
+    if preset.level < C.RAID_LEVEL or not preset.forever or (choice.off and choice.off.R) then return slots, bonuses end
+    local function Raid(slot, test)
+        return Best(slot, function(item) return C.Ways(item):find("[RX]") and (not test or test(item)) end)
+    end
+    for _, slot in ipairs({ 1, 2, 3, 5, 6, 7, 8, 9, 10, 15, 18 }) do
+        local e = own[slot] and Raid(slot)
+        if e and Value(e) > Value(Entry(slot, slots[slot])) * RAID_MARGIN then Put(slot, e[1], e[3]) end
+    end
+    for _, pair in ipairs({ { 11, 12 }, { 13, 14 } }) do
+        for _, e in ipairs(List(pair[1])) do
+            local item = Fits(e[1])
+            if item and C.Ways(item):find("[RX]") and slots[pair[1]] ~= e[1] and slots[pair[2]] ~= e[1] then
+                local low
+                for _, slot in ipairs(pair) do
+                    if own[slot] and (not low or Value(Entry(slot, slots[slot])) < Value(Entry(low, slots[low]))) then low = slot end
+                end
+                if low and Value(e) > Value(Entry(low, slots[low])) * RAID_MARGIN then Put(low, e[1], e[3]) end
+            end
+        end
+    end
+    if own[16] then
+        local now = Value(Entry(16, slots[16])) + Value(Entry(17, slots[17]))
+        local two = Raid(16, function(item) return item.twoHand end)
+        local main = Raid(16, function(item) return not item.twoHand end)
+        local held = slots[16] and not Two(slots[16]) and Entry(16, slots[16]) or Best(16, function(item) return not item.twoHand end)
+        if not main or (held and Value(held) * RAID_MARGIN >= Value(main)) then main = held end
+        local function NotMain(item) return not (main and main[1] == item.id) end
+        local off = Raid(17, NotMain)
+        local kept = slots[17] and not (main and main[1] == slots[17]) and Entry(17, slots[17]) or Best(17, NotMain)
+        if not off or (kept and Value(kept) * RAID_MARGIN >= Value(off)) then off = kept end
+        local both = main and Value(main) + Value(off) or 0
+        if two and Value(two) > now * RAID_MARGIN and Value(two) >= both then Hold(two)
+        elseif both > now * RAID_MARGIN then Hold(main, off) end
+    end
+    return slots, bonuses
 end
 
 -- ------------------------------------------------------------

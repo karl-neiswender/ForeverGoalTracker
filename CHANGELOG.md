@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added gear sources to ready-made sets on Forever and Classic Era: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item.
+- Added Raiding to the level 60 ready-made sets on Forever, with gear from Hyjal Summit, the Barrow Deeps and Onyxia's Lair. Untick it for the pre-raid set.
+- Added Only my professions to ready-made sets: crafted gear comes from the professions your character has learned. Untick it for every profession.
 - Changed the level 20 Marksmanship Hunter ready-made sets to gear with more Intellect, which Careful Aim turns into attack power.
 - Changed the level 20 Beast Mastery Hunter ready-made sets to gear with more Agility and attack power (was Intellect).
 - Changed the level 20 Survival Hunter ready-made sets to gear with more Agility, Strength and attack power.

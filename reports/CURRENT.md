@@ -23,6 +23,24 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Gear sources on ready-made sets (2026-12-22, PC, Claude, committed, native review pending)
+
+- Karl approved the mockup: checks for PvP, Raiding (level 60 sets on Forever only), Dungeons, Questing and open world, and
+  Crafting, all ticked. Include rare world drops sits under Questing, Only my professions (ticked, replaces the old profession
+  box) under Crafting. At least one source stays. Saved per character (`sources` in the planner's character record; only
+  what differs from the default); a tracked set keeps its own copy (`build.sources`).
+- `GearFallbacks.lua` is generated: run `python tools/fallbackdb.py` after changing a set, a profile or item data (a test says
+  so when it is stale). It tags each item's ways and ranks each set's stand-ins. `Cat.FillSet` fills a set from a choice.
+- Order per slot: the set's pick, its hand-made swap or farmable pick, then the ranked list. Rare world drops are never
+  automatic stand-ins. Slots a set leaves empty stay empty. With Raiding off and all professions, sets equal the curated ones.
+- Raiding: raid gear scoring over 2% better takes the slot (6 to 13 slots per level 60 set). Open raids are Hyjal Summit, the
+  Barrow Deeps and Onyxia's Lair (`OPEN_RAIDS`; Karl said three, the third is inferred). Onyxia: only items seen dropping on
+  Forever. World bosses and other raids stay out until confirmed. Set bonuses, procs and on-use effects aren't scored.
+- Relics have a hand-made order in the tool; two raid relics are left out (scripted effects, unreadable).
+- Real holes: level 20 helms without a profession, some relics, and a trinket at 20 and 30 with PvP off.
+- `FGT.PresetUpdates` never offers an item from a source turned off. Every character's professions are now saved at login.
+- To see in game: the check column scrolling in a short window, long source lines, empty slot rows, the first open's speed.
+
 ## Level 60 sets (2026-12-22, PC, Claude, committed, native review pending)
 
 - All 28 specs scored on both sides (`--preraid`), totals and slots, crafted gear included. Changed: Robe of the Archmage

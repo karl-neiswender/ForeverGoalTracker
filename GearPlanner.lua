@@ -275,6 +275,13 @@ function SK.SkillOf(key, name)
     local known = c and c.skillsChecked and c.skillsChecked[name] and true or false
     return (c and c.skills and c.skills[name]) or 0, known
 end
+-- A saved source choice as Cat.FillSet takes it: { off = { P = true, ... }, noRare = true, all = true } plus which
+-- professions that character has learned, at any rank. nil is everything on, with its own professions.
+function SK.Choice(key, saved)
+    saved = saved or {}
+    return { off = saved.off or {}, noRare = saved.noRare, all = saved.all,
+        has = function(name) return (SK.SkillOf(key, name)) > 0 end }
+end
 -- What a planned item needs that its character lacks, as tooltip lines ("Requires Engineering
 -- (125) to use. Pegasis has 80."), a tag for the slot row ("Engineering") and the step's short
 -- label ("Needs Engineering 125").
@@ -326,15 +333,19 @@ end
 -- A ready-made set changed after this copy was made (Cat.PRESET_CHANGES): the changes to offer. Only
 -- where the copy still plans the old item, the character doesn't have it (a collected step, or the
 -- bags and bank of the one logged in), the new item suits them and the change hasn't been taken or kept.
+-- Never an item from a source turned off, for the set when it was made or else for its character.
 function FGT.PresetUpdates(build, ownerKey)
     local out = {}
     if not (build and build.preset and build.slots) then return out end
     local seen, DB = build.presetSeen or {}, ForeverGoalTrackerDB
     local progress = build.goalId and DB.progress and DB.progress[build.goalId] or {}
+    local saved = build.sources or (Root().characters[ownerKey] or {}).sources
+    local choice = saved and SK.Choice(ownerKey, saved)
+    if choice and not build.sources then choice.all = true end -- a set from before the checks: only the sources count
     for _, change in ipairs(Cat.PRESET_CHANGES or {}) do
         local item = change.set == build.preset and not seen[change.key] and build.slots[change.slot] == change.from
             and Cat.Get(change.from) and Cat.Get(change.to)
-        if item and not FGT.GearNeeds(item, ownerKey) then
+        if item and not FGT.GearNeeds(item, ownerKey) and (not choice or Cat.Allowed(item, choice)) then
             local has = false
             for i, entry in ipairs(build.goalItems or {}) do
                 if entry.slot == change.slot and entry.id == change.from and progress[i] then has = true end
@@ -4008,12 +4019,17 @@ function RM.Small(parent, size)
     f:SetJustifyH("LEFT"); f:SetWordWrap(true)
     return f
 end
-RM.who = RM.Small(RM.left, 11)
-RM.setLabel, RM.levelLabel = Eyebrow(RM.left, "SET"), Eyebrow(RM.left, "LEVEL")
+-- the choices scroll: with the source checks they are taller than a short window
+RM.choices = U.scroll(RM.left)
+RM.choices.scroll:ClearAllPoints(); RM.choices.scroll:SetPoint("TOPLEFT", 0, -40); RM.choices.scroll:SetPoint("BOTTOMRIGHT", -16, 50)
+RM.choices:Finalize()
+RM.who = RM.Small(RM.choices.content, 11)
+RM.setLabel, RM.levelLabel = Eyebrow(RM.choices.content, "SET"), Eyebrow(RM.choices.content, "LEVEL")
+RM.fromLabel = Eyebrow(RM.choices.content, "GEAR FROM")
 RM.setRows, RM.levelRows, RM.itemRows = {}, {}, {}
 -- A tick box with a wrapping label.
 function RM.Box(label)
-    local b = CreateFrame("Button", nil, RM.left)
+    local b = CreateFrame("Button", nil, RM.choices.content)
     b.box = CreateFrame("Frame", nil, b, "BackdropTemplate")
     b.box:SetSize(16, 16); b.box:SetPoint("TOPLEFT", 0, 0); U.etch(b.box, styles.row, 8)
     b.check = b.box:CreateTexture(nil, "OVERLAY")
@@ -4030,12 +4046,14 @@ function RM.Box(label)
     end)
     return b
 end
--- gear the character can't wear or make without a profession is left out unless ticked
-RM.prof = RM.Box("Include gear that needs a profession")
-RM.prof.note = RM.Small(RM.left, 10)
--- and a rare world drop (an epic few will find) gives way to its farmable pick when unticked; ticked at first
--- (Karl, 2026-12-21: the epic is the set's main pick)
+-- Where the gear comes from (Karl, 2026-12-22): untick what you don't play and the set refills with the next best item.
+-- Raiding is only asked of a level 60 set. Two of them have a check of their own, shown while they are ticked.
+RM.sources = {}
+for _, source in ipairs(Cat.SOURCES) do RM.sources[source[1]] = RM.Box(source[2]) end
 RM.rare = RM.Box("Include rare world drops")
+RM.prof = RM.Box("Only my professions")
+RM.prof.note = RM.Small(RM.choices.content, 10)
+RM.say = RM.Small(RM.choices.content, 10); RM.say:SetTextColor(colors.TITLE[1], colors.TITLE[2], colors.TITLE[3])
 RM.backBtn = Button(RM.left, "Back to Gear Planner", 180, 28, 11)
 RM.backBtn:SetPoint("BOTTOMLEFT", 14, 14); RM.backBtn:SetPoint("BOTTOMRIGHT", -14, 14)
 -- the items
@@ -4055,40 +4073,48 @@ RM.undo = Button(RM.items, "Undo", 64, 26, 11); RM.undo:SetPoint("BOTTOMRIGHT", 
 -- whose picks these are, under the character's line
 RM.credit = U.font(header, 10, "", colors.SUBTEXT[1], colors.SUBTEXT[2], colors.SUBTEXT[3]); RM.credit:Hide()
 
--- A fresh copy of the set as a build. Items needing a profession the character doesn't have (or that
--- the addon hasn't seen them have) give way to the list's next best; without: how many there are;
--- left: the names of those with nothing to take their place; instead: { [slot] = the item replaced }.
--- Rare world drops give way to the list's farmable pick (preset.rare) unless `rare` is set (the window's default).
-function RM.Build(id, all, rare)
-    local preset, key, without, left, instead = Cat.PRESETS[id], Who().key, 0, {}, {}
-    local build = { name = preset.name, slots = {}, preset = id, level = preset.level }
-    for slot, itemId in pairs(preset.slots) do
-        local item = Cat.Get(itemId)
-        if item then
-            local needs = FGT.GearNeeds(item, key) ~= nil
-            if needs then without = without + 1 end
-            local drop = not rare and preset.rare and preset.rare[slot]
-            if drop and Cat.Get(drop) then
-                build.slots[slot] = drop; instead[slot] = item
-                local roll = preset.rareBonuses and preset.rareBonuses[slot]
-                if roll then build.bonuses = build.bonuses or {}; build.bonuses[slot] = roll end
-            elseif needs and not all then
-                local swap = preset.swaps and preset.swaps[slot]
-                if swap and Cat.Get(swap) then
-                    build.slots[slot] = swap; instead[slot] = item
-                    local roll = preset.swapBonuses and preset.swapBonuses[slot]
-                    if roll then build.bonuses = build.bonuses or {}; build.bonuses[slot] = roll end
-                else left[#left + 1] = item.name end
-            else
-                build.slots[slot] = itemId
-                for _, kind in ipairs({ "enchants", "bonuses" }) do
-                    local value = preset[kind] and preset[kind][slot]
-                    if value then build[kind] = build[kind] or {}; build[kind][slot] = value end
-                end
-            end
+-- The source choice is saved with the character whose sets are open; only what differs from everything on is kept.
+function RM.Saved() return Store().sources or {} end
+function RM.Save(change)
+    local saved, new = RM.Saved(), { off = {} }
+    for key in pairs(saved.off or {}) do new.off[key] = true end
+    new.noRare, new.all = saved.noRare, saved.all
+    change(new)
+    if not next(new.off) then new.off = nil end
+    Store().sources = next(new) and new or nil
+end
+function RM.HasRaids(id)
+    local preset = Cat.PRESETS[id]
+    return preset.forever and preset.level >= Cat.RAID_LEVEL and true or false
+end
+-- A fresh copy of the set as a build, from the sources in `saved` (the character's own choice when nil).
+-- empty: the slots nothing suitable is left for; instead: { [slot] = the item it replaces }, against the set with
+-- every source and profession on; changed: how many slots the player's own choices altered.
+function RM.Build(id, saved)
+    local preset, key = Cat.PRESETS[id], Who().key
+    saved = saved or RM.Saved()
+    local slots, bonuses = Cat.FillSet(id, SK.Choice(key, saved))
+    local best, plain = Cat.FillSet(id, SK.Choice(key, { all = true })), Cat.FillSet(id, SK.Choice(key))
+    local build = { name = preset.name, slots = slots, preset = id, level = preset.level,
+        bonuses = next(bonuses) and bonuses or nil }
+    for slot, spell in pairs(preset.enchants or {}) do
+        if slots[slot] and slots[slot] == preset.slots[slot] then
+            build.enchants = build.enchants or {}; build.enchants[slot] = spell
         end
     end
-    return build, without, left, instead
+    local empty, instead, changed = {}, {}, 0
+    local two = slots[16] and Cat.Get(slots[16]).twoHand
+    for slot = 1, 18 do
+        local held = slot == 17 and two -- (a two-hander leaves the off hand empty on purpose)
+        if best[slot] and not slots[slot] and not held then empty[slot] = true end
+        -- (a ring or trinket that only changed fingers replaces nothing)
+        local pair = slot == 11 and 12 or slot == 12 and 11 or slot == 13 and 14 or slot == 14 and 13
+        if best[slot] and slots[slot] and best[slot] ~= slots[slot] and not (pair and best[pair] == slots[slot]) then
+            instead[slot] = Cat.Get(best[slot])
+        end
+        if plain[slot] ~= slots[slot] and not held and not (pair and plain[pair] == slots[slot]) then changed = changed + 1 end
+    end
+    return build, empty, instead, changed
 end
 -- The level closest to the character's own; between two, the higher.
 function RM.Nearest(group, level)
@@ -4105,14 +4131,20 @@ end
 -- Put a set on the character. The camera stays where the player left it.
 function RM.Show(id)
     RM.id, RM.added = id, nil
-    RM.preview, RM.without, RM.leftOut, RM.instead = RM.Build(id, RM.all, RM.rareOn)
+    -- Raiding alone leaves nothing for a lower level's set
+    local off = RM.Saved().off or {}
+    if not RM.HasRaids(id) and off.P and off.D and off.O and off.C then
+        RM.Save(function(new) new.off = { R = off.R } end)
+        RM.told = "Raid gear starts at level 60, so the other sources are back on."
+    end
+    RM.preview, RM.empty, RM.instead, RM.changed = RM.Build(id)
     if RM.open then selected = RM.preview; Dress(true); Refresh() end
     RM.list.scroll:SetVerticalScroll(0); RM.list:Update()
 end
 function RM.Choice(pool, i, onClick)
     local b = pool[i]
     if not b then
-        b = Button(RM.left, "", 60, 28, 11); pool[i] = b
+        b = Button(RM.choices.content, "", 60, 28, 11); pool[i] = b
         b:SetScript("OnClick", function(self) if not self.chosen then onClick(self) end end)
         -- a greyed level still answers the mouse, to say why
         if b.SetMotionScriptsWhileDisabled then b:SetMotionScriptsWhileDisabled(true) end
@@ -4126,8 +4158,25 @@ function RM.Choice(pool, i, onClick)
     b:Show()
     return b
 end
-function RM.PickSet(b) RM.group = b.group; RM.Show(RM.Nearest(b.group, Cat.PRESETS[RM.id].level)) end
-function RM.PickLevel(b) if b.id then RM.Show(b.id) end end
+-- Tick or untick a source; the last one a set can use stays.
+function RM.Toggle(key)
+    local off, left = RM.Saved().off or {}, 0
+    for _, source in ipairs(Cat.SOURCES) do
+        if not off[source[1]] and (source[1] ~= "R" or RM.HasRaids(RM.id)) then left = left + 1 end
+    end
+    if not off[key] and left <= 1 then RM.told = "Keep at least one source."; RM.PaintChoices(); return end
+    RM.told = nil
+    RM.Save(function(new) new.off[key] = not new.off[key] or nil end)
+    RM.Keep()
+end
+-- Show the same set again with the choices where they were.
+function RM.Keep()
+    local at = RM.choices.scroll:GetVerticalScroll()
+    RM.Show(RM.id)
+    RM.choices.scroll:SetVerticalScroll(at); RM.choices:Update()
+end
+function RM.PickSet(b) RM.told = nil; RM.group = b.group; RM.Show(RM.Nearest(b.group, Cat.PRESETS[RM.id].level)) end
+function RM.PickLevel(b) if b.id then RM.told = nil; RM.Show(b.id) end end
 -- Forever's leveling sets show every ten levels to 60, those not made yet greyed (Karl asked 2026-12-17).
 RM.STEPS = { 20, 30, 40, 50, 60 }
 function RM.LevelChoices(group)
@@ -4165,8 +4214,17 @@ function RM.Row(i)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
     return row
 end
+-- Where an item comes from, led by the check it belongs to when its own line doesn't say.
+RM.KINDS = { P = "PvP", R = "Raid", D = "Dungeon" }
+function RM.SourceText(item)
+    local label = Cat.SourceLabel(item)
+    local open, way = Cat.Allowed(item, SK.Choice(Who().key, RM.Saved()))
+    local kind = RM.KINDS[open and way or Cat.Ways(item):sub(1, 1)]
+    if not kind or label:find("^" .. kind) then return label end
+    return kind .. " · " .. label
+end
 function RM.PaintItems()
-    local y, n = 0, 0
+    local y, n, none = 0, 0, 0
     for _, spec in ipairs(slots) do
         local slot = slotIds[spec[1]]
         local item = Cat.Get(RM.preview.slots[slot])
@@ -4174,11 +4232,11 @@ function RM.PaintItems()
             n = n + 1
             local row = RM.Row(n)
             row.item, row.bonusId = item, FGT.GearBonusOf(RM.preview, slot)
-            row.icon:SetTexture(item.icon); row.name:SetText(Cat.BonusName(item, row.bonusId))
+            row.icon:SetTexture(item.icon); row.icon:SetAlpha(1); row.name:SetText(Cat.BonusName(item, row.bonusId))
             local c = QUALITY[item.q] or QUALITY[1]
             row.name:SetTextColor(c[1], c[2], c[3])
             local _, _, short = FGT.GearNeeds(item, Who().key)
-            row.source:SetText((short and ("|cffff5a4a" .. short .. "|r · ") or "") .. Cat.SourceLabel(item))
+            row.source:SetText((short and ("|cffff5a4a" .. short .. "|r · ") or "") .. RM.SourceText(item))
             local e = RM.preview.enchants and Cat.Enchant(RM.preview.enchants[slot])
             row.enchant:SetText(e and e.short or ""); row.enchant:SetShown(e ~= nil)
             local h = e and 54 or 40
@@ -4191,21 +4249,33 @@ function RM.PaintItems()
             end
             row:ClearAllPoints(); row:SetPoint("TOPLEFT", 0, -y); row:SetPoint("TOPRIGHT", 0, -y); row:SetHeight(h); row:Show()
             y = y + h + 4
+        elseif RM.empty[slot] then
+            n, none = n + 1, none + 1
+            local row = RM.Row(n)
+            row.item, row.bonusId = nil, nil
+            row.icon:SetTexture(FGT.GearPlannerSlotTexture(spec[1]))
+            row.icon:SetAlpha(0.35)
+            row.name:SetText(SlotLabel(spec[1])); row.name:SetTextColor(colors.INK2[1], colors.INK2[2], colors.INK2[3])
+            row.source:SetText("Nothing suitable from these sources"); row.enchant:Hide(); row.instead:Hide()
+            row:ClearAllPoints(); row:SetPoint("TOPLEFT", 0, -y); row:SetPoint("TOPRIGHT", 0, -y); row:SetHeight(40); row:Show()
+            y = y + 44
         end
     end
     for i = n + 1, #RM.itemRows do RM.itemRows[i]:Hide() end
-    RM.count:SetText(n .. (n == 1 and " item" or " items"))
+    local items = n - none
+    RM.count:SetText(items .. (items == 1 and " item" or " items") .. (none > 0 and (" · " .. none .. " empty") or "")
+        .. (RM.changed > 0 and (" · " .. RM.changed .. " changed by your choices") or ""))
     RM.list.content:SetHeight(math.max(1, y)); RM.list:Update()
 end
 -- The choices, top to bottom, at the column's width.
 function RM.PaintChoices()
-    local who, width = Who(), math.max(180, (left:GetWidth() or 300) - 28)
+    local who, width = Who(), math.max(180, (left:GetWidth() or 300) - 34)
     local color = who.class and RAID_CLASS_COLORS and RAID_CLASS_COLORS[who.class]
     RM.who:SetText("For " .. (color and color.colorStr and ("|c" .. color.colorStr) or "") .. (who.name or "") .. "|r, "
         .. (who.level and ("level " .. who.level .. " ") or "") .. RaceClass(who))
     RM.who:SetWidth(width)
-    RM.who:ClearAllPoints(); RM.who:SetPoint("TOPLEFT", 16, -42)
-    local y = 42 + (RM.who:GetStringHeight() or 12) + 18
+    RM.who:ClearAllPoints(); RM.who:SetPoint("TOPLEFT", 16, -2)
+    local y = 2 + (RM.who:GetStringHeight() or 12) + 18
     RM.setLabel:ClearAllPoints(); RM.setLabel:SetPoint("TOPLEFT", 16, -y); y = y + 18
     for _, pool in ipairs({ RM.setRows, RM.levelRows }) do for _, b in ipairs(pool) do b:Hide() end end
     for i, group in ipairs(RM.groups) do
@@ -4226,26 +4296,57 @@ function RM.PaintChoices()
         b:ClearAllPoints(); b:SetPoint("TOPLEFT", 14 + ((i - 1) % 5) * (w + 6), -(y + math.floor((i - 1) / 5) * 34)); b:SetWidth(w)
     end
     y = y + math.ceil(#levels / 5) * 34 + 14
-    -- only when the set has gear it applies to
-    local some = RM.without > 0
-    RM.prof:SetShown(some); RM.prof.note:SetShown(some and not RM.all and #RM.leftOut > 0); RM.prof.check:SetShown(RM.all and true or false)
-    if some then
-        RM.prof:ClearAllPoints(); RM.prof:SetPoint("TOPLEFT", 16, -y); RM.prof:SetWidth(width)
-        RM.prof.text:SetWidth(width - 28)
-        local h = math.max(16, (RM.prof.text:GetStringHeight() or 12) + 2)
-        RM.prof:SetHeight(h); y = y + h + 5
-        RM.prof.note:SetText("Left out: " .. table.concat(RM.leftOut, ", ") .. ". Nothing else at this level is a good swap.")
-        RM.prof.note:SetWidth(width - 24)
-        RM.prof.note:ClearAllPoints(); RM.prof.note:SetPoint("TOPLEFT", 40, -y)
-        if RM.prof.note:IsShown() then y = y + (RM.prof.note:GetStringHeight() or 12) + 8 end
+    -- the sources, each with its own check under it while ticked
+    local saved = RM.Saved()
+    local off = saved.off or {}
+    RM.fromLabel:ClearAllPoints(); RM.fromLabel:SetPoint("TOPLEFT", 16, -y); y = y + 18
+    local function Place(box, shown, on, inset)
+        box:SetShown(shown); box.check:SetShown(on and true or false)
+        if not shown then return end
+        box:ClearAllPoints(); box:SetPoint("TOPLEFT", 16 + inset, -y); box:SetWidth(width - inset)
+        box.text:SetWidth(width - inset - 28)
+        local h = math.max(16, (box.text:GetStringHeight() or 12) + 2)
+        box:SetHeight(h); y = y + h + 7
     end
-    local rare = Cat.PRESETS[RM.id].rare
-    RM.rare:SetShown(rare and next(rare) and true or false); RM.rare.check:SetShown(RM.rareOn and true or false)
-    if RM.rare:IsShown() then
-        RM.rare:ClearAllPoints(); RM.rare:SetPoint("TOPLEFT", 16, -y); RM.rare:SetWidth(width)
-        RM.rare.text:SetWidth(width - 28)
-        RM.rare:SetHeight(math.max(16, (RM.rare.text:GetStringHeight() or 12) + 2))
+    local note = RM.prof.note
+    for _, source in ipairs(Cat.SOURCES) do
+        local key = source[1]
+        Place(RM.sources[key], key ~= "R" or RM.HasRaids(RM.id), not off[key], 0)
+        if key == "O" then Place(RM.rare, not off.O and RM.RareMatters(), not saved.noRare, 24) end
+        if key == "C" then
+            Place(RM.prof, not off.C, not saved.all, 24)
+            note:SetShown(not off.C and not saved.all)
+            if note:IsShown() then
+                note:SetText(RM.MyProfessions()); note:SetWidth(width - 48)
+                note:ClearAllPoints(); note:SetPoint("TOPLEFT", 64, -(y - 3)); y = y + (note:GetStringHeight() or 12) + 5
+            end
+        end
     end
+    RM.say:SetShown(RM.told ~= nil); RM.say:SetText(RM.told or "")
+    if RM.told then
+        RM.say:SetWidth(width); RM.say:ClearAllPoints(); RM.say:SetPoint("TOPLEFT", 16, -(y + 2))
+        y = y + 2 + (RM.say:GetStringHeight() or 12)
+    end
+    RM.choices.content:SetHeight(math.max(1, y + 8)); RM.choices:Update()
+end
+-- The rare drops check only shows for a set it would change.
+function RM.RareMatters()
+    local key, saved = Who().key, RM.Saved()
+    local with = Cat.FillSet(RM.id, SK.Choice(key, { off = saved.off, all = saved.all }))
+    local without = Cat.FillSet(RM.id, SK.Choice(key, { off = saved.off, all = saved.all, noRare = true }))
+    for slot = 1, 18 do if with[slot] ~= without[slot] then return true end end
+    return false
+end
+-- The professions behind Only my professions, by name.
+function RM.MyProfessions()
+    local key, mine, known = Who().key, {}, false
+    for _, name in ipairs(FGT.OWN_PROFESSIONS) do
+        local have, seen = SK.SkillOf(key, name)
+        known = known or seen
+        if have > 0 then mine[#mine + 1] = name end
+    end
+    if mine[1] then return table.concat(mine, ", ") end
+    return known and "No professions learned yet" or "Log in on this character to see its professions"
 end
 -- Runs at the end of every Refresh while the window is open: the preview can't be renamed or
 -- switched from the stage, and the two panels show the set chosen.
@@ -4270,7 +4371,7 @@ function RM.Open()
     RM.groups = Cat.PresetsFor(who.class, who.faction)
     if RM.open or not RM.groups[1] then return end
     if WI.frame:IsShown() then WI.Close(false, true) end
-    RM.origin, RM.originId, RM.all, RM.rareOn = selected, Store().selected, nil, true
+    RM.origin, RM.originId, RM.told = selected, Store().selected, nil
     RM.group = RM.groups[1]
     RM.Show(RM.Nearest(RM.group, who.level or 60))
     -- the items need the drawer's room, whether or not the sets are tucked away
@@ -4301,7 +4402,10 @@ function RM.Track()
     local store, mine = Store(), RM.Mine()
     if mine then store.selected = mine.id; Choose(mine); return end
     if not next(RM.preview.slots) then return end
-    local build = RM.Build(RM.id, RM.all, RM.rareOn)
+    local build, saved = RM.Build(RM.id), RM.Saved()
+    -- the set keeps the sources it was made from, whatever is picked later
+    build.sources = { noRare = saved.noRare, all = saved.all }
+    if saved.off then build.sources.off = {}; for key in pairs(saved.off) do build.sources.off[key] = true end end
     build.id = store.nextId; store.nextId = store.nextId + 1
     build.tracked = true
     store.builds[#store.builds + 1] = build
@@ -4318,8 +4422,9 @@ function RM.Undo()
     RM.added, RM.before = nil, nil
     FGT.RefreshPlannerGoals(); Refresh()
 end
-RM.prof:SetScript("OnClick", function() RM.all = not RM.all or nil; RM.Show(RM.id) end)
-RM.rare:SetScript("OnClick", function() RM.rareOn = not RM.rareOn or nil; RM.Show(RM.id) end)
+for key, box in pairs(RM.sources) do box:SetScript("OnClick", function() RM.Toggle(key) end) end
+RM.prof:SetScript("OnClick", function() RM.told = nil; RM.Save(function(new) new.all = not new.all or nil end); RM.Keep() end)
+RM.rare:SetScript("OnClick", function() RM.told = nil; RM.Save(function(new) new.noRare = not new.noRare or nil end); RM.Keep() end)
 RM.backBtn:SetScript("OnClick", RM.Back)
 RM.track:SetScript("OnClick", function() RM.Track() end)
 RM.undo:SetScript("OnClick", RM.Undo)

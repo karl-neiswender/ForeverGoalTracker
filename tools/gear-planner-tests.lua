@@ -2134,7 +2134,7 @@ do
     local oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet = UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting
     F.Setting = function(key) if key == "celebrations" then return "off" end return oldSet(key) end
     Track(R.left); Track(R.items); Track(R.prof); Track(R.rare); Track(R.track); Track(R.undo); Track(T.editName); Track(W.card)
-    for _, f in ipairs({ R.doneText, R.credit }) do f.GetScript = function() end; Track(f) end -- (text has no scripts)
+    for _, f in ipairs({ R.doneText, R.credit, R.prof.check, R.rare.check }) do f.GetScript = function() end; Track(f) end -- (text has no scripts)
     UnitName = function() return "ReadyRogue" end
     UnitClass = function() return "Rogue", "ROGUE" end
     UnitFactionGroup = function() return "Horde", "Horde" end
@@ -2159,11 +2159,11 @@ do
         "the Druid sets are for Forever, both sides")
     if F.isForever then
         do
-            local feral, without, bare = R.Build("druid_feral_20_horde")
-            assert(without == 4 and #bare == 1 and not feral.slots[1] and feral.slots[6] == 10403 and feral.slots[16] == 7230
+            local feral, empty = R.Build("druid_feral_20_horde")
+            assert(empty[1] and next(empty, 1) == nil and not feral.slots[1] and feral.slots[6] == 10403 and feral.slots[16] == 7230
                 and feral.slots[5] == 10399 and feral.slots[7] == 10410 and feral.slots[8] == 10411,
                 "only its hood waits for Leatherworking, the other crafts have a swap")
-            assert(R.Build("druid_feral_20_horde", true).slots[1] == 252447, "and comes back when asked for")
+            assert(R.Build("druid_feral_20_horde", { all = true }).slots[1] == 252447, "and comes back when asked for")
         end
         -- every ten levels to 60, those without a set greyed; a set at a level of its own keeps it
         do
@@ -2197,12 +2197,12 @@ do
             and specs[4].label == "Restoration", "every Druid spec has a set, cat and bear one each")
         for id, swaps in pairs({ druid_balance_20_horde = { [5] = 6584, [7] = 14165, [10] = 5970 },
             druid_restoration_20_horde = { [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 } }) do
-            local caster, missing = R.Build(id)
-            assert(not caster.slots[1], id .. " leaves out only its hood without Leatherworking, got " .. tostring(missing))
+            local caster, empty = R.Build(id)
+            assert(not caster.slots[1] and empty[1] and next(empty, 1) == nil, id .. " leaves out only its hood without Leatherworking")
             for slot, item in pairs(swaps) do assert(caster.slots[slot] == item, id .. " swaps slot " .. slot) end
         end
         local tank, left = R.Build("druid_feral_tank_20_horde")
-        assert(left == 1 and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 12983, "the Tank set only waits on its hood too")
+        assert(left[1] and next(left, 1) == nil and not tank.slots[1] and tank.slots[14] == 21568 and tank.slots[16] == 12983, "the Tank set only waits on its hood too")
         local hunters = Cat.PresetsFor("HUNTER", "Horde")
         assert(#hunters == 3 and hunters[1].label == "Beast Mastery" and hunters[2].label == "Marksmanship" and hunters[3].label == "Survival",
             "Horde Hunters have a set per spec")
@@ -2210,7 +2210,7 @@ do
         assert(survival.slots[16] == 6504 and survival.slots[17] == 5191 and survival.slots[7] == 10410, "Survival wields two weapons, its legs swapped")
         local mages = Cat.PresetsFor("MAGE", "Horde")
         assert(#mages == 3 and mages[1].label == "Arcane" and mages[2].label == "Fire" and mages[3].label == "Frost", "Horde Mages have a set per spec")
-        for id, want in pairs({ mage_fire_20_horde = { "F", 93 }, mage_frost_20_horde = { "O", 99 }, mage_arcane_20_horde = { "M", 93 } }) do
+        for id, want in pairs({ mage_fire_20_horde = { "F", 98 }, mage_frost_20_horde = { "O", 104 }, mage_arcane_20_horde = { "M", 98 } }) do
             local plan, total = R.Build(id), 0
             for slot, item in pairs(plan.slots) do
                 total = total + Cat.StatWith(Cat.Get(item), want[1], plan.bonuses and plan.bonuses[slot])
@@ -2219,7 +2219,7 @@ do
                 assert(Cat.ItemBonus(Cat.Get(plan.slots[slot]), roll) and plan.bonuses[slot] == roll, id .. " plans a roll its item has, slot " .. slot)
             end
             assert(total == want[2], id .. " without Tailoring gives " .. total)
-            assert(not R.Build(id, true).bonuses, "the Tailoring set plans no rolls")
+            assert(not R.Build(id, { all = true }).bonuses, "the Tailoring set plans no rolls")
         end
         for id, code in pairs({ mage_fire_20_horde = "F", mage_frost_20_horde = "O", mage_arcane_20_horde = "M" }) do
             local own, power = 0, 0
@@ -2405,37 +2405,39 @@ do
     assert(SD.open and SD.fraction == 1 and D.gearPlanner.prefs.setsClosed, "the items get the drawer's room without changing the saved choice")
     assert(not T.editName:IsShown() and #store.builds == 0 and store.nextId == 1, "a preview is not saved and can't be renamed")
     R.PickLevel({ id = "test_mid" })
-    assert(T.setTitle:GetText() == "Test rogue, level 40" and R.count:GetText() == "2 items", "another level shows its own items")
+    assert(T.setTitle:GetText() == "Test rogue, level 40" and R.count:GetText() == "1 item · 1 empty", "another level shows its own items, a craft waiting for its profession")
     assert(not R.credit:IsShown(), "no credit line without a source")
     -- gear that needs a profession the character lacks stays out until asked for
     Cat.Needs = function(item) if item.id == 15062 then return { { name = "Engineering", rank = 200 } } end end
     R.PickLevel({ id = "test_mid" })
-    assert(R.prof:IsShown() and not R.preview.slots[7] and R.preview.slots[1] and R.count:GetText() == "1 item", "it is left out, its slot empty")
+    assert(R.prof:IsShown() and not R.preview.slots[7] and R.preview.slots[1] and R.count:GetText() == "1 item · 1 empty", "it is left out, its slot empty")
+    assert(R.itemRows[2].source:GetText() == "Nothing suitable from these sources" and not R.itemRows[2].item, "and the list says so")
     click(R.prof)
-    assert(R.preview.slots[7] == 15062 and R.count:GetText() == "2 items", "ticking the box brings it back")
+    assert(R.preview.slots[7] == 15062 and R.count:GetText() == "2 items · 1 changed by your choices", "crafts from every profession bring it back")
     click(R.prof)
     -- a list's next best takes its place, and says so
     Cat.PRESETS.test_mid.swaps = { [7] = 1934 }
     R.PickLevel({ id = "test_mid" })
-    assert(R.preview.slots[7] == 1934 and R.count:GetText() == "2 items" and #R.leftOut == 0, "the swap fills the slot")
+    assert(R.preview.slots[7] == 1934 and R.count:GetText() == "2 items" and not next(R.empty), "the swap fills the slot")
     assert(R.instead[7].id == 15062 and R.itemRows[2].instead:GetText() == "Instead of " .. Cat.Get(15062).name, "its row names the item it replaces")
     click(R.prof)
-    assert(R.preview.slots[7] == 15062 and not next(R.instead), "ticking the box brings the original back")
+    assert(R.preview.slots[7] == 15062 and not next(R.instead), "every profession brings the original back")
     click(R.prof); Cat.PRESETS.test_mid.swaps = nil
     R.PickLevel({ id = "test_mid" })
     -- a rare world drop is planned at first; unticking the second box puts its farmable pick in its place
     assert(not R.rare:IsShown(), "no rare drops box for a list without them")
     Cat.PRESETS.test_mid.rare, Cat.PRESETS.test_mid.rareBonuses = { [1] = 1934 }, { [1] = 12733 }
-    local rareItem = Cat.PRESETS.test_mid.slots[1]
+    local rareItem, realWays = Cat.PRESETS.test_mid.slots[1], Cat.Ways
+    Cat.Ways = function(item) return item.id == rareItem and "W" or realWays(item) end
     R.PickLevel({ id = "test_mid" })
-    assert(R.rare:IsShown() and R.rareOn and R.preview.slots[1] == rareItem and not R.instead[1], "the rare drop is planned at first")
+    assert(R.rare:IsShown() and R.rare.check:IsShown() and R.preview.slots[1] == rareItem and not R.instead[1], "the rare drop is planned at first")
     click(R.rare)
-    assert(R.rare:IsShown() and not R.rareOn and R.preview.slots[1] == 1934 and R.preview.bonuses[1] == 12733,
+    assert(R.rare:IsShown() and not R.rare.check:IsShown() and R.preview.slots[1] == 1934 and R.preview.bonuses[1] == 12733,
         "unticked, the farmable pick and its roll fill the slot")
     assert(R.instead[1].id == rareItem, "its row names the rare drop it replaces")
     click(R.rare)
-    assert(R.rareOn and R.preview.slots[1] == rareItem and not R.instead[1], "ticking the box brings the rare drop back")
-    Cat.PRESETS.test_mid.rare, Cat.PRESETS.test_mid.rareBonuses = nil, nil
+    assert(R.rare.check:IsShown() and R.preview.slots[1] == rareItem and not R.instead[1], "ticking the box brings the rare drop back")
+    Cat.PRESETS.test_mid.rare, Cat.PRESETS.test_mid.rareBonuses, Cat.Ways = nil, nil, realWays
     R.PickLevel({ id = "test_mid" })
     -- track, undo, track again
     click(R.track)
@@ -2505,6 +2507,149 @@ do
     D.gearPlanner.prefs.setsClosed, D.gearPlanner.characters[F.MaterialsUI.charKey()] = nil, nil
     UnitName, UnitClass, UnitFactionGroup, UnitLevel, Cat.Needs, F.Setting = oldName, oldClass, oldFaction, oldLevel, oldNeeds, oldSet
     print("  ready-made sets: preview saves nothing, level and spec choice, professions, track, undo, existing copy")
+end
+
+-- Gear sources (Karl, 2026-12-22): untick a source and a ready-made set refills with the next best item.
+if F.isForever then
+    local Cat, D, R = F.GearCatalog, ForeverGoalTrackerDB, T.ready
+    local KEYS = { "P", "R", "D", "O", "C" }
+    local function None() return false end
+    local function Twice(slots)
+        return (slots[11] and slots[11] == slots[12]) or (slots[13] and slots[13] == slots[14]) or (slots[16] and slots[16] == slots[17])
+    end
+    -- every set, every mix of sources, with no profession and with crafts from all of them
+    local raidSets, realRaid = 0, 0
+    for id, preset in pairs(Cat.PRESETS) do
+        if preset.forever then
+            for mix = 0, 31 do
+                local off = {}
+                for bit, key in ipairs(KEYS) do if math.floor(mix / 2 ^ (bit - 1)) % 2 == 1 then off[key] = true end end
+                for _, all in ipairs({ false, true }) do
+                    local choice = { off = off, all = all, has = None }
+                    local slots = Cat.FillSet(id, choice)
+                    assert(not Twice(slots), id .. " never wears the same ring, trinket or weapon twice, mix " .. mix)
+                    assert(not (slots[16] and Cat.Get(slots[16]).twoHand and slots[17]), id .. " holds nothing beside a two-hander")
+                    for slot, item in pairs(slots) do
+                        assert(Cat.Allowed(Cat.Get(item), choice), id .. " slot " .. slot .. " only from a source left on, mix " .. mix)
+                    end
+                    -- raids off, the rest on: today's set exactly; one source off leaves few holes
+                    if all and mix == 2 then
+                        for slot = 1, 18 do assert(slots[slot] == preset.slots[slot], id .. " without raids is the set we picked, slot " .. slot) end
+                    end
+                    if all and mix == 0 then
+                        local raids = 0
+                        for slot = 1, 18 do if slots[slot] ~= preset.slots[slot] then raids = raids + 1 end end
+                        assert((raids > 0) == (preset.level == 60), id .. ": raid gear at level 60 only")
+                        if raids > 0 then raidSets, realRaid = raidSets + 1, realRaid + raids end
+                    end
+                    if mix == 1 or mix == 2 or mix == 4 or mix == 8 or mix == 16 then
+                        local two = slots[16] and Cat.Get(slots[16]).twoHand
+                        for slot in pairs(preset.slots) do
+                            -- (helms at 20 take Leatherworking or Tailoring, few relics exist, PvP is the only second trinket at 20 and 30)
+                            local known = slot == 18 or (slot == 1 and preset.level == 20) or (off.P and preset.level <= 30 and slot >= 13 and slot <= 14)
+                            assert(slots[slot] or known or (slot == 17 and two), id .. " has a hole in slot " .. slot .. ", mix " .. mix)
+                        end
+                    end
+                end
+            end
+            for _, list in ipairs({ preset.slots, preset.swaps or {}, preset.rare or {} }) do
+                for slot, item in pairs(list) do
+                    assert(not item or slot > 18 or F.GEARWAYS:find("%f[%d]" .. item .. ":"), id .. " slot " .. slot .. ": run tools/fallbackdb.py after changing a set")
+                end
+            end
+            for slot in pairs(preset.rare or {}) do
+                assert(Cat.Ways(Cat.Get(preset.slots[slot])):find("W", 1, true), id .. ": a rare pick stands in for a rare drop, slot " .. slot)
+            end
+        end
+    end
+    assert(raidSets == 56 and realRaid > 56 * 4, "every level 60 set takes raid gear")
+    -- an item with two ways stays while either is on
+    do
+        local both
+        for id, ways in F.GEARWAYS:gmatch("(%d+):(%a+)") do if ways == "DO" and not both then both = Cat.Get(tonumber(id)) end end
+        assert(both and Cat.Allowed(both, { off = { D = true } }) and Cat.Allowed(both, { off = { O = true } })
+            and not Cat.Allowed(both, { off = { D = true, O = true } }), "a dungeon quest and a plain one: either keeps it")
+    end
+    -- crafts: the character's own professions, everyone's, or none
+    do
+        local belt = Cat.Get(18405) -- Belt of the Archmage, Tailoring
+        assert(Cat.CraftSkill(belt) == "Tailoring" and not Cat.Allowed(belt, { has = None })
+            and Cat.Allowed(belt, { has = function(name) return name == "Tailoring" end }) and Cat.Allowed(belt, { all = true })
+            and not Cat.Allowed(belt, { all = true, off = { C = true } }), "a craft follows its profession")
+        -- a raid-material craft needs both
+        local boots = Cat.Get(273907)
+        assert(Cat.Ways(boots) == "X" and Cat.Allowed(boots, { all = true }) and not Cat.Allowed(boots, { all = true, off = { R = true } }),
+            "a craft from raid materials goes with Raiding")
+    end
+
+    -- in the window
+    local oldName, oldClass, oldFaction, oldLevel = UnitName, UnitClass, UnitFactionGroup, UnitLevel
+    for _, box in pairs(R.sources) do Track(box); box.check.GetScript = function() end; Track(box.check) end
+    for _, f in ipairs({ R.prof.note, R.say }) do f.GetScript = function() end; Track(f) end
+    UnitName = function() return "SourceTester" end
+    UnitClass = function() return "Mage", "MAGE" end
+    UnitFactionGroup = function() return "Horde", "Horde" end
+    UnitLevel = function() return 60 end
+    local oldLines, oldLine, oldProfessions = GetNumSkillLines, GetSkillLineInfo, GetProfessions
+    GetProfessions, GetNumSkillLines = nil, function() return 1 end
+    GetSkillLineInfo = function() return "Tailoring", nil, nil, 300 end
+    F.ShowTab("gear")
+    local key = F.MaterialsUI.charKey()
+    local store, me = T.store(), D.characters[key]
+    local oldChar = me
+    D.characters[key] = { name = "SourceTester", class = "MAGE", faction = "Horde", level = 60, skills = { Tailoring = 300 }, skillsChecked = { Tailoring = true } }
+    R.Open()
+    for _, group in ipairs(R.groups) do if group.label == "Fire" then R.PickSet({ group = group }) end end
+    assert(R.id == "mage_fire_60_horde", "a level 60 Mage starts at the level 60 set")
+    for _, k in ipairs(KEYS) do assert(R.sources[k]:IsShown() and R.sources[k].check:IsShown(), k .. " is asked and on") end
+    assert(R.prof:IsShown() and R.prof.check:IsShown() and R.prof.note:GetText() == "Tailoring", "crafts from the professions learned, named")
+    assert(not R.count:GetText():find("changed", 1, true), "nothing changed yet: " .. R.count:GetText())
+    local function Row(slot)
+        for _, row in ipairs(R.itemRows) do if row.item and row.item.id == R.preview.slots[slot] then return row end end
+    end
+    assert(R.preview.slots[1] == 278615 and Row(1).source:GetText():find("^Raid · "), "raid gear, and its line says so")
+    click(R.sources.R)
+    assert(not R.sources.R.check:IsShown() and R.preview.slots[1] == Cat.PRESETS.mage_fire_60_horde.slots[1]
+        and R.count:GetText():find("changed by your choices", 1, true) and Row(1).instead:GetText():find("^Instead of "), "without Raiding, the pre-raid pick")
+    assert(store.sources.off.R and not store.sources.all, "the choice is saved")
+    -- it is still there next time, and at the lower levels, where Raiding isn't asked
+    click(R.backBtn); R.Open()
+    assert(store.sources.off.R, "reopening keeps it")
+    R.PickLevel({ id = "mage_fire_40_horde" })
+    assert(not R.sources.R:IsShown() and R.sources.P:IsShown(), "no Raiding below level 60")
+    click(R.sources.P); click(R.sources.D); click(R.sources.C)
+    assert(not R.prof:IsShown() and not R.prof.note:IsShown(), "its own check goes with Crafting")
+    click(R.sources.O)
+    assert(R.sources.O.check:IsShown() and R.say:IsShown() and R.say:GetText() == "Keep at least one source.", "the last one stays")
+    click(R.sources.D)
+    assert(not R.say:IsShown() and R.sources.D.check:IsShown(), "and the note goes with the next choice")
+    -- Raiding alone, then a lower level: the others come back and it says why
+    R.PickLevel({ id = "mage_fire_60_horde" })
+    click(R.sources.R); click(R.sources.D); click(R.sources.O)
+    assert(R.sources.R.check:IsShown() and not R.sources.O.check:IsShown() and not Twice(R.preview.slots), "raids alone")
+    R.PickLevel({ id = "mage_fire_50_horde" })
+    assert(R.sources.O.check:IsShown() and R.sources.P.check:IsShown() and R.say:GetText():find("level 60", 1, true) and R.preview.slots[1],
+        "a lower level brings the other sources back")
+    -- a set remembers what it was made from, so an update never offers a source turned off
+    click(R.sources.P); click(R.track)
+    local build = store.builds[#store.builds]
+    assert(build.sources and build.sources.off.P and build.sources.off ~= store.sources.off, "the set keeps its own copy")
+    click(R.undo); click(R.backBtn)
+    store.sources = nil
+    local changes = Cat.PRESET_CHANGES
+    Cat.PRESET_CHANGES = { { set = "warrior_fury_30_horde", slot = 11, from = 18585, to = 19513, key = "sourceTest", why = "Test." } }
+    assert(Cat.Ways(Cat.Get(19513)) == "P", "Legionnaire's Band comes from Warsong Gulch")
+    local function Offers(sources) return #F.PresetUpdates({ preset = "warrior_fury_30_horde", slots = { [11] = 18585 }, sources = sources }, key) end
+    assert(Offers({}) == 1 and Offers({ off = { P = true } }) == 0 and Offers({ off = { D = true } }) == 1, "an update from PvP isn't offered with PvP off")
+    assert(Offers(nil) == 1, "a set from before the checks is offered it")
+    store.sources = { off = { P = true } }
+    assert(Offers(nil) == 0 and Offers({}) == 1, "unless its character has turned PvP off since")
+    Cat.PRESET_CHANGES = changes
+    F.ShowTab("tracker")
+    D.characters[key], D.gearPlanner.characters[key] = oldChar, nil
+    UnitName, UnitClass, UnitFactionGroup, UnitLevel = oldName, oldClass, oldFaction, oldLevel
+    GetNumSkillLines, GetSkillLineInfo, GetProfessions = oldLines, oldLine, oldProfessions
+    print("  gear sources: every set and mix refills without doubles, raids at 60, professions, saved choice, updates")
 end
 
 -- The 2026-10-23 layout: slot rows, the sets drawer and its cards, the switcher, the band, stage controls.

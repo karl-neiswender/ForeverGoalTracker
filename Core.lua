@@ -467,6 +467,11 @@ end
 -- scanner only stores what some goal actually cares about.
 -- ------------------------------------------------------------
 local WATCH = { items = {}, quests = {}, taken = {}, factions = {}, skills = {}, names = {}, patterns = {} }
+-- The professions a character can learn as its own, saved at every login whether or not a goal needs one: the Gear
+-- Planner's ready-made sets ask what each character can craft.
+FGT.OWN_PROFESSIONS = { "Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Herbalism", "Leatherworking", "Mining",
+    "Skinning", "Tailoring" }
+for _, name in ipairs(FGT.OWN_PROFESSIONS) do WATCH.skills[name] = true end
 FGT.EMPTY = {}
 
 local function AsList(v)

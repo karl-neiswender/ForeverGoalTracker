@@ -35,6 +35,7 @@ GearData.lua
 GearSources.lua
 GearLinks.lua
 GearBonuses.lua
+GearFallbacks.lua
 GearCatalog.lua
 GearPlanner.lua
 PlannerEffects.lua
