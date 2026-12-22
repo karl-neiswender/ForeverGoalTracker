@@ -152,6 +152,7 @@ for _, s in ipairs(SLOTS) do
         revealedOnly = CLIENT == "forever" or nil })) do
         local why = Blocked(item)
         local mainOk = slot ~= 16 or ((not spec.dagger or item.sub == 215) and not (spec.noDagger and item.sub == 215))
+        if slot == 18 and spec.ranged and item.sub == 216 then mainOk = false end -- a thrown weapon can't fire a Hunter's shots
         if not why and mainOk then
             local rolls = Cat.Bonuses(item)
             if rolls and ROLLS then

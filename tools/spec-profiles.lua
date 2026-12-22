@@ -44,6 +44,10 @@ local AP = { WARRIOR = { 2, 0, 2 }, PALADIN = { 2, 0, 0 }, HUNTER = { 1, 1, 2 },
 --   ranged (physical: the damage comes from the ranged weapon), cat (Cat Form), hands ("two", "dual",
 --   "shield", "single" (a shield or held item, never a second weapon), "any": what the weapon slots hold), dagger (main hand daggers only), noDagger (never one), schools (spell damage
 --   of one school, by code, as a share of the main unit), critBonus (extra damage of a crit, 1 = double),
+--   intAp, spiritMore (talents that make Intellect or Spirit worth more: added at levels 20, 40 and 60),
+--   intApFrom (a level, and what Intellect adds from that level on, for a talent taken late),
+--   hit (tanks: the worth of 1% hit at levels 20, 40 and 60; the threat of Sunder Armor and Shield Slam is flat,
+--   so a miss costs more than attack power shows; estimate),
 --   int / spirit / stamina (sustain, in the unit), mp5 (mana every 5 seconds, when the rule is wrong),
 --   forever / classic (fields that differ on that client),
 --   note (why, for the people reading this).
@@ -51,7 +55,7 @@ P.SPECS = {
     WARRIOR = {
         arms = { role = "physical", hands = "two", stamina = 0.25 },
         fury = { role = "physical", hands = "any", stamina = 0.25, note = "two-handers until dual wield pays at higher levels" },
-        protection = { role = "tank", hands = "shield", noDagger = true, note = "a slower weapon hits harder per swing (Karl, 2026-12-21)" },
+        protection = { role = "tank", hands = "shield", noDagger = true, hit = { 3, 4, 5 }, note = "a slower weapon hits harder per swing (Karl, 2026-12-21)" },
     },
     PALADIN = {
         holy = { role = "heal", hands = "shield", int = 0.6, spirit = 0.2, schools = { L = 0.1 } },
@@ -59,8 +63,10 @@ P.SPECS = {
         retribution = { role = "physical", hands = "two", int = 0.15, spell = 0.25, schools = { L = 0.25 } },
     },
     HUNTER = {
-        beastmastery = { role = "physical", ranged = true, hands = "any", int = 0.12, stamina = 0.2 },
-        marksmanship = { role = "physical", ranged = true, hands = "any", int = 0.12, stamina = 0.2 },
+        beastmastery = { role = "physical", ranged = true, hands = "any", int = 0.12, stamina = 0.2,
+            forever = { intApFrom = { 57, 1 } }, note = "Forever: most take Careful Aim, but only after the Beast Mastery talents (5 ranks by about 57)" },
+        marksmanship = { role = "physical", ranged = true, hands = "any", int = 0.12, stamina = 0.2,
+            forever = { intAp = { 1, 1, 1 } }, note = "Forever: Careful Aim (5 ranks, from level 15) gives 1 attack power per Intellect" },
         survival = { role = "physical", hands = "any", int = 0.1, stamina = 0.25,
             classic = { ranged = true }, note = "melee on Forever, ranged on Classic" },
     },
@@ -70,8 +76,10 @@ P.SPECS = {
         subtlety = { role = "physical", hands = "dual", dagger = true, stamina = 0.2 },
     },
     PRIEST = {
-        discipline = { role = "heal", hands = "any", int = 0.85, spirit = 0.25 },
+        discipline = { role = "heal", hands = "any", int = 0.85, spirit = 0.25,
+            forever = { spiritMore = { 0, 0.35, 0.35 } }, note = "Forever: Meditation (from level 20) keeps half the Spirit regen while casting" },
         holy = { role = "heal", hands = "any", int = 0.75, spirit = 0.25,
+            forever = { spiritMore = { 0, 0.25, 0.45 } }, -- Spiritual Guidance: 0.25 healing per Spirit (from level 30), then Meditation too
             note = "healing, then Intellect, then regen: a dungeon empties mana first (ForeverChanges agrees)" },
         shadow = { role = "spell", hands = "any", schools = { D = 1 }, int = 0.3, spirit = 0.3, stamina = 0.2 },
     },
@@ -134,6 +142,7 @@ function P.Weights(class, specId, level, client)
             w.W, w.w, w.R = 14, spec.hands == "dual" and 7 or (spec.hands == "any" and 6 or 0), 0
         end
         w.i = (spec.int or 0) + (spec.intAp and Along(spec.intAp, level) or 0)
+            + (spec.intApFrom and level >= spec.intApFrom[1] and spec.intApFrom[2] or 0)
         w.m = spec.mp5 or 2 * (spec.int or 0)
         w.p = spec.spirit or 0.05
         w.S = spec.spell or 0
@@ -157,7 +166,7 @@ function P.Weights(class, specId, level, client)
         w.c = base * 0.01 * 0.5
         w.i = (spec.int or 0.5) + w.c / IntPerCrit(level)
         w.m = spec.mp5 or 2.5 * (spec.int or 0.5)
-        w.p, w.t = spec.spirit or 0.3, 0.1
+        w.p, w.t = (spec.spirit or 0.3) + (spec.spiritMore and Along(spec.spiritMore, level) or 0), 0.1
         w.W, w.w, w.R, w.X = 0, 0, 0, 0.002
     else -- tank: Stamina first, then armor, defense, avoidance and threat
         w.t = forever and 1.5 or 1
@@ -165,7 +174,7 @@ function P.Weights(class, specId, level, client)
         w.d = 0.9 -- per defense skill (GearData also counts dodge, parry and block here, 25 per 1%)
         local ap = AP[class]
         w.s, w.a = spec.cat and 0.6 or 0.4, 0.6 + (spec.cat and 0.2 or 0)
-        w.A, w.h = 0.15, 3
+        w.A, w.h = 0.15, spec.hit and Along(spec.hit, level) or 3
         w.c = 1
         w.W = (spec.cat and not spec.weaponless and forever) and 2 or (spec.cat and 0 or 1.5)
         w.w, w.R = 0, 0

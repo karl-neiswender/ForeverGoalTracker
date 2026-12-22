@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Changed the level 20 Marksmanship Hunter ready-made sets to gear with more Intellect, which Careful Aim turns into attack power.
+- Changed the level 20 Beast Mastery Hunter ready-made sets to gear with more Agility and attack power (was Intellect).
+
 ## 2.24.1
 
 - Changed the level 30, 50 and 60 Protection Warrior ready-made sets to a sword or mace (was a dagger).

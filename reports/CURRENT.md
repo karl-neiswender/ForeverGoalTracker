@@ -23,6 +23,13 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Level 20 Hunter sets (2026-12-22, PC, Claude, committed, native review pending)
+
+- Beast Mastery gets Careful Aim only in the 50s: its sets drop the Intellect pieces for Agility and attack power.
+- Marksmanship: Forever's Careful Aim gives 1 attack power per Intellect, so both sides' sets take Trapper's Leather Pants and Boots,
+  Ratchet Wristwraps, Lavishly Jeweled Ring and Impaling Harpoon; Alliance also takes Tunic of Westfall. All have
+  `PRESET_CHANGES` entries. Weights: [spec profiles](Gear-Planner-spec-profiles-2026-12-17.md).
+
 ## Worn gear, logout wipe and tank daggers (2026-12-21, PC, Claude, released in 2.24.1; circlet and logout confirmed in game by Karl, sword swaps not yet)
 
 - Logout: live Forever answers inventory, skill and money questions with nothing at `PLAYER_LOGOUT`, so the last save

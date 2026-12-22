@@ -1576,24 +1576,25 @@ C.PRESETS = {
         swaps = { [1] = false, [5] = 286978, [6] = 9801, [7] = 273289, [10] = 286979 },
         swapBonuses = { [6] = 12735 }, -- of Healing
     },
-    -- Hunters (Karl approved the three lists 2026-12-17): Marksmanship for Agility and attack power, Beast Mastery
-    -- gives up the attack power for Intellect, Survival takes Stamina and Strength and two weapons (Wingblade is
+    -- Hunters (Karl approved the three lists 2026-12-17): Marksmanship for Agility and attack power (and, since
+    -- 2026-12-22, Intellect: Careful Aim makes each point 1 attack power), Beast Mastery the same without the
+    -- Intellect (it gets Careful Aim in the 50s; Karl, 2026-12-22), Survival takes Stamina and Strength and two weapons (Wingblade is
     -- main hand only). Venomstrike is picked by item level: the database has no weapon damage.
     hunter_marksmanship_20_horde = {
         class = "HUNTER", faction = "Horde", forever = true, spec = "Marksmanship", level = 20, name = "Marksmanship Hunter, level 20",
         specId = "marksmanship",
-        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 10403, [7] = 10410, [8] = 10411,
-            [9] = 4794, [10] = 10413, [11] = 285330, [12] = 20429, [13] = 21566, [14] = 21568, [15] = 6449,
-            [16] = 250603, [18] = 6469 },
-        swaps = { [1] = false, [5] = 271212 },
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 10403, [7] = 252501, [8] = 252440,
+            [9] = 274742, [10] = 10413, [11] = 285330, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 6449,
+            [16] = 5200, [18] = 6469 },
+        swaps = { [1] = false, [5] = 271212, [7] = 10410, [8] = 10411 },
     },
     hunter_beastmastery_20_horde = {
         class = "HUNTER", faction = "Horde", forever = true, spec = "Beast Mastery", level = 20, name = "Beast Mastery Hunter, level 20",
         specId = "beastmastery",
-        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 6468, [7] = 252501, [8] = 252440,
-            [9] = 274742, [10] = 252495, [11] = 285330, [12] = 1156, [13] = 21566, [14] = 21568, [15] = 5193,
-            [16] = 5200, [18] = 6469 },
-        swaps = { [1] = false, [5] = 271212, [7] = 10410, [8] = 10411, [10] = 7285 },
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252491, [6] = 10403, [7] = 10410, [8] = 10411,
+            [9] = 4794, [10] = 10413, [11] = 285330, [12] = 20429, [13] = 21566, [14] = 21568, [15] = 6449,
+            [16] = 250603, [18] = 6469 },
+        swaps = { [1] = false, [5] = 271212 },
     },
     hunter_survival_20_horde = {
         class = "HUNTER", faction = "Horde", forever = true, spec = "Survival", level = 20, name = "Survival Hunter, level 20",
@@ -3632,6 +3633,41 @@ C.PRESET_CHANGES = {
     { set = "warrior_protection_50_alliance", slot = 16, from = 279474, to = 1721, why = "A slower weapon hits harder per swing than a dagger." },
     { set = "warrior_protection_60_horde", slot = 16, from = 18372, to = 18376, why = "A slower weapon hits harder per swing than a dagger." },
     { set = "warrior_protection_60_alliance", slot = 16, from = 18372, to = 18376, why = "A slower weapon hits harder per swing than a dagger." },
+    -- Careful Aim: 1 attack power per Intellect (Karl, 2026-12-22). Two chest lines: with Leatherworking and without
+    { set = "hunter_marksmanship_20_horde", slot = 7, from = 10410, to = 252501, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_horde", slot = 8, from = 10411, to = 252440, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_horde", slot = 9, from = 4794, to = 274742, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_horde", slot = 12, from = 20429, to = 1156, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_horde", slot = 16, from = 250603, to = 5200, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 7, from = 10410, to = 252501, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 8, from = 10411, to = 252440, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 9, from = 4794, to = 274742, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 12, from = 20439, to = 1156, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 16, from = 250603, to = 5200, why = "Careful Aim turns Intellect into attack power." },
+    { set = "hunter_marksmanship_20_alliance", slot = 5, from = 252491, to = 2041, why = "More Agility, and an Alliance quest gives it." },
+    { set = "hunter_marksmanship_20_alliance", slot = 5, from = 271212, to = 2041, why = "More Agility, and an Alliance quest gives it." },
+    -- Beast Mastery reaches Careful Aim in the 50s: at 20, Agility and attack power over Intellect. Two lines for a slot
+    -- the set used to swap: with Leatherworking and without
+    { set = "hunter_beastmastery_20_horde", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "hunter_beastmastery_20_horde", slot = 7, from = 252501, to = 10410, why = "Same Agility, and no Leatherworking needed." },
+    { set = "hunter_beastmastery_20_horde", slot = 8, from = 252440, to = 10411, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 9, from = 274742, to = 4794, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 10, from = 252495, to = 10413, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 10, from = 7285, to = 10413, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 12, from = 1156, to = 20429, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 15, from = 5193, to = 6449, why = "More Agility." },
+    { set = "hunter_beastmastery_20_horde", slot = 16, from = 5200, to = 250603, why = "Agility and attack power over Intellect." },
+    { set = "hunter_beastmastery_20_alliance", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "hunter_beastmastery_20_alliance", slot = 7, from = 252501, to = 10410, why = "Same Agility, and no Leatherworking needed." },
+    { set = "hunter_beastmastery_20_alliance", slot = 8, from = 252440, to = 10411, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 9, from = 274742, to = 4794, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 10, from = 252495, to = 10413, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 10, from = 7285, to = 10413, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 12, from = 1156, to = 20439, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 15, from = 5193, to = 6449, why = "More Agility." },
+    { set = "hunter_beastmastery_20_alliance", slot = 16, from = 5200, to = 250603, why = "Agility and attack power over Intellect." },
+    { set = "hunter_beastmastery_20_alliance", slot = 5, from = 252491, to = 2041, why = "More Agility, and an Alliance quest gives it." },
+    { set = "hunter_beastmastery_20_alliance", slot = 5, from = 271212, to = 2041, why = "More Agility, and an Alliance quest gives it." },
 }
 for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. change.slot .. ":" .. change.to end
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
@@ -3650,6 +3686,8 @@ local OTHER_SIDE_SLOTS = {
     mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 } },
     mage_frost_20_alliance = { [9] = { 9793, 12758 } },
     hunter_survival_20_alliance = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
+    hunter_beastmastery_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
+    hunter_marksmanship_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
     priest_shadow_20_alliance = { [12] = 1449 }, -- Minor Channeling Ring for Black Pearl Ring
     warlock_destruction_20_alliance = { [12] = 1449 }, -- and for Skull Ring, a Horde quest
     warrior_arms_20_alliance = { [16] = 7230 }, -- Smite's Mighty Hammer for Forsaken Greataxe
@@ -3664,7 +3702,8 @@ local OTHER_SIDE_SLOTS = {
 local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 } },
     -- the Horde's fire totem quest has no Alliance twin: the totem waits for Enchanting
     shaman_elemental_30_alliance = { [18] = { false } }, shaman_enhancement_30_alliance = { [18] = { false } },
-    shaman_restoration_30_alliance = { [18] = { false } } }
+    shaman_restoration_30_alliance = { [18] = { false } },
+    hunter_beastmastery_20_alliance = { [5] = {} }, hunter_marksmanship_20_alliance = { [5] = {} } } -- the tunic needs no profession, so no swap
 do
     local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
     local made = {}

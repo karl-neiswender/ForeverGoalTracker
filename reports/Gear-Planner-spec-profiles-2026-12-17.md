@@ -65,3 +65,21 @@ so ready-made sets per level band can be drafted from rules instead of rechecked
 - Classic data gives some caster weapons attack power (The End of Dreams A305), which skews Classic melee
   ranking; check the GearData attack power source before using Classic rankings.
 - Weights are estimates; check a few against in-game tooltips/damage before trusting small gaps.
+
+## Weights reviewed against GearQuest Forever (2026-12-22)
+
+- Compared per spec with GearQuest Forever 1.5.4's scoring table. Its numbers were a prompt to check ours, not copied.
+- Marksmanship, Forever: Careful Aim gives attack power equal to 100% of Intellect at 5 ranks (from level 15), so
+  1 Intellect adds 1 attack power (0.12 before, 1.12 now). Assumes the talent is full by level 20.
+- Holy and Discipline Priest, Forever: Meditation keeps 50% of mana regeneration while casting (Discipline, from level
+  20); Spiritual Guidance adds 25% of Spirit as healing (Holy, from level 30). Spirit was 0.25 at every level; now
+  Holy 0.25, 0.5, 0.7 and Discipline 0.25, 0.6, 0.6 at levels 20, 40, 60. The talent amounts are in the client tables;
+  the weights are estimates, kept below Intellect.
+- Protection Warrior: 1% hit is 3, 4, 5 at levels 20, 40, 60 (3 before). Flat threat is lost on a miss. Estimate.
+- Classic Era weights change only for that Protection Warrior hit value.
+- rank-gear.py no longer offers thrown weapons to ranged Hunters (Sharpened Cutlery had topped the ranged slot).
+- Beast Mastery, Forever: 67% of Beast Mastery builds take Careful Aim (talentsforever.com), but a leveling build gets it
+  at 53 to 57, so Intellect adds attack power from level 57 only (1.12), and stays 0.12 before.
+- Level 20 Beast Mastery sets reworked from Intellect to Agility and attack power.
+- Level 20 Marksmanship sets reworked for Intellect: 98% of the best set on both sides (95% before, Horde). Venomstrike
+  stays: Ranger Bow scores 8 points more, but it is a rare world drop and the poison is not scored.
