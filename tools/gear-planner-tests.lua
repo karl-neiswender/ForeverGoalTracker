@@ -2509,6 +2509,36 @@ do
     print("  ready-made sets: preview saves nothing, level and spec choice, professions, track, undo, existing copy")
 end
 
+-- An item the server sends over and over redraws the character once, not in a loop.
+for _, case in ipairs({ { F.GearPlanner, T.model, "planner" }, { F.ViewSet, F.ViewSet.model, "View Set" } }) do
+    local frame, model, label = case[1], case[2], case[3]
+    local paints, items, oldUndress, oldShown, oldBuild = 0, {}, model.Undress, frame.IsShown, F.ViewSet.build
+    local store, count
+    frame.IsShown = function() return true end
+    if label == "planner" then
+        F.ShowTab("gear"); store = T.store(); count = #store.builds
+        T.new(); text(T.name, "Arrivals")
+        assert(#store.builds == count + 1)
+        local set = store.builds[#store.builds]
+        set.slots[1], set.slots[5] = 15062, 1934
+        items = { 15062, 1934 }
+    else
+        F.ViewSet.build, F.ViewSet.who = { slots = { [1] = 15062, [5] = 1934 } }, F.ViewSet.who or {}
+        items = { 15062, 1934 }
+    end
+    model.Undress = function() paints = paints + 1 end
+    frame.itemsArrived, frame.arrived = {}, {}
+    local arrive = frame:GetScript("OnEvent")
+    for _ = 1, 50 do arrive(frame, "GET_ITEM_INFO_RECEIVED", items[1], true) end
+    assert(paints == 1, label .. ": the same item again and again redraws once, got " .. paints)
+    arrive(frame, "GET_ITEM_INFO_RECEIVED", items[2], true)
+    assert(paints == 2, label .. ": another item still redraws")
+    arrive(frame, "GET_ITEM_INFO_RECEIVED", items[2], false); arrive(frame, "GET_ITEM_INFO_RECEIVED", 99, true)
+    assert(paints == 2, label .. ": a failed or unworn item doesn't")
+    model.Undress, frame.IsShown, F.ViewSet.build = oldUndress, oldShown, oldBuild
+    if label == "planner" then table.remove(store.builds); store.selected = nil; F.ShowTab("tracker") end
+end
+
 -- Gear sources (Karl, 2026-12-22): untick a source and a ready-made set refills with the next best item.
 if F.isForever then
     local Cat, D, R = F.GearCatalog, ForeverGoalTrackerDB, T.ready

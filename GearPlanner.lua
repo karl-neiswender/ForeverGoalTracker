@@ -1141,14 +1141,17 @@ local function BindSheath()
         if key then pcall(SetOverrideBindingClick, P, true, key, "FGTGearPlannerSheath", "LeftButton") end
     end
 end
-P:HookScript("OnShow", function() P:RegisterEvent("GET_ITEM_INFO_RECEIVED"); P:RegisterEvent("UPDATE_BINDINGS"); BindSheath() end)
+P:HookScript("OnShow", function() P.itemsArrived = {}; P:RegisterEvent("GET_ITEM_INFO_RECEIVED"); P:RegisterEvent("UPDATE_BINDINGS"); BindSheath() end)
 P:HookScript("OnHide", function() P:UnregisterEvent("GET_ITEM_INFO_RECEIVED"); P:UnregisterEvent("UPDATE_BINDINGS"); BindSheath() end)
 P:SetScript("OnEvent", function(_, event, itemId, ok)
     if event == "UPDATE_BINDINGS" then BindSheath(); return end
     if ok == false or not P:IsShown() or not selected or P.itemRefreshPending then return end
+    -- once per item while open: painting asks for items again, so an item sent over and over must not repaint each time
+    P.itemsArrived = P.itemsArrived or {}
+    if P.itemsArrived[itemId] then return end
     for _, id in pairs(selected.slots) do
         if id == itemId then
-            P.itemRefreshPending = true
+            P.itemRefreshPending, P.itemsArrived[itemId] = true, true
             C_Timer.After(0.1, function()
                 P.itemRefreshPending = nil
                 if P:IsShown() then Dress(false) end

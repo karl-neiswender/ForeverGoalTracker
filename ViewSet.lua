@@ -208,18 +208,20 @@ end
 V.PaintGear = PaintGear
 model:SetScript("OnModelLoaded", function() PaintGear(); Layout(); model:SetFacing(V.facing or 0) end)
 
--- Items the client had not loaded arrive later: repaint once for a burst of them.
+-- Items the client had not loaded arrive later: repaint once for a burst of them, and once per item while open
+-- (painting asks for items again, so an item sent over and over must not repaint each time).
+V.arrived = {}
 V:SetScript("OnEvent", function(_, _, itemId, ok)
-    if ok == false or not V.build or V.pending then return end
+    if ok == false or not V.build or V.pending or V.arrived[itemId] then return end
     for _, id in pairs(V.build.slots) do
         if id == itemId then
-            V.pending = true
+            V.pending, V.arrived[itemId] = true, true
             C_Timer.After(0.1, function() V.pending = nil; if V:IsShown() then PaintGear() end end)
             return
         end
     end
 end)
-V:SetScript("OnShow", function() V:RegisterEvent("GET_ITEM_INFO_RECEIVED") end)
+V:SetScript("OnShow", function() V.arrived = {}; V:RegisterEvent("GET_ITEM_INFO_RECEIVED") end)
 V:SetScript("OnHide", function()
     V:UnregisterEvent("GET_ITEM_INFO_RECEIVED"); model:SetScript("OnUpdate", nil); V.camera:SetScript("OnUpdate", nil)
 end)
