@@ -8573,6 +8573,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 21312|Q|Timbermaw Ally|Felwood|
 274653|B|Hydromancer Velratha|Zul'Farrak|
 14446|N|Celebras the Cursed|Maraudon|beta
+274659|N|Sandarr Dunereaver|Zul'Farrak|beta
 14276|N|Deep Borer|Maraudon|beta
 8114|N|Stone Steward|Uldaman|beta
 10706|Q|Doling Justice|Feralas|
@@ -9304,6 +9305,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 20255|Q|The Azure Key||
 14662|N|Thunderhead Skystormer or Subterranean Diemetradon|Azshara or Maraudon|beta
 17748|B|Razorlash|Maraudon|
+10058|N|Sewer Beast|Stormwind City|beta
 14794|N|Landslide|Maraudon|beta
 10131|N|Atal'ai Deathwalker or Anvilrage Guardsman|Sunken Temple or Blackrock Depths|beta
 281259|Q|Memories of Rockard|Blasted Lands|
@@ -9593,6 +9595,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 10213|N|Risen Bonewarder or Rage Talon Dragonspawn|Scholomance or Blackrock Spire|beta
 14457|N|Wildspawn Trickster|Dire Maul|beta
 8302|N|Splintered Skeleton or Thuzadin Shadowcaster|Scholomance or Stratholme|beta
+15668|N|Ravasaur Stalker||beta
 18700|N|Risen Guard|Scholomance|beta
 10223|N|Rookery Hatcher or Spirestone Warlord|Blackrock Spire|beta
 277222|Q|Wrap Return|Mount Hyjal|
@@ -9658,6 +9661,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14439|N|Defias Bounty Hunter or Subterranean Diemetradon|Alcaz Prison or Maraudon|beta
 11469|Q|The Captain's Chest|Stranglethorn Vale|
 279860|Q|Tome of Twilight|Krol'dok Stronghold|
+14268|N|Witch Doctor Zum'rah|Zul'Farrak|beta
 8118|N|Stone Keeper|Uldaman|beta
 14914|N|Zul'Farrak Dead Hero|Zul'Farrak|beta
 15380|N|Sandfury Shadowhunter|Zul'Farrak|beta
@@ -10669,6 +10673,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 21404|Q|Dagger of Veiled Shadows|Ahn'Qiraj|
 278227|B|Old Gloomlurker|Hyjal Summit|
 21416|Q|Kris of Unspoken Names|Ahn'Qiraj|
+276786|Q|The Darkened Glaive|The Barrow Deeps|
 278218|B|Time-Lost Battalion|Hyjal Summit|
 21401|Q|Scythe of the Unseen Path|Ahn'Qiraj|
 21392|Q|Sickle of Unyielding Strength|Ahn'Qiraj|
@@ -10951,6 +10956,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14973|N|Mana Remnant|Dire Maul|beta
 276456|B|Black Guard Swordsmith|Stratholme|undead side
 275649|Q|A Thorny Solution|Mount Hyjal|
+10365|N|Ramstein the Gorger|Stratholme|beta
 18535|Q|Shards of the Felvine|Moonglade|
 281637|Q|Greater Friend of the Library|Special|
 274418|V|Dala Fairmaw|Mount Hyjal|
@@ -11210,6 +11216,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12608|B|Spirestone Butcher|Lower Blackrock Spire|
 11812|B|Ambassador Flamelash|Blackrock Depths|
 14331|N|several creatures|Dire Maul or Blackmaw Hold|beta
+17061|N|Rockwing Screecher|Stratholme|beta
 13007|N|Onyxia or Plagued Hatchling|Onyxia's Lair or Scholomance|beta
 10148|N|several creatures|Mount Hyjal or Scholomance|beta
 12110|Q|The Rise of the Machines|Blackrock Depths|
@@ -11282,6 +11289,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 271922|V|Bryanna Embreeze|The Barrens|
 9703|Q|Identifying the Brood|Dustwallow Marsh|
 9660|Q|Gordunni Cobalt|Feralas|
+9919|N|Twilight Firecaller|Riverglades|beta
 6424|N|Twilight Corrupter|Riverglades|beta
 6789|Q|Khan Hratha|Desolace|
 6832|Q|Nothing But The Truth|Duskwood|
@@ -11872,6 +11880,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15824|Q|Put Her Down;The Pack Mistress|Blackrock Spire|
 10102|N|Thuzadin Acolyte or Rage Talon Dragonspawn|Stratholme or Blackrock Spire|beta
 280057|B|Impaan the Imprisoner|Blackmaw Hold|
+10178|N|Frenzied Plaguehound|Eastern Plaguelands|beta
 8252|N|several creatures||beta
 276745|B|Blazeroar|Alcaz Prison|
 10065|N|Scarlet Praetorian or Scarshield Legionnaire|Eastern Plaguelands or Blackrock Spire|beta
@@ -12832,6 +12841,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 251397|N|Southsea Pirate|Tanaris|beta
 251398|N|Scarlet Commander Mograine|Scarlet Monastery|beta
 251399|N|Theka the Martyr|Zul'Farrak|beta
+251400|N|Theka the Martyr|Zul'Farrak|beta
 251403|N|several creatures|Blackrock Depths or Maraudon|beta
 251404|N|several creatures|Maraudon|beta
 251405|N|several creatures|Maraudon or Zul'Farrak|beta
@@ -13001,6 +13011,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 252923|V|Pawani|The Barrens|
 252924|V|Pawani|The Barrens|
 252925|V|Pawani|The Barrens|
+252926|N|Jaedenar Adept|Felwood|beta
 252929|N|Blood Elf Surveyor|Azshara|beta
 252930|N|Skeletal Sorcerer|Western Plaguelands|beta
 252933|Q|Leather for Inclement Weather|Mount Hyjal|

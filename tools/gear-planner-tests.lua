@@ -744,8 +744,8 @@ end
 local helm = Cat.Get(16465)
 if F.isForever then
     -- raid drops the Forever site lists with no zone (BOSS_PLACE, 2026-12-15) name their raid and its pin
-    for raid, ids in pairs({ ["dungeon:barrow_deeps"] = { 278607, 278616, 278658, 278914, 278929, 278931, 278938, 278958, 278963, 278916, 278941 },
-        ["dungeon:hyjal_summit"] = { 278263, 278474, 279515, 279518, 280210, 291869, 278478, 278411 }, ["dungeon:zf"] = { 274660 }, ["dungeon:kroldok"] = { 287013 },
+    for raid, ids in pairs({ ["dungeon:barrow_deeps"] = { 278607, 278616, 278658, 278914, 278929, 278931, 278938, 278958, 278963, 278916, 278941, 279503 },
+        ["dungeon:hyjal_summit"] = { 278263, 278474, 279515, 279518, 280210, 291869, 278478, 278411, 278476 }, ["dungeon:zf"] = { 274660 }, ["dungeon:kroldok"] = { 287013 },
         ["dungeon:alcaz"] = { 287020 }, ["dungeon:stock"] = { 274092 } }) do
         for _, id in ipairs(ids) do
             local source = Cat.Source(Cat.Get(id))

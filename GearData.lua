@@ -326,6 +326,7 @@ FGT.GEARDB = {
 20623|4|72|60|0|402|133119|0|0||0|Circlet of Restless Dreams||a21,t38|1
 20628|4|72|60|0|402|133145|0|0||0|Deviate Growth Cap||t16,i14,H64,c1,m8|1
 21460|4|72|60|0|404|133077|0|0||0|Helm of Domination||a11,s21,t28,d32|1
+278972|4|72|60|0|402|133126|2|0||0|Hood of Fractured Halls||a20,s22,t17,i11,h2|1
 19875|3|71|60|0|403|133141|0|0||0|Bloodstained Coif||t14,i14,A28,c2|1
 23251|3|71|60|4|403|133071|1|543|H|1|Champion's Chain Helm|Requires PvP rank 10|a18,t14,i9,c2|1
 23253|3|71|60|1024|402|133077|1|539|H|1|Champion's Dragonhide Headguard|Requires PvP rank 10|a12,s16,t16,i16,p8,S18,H18|1
@@ -1367,8 +1368,10 @@ FGT.GEARDB = {
 278394|4|72|60|0|404|135046|2|0||0|Drake Root Pauldrons||a16,s19,t16|1
 278441|4|72|60|0|401|135049|2|0||0|Dreamless Sky Epaulets||t11,i19,S21,H21,h1|1
 278481|4|72|60|0|403|133827|2|0||0|Final Bloom Spaulders||i20,S18,H55,m4|1
+278922|4|72|60|0|401|135040|2|0||0|Legion Commander Mantle||t15,i19,S16,H48|1
 279482|4|72|60|0|402|135035|2|0||0|Mantle of Malignant Ascension||t12,i16,S27,H27,c1|1
 21453|4|72|60|0|404|135059|0|0||0|Mantle of the Horusath||s12,t19,i20,S14,H14|1
+278915|4|72|60|0|404|135058|2|0||0|Pauldrons of Shattered Summits||s23,h1,c1|1
 278613|4|72|60|0|404|135051|2|0||0|Pit Lord Pauldrons||s22,t16,d8|1
 21454|4|72|60|0|403|135049|0|0||0|Runic Stone Shoulders||s12,t19,i20,S14,H14|1
 278925|4|72|60|0|403|135096|2|0||0|Skullforged Pauldrons||a22,t11,i20|1
@@ -2149,6 +2152,7 @@ FGT.GEARDB = {
 16577|4|74|60|64|403|132633|1|386|H|1|Warlord's Mail Armor|Requires PvP rank 13|s9,t35,i20,S9,H9,c2|1
 16541|4|74|60|1|404|132751|1|383|H|1|Warlord's Plate Armor|Requires PvP rank 13|a14,s16,t33,c1|1
 21814|4|73|60|0|404|132737|0|0||0|Breastplate of Annihilation||s37,t13,h1,c1|1
+278608|4|72|60|0|402|132720|2|0||0|Demonhide Harness||t23,i13,p20,S15,H44,c1|1
 278956|4|72|60|0|404|132743|2|0||0|Doomseer Breastplate||t13,p29,S20,H59,c1|1
 278429|4|72|60|0|402|132721|2|0||0|Dreambound Husk||a13,s33,t21,d12|1
 280988|4|72|60|1024|402|7699563|2|2113||0|Grovekeeper Armor||a13,s18,t29,d8|1
@@ -2916,8 +2920,11 @@ FGT.GEARDB = {
 21692|4|75|60|0|404|132507|0|0||0|Triad Girdle||a19,s26,t17|1
 279497|4|75|60|0|403|132513|2|0||0|Warbelt of the Wildlord||s26,t18,i12,S9,H9,h1|1
 278951|4|72|60|0|403|132505|2|0||0|Darklash Girdle||a22,t15,i15,c1|1
+278986|4|72|60|0|401|132518|2|0||0|Defiance Waistcord||t11,i12,p19,S11,H33,c1|1
+278926|4|72|60|0|404|132490|2|0||0|Fallen World Girdle||t22,S9,H9,d9|1
 21463|4|72|60|0|403|132507|0|0||0|Ossirian's Binding||a20,t19,i10,h1,c1|1
 278944|4|72|60|0|404|132523|2|0||0|Waistguard of the Inexorable||s19,t17|1
+278989|4|72|60|0|404|236902|2|0||0|Worldbreaker Belt||s27,t8,i8,S13,H13,c1|1
 20625|4|71|60|0|401|132504|0|0||0|Belt of the Dark Bog||t16,i8,S14,H14|1
 21500|3|71|60|0|401|132494|0|0||0|Belt of the Inquisition||t14,i15,H24,m4|1
 21503|3|71|60|0|404|132502|0|0||0|Belt of the Sand Reaver||s17,t18,d5|1
@@ -4688,6 +4695,7 @@ FGT.GEARDB = {
 20619|4|72|60|0|404|132585|0|0||0|Acid Inscribed Greaves||s8,t19,d6|1
 278444|4|72|60|0|403|132546|2|0||0|Boots of Emerald Lightning||a22,t11,i19,h1|1
 20634|4|72|60|0|402|132542|0|0||0|Boots of Fright||t11,i12,p10,S34,H34|1
+278974|4|72|60|0|404|132582|2|0||0|Dreadbound Sabatons||t15,S34,H34,d7|1
 278976|4|72|60|0|401|132558|2|0||0|Footpads of Final Judgment||t8,i19,S21,H21|1
 20629|4|72|60|0|403|132551|0|0||0|Malignant Footguards||s10,t12,i14,p11,S27,H27|1
 19892|3|71|60|0|402|132556|0|0||0|Animist's Boots||t9,i14,p14,H29|1
@@ -5613,6 +5621,7 @@ FGT.GEARDB = {
 16934|4|76|60|256|401|132606|0|212||0|Nemesis Bracers||t21,i11,p6,S15,H15|1
 16918|4|76|60|128|401|132608|0|210||0|Netherwind Bindings||t9,i15,p8,S19,H19,m4|1
 16904|4|76|60|1024|402|132602|0|214||0|Stormrage Bracers||t11,i15,p12,H33|1
+278685|4|75|60|0|404|132616|2|0||0|Armplates of Dominion||s23,t10|1
 279047|4|75|60|0|401|7583597|2|0||0|Black Court Bindings||t10,F33,h1|1
 19374|4|75|60|0|401|132606|0|0||0|Bracers of Arcane Accuracy||t9,i12,S21,H21,h1|1
 278507|4|75|60|0|404|132614|2|0||0|Dream Prison Shackles||t17,S20,H20,h1,d5|1
@@ -5626,6 +5635,7 @@ FGT.GEARDB = {
 21457|4|72|60|0|404|132618|0|0||0|Bracers of Brutality||a12,s21,t9|1
 278978|4|72|60|0|403|132609|2|0||0|Bracers of Unending Watch||t12,i10,S10,H29|1
 280208|4|72|60|0|401|7672593|2|0||0|Bracers of the Unmade King||t13,i12,S18,H18|1
+278948|4|72|60|0|402|132600|2|0||0|Destructive Bindings||a11,s12,t11,h1|1
 278977|4|72|60|0|402|7699543|2|0||0|Nightwarden Bindings||a19,t10,h2|1
 21464|4|72|60|0|401|132606|0|0||0|Shackles of the Unscarred||t9,i12,S21,H21|1
 278473|4|72|60|0|403|7699434|2|0||0|Sky-Shorn Bracers||a15,t5,i13|1
@@ -6366,6 +6376,7 @@ FGT.GEARDB = {
 21462|4|72|60|0|401|132953|0|0||0|Gloves of Dark Wisdom||t19,i20,H35,m5|1
 20618|4|72|60|0|401|132951|0|0||0|Gloves of Delusional Power||t14,i16,S27,H27,m5|1
 280209|4|72|60|0|402|132959|2|0||0|Gloves of Stolen Divinity||a22,s13,t12,c1|1
+278923|4|72|60|0|401|132958|2|0||0|Grips of Tortured Worlds||t15,i23,S11,H33,c1|1
 278988|4|72|60|0|403|7731375|2|0||0|Legionmaster's Handgrips||t12,S23,H23,h1,c1|1
 278924|4|72|60|0|402|132942|2|0||0|Mooncrusher Handguards||s17,t22,d8|1
 19869|3|71|60|0|402|132960|0|0||0|Blooddrenched Grips||t16,A34,c1|1
@@ -7770,6 +7781,8 @@ FGT.GEARDB = {
 17082|4|74|60|0|400|134337|0|241||1|Shard of the Flame|||1
 21488|3|73|60|0|400|133571|1|0||1|Fetish of Chitinous Spikes|||1
 278476|4|72|60|0|400|134217|2|241||0|Bark of the Scale|||1
+278990|4|72|60|0|400|237378|2|0||0|Left Tusk of Umbrinoth||h1|1
+280573|4|72|60|0|400|134229|2|0||0|Right Tusk of Umbrinoth|||1
 291869|4|72|60|0|400|666950|2|0||0|Wild God's Blessing|||1
 278487|4|72|60|0|400|1045105|2|0||0|Wild God's Favor|||1
 20636|4|71|60|0|400|134134|1|0||1|Hibernation Crystal|||1

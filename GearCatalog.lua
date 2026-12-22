@@ -975,6 +975,11 @@ BOSS_PLACE["Mave Whisperwind"] = "Hyjal Summit"
 BOSS_PLACE["Darlissa"] = "The Barrow Deeps"
 BOSS_PLACE["Del'lynar's Effects"] = "The Barrow Deeps"
 BOSS_PLACE["Legashi Slayer"] = "Blackmaw Hold"
+-- Placed by hand (2026-12-22): two raid chests the Forever site gives no zone. Dreambound Cache is the
+-- loot chest of Nythus the Dreambound (warcraft.wiki.gg). Cache of the Warden holds Talons of the Iron
+-- Raven, which wowtbc.gg's and Method's loot tables list under Sonya Darkhallow in the Barrow Deeps.
+BOSS_PLACE["Dreambound Cache"] = "Hyjal Summit"
+BOSS_PLACE["Cache of the Warden"] = "The Barrow Deeps"
 -- Placed by hand (2026-12-16) where GearSources.lua already puts them, so their drops get the
 -- dungeon's map pin. Keys match the drop text exactly, "or" pairs included.
 BOSS_PLACE["Sandarr Dunereaver"] = "Zul'Farrak"
