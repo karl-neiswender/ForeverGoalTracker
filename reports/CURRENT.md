@@ -26,6 +26,7 @@ do not accumulate history here.
 ## Level 20 Hunter sets (2026-12-22, PC, Claude, committed, native review pending)
 
 - Beast Mastery gets Careful Aim only in the 50s: its sets drop the Intellect pieces for Agility and attack power.
+- Survival: chest, belt, boots, second ring and bow changed for melee stats.
 - Marksmanship: Forever's Careful Aim gives 1 attack power per Intellect, so both sides' sets take Trapper's Leather Pants and Boots,
   Ratchet Wristwraps, Lavishly Jeweled Ring and Impaling Harpoon; Alliance also takes Tunic of Westfall. All have
   `PRESET_CHANGES` entries. Weights: [spec profiles](Gear-Planner-spec-profiles-2026-12-17.md).

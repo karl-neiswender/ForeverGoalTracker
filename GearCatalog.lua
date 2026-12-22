@@ -1599,10 +1599,10 @@ C.PRESETS = {
     hunter_survival_20_horde = {
         class = "HUNTER", faction = "Horde", forever = true, spec = "Survival", level = 20, name = "Survival Hunter, level 20",
         specId = "survival",
-        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 10399, [6] = 6468, [7] = 252500, [8] = 10411,
-            [9] = 4794, [10] = 10413, [11] = 20429, [12] = 284715, [13] = 21566, [14] = 21568, [15] = 5193,
-            [16] = 6504, [17] = 5191, [18] = 6469 },
-        swaps = { [1] = false, [7] = 10410 },
+        slots = { [1] = 252504, [2] = 20442, [3] = 5404, [5] = 252490, [6] = 10403, [7] = 252500, [8] = 252439,
+            [9] = 4794, [10] = 10413, [11] = 20429, [12] = 285330, [13] = 21566, [14] = 21568, [15] = 5193,
+            [16] = 6504, [17] = 5191, [18] = 20437 },
+        swaps = { [1] = false, [5] = 10399, [7] = 10410, [8] = 10411 },
     },
     -- Mages (Karl approved the three lists 2026-12-17): Tailoring's own set of clothes for each school (Flame is
     -- fire, Silky frost, Pearly arcane), the rest shared. Fire and Arcane hold Crescent Staff: on Forever the
@@ -3668,6 +3668,17 @@ C.PRESET_CHANGES = {
     { set = "hunter_beastmastery_20_alliance", slot = 16, from = 5200, to = 250603, why = "Agility and attack power over Intellect." },
     { set = "hunter_beastmastery_20_alliance", slot = 5, from = 252491, to = 2041, why = "More Agility, and an Alliance quest gives it." },
     { set = "hunter_beastmastery_20_alliance", slot = 5, from = 271212, to = 2041, why = "More Agility, and an Alliance quest gives it." },
+    -- Survival: Agility, Strength and attack power for melee (Karl, 2026-12-22)
+    { set = "hunter_survival_20_horde", slot = 5, from = 10399, to = 252490, why = "More Agility and Strength." },
+    { set = "hunter_survival_20_horde", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "hunter_survival_20_horde", slot = 8, from = 10411, to = 252439, why = "More Strength." },
+    { set = "hunter_survival_20_horde", slot = 12, from = 284715, to = 285330, why = "Agility over Stamina." },
+    { set = "hunter_survival_20_horde", slot = 18, from = 6469, to = 20437, why = "Survival fights in melee: this bow adds Agility and Stamina." },
+    { set = "hunter_survival_20_alliance", slot = 5, from = 10399, to = 2041, why = "More Agility, and an Alliance quest gives it." },
+    { set = "hunter_survival_20_alliance", slot = 6, from = 6468, to = 10403, why = "More attack power." },
+    { set = "hunter_survival_20_alliance", slot = 8, from = 10411, to = 252439, why = "More Strength." },
+    { set = "hunter_survival_20_alliance", slot = 12, from = 284715, to = 285330, why = "Agility over Stamina." },
+    { set = "hunter_survival_20_alliance", slot = 18, from = 6469, to = 20438, why = "Survival fights in melee: this bow adds Agility and Stamina." },
 }
 for _, change in ipairs(C.PRESET_CHANGES) do change.key = change.set .. ":" .. change.slot .. ":" .. change.to end
 -- Each set on the other side too: Forever has Dwarf Shamans and Undead Paladins, so every class plays
@@ -3685,7 +3696,7 @@ local OTHER_SIDE_SLOTS = {
     mage_arcane_20_alliance = { [16] = 2271, [9] = { 9793, 12756 } }, -- and Ivycloth Bracelets for Tabitha's Cuffs
     mage_fire_20_alliance = { [16] = 2271, [9] = { 9793, 12757 } },
     mage_frost_20_alliance = { [9] = { 9793, 12758 } },
-    hunter_survival_20_alliance = { [16] = 1292 }, -- Butcher's Cleaver for Wingblade
+    hunter_survival_20_alliance = { [16] = 1292, [5] = 2041 }, -- Butcher's Cleaver for Wingblade, Tunic of Westfall
     hunter_beastmastery_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
     hunter_marksmanship_20_alliance = { [5] = 2041 }, -- Tunic of Westfall for Trapper's Leather Armor
     priest_shadow_20_alliance = { [12] = 1449 }, -- Minor Channeling Ring for Black Pearl Ring
@@ -3703,7 +3714,7 @@ local OTHER_SIDE_SWAPS = { paladin_retribution_20_horde = { [7] = { 9815, 12733 
     -- the Horde's fire totem quest has no Alliance twin: the totem waits for Enchanting
     shaman_elemental_30_alliance = { [18] = { false } }, shaman_enhancement_30_alliance = { [18] = { false } },
     shaman_restoration_30_alliance = { [18] = { false } },
-    hunter_beastmastery_20_alliance = { [5] = {} }, hunter_marksmanship_20_alliance = { [5] = {} } } -- the tunic needs no profession, so no swap
+    hunter_beastmastery_20_alliance = { [5] = {} }, hunter_survival_20_alliance = { [5] = {} }, hunter_marksmanship_20_alliance = { [5] = {} } } -- the tunic needs no profession, so no swap
 do
     local function Copy(list) local out = {} for k, v in pairs(list or {}) do out[k] = v end return out end
     local made = {}

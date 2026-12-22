@@ -4,6 +4,7 @@
 
 - Changed the level 20 Marksmanship Hunter ready-made sets to gear with more Intellect, which Careful Aim turns into attack power.
 - Changed the level 20 Beast Mastery Hunter ready-made sets to gear with more Agility and attack power (was Intellect).
+- Changed the level 20 Survival Hunter ready-made sets to gear with more Agility, Strength and attack power.
 
 ## 2.24.1
 

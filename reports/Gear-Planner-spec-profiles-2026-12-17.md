@@ -80,6 +80,9 @@ so ready-made sets per level band can be drafted from rules instead of rechecked
 - rank-gear.py no longer offers thrown weapons to ranged Hunters (Sharpened Cutlery had topped the ranged slot).
 - Beast Mastery, Forever: 67% of Beast Mastery builds take Careful Aim (talentsforever.com), but a leveling build gets it
   at 53 to 57, so Intellect adds attack power from level 57 only (1.12), and stays 0.12 before.
+- Survival, Forever: one full build (wowforeverbuilder.com, 0/20/31) has Careful Aim by level 49 and Lightning Reflexes
+  (15% Agility) by 58, so Intellect adds 1 attack power from 49 and Agility counts 15% more from 58. Levels 50 and 60
+  still score 100% or more; only the level 20 sets changed. Wingblade stays for Horde (a sure quest reward).
 - Level 20 Beast Mastery sets reworked from Intellect to Agility and attack power.
 - Level 20 Marksmanship sets reworked for Intellect: 98% of the best set on both sides (95% before, Horde). Venomstrike
   stays: Ranger Bow scores 8 points more, but it is a rare world drop and the poison is not scored.

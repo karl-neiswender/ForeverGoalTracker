@@ -46,6 +46,7 @@ local AP = { WARRIOR = { 2, 0, 2 }, PALADIN = { 2, 0, 0 }, HUNTER = { 1, 1, 2 },
 --   of one school, by code, as a share of the main unit), critBonus (extra damage of a crit, 1 = double),
 --   intAp, spiritMore (talents that make Intellect or Spirit worth more: added at levels 20, 40 and 60),
 --   intApFrom (a level, and what Intellect adds from that level on, for a talent taken late),
+--   agiFrom (a level, and what Agility is multiplied by from that level on),
 --   hit (tanks: the worth of 1% hit at levels 20, 40 and 60; the threat of Sunder Armor and Shield Slam is flat,
 --   so a miss costs more than attack power shows; estimate),
 --   int / spirit / stamina (sustain, in the unit), mp5 (mana every 5 seconds, when the rule is wrong),
@@ -68,7 +69,8 @@ P.SPECS = {
         marksmanship = { role = "physical", ranged = true, hands = "any", int = 0.12, stamina = 0.2,
             forever = { intAp = { 1, 1, 1 } }, note = "Forever: Careful Aim (5 ranks, from level 15) gives 1 attack power per Intellect" },
         survival = { role = "physical", hands = "any", int = 0.1, stamina = 0.25,
-            classic = { ranged = true }, note = "melee on Forever, ranged on Classic" },
+            classic = { ranged = true }, forever = { intApFrom = { 49, 1 }, agiFrom = { 58, 1.15 } },
+            note = "melee on Forever, ranged on Classic; Forever: Careful Aim by about 49, Lightning Reflexes (15% Agility) by 58" },
     },
     ROGUE = {
         assassination = { role = "physical", hands = "dual", dagger = true, stamina = 0.2 },
@@ -133,6 +135,7 @@ function P.Weights(class, specId, level, client)
         local strAp, agiAp = ap[1], spec.ranged and ap[3] or ap[2]
         if spec.cat then strAp, agiAp = 2, 1 end
         w.A, w.s, w.a = 1, spec.ranged and 0 or strAp, agiAp + crit / AgiPerCrit(class, level)
+        if spec.agiFrom and level >= spec.agiFrom[1] then w.a = w.a * spec.agiFrom[2] end
         w.c, w.h = crit, hit
         if spec.ranged then
             w.R, w.W, w.w = 14, 0, 0
