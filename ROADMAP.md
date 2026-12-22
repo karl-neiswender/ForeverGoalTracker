@@ -62,6 +62,7 @@ The [release planning notes](reports/Release-plan-2026-10-17.md) describe the pr
 
 ## Recently shipped
 
+- **2.25.0:** Gear sources for ready-made Gear Planner sets (choose PvP, raiding, dungeons, questing or crafting and the set refills with the next best item), raid gear at level 60 on Forever, crafted gear matched to your professions, and better items for many specs.
 - **2.24.1:** Fixed other characters' saved gear being cleared at logout and worn items not checking off when a set is added, and swords and maces in place of daggers for Protection Warriors.
 - **2.24.0:** Ready-made Gear Planner sets at levels 40, 50 and 60 (pre-raid) for every class and spec on Forever, a choice between rare world drops and farmable picks, updates offered to sets you already added, mana per 5 seconds, Venomhide Ravasaur, and fixed Forever equip bonuses.
 - **2.23.0:** Ready-made Gear Planner sets at levels 20 and 30 for every class and spec on Forever, a New menu, a Source filter, spec choice and icons, single-school spell damage, random bonuses from Wowhead imports, an Umbrinoth hint, and Forever's latest hotfix data.

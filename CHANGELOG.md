@@ -1,22 +1,13 @@
 # Changelog
 
-## Unreleased
+## 2.25.0
 
-- Added gear sources to ready-made sets on Forever and Classic Era: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item.
-- Added Raiding to the level 60 ready-made sets on Forever, with gear from Hyjal Summit, the Barrow Deeps and Onyxia's Lair. Untick it for the pre-raid set.
+- Added gear sources to ready-made sets: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item.
+- Added Raiding to level 60 ready-made sets on Forever: Hyjal Summit, the Barrow Deeps and Onyxia's Lair. Untick it for pre-raid gear.
 - Added Only my professions to ready-made sets: crafted gear comes from the professions your character has learned. Untick it for every profession.
-- Changed the level 20 Marksmanship Hunter ready-made sets to gear with more Intellect, which Careful Aim turns into attack power.
-- Changed the level 20 Beast Mastery Hunter ready-made sets to gear with more Agility and attack power (was Intellect).
-- Changed the level 20 Survival Hunter ready-made sets to gear with more Agility, Strength and attack power.
-- Changed the level 20 Feral DPS Druid ready-made sets to gear with more Strength and attack power.
-- Changed the level 20 Alliance caster and healer ready-made sets to better quest rewards: Minor Channeling Ring, and Staff of Westfall for most healers.
-- Changed the level 20 Mage and Balance Druid ready-made sets to Magician's Mantle for more Intellect.
-- Changed the level 30 Marksmanship Hunter ready-made sets to gear with more Intellect and attack power.
-- Changed the trinket in the level 30 healer ready-made sets to Worgenbane Talisman for mana regeneration.
-- Changed the boots in the level 40 Arms and Fury Warrior, Holy Paladin and Balance Druid ready-made sets, and the bracers in the Marksmanship Hunter ones.
-- Changed the boots in the level 50 Marksmanship Hunter ready-made sets to Fleetfoot Greaves for more Intellect.
-- Added crafted gear to the level 50 Mage, Warlock, Priest, Paladin, Protection Warrior and Horde Enhancement Shaman ready-made sets, with the next best item for characters without the profession.
-- Added Tailoring robes to the level 60 Mage, Warlock, Discipline and Holy Priest ready-made sets, and a new helm and weapon to the Beast Mastery and Marksmanship Hunter ones.
+- Added crafted gear to many level 50 and 60 ready-made sets on Forever.
+- Changed many ready-made sets on Forever to better items, at levels 20 to 60. Sets you already added are offered them.
+- UI improvements and bug fixes.
 
 ## 2.24.1
 

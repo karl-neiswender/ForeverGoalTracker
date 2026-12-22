@@ -23,7 +23,7 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
-## Gear sources on ready-made sets (2026-12-22, PC, Claude, committed, native review pending)
+## Gear sources on ready-made sets (2026-12-22, PC, Claude, released in 2.25.0, native review pending)
 
 - Karl approved the mockup: checks for PvP, Raiding (level 60 sets on Forever only), Dungeons, Questing and open world, and
   Crafting, all ticked. Include rare world drops sits under Questing, Only my professions (ticked, replaces the old profession

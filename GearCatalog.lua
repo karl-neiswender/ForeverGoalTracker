@@ -4038,7 +4038,7 @@ function C.Ways(item)
 end
 -- Whether one of its ways is open to this choice; the second answer is that way.
 function C.Allowed(item, choice)
-    local off, has = choice.off or {}, choice.has or function() return false end
+    local off, has = choice.off or {}, choice.has or function(_) return false end
     local anyCraft = choice.all and not off.C
     if not anyCraft then
         for _, need in ipairs(C.Needs(item) or {}) do if not has(need.name) then return false end end

@@ -12,6 +12,14 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.25.0", date = "Dec 22, 2026", items = {
+        "Added gear sources to ready-made sets: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item",
+        "Added Raiding to level 60 ready-made sets on Forever: Hyjal Summit, the Barrow Deeps and Onyxia's Lair. Untick it for pre-raid gear",
+        "Added Only my professions to ready-made sets: crafted gear comes from the professions your character has learned. Untick it for every profession",
+        "Added crafted gear to many level 50 and 60 ready-made sets on Forever",
+        "Changed many ready-made sets on Forever to better items, at levels 20 to 60. Sets you already added are offered them",
+        "UI improvements and bug fixes",
+    } },
     { version = "2.24.1", date = "Dec 21, 2026", items = {
         "Changed the level 30, 50 and 60 Protection Warrior ready-made sets to a sword or mace (was a dagger)",
         "Fixed gear sets not checking off items already worn when the set was added",
