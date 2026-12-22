@@ -8,6 +8,7 @@
 - Changed the level 20 Feral DPS Druid ready-made sets to gear with more Strength and attack power.
 - Changed the level 20 Alliance caster and healer ready-made sets to better quest rewards: Minor Channeling Ring, and Staff of Westfall for most healers.
 - Changed the level 20 Mage and Balance Druid ready-made sets to Magician's Mantle for more Intellect.
+- Changed the level 30 Marksmanship Hunter ready-made sets to gear with more Intellect and attack power.
 
 ## 2.24.1
 

@@ -1875,9 +1875,10 @@ C.PRESETS = {
     hunter_marksmanship_30_horde = {
         class = "HUNTER", faction = "Horde", forever = true, spec = "Marksmanship", level = 30, name = "Marksmanship Hunter, level 30",
         specId = "marksmanship",
-        slots = { [1] = 15339, [2] = 19537, [3] = 2278, [5] = 7374, [6] = 20152, [7] = 9509, [8] = 15142, [9] = 9428,
+        slots = { [1] = 15339, [2] = 19537, [3] = 2278, [5] = 273026, [6] = 252521, [7] = 6690, [8] = 15142, [9] = 9428,
             [10] = 9861, [11] = 7686, [12] = 270052, [13] = 21120, [14] = 21566, [15] = 13108, [16] = 19545,
             [17] = 16886, [18] = 9456 },
+        swaps = { [6] = 20152 },
         bonuses = { [1] = 12728, [8] = 12728, [9] = 12728, [10] = 12728 },
     },
     hunter_survival_30_horde = {
@@ -3679,6 +3680,13 @@ C.PRESET_CHANGES = {
     { set = "hunter_survival_20_alliance", slot = 8, from = 10411, to = 252439, why = "More Strength." },
     { set = "hunter_survival_20_alliance", slot = 12, from = 284715, to = 285330, why = "Agility over Stamina." },
     { set = "hunter_survival_20_alliance", slot = 18, from = 6469, to = 20438, why = "Survival fights in melee: this bow adds Agility and Stamina." },
+    -- Marksmanship, level 30 (Karl, 2026-12-22): Intellect counts through Careful Aim
+    { set = "hunter_marksmanship_30_horde", slot = 5, from = 7374, to = 273026, why = "More Intellect, which Careful Aim turns into attack power." },
+    { set = "hunter_marksmanship_30_horde", slot = 6, from = 20152, to = 252521, why = "Agility and Intellect over attack power." },
+    { set = "hunter_marksmanship_30_horde", slot = 7, from = 9509, to = 6690, why = "More attack power and Intellect." },
+    { set = "hunter_marksmanship_30_alliance", slot = 5, from = 7374, to = 273026, why = "More Intellect, which Careful Aim turns into attack power." },
+    { set = "hunter_marksmanship_30_alliance", slot = 6, from = 20090, to = 252521, why = "Agility and Intellect over attack power." },
+    { set = "hunter_marksmanship_30_alliance", slot = 7, from = 9509, to = 6690, why = "More attack power and Intellect." },
     -- the other level 20 sets (Karl, 2026-12-22): Feral DPS armor, and Alliance quest rewards for casters and healers
     { set = "druid_balance_20_horde", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
     { set = "druid_balance_20_alliance", slot = 3, from = 4315, to = 12998, why = "More Intellect." },
