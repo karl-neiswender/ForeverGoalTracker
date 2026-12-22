@@ -9,6 +9,8 @@
 - Changed the level 20 Alliance caster and healer ready-made sets to better quest rewards: Minor Channeling Ring, and Staff of Westfall for most healers.
 - Changed the level 20 Mage and Balance Druid ready-made sets to Magician's Mantle for more Intellect.
 - Changed the level 30 Marksmanship Hunter ready-made sets to gear with more Intellect and attack power.
+- Changed the trinket in the level 30 healer ready-made sets to Worgenbane Talisman for mana regeneration.
+- Changed the boots in the level 40 Arms and Fury Warrior, Holy Paladin and Balance Druid ready-made sets, and the bracers in the Marksmanship Hunter ones.
 
 ## 2.24.1
 

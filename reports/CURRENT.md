@@ -23,6 +23,15 @@ do not accumulate history here.
   under collecting. Item 46102 and faction 630 are in the client tables; quests come from player guides. Unconfirmed: the price
   and the Honored quest's name. It has no banner yet (fallback art). Tests: `tools/faction-mount-tests.lua`.
 
+## Level 40 sets, and a slot check of 20 to 40 (2026-12-22, PC, Claude, committed, native review pending)
+
+- All 28 specs scored on both sides at 40: 99% or better. Totals over 100% (epic world drops the ranking leaves out)
+  can hide a weak slot, so each slot was compared too. The level 30 check before this one went by totals only.
+- Changed at 40: boots for Arms, Fury, Holy Paladin (Blacksmithing) and Balance (Leatherworking), the old ones as swaps;
+  Marksmanship bracers. Changed at 30: Worgenbane Talisman for the five healers' second trinket.
+- Left on purpose: Advisor's/Lorekeeper's Ring for Snake Hoop at 30 (0.6%, a reputation for a quest reward), Ankh of Life
+  for Discipline at 40 (a world drop), Pristine Sash at 20 (a second profession).
+
 ## Level 30 sets (2026-12-22, PC, Claude, committed, native review pending)
 
 - All 28 specs scored on both sides: 99% or better except Marksmanship (97%), which got a new chest, belt (Leatherworking,
