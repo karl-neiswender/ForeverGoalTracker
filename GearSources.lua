@@ -7317,29 +7317,29 @@ FGT.GEARSOURCES_FOREVER = [==[
 21366|Q|Striker's Diadem|Ahn'Qiraj|
 21348|Q|Tiara of the Oracle|Ahn'Qiraj|
 21517|Q|The Only Prescription|Tanaris|
-278451|N|Tracker Stillwind||beta
+278451|N|Tracker Stillwind|Hyjal Summit|beta
 278450|B|Kathris the Haunted|Hyjal Summit|
 278273|B|Sylvestris Dusksong|Hyjal Summit|
 278280|B|Sylvestris Dusksong|Hyjal Summit|
 278313|B|Elder Minderel|Hyjal Summit|
 278318|B|Elder Minderel|Hyjal Summit|
 278432|B|Gharalis the Abyssal|Hyjal Summit|
-278315|N|Elder Minderel||beta
-278936|N|Khalith the Dreadspinner||beta
-278929|N|Well of Sorrow||beta
+278315|N|Elder Minderel|Hyjal Summit|beta
+278936|N|Khalith the Dreadspinner|The Barrow Deeps|beta
+278929|N|Well of Sorrow|The Barrow Deeps|beta
 22689|Q||Eastern Plaguelands|
-278960|N|Elder Tangleclaw||beta
+278960|N|Elder Tangleclaw|The Barrow Deeps|beta
 278302|B|Anara Chillwind|Hyjal Summit|
-278615|N|Chillhowl||beta
-278914|N|Amethrax||beta
+278615|N|Chillhowl|The Barrow Deeps|beta
+278914|N|Amethrax|The Barrow Deeps|beta
 278206|B|Bandalar|Hyjal Summit|
 278417|B|Old Gloomlurker|Hyjal Summit|
 278247|B|Ancient of Decay|Hyjal Summit|
-279515|N|Druid of the Claw||beta
+279515|N|Druid of the Claw|Hyjal Summit|beta
 278237|B|Ancient of Decay|Hyjal Summit|
 278524|B|Anara Chillwind|Hyjal Summit|
 279484|B|Ancient of Decay|Hyjal Summit|
-15684|N|several creatures||beta
+15684|N|several creatures|The Barrow Deeps|beta
 10261|N|General Drakkisath|Blackrock Spire|beta
 18421|Q|The Treasure of the Shen'dralar|Dire Maul|
 13986|Q|The Lich, Ras Frostwhisper|Scholomance|
@@ -7359,7 +7359,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16667|B|Darkmaster Gandling|Scholomance|
 16693|B|Darkmaster Gandling|Scholomance|
 16698|B|Darkmaster Gandling|Scholomance|
-15193|N|Vor'danaar Sentinel||beta
+15193|N|Vor'danaar Sentinel|The Barrow Deeps|beta
 18807|Q|The Darkreaver Menace||
 16731|B|Darkmaster Gandling|Scholomance|
 10139|N|Stonespine or General Drakkisath|Stratholme or Blackrock Spire|beta
@@ -7393,8 +7393,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 12952|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 21999|Q|Saving the Best for Last||
 8308|N|several creatures|Blackrock Spire or Stratholme|beta
-14935|N|Eastgrotto Gorilla or Ravasaur Stalker||beta
-15430|N|Tendris Warpwood or Blackthorne Ranger||beta
+14935|N|Eastgrotto Gorilla or Ravasaur Stalker|The Shaper's Terrace|beta
+15430|N|Tendris Warpwood or Blackthorne Ranger|Dire Maul or Hyjal Summit|beta
 272491|V|Lady Palanseer|Orgrimmar|
 272725|V|Captain Dirgehammer|Stormwind City|
 18480|B|Gordok Tribute|Dire Maul North|
@@ -7517,7 +7517,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4543|Q|Foul Magics|Arathi Highlands|
 2620|N|Nether Sorceress|Desolace|beta
 4041|N|several creatures||beta
-4078|N|Witherbark Berserker or Brinescale Explorer||beta
+4078|N|Witherbark Berserker or Brinescale Explorer|Arathi Highlands or The Drowned City|beta
 274959|Q|Preventative Measures|Riverglades|
 278567|Q|Ground to Keep|Arathi Highlands|
 270067|Q|WANTED: Marez Cowl|Arathi Highlands|
@@ -7531,7 +7531,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9859|N|several creatures||beta
 9849|N|several creatures|Riverglades or Scarlet Monastery|beta
 274291|B|Bloodmage Thalnos|Scarlet Monastery|Graveyard
-9870|N|Brinescale Sorceress or Scarlet Gallant||beta
+9870|N|Brinescale Sorceress or Scarlet Gallant|The Drowned City or Scarlet Monastery|beta
 14584|N|Kolkar Waylayer or Withered Reaver|Desolace or Razorfen Downs|beta
 7691|B|Fallen Champion|Scarlet Monastery|Graveyard
 4052|N|Bloodscalp Scout|Stranglethorn Vale|beta
@@ -7588,7 +7588,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 19601|Q|The Jewel of Kajaro|Zul'Gurub|
 19605|Q|Kezan's Unstoppable Taint|Zul'Gurub|
 19621|Q|Maelstrom's Wrath|Zul'Gurub|
-278538|N|Anara Chillwind||beta
+278538|N|Anara Chillwind|Hyjal Summit|beta
 19426|V|Gelvas Grimegate|Elwynn Forest, Mulgore|
 12048|N|Onyxia|Onyxia's Lair|beta
 19613|Q|Pristine Enchanted South Seas Kelp|Zul'Gurub|
@@ -7696,7 +7696,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4112|Q|Mok'thardin's Enchantment|Stranglethorn Vale|
 279850|Q|Curios of Curiosity|Krol'dok Stronghold|
 10711|Q|Into The Scarlet Monastery|Scarlet Monastery|
-12031|N|Wastewander Assassin|Tanaris|beta
+12031|N|Ancient Treasure or Wastewander Assassin|Tanaris|beta
 267090|Q|A Token of Vengeance|Krol'dok Stronghold|
 277981|Q|Noise Complaints;The Offense of Grom'gol|Stranglethorn Vale|
 7722|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
@@ -7709,15 +7709,15 @@ FGT.GEARSOURCES_FOREVER = [==[
 271919|V|Bryanna Embreeze|The Barrens|
 274385|B|Glutton|Razorfen Downs|
 274955|Q|Jom-jom's Escape|Riverglades|
-12042|N|Krol'dok Shaman||beta
+12042|N|Krol'dok Shaman|Krol'dok Stronghold|beta
 17773|Q|Shadowshard Fragments|Maraudon|
 17772|Q|Shadowshard Fragments|Maraudon|
 7746|Q|Mythology of the Titans|Scarlet Monastery|
 10769|B|Mordresh Fire Eye|Razorfen Downs|
-12022|N|Krol'dok Brute||beta
+12022|N|Krol'dok Brute|Krol'dok Stronghold|beta
 15690|Q|Bone Collector|Desolace|
 12030|N|Twilight Grunt|Krol'dok Stronghold|beta
-12040|N|Death's Head Necromancer or Risen Sentry|Razorfen Downs or The Drowned City|beta
+12040|N|several creatures||beta
 279837|Q|Starving Arcane|City of Dalaran|
 273049|B|Shade of the Archmage|City of Dalaran|
 7731|B|Azshir the Sleepless|Scarlet Monastery|Graveyard
@@ -7762,11 +7762,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 278312|B|Elder Minderel|Hyjal Summit|
 278526|B|Time-Lost Battalion|Hyjal Summit|
 278431|B|Gharalis the Abyssal|Hyjal Summit|
-278263|N|Vaelorian||beta
+278263|N|Vaelorian|Hyjal Summit|beta
 278442|B|Gharalis the Abyssal|Hyjal Summit|
 19841|Q|Paragons of Power: The Confessor's Mantle|Zul'Gurub|
 19831|Q|Paragons of Power: The Predator's Mantle|Zul'Gurub|
-278607|N|Chillhowl||beta
+278607|N|Chillhowl|The Barrow Deeps|beta
 22016|Q|Anthion's Parting Words||
 22008|Q|Anthion's Parting Words||
 272106|V|Creeg Bothunk|The Barrens|
@@ -7813,7 +7813,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14503|B|Ras Frostwhisper|Scholomance|
 18757|B|Lord Hel'nurath|Dire Maul West|
 279903|Q|Panic at the Digsite|The Shaper's Terrace|
-14463|N|Frost Elemental||beta
+14463|N|Frost Elemental|The Barrow Deeps|beta
 18374|B|Magister Kalendris|Dire Maul West|
 10142|N|Jandice Barov|Scholomance|beta
 10163|N|several creatures|Scholomance or Blackrock Spire|beta
@@ -7827,12 +7827,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 22305|B|Theldren|Blackrock Depths|
 22405|B|Cannon Master Willey|Stratholme|living side
 14633|B|several bosses|Scholomance|
-287042|N|Eastgrotto Gorilla||beta
-14325|N|Vor'danaar Sentinel||beta
+287042|N|Eastgrotto Gorilla|The Shaper's Terrace|beta
+14325|N|Vor'danaar Sentinel|The Barrow Deeps|beta
 13955|B|Kirtonos the Herald|Scholomance|
 13185|B|Crystal Fang|Lower Blackrock Spire|
 12927|B|Pyroguard Emberseer|Upper Blackrock Spire|
-14868|N|Seeping Wretch||beta
+14868|N|Seeping Wretch|Hyjal Summit|beta
 19849|Q|Paragons of Power: The Demoniac's Mantle|Zul'Gurub|
 19845|Q|Paragons of Power: The Illusionist's Mantle|Zul'Gurub|
 19835|Q|Paragons of Power: The Madcap's Mantle|Zul'Gurub|
@@ -7858,7 +7858,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 18742|N|Crypt Beast|Stratholme|beta
 16718|B|Gizrul the Slavener|Lower Blackrock Spire|
 13538|B|Baroness Anastari|Stratholme|undead side
-8288|N|Vectus or Baroness Anastari|Scholomance or Stratholme|beta
+8288|N|several creatures|Scholomance or Stratholme|beta
 15784|Q|High Chief Winterfall|Winterspring|
 13257|B|Shadow Hunter Vosh'gajin|Lower Blackrock Spire|
 12557|B|Emperor Dagran Thaurissan|Blackrock Depths|
@@ -7882,6 +7882,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 13013|N|Onyxia|Onyxia's Lair|beta
 22212|B|Phalanx|Blackrock Depths|
 15812|Q|A Matter of Time|Western Plaguelands|
+10125|N|Ravaged Cadaver|Stratholme|beta
 10170|N|several creatures||beta
 14860|N|Blackmaw Headhunter|Blackmaw Hold|beta
 8319|N|Solid Chest or Doomforge Dragoon|Blackrock Depths|beta
@@ -7910,6 +7911,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14669|N|Princess Theradras|Maraudon|beta
 17749|B|Razorlash|Maraudon|
 10075|N|Borer Beetle|Blackrock Depths|beta
+13066|N|Onyxia|Onyxia's Lair|beta
 11889|Q|The Mystery of Morrowgrain|Feathermoon Stronghold|
 9476|B|Chief Ukorz Sandscalp|Zul'Farrak|
 10745|Q|Prayer to Elune|Searing Gorge|
@@ -7931,7 +7933,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 274660|N|Sandarr Dunereaver|Zul'Farrak|beta
 274638|B|Theka the Martyr|Zul'Farrak|
 9531|Q|Tiara of the Deep|Zul'Farrak|
-287014|N|several creatures||beta
+287014|N|several creatures|Krol'dok Stronghold|beta
 11502|Q|Return to Apothecary Zinge|Undercity|
 15617|N|Gordunni Mage-Lord|Feralas|beta
 14909|N|Caliph Scorpidsting|Tanaris|beta
@@ -7948,10 +7950,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 9292|N|Cursed Centaur|Desolace|beta
 10774|B|Glutton|Razorfen Downs|
 7718|B|Herod|Scarlet Monastery|Armory
-7482|N|Ancient Treasure or Twilight Firecaller|Riverglades|beta
+7482|N|several creatures||beta
+7473|N|Twilight Subjugator|Riverglades|beta
 19507|B|High Inquisitor Fairbanks|Scarlet Monastery|Cathedral
 9904|N|Scarlet Defender|Scarlet Monastery|beta
-8163|N|Krol'dok Centurion||beta
+8163|N|Krol'dok Centurion|Krol'dok Stronghold|beta
 9389|B|Revelosh|Uldaman|
 279879|Q|The Web of Magic|Dalaran|
 14901|N|Wastewander Thief|Tanaris|beta
@@ -7971,10 +7974,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 7459|N|several creatures||beta
 7712|B|Arcanist Doan|Scarlet Monastery|Library
 13103|N|Empowered Brute|Riverglades|beta
-7445|N|Chasm Crawler or Saltseer Manhunter||beta
+7445|N|several creatures|The Drowned City or Riverglades|beta
 7435|N|several creatures||beta
 15698|Q|Kodo Roundup|Desolace|
-9863|N|Boulderfist Mauler or Solid Chest|Arathi Highlands|beta
+9863|N|several creatures|Arathi Highlands or Uldaman|beta
 4123|Q|Report to Doren|Stranglethorn Vale|
 279842|Q|Heart of Disruption|City of Dalaran|
 4197|Q|A Vengeful Fate;The Crone of the Kraul|Razorfen Kraul|
@@ -8016,7 +8019,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 17047|Q|Fallen Sky Lake|Ashenvale|
 6617|N|Ferocious Yeti|Hillsbrad Foothills|beta
 15531|N|Xavian Betrayer|Ashenvale|beta
-7415|N|Irradiated Horror or Kirin Tor Necromancer||beta
+7415|N|Irradiated Horror or Kirin Tor Necromancer|Gnomeregan or City of Dalaran|beta
 270039|Q|Ormer's Revenge|Wetlands|
 6395|N|Nightbane Dark Runner|Duskwood|beta
 13131|N|Snapjaw|Alterac Mountains|beta
@@ -8031,7 +8034,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14573|N|Needles Cougar or Blackfathom Sea Witch|Thousand Needles or Blackfathom Deeps|beta
 270024|Q|Deathstalkers in Shadowfang|Shadowfang Keep|
 9796|N|Thicket Hunter or Defias Inmate|Excavation Site: Wetlands or The Stockade|beta
-4705|N|Dragonmaw Warder or Elder Crocolisk|Excavation Site: Wetlands or Wetlands|beta
+4705|N|Dragonmaw Warder or Elder Crocolisk|Excavation Site: Wetlands|beta
 5274|Q|Morganth|Redridge Mountains|
 14378|N|several creatures|Ashenvale or Razorfen Kraul|beta
 6461|B|Mutanus the Devourer|Wailing Caverns|
@@ -8044,7 +8047,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15116|N|Ghamoo-ra or Razorfen Groundshaker|Blackfathom Deeps or Razorfen Kraul|beta
 10657|Q|In Nightmares|The Barrens|
 6664|Q|Jin'Zil's Forest Magic|Stonetalon Mountains|
-4709|N|Alliance Chest or Suffused Treant||beta
+4709|N|Alliance Chest or Suffused Treant|City of Dalaran|beta
 15513|N|several creatures|Blackfathom Deeps|beta
 12998|N|Caverndeep Burrower|Gnomeregan|beta
 276720|Q|WANTED: Syndicate Personnel|Hillsbrad Foothills|
@@ -8082,21 +8085,21 @@ FGT.GEARSOURCES_FOREVER = [==[
 22664|Q|Icy Scale Breastplate|Naxxramas|
 22661|Q|Polar Tunic|Naxxramas|
 278429|B|Nythus the Dreambound|Hyjal Summit|
-280210|N|Valdrus Blackthorne||beta
+280210|N|Valdrus Blackthorne|Hyjal Summit|beta
 278275|B|Sylvestris Dusksong|Hyjal Summit|
 278449|B|Kathris the Haunted|Hyjal Summit|
-278931|N|Well of Sorrow||beta
+278931|N|Well of Sorrow|The Barrow Deeps|beta
 278541|B|Elder Minderel|Hyjal Summit|
 21183|Q|Veteran's Battlegear|Silithus|
 278251|B|Ancient of Decay|Hyjal Summit|
 279486|B|Ancient of Decay|Hyjal Summit|
-14328|N|Blackmaw Avenger or Fungal Abomination||beta
+14328|N|Blackmaw Avenger or Fungal Abomination|The Barrow Deeps|beta
 278422|B|Old Gloomlurker|Hyjal Summit|
 10384|N|General Drakkisath|Blackrock Spire|beta
 278207|B|Bandalar|Hyjal Summit|
 10266|N|General Drakkisath|Blackrock Spire|beta
 278307|B|Anara Chillwind|Hyjal Summit|
-15680|N|Rotting Keeper||beta
+15680|N|Rotting Keeper|Hyjal Summit|beta
 278509|B|Bandalar|Hyjal Summit|
 19828|Q|Paragons of Power: The Augur's Hauberk|Zul'Gurub|
 19825|Q|Paragons of Power: The Freethinker's Breastplate|Zul'Gurub|
@@ -8108,7 +8111,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16674|B|General Drakkisath|Upper Blackrock Spire|
 16730|B|General Drakkisath|Upper Blackrock Spire|
 280027|B|Snowtalon or Vitrix|The Shaper's Terrace|
-280013|N|Tor'Rel||beta
+280013|N|Tor'Rel|The Shaper's Terrace|beta
 16726|B|General Drakkisath|Upper Blackrock Spire|
 10220|N|Captain Balinda Stonehearth or Blackhand Dreadweaver|Alterac Valley or Blackrock Spire|beta
 15413|Q|In Dreams|Western Plaguelands|
@@ -8123,16 +8126,16 @@ FGT.GEARSOURCES_FOREVER = [==[
 13123|N|Onyxia|Onyxia's Lair|beta
 10218|N|Risen Warrior|Scholomance|beta
 8303|N|Blackhand Veteran|Blackrock Spire|beta
-14931|N|Deathvenom Spiderling||beta
+14931|N|Deathvenom Spiderling|The Barrow Deeps|beta
 10368|N|Thuzadin Shadowcaster|Stratholme|beta
 18503|B|Captain Kromcrush|Dire Maul North|
-15669|N|Devilsaur||beta
+15669|N|Devilsaur|The Shaper's Terrace|beta
 18530|B|Gordok Tribute|Dire Maul North|
 13944|B|Darkmaster Gandling|Scholomance|
 14611|B|several bosses|Scholomance|
 280073|N|Unbound Spirit|Blackmaw Hold|beta
 14637|B|several bosses|Scholomance|
-14308|N|Druid of the Claw||beta
+14308|N|Druid of the Claw|Hyjal Summit|beta
 14624|B|several bosses|Scholomance|
 275708|Q|Bait the Beast|Mount Hyjal|
 12603|B|Solakar Flamewreath|Upper Blackrock Spire|
@@ -8140,7 +8143,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 13388|B|Postmaster Malown|Stratholme|living side
 8296|N|Crimson Gallant|Stratholme|beta
 10275|N|several creatures|Blackrock Spire or Scholomance|beta
-10230|N|Ramstein the Gorger or Blackhand Veteran|Stratholme or Blackrock Spire|beta
+10230|N|several creatures||beta
 18478|B|Gordok Tribute|Dire Maul North|
 276399|B|Malor the Zealous|Stratholme|living side
 13168|B|Highlord Omokk|Lower Blackrock Spire|
@@ -8201,7 +8204,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15381|N|Princess Theradras|Maraudon|beta
 8274|N|Nightmare Wanderer|Sunken Temple|beta
 14904|N|Landslide|Maraudon|beta
-7527|N|Anvilrage Patrol||beta
+7527|N|Anvilrage Patrol|Blackrock Depths|beta
 19127|Q|WANTED: Overseer Maltorius|Searing Gorge|
 19128|Q|WANTED: Overseer Maltorius|Searing Gorge|
 270113|Q|WANTED: Overseer Maltorius|Searing Gorge|
@@ -8257,9 +8260,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 9854|N|several creatures||beta
 270054|Q|An Unholy Alliance|Razorfen Downs|
 9866|N|Roloch or Skullsplitter Axe Thrower|Stranglethorn Vale|beta
-7111|N|several creatures||beta
+7111|N|several creatures|The Drowned City or Riverglades|beta
 14215|N|Razorfen Thornweaver|The Barrens|beta
-4057|N|several creatures||beta
+4057|N|several creatures|The Drowned City or Scarlet Monastery|beta
 4074|N|Scarlet Guardsman or Scarlet Monk|Scarlet Monastery|beta
 14202|N|Death's Head Geomancer|The Barrens|beta
 7353|N|Elemental Slave|Alterac Mountains|beta
@@ -8290,9 +8293,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 3750|Q|Humbert's Sword|Hillsbrad Foothills|
 5814|Q|Fallen Sky Lake|Ashenvale|
 14180|N|Quilguard Champion|Razorfen Kraul|beta
-6592|N|Fallen Warrior||beta
+6592|N|Fallen Warrior|City of Dalaran|beta
 15471|Q|WANTED: Arnak Grimtotem|Thousand Needles|
-9791|N|Mana Fiend or Thicket Lurker||beta
+9791|N|Mana Fiend or Thicket Lurker|City of Dalaran or Excavation Site: Wetlands|beta
 3566|Q|Ormer's Revenge|Wetlands|
 15337|N|Screeching Windcaller or Twilight Elementalist|Thousand Needles or Blackfathom Deeps|beta
 14570|N|Xavian Betrayer|Ashenvale|beta
@@ -8301,7 +8304,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 3053|N|Dun Garok Mountaineer|Hillsbrad Foothills|beta
 6627|B|Mutanus the Devourer|Wailing Caverns|
 14372|N|Lorgus Jett|Blackfathom Deeps|beta
-9809|N|Young Riptooth or Dun Garok Mountaineer||beta
+9809|N|Young Riptooth or Dun Garok Mountaineer|Excavation Site: Wetlands or Hillsbrad Foothills|beta
 17005|Q|King of the Foulweald|Ashenvale|
 6608|N|Dragonmaw Raider|Wetlands|beta
 6670|Q|The Den|Stonetalon Mountains|
@@ -8332,7 +8335,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14369|N|several creatures||beta
 3733|Q|The Rescue|Hillsbrad Foothills|
 14562|N|Ashenvale Outrunner or Druid of the Fang|Ashenvale or Wailing Caverns|beta
-286978|N|several creatures||beta
+286978|N|several creatures|Ruins of Lordaeron|beta
 14730|N|Deviate Venomwing or Fallenroot Hellcaller|Wailing Caverns or Blackfathom Deeps|beta
 271212|B|Viktor the Vile|Ruins of Lordaeron|
 3585|Q|The Weaver|Silverpine Forest|
@@ -8358,20 +8361,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 2969|N|Redridge Poacher or Skeletal Soldier|Redridge Mountains or Ruins of Lordaeron|beta
 15304|N|Devouring Ectoplasm or Baron Longshore|The Barrens|beta
 14096|N|Molten Elemental|Ragefire Chasm|beta
-2977|N|several creatures||beta
+2977|N|several creatures|Ruins of Lordaeron|beta
 15487|N|Theramore Preserver or Searing Blade Cultist|The Barrens or Ragefire Chasm|beta
 9757|N|several creatures||beta
 3166|Q|Filthy Paws|Loch Modan|
-9749|N|Dark Iron Engineer||beta
+9749|N|Dark Iron Engineer|The Hall of Thanes|beta
 5341|Q|Root Samples|Herbalism|
 5420|Q|The Demon Seed|Durotar|
 3292|N|Kolkar Stormer or Razormane Water Seeker|The Barrens|beta
 270000|Q|WANTED: "Hogger"|Elwynn Forest|
 3283|N|Southsea Brigand|The Barrens|beta
-6266|N|Broodling or Defias Smuggler||beta
+6266|N|Broodling or Defias Smuggler|Ruins of Lordaeron or Westfall|beta
 7229|Q|Bashal'Aran|Darkshore|
 6085|Q|WANTED: "Hogger"|Elwynn Forest|
-6336|N|Bloodhound Runt or Tormented Soul||beta
+6336|N|Bloodhound Runt or Tormented Soul|The Hall of Thanes|beta
 263333|Q|Unfortunate News|Zephras Isle|
 6268|N|several creatures||beta
 257344|Q|Desperate Times|Zephras Isle|
@@ -8400,11 +8403,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 20215|Q|A Collection of Heads|Zul'Gurub|
 20213|Q|A Collection of Heads|Zul'Gurub|
 20217|Q|A Collection of Heads|Zul'Gurub|
-278295|N|Sylvestris Dusksong||beta
-278393|N|Tracker Stillwind||beta
+278295|N|Sylvestris Dusksong|Hyjal Summit|beta
+278393|N|Tracker Stillwind|Hyjal Summit|beta
 278916|N|Darlissa||beta
 278256|B|Time-Lost Battalion|Hyjal Summit|
 278428|B|Gharalis the Abyssal|Hyjal Summit|
+278548|N|Onyxia|Onyxia's Lair|beta
 279491|B|Gharalis the Abyssal|Hyjal Summit|
 279489|B|Time-Lost Battalion|Hyjal Summit|
 278320|B|Elder Minderel|Hyjal Summit|
@@ -8423,7 +8427,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 22086|Q|Just Compensation|Ironforge|
 22078|Q|Just Compensation||
 278204|B|Bandalar|Hyjal Summit|
-278616|N|Chillhowl||beta
+278616|N|Chillhowl|The Barrow Deeps|beta
 13142|B|General Drakkisath|Upper Blackrock Spire|
 280011|B|Titanosaur|The Shaper's Terrace|
 18104|B|Warchief Rend Blackhand|Upper Blackrock Spire|
@@ -8451,7 +8455,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14620|B|several bosses|Scholomance|
 12589|B|Solakar Flamewreath|Upper Blackrock Spire|
 18529|B|Gordok Tribute|Dire Maul North|
-14337|N|Ice Elemental||beta
+14337|N|Ice Elemental|The Barrow Deeps|beta
 13387|B|Archivist Galford|Stratholme|living side
 10387|N|Risen Warrior|Scholomance|beta
 22306|B|Mor Grayhoof|Lower Blackrock Spire|
@@ -8467,10 +8471,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 19839|Q|Paragons of Power: The Haruspex's Belt|Zul'Gurub|
 19832|Q|Paragons of Power: The Predator's Belt|Zul'Gurub|
 19823|Q|Paragons of Power: The Vindicator's Belt|Zul'Gurub|
-272398|V|Pix Xizzix|Stranglethorn Vale|
 12634|B|Bannok Grimaxe|Lower Blackrock Spire|
 13252|B|Quartermaster Zigris|Lower Blackrock Spire|
-272401|V|Pix Xizzix|Stranglethorn Vale|
 19090|V|Jekyll Flandring|Alterac Mountains|
 19089|V|Jekyll Flandring|Alterac Mountains|
 19088|V|Jekyll Flandring|Alterac Mountains|
@@ -8478,12 +8480,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 10144|N|Chromatic Dragonspawn or Blackhand Iron Guard|Blackrock Spire|beta
 18451|B|several bosses|Dire Maul North|
 14684|N|Gordok Warlock|Dire Maul|beta
+272393|V|Pix Xizzix|Stranglethorn Vale|
 18475|B|Gordok Tribute|Dire Maul North|
 13959|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
+272394|V|Pix Xizzix|Stranglethorn Vale|
 272494|V|Lady Palanseer|Orgrimmar|
 272700|V|Captain Dirgehammer|Stormwind City|
 22207|B|Emperor Dagran Thaurissan|Blackrock Depths|
-272396|V|Pix Xizzix|Stranglethorn Vale|
 15683|N|Shy-Rotam|Winterspring|beta
 272403|B|Ancient of Decay|Hyjal Summit|
 13962|Q|Maxwell's Mission;Warlord's Command|Blackrock Spire|
@@ -8514,9 +8517,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 12083|Q|A Taste of Flame|Blackrock Depths|
 16716|B|Quartermaster Zigris|Lower Blackrock Spire|
 11783|B|Warder Stilgiss|Blackrock Depths|
-10233|N|several creatures|Scholomance or Stratholme|beta
+10233|N|several creatures||beta
 10370|N|several creatures||beta
-14309|N|several creatures|Blackmaw Hold or Felwood|beta
+8291|N|Ravaged Cadaver|Stratholme|beta
+14309|N|several creatures||beta
 15813|Q|A Matter of Time|Western Plaguelands|
 12115|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
 8293|N|Crimson Guardsman|Stratholme|beta
@@ -8524,6 +8528,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 275827|Q|Ewe Wandered Off|Elderwild|
 260196|Q|Vek'zol|Blasted Lands|
 14803|N|Deadwood Shaman|Felwood|beta
+14304|N|Deadwood Avenger|Felwood|beta
 260184|Q|Blackmaw Counter-Offensive|Azshara|
 281261|Q|Microcrystal Contamination|Un'Goro Crater|
 281262|Q|Microcrystal Contamination|Un'Goro Crater|
@@ -8536,7 +8541,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11703|B|Grizzle|Blackrock Depths|
 274757|V|Zippie Fizzbolt|Winterspring|
 11662|B|Ok'thor the Breaker|Blackrock Depths|
-10103|N|Black Broodling|Burning Steppes|beta
+10103|N|Black Broodling or Scarshield Legionnaire|Burning Steppes or Blackrock Spire|beta
 8268|N|Anvilrage Medic or Scarshield Spellbinder|Blackrock Depths or Blackrock Spire|beta
 10166|N|Fireguard|Blackrock Depths|beta
 14856|N|Jaedenar Legionnaire or Deadwood Shaman|Felwood|beta
@@ -8583,14 +8588,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 11861|Q|Ledger from Tanaris|Searing Gorge|
 15378|N|Sandfury Witch Doctor|Zul'Farrak|beta
 279854|Q|Tome of Twilight|Krol'dok Stronghold|
-286429|N|Bossman Toof||beta
+286429|N|Bossman Toof|Krol'dok Stronghold|beta
 277216|Q|Lost for Words|Feralas|
 10088|N|Galgann Firehammer or Ancient Treasure|Uldaman|beta
 9636|Q|Deliver to MacKinley|Tanaris|
 4131|Q|Zanzil's Secret|Stranglethorn Vale|
 274997|B|Slavecrusher Grox|Krol'dok Stronghold|
 9682|Q|Fresh Meat|Swamp of Sorrows|
-9906|N|Krol'dok Brute||beta
+9906|N|Krol'dok Brute|Krol'dok Stronghold|beta
 4117|Q|Akiris by the Bundle|Stranglethorn Vale|
 20089|V|Samuel Hawke|Arathi Highlands|
 20098|V|Samuel Hawke|Arathi Highlands|
@@ -8610,20 +8615,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 14245|N|Shadowshard Rumbler|Desolace|beta
 10771|B|Mordresh Fire Eye|Razorfen Downs|
 9288|N|Murloc Warrior|Riverglades|beta
-7485|N|Eastsea Buccaneer or Krol'dok Brute||beta
+7485|N|Eastsea Buccaneer or Krol'dok Brute|Riverglades or Krol'dok Stronghold|beta
 6726|Q|Safety First|Thousand Needles|
 10747|Q|Mazen's Behest|Stormwind City|
 274605|B|Captain Dreadrise|The Drowned City|
-9901|N|Bound Elemental or Stromgarde Vindicator||beta
+9901|N|several creatures||beta
 8159|N|Revelosh|Uldaman|beta
 3985|N|Mok'rash|Stranglethorn Vale|beta
-7476|N|Shadowhide Bully or Brinescale Explorer||beta
-286658|N|Umbra||beta
+7476|N|Shadowhide Bully or Brinescale Explorer|Krol'dok Stronghold or The Drowned City|beta
+286658|N|Umbra|The Drowned City|beta
 14426|N|Death's Head Geomancer|The Barrens|beta
 9875|N|several creatures||beta
-4727|N|Low Plains Buzzard or Risen Sentry|Riverglades or The Drowned City|beta
+4727|N|Risen Sentry or Low Plains Buzzard|The Drowned City or Riverglades|beta
 6421|N|Saltseer Murderer|The Drowned City|beta
-6418|N|Plains Coyote or Brinescale Sorceress||beta
+6418|N|Plains Coyote or Brinescale Sorceress|Riverglades or The Drowned City|beta
 14235|N|Withered Quilguard|Razorfen Downs|beta
 7462|N|several creatures|Gnomeregan or Scarlet Monastery|beta
 10329|N|Scarlet Defender or Scarlet Myrmidon|Scarlet Monastery|beta
@@ -8664,10 +8669,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 7422|N|several creatures|Scarlet Monastery or Arathi Highlands|beta
 14205|N|Burning Blade Adept or Screeching Windcaller|Desolace or Thousand Needles|beta
 15136|N|Hatefury Shadowstalker|Desolace|beta
-7370|N|Fallen Mage||beta
+7370|N|Fallen Mage|City of Dalaran|beta
 6911|B|Aku'mai|Blackfathom Deeps|
 273023|B|Saltspine|Excavation Site: Wetlands|
-10404|N|Fallen Mage or Scarlet Trainee||beta
+10404|N|Fallen Mage or Scarlet Trainee|City of Dalaran or Scarlet Monastery|beta
 3747|Q|Elixir of Agony|Hillsbrad Foothills|
 14406|N|Kolkar Centaur|Desolace|beta
 9827|N|Dragonmaw Soulbinder or Snapjaw|Wetlands or Alterac Mountains|beta
@@ -8676,7 +8681,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6740|Q|The Sacred Flame|Thunder Bluff|
 6392|B|Archmage Arugal|Shadowfang Keep|
 273807|B|Kam Deepfury|The Stockade|
-6398|N|several creatures||beta
+6398|N|several creatures|City of Dalaran or Excavation Site: Wetlands|beta
 4712|N|Irradiated Pillager|Gnomeregan|beta
 6611|N|several creatures||beta
 15469|Q|Free at Last|Thousand Needles|
@@ -8710,7 +8715,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6576|N|Gray Bear or Syndicate Watchman|Hillsbrad Foothills|beta
 14746|N|Blackfathom Myrmidon|Blackfathom Deeps|beta
 1299|N|Blackrock Shadowcaster|Redridge Mountains|beta
-286980|N|Stone Watcher or Ghoul||beta
+286980|N|Stone Watcher or Ghoul|Ruins of Lordaeron|beta
 6570|N|several creatures||beta
 273089|B|Lord Pythas|Wailing Caverns|
 5609|Q|Escape Through Force|Darkshore|
@@ -8735,11 +8740,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 4699|N|several creatures|Deadmines or Ruins of Lordaeron|beta
 270007|Q|Collecting Memories|Deadmines|
 279897|Q|The Restless Dead|The Hall of Thanes|
-6379|N|several creatures||beta
+6379|N|several creatures|The Hall of Thanes or Silverpine Forest|beta
 14025|N|Ragefire Trogg|Ragefire Chasm|beta
 16608|Q|Aquatic Form||
 6548|N|Dalaran Mage or Tarantula|Silverpine Forest or Redridge Mountains|beta
-6539|N|several creatures||beta
+6539|N|several creatures|Ruins of Lordaeron or The Hall of Thanes|beta
 6558|N|several creatures||beta
 263405|Q|Confront Lorthuna|Zephras Isle|
 5275|Q|The Disruption Ends|The Barrens|
@@ -8778,17 +8783,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 21530|Q|Nefarius's Corruption|Blackwing Lair|
 278294|B|Sylvestris Dusksong|Hyjal Summit|
 278443|B|Council of Thorns|Hyjal Summit|
-278474|N|Kathris||beta
-278411|N|Mave Whisperwind||beta
+278474|N|Kathris|Hyjal Summit|beta
+278411|N|Mave Whisperwind|Hyjal Summit|beta
 278389|B|Tracker Stillwind|Hyjal Summit|
-278934|N|Khalith the Dreadspinner||beta
+278934|N|Khalith the Dreadspinner|The Barrow Deeps|beta
 278436|B|Gharalis the Abyssal|Hyjal Summit|
 278319|B|Elder Minderel|Hyjal Summit|
 278267|B|Time-Lost Battalion|Hyjal Summit|
 278520|B|Time-Lost Battalion|Hyjal Summit|
 22690|Q||Eastern Plaguelands|
 22085|Q|Anthion's Parting Words|Ironforge|
-278958|N|Elder Tangleclaw||beta
+278958|N|Elder Tangleclaw|The Barrow Deeps|beta
 278511|B|Ancient of Decay|Hyjal Summit|
 278248|B|Ancient of Decay|Hyjal Summit|
 278414|B|Old Gloomlurker|Hyjal Summit|
@@ -8806,7 +8811,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 20700|Q|Armaments of War|Silithus|
 20705|Q|Armaments of War|Silithus|
 20707|Q|Armaments of War|Silithus|
-14334|N|Frost Elemental||beta
+14334|N|Frost Elemental|The Barrow Deeps|beta
 10141|N|Baron Rivendare or Blackhand Elite|Stratholme or Blackrock Spire|beta
 280025|B|Nanaya|The Shaper's Terrace|
 18524|B|King Gordok|Dire Maul North|
@@ -8821,7 +8826,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 18380|B|Prince Tortheldrin|Dire Maul West|
 279901|Q|Digestible Research|The Shaper's Terrace|
 14545|B|Jandice Barov|Scholomance|
-14687|N|Blackthorne Sentinel||beta
+14687|N|Blackthorne Sentinel|Hyjal Summit|beta
 22303|B|Kormok|Scholomance|
 12756|Q|Leggings of Arcana|Winterspring|
 12903|Q|Legplates of the Chromatic Defier|Western Plaguelands|
@@ -8844,7 +8849,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 16732|B|Baron Rivendare|Stratholme|undead side
 16728|B|Baron Rivendare|Stratholme|undead side
 16687|B|Baron Rivendare|Stratholme|undead side
-15676|N|Frost Elemental||beta
+15676|N|Frost Elemental|The Barrow Deeps|beta
 14632|B|several bosses|Scholomance|
 18386|B|Illyanna Ravenoak|Dire Maul West|
 16709|B|Baron Rivendare|Stratholme|undead side
@@ -8932,7 +8937,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9474|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 281298|Q|Witch Doctor Ti'ik|The Hinterlands|
 9964|N|Green Sludge|The Hinterlands|beta
-14908|N|several creatures|Zul'Farrak or Felwood|beta
+14908|N|several creatures|Felwood or Zul'Farrak|beta
 274657|B|Gahz'rilla|Zul'Farrak|
 19124|Q|STOLEN: Smithing Tuyere and Lookout's Spyglass|Searing Gorge|
 7519|N|Dark Iron Steamsmith|Searing Gorge|beta
@@ -8958,14 +8963,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 274962|Q|WANTED: Ghostmaw|Riverglades|
 270074|Q|Solution to Doom|Uldaman|
 9903|N|Cursed Centaur or Witherbark Hideskinner|Desolace or The Hinterlands|beta
-9883|N|Krol'dok Centurion||beta
+9883|N|Krol'dok Centurion|Krol'dok Stronghold|beta
 279878|Q|The Web of Magic|Dalaran|
-8162|N|Shadowhide Bully||beta
+8162|N|Shadowhide Bully|Krol'dok Stronghold|beta
 15596|N|Scorpid Hunter|Tanaris|beta
 4044|N|Twilight Raider or Lesser Rock Elemental|Riverglades or Badlands|beta
 274602|B|Var'Taka|The Drowned City|
-4079|N|several creatures||beta
-4060|N|Twilight Ritualist|Riverglades|beta
+4079|N|several creatures|Krol'dok Stronghold or Scarlet Monastery|beta
+4060|N|Daggerspine Sorceress or Twilight Ritualist|Arathi Highlands or Riverglades|beta
 274943|Q|Snargl's Snout|Riverglades|
 4976|Q|The Real Threat|Arathi Highlands|
 4108|Q|Panther Mastery|Stranglethorn Vale|
@@ -8987,8 +8992,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 270056|Q|Stromgarde Badges|Arathi Highlands|
 270057|Q|Stromgarde Badges|Arathi Highlands|
 9624|Q|Rig Wars;The Grand Betrayal|Gnomeregan|
-6402|N|Brinescale Explorer||beta
-6405|N|Large Solid Chest or Chasm Crawler||beta
+6402|N|Brinescale Explorer|The Drowned City|beta
+6405|N|Large Solid Chest or Chasm Crawler|The Drowned City|beta
 15561|N|Mudrock Tortoise|Dustwallow Marsh|beta
 14207|N|Saltstone Crystalhide|Thousand Needles|beta
 5016|Q|Jarl Needs a Blade|Dustwallow Marsh|
@@ -9005,7 +9010,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14404|N|Burning Blade Felsworn or Gelkis Windchaser|Desolace|beta
 9833|N|several creatures||beta
 15541|N|Kraul Bat or Sparkleshell Snapper|Razorfen Kraul or Thousand Needles|beta
-9841|N|Skeletal Warder||beta
+9841|N|Skeletal Warder|City of Dalaran|beta
 6282|Q|Battle of Hillsbrad|Hillsbrad Foothills|
 4050|N|Elder Razormaw|Wetlands|beta
 6910|B|Aku'mai|Blackfathom Deeps|
@@ -9036,7 +9041,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6671|Q|The Den|Stonetalon Mountains|
 15521|N|Razorfen Quilguard|Razorfen Kraul|beta
 15336|N|Twilight Shadowmage|Blackfathom Deeps|beta
-3067|N|Young Riptooth or Thicket Hunter||beta
+3067|N|Young Riptooth or Thicket Hunter|Excavation Site: Wetlands|beta
 14574|N|Daughter of Cenarius or Blackfathom Sea Witch|Stonetalon Mountains or Blackfathom Deeps|beta
 2906|Q|Crime and Punishment|The Stockade|
 3056|N|Bluegill Warrior or Flesh Eater|Wetlands or Duskwood|beta
@@ -9103,12 +9108,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 4909|Q|Rites of the Earthmother|Mulgore|
 12295|Q|Red Leather Bandanas|Westfall|
 2818|Q|Pyrewood Ambush|Silverpine Forest|
-2978|N|Dark Iron Looter||beta
-9763|N|Dark Iron Looter||beta
+2978|N|Dark Iron Looter|The Hall of Thanes|beta
+9763|N|Dark Iron Looter|The Hall of Thanes|beta
 15303|N|several creatures||beta
 9756|N|several creatures||beta
 14097|N|several creatures||beta
-9747|N|several creatures||beta
+9747|N|several creatures|Ruins of Lordaeron or The Hall of Thanes|beta
 15485|N|Ragefire Trogg|Ragefire Chasm|beta
 3291|N|several creatures|The Barrens or Darkshore|beta
 257342|Q|Desperate Times|Zephras Isle|
@@ -9178,12 +9183,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 10270|N|Onyxia or Rage Talon Captain|Onyxia's Lair or Blackrock Spire|beta
 280017|B|Venomridge|The Shaper's Terrace|
 18424|Q|The Treasure of the Shen'dralar|Dire Maul|
-15435|N|Stone Giant||beta
+15435|N|Stone Giant|Hyjal Summit|beta
 10257|N|General Drakkisath|Blackrock Spire|beta
 18507|B|Captain Kromcrush|Dire Maul North|
 13398|B|Darkmaster Gandling|Scholomance|
 14537|B|Rattlegore|Scholomance|
-14329|N|Deepscar Brute||beta
+14329|N|Deepscar Brute|The Barrow Deeps|beta
 18047|B|Goraluk Anvilcrack|Upper Blackrock Spire|
 10385|N|several creatures|Blackrock Spire or Scholomance|beta
 13527|B|Maleki the Pallid|Stratholme|undead side
@@ -9192,14 +9197,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 279906|Q|Crystalline Elements|The Shaper's Terrace|
 279905|Q|Panic at the Digsite|The Shaper's Terrace|
 18694|B|Ras Frostwhisper|Scholomance|
-14809|N|Blackthorne Ranger or Frost Elemental||beta
+14809|N|Blackthorne Ranger or Frost Elemental|Hyjal Summit or The Barrow Deeps|beta
 18716|B|Archivist Galford|Stratholme|living side
 14616|B|several bosses|Scholomance|
 22472|B|Isalien|Dire Maul East|
 14641|B|several bosses|Scholomance|
 14621|B|several bosses|Scholomance|
 13530|B|Nerub'enkan|Stratholme|undead side
-10137|N|several creatures|Blackrock Spire or Scholomance|beta
+10137|N|several creatures||beta
 22311|B|The Beast|Upper Blackrock Spire|
 22231|B|War Master Voone|Lower Blackrock Spire|
 13381|B|Cannon Master Willey|Stratholme|living side
@@ -9217,7 +9222,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 22003|Q|Anthion's Parting Words||
 22076|Q|Anthion's Parting Words||
 22107|Q|Anthion's Parting Words||
-8307|N|Blackhand Iron Guard or Scholomance Necromancer|Blackrock Spire or Scholomance|beta
+8307|N|several creatures||beta
 15674|N|Gordok Brute|Dire Maul|beta
 18476|B|Gordok Tribute|Dire Maul North|
 13210|B|Halycon|Lower Blackrock Spire|
@@ -9246,7 +9251,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12553|B|Emperor Dagran Thaurissan|Blackrock Depths|
 13402|B|Timmy the Cruel|Stratholme|living side
 16715|B|Mother Smolderweb|Lower Blackrock Spire|
-14310|N|Ravasaur Stalker||beta
+14310|N|Ravasaur Stalker|The Shaper's Terrace|beta
 10234|N|several creatures|Blackrock Spire or Scholomance|beta
 275438|Q|Blight No More|Mount Hyjal|
 10371|N|Spirestone Mystic or Blackhand Veteran|Blackrock Spire|beta
@@ -9273,11 +9278,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 11908|Q|Roll the Bones|Un'Goro Crater|
 270120|Q|The Love Potion|Blackrock Depths|
 11919|Q|Beware of Pterrordax|Un'Goro Crater|
-8269|N|Scarshield Legionnaire|Blackrock Spire|beta
+8269|N|Hate Shrieker or Scarshield Legionnaire|Eastern Plaguelands or Blackrock Spire|beta
 22270|B|Grizzle|Blackrock Depths|
 260185|Q|Blackmaw Counter-Offensive|Azshara|
 11675|B|Anub'shiah|Blackrock Depths|
-10167|N|Wrath Hammer Construct|Blackrock Depths|beta
+10167|N|Ghostly Citizen or Wrath Hammer Construct|Stratholme or Blackrock Depths|beta
 10846|B|Avatar of Hakkar|Sunken Temple|
 11872|Q|Calm Before the Storm||
 12050|Q|A Little Slime Goes a Long Way|Ironforge|
@@ -9306,6 +9311,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14662|N|Thunderhead Skystormer or Subterranean Diemetradon|Azshara or Maraudon|beta
 17748|B|Razorlash|Maraudon|
 10058|N|Sewer Beast|Stormwind City|beta
+13125|N|Onyxia|Onyxia's Lair|beta
 14794|N|Landslide|Maraudon|beta
 10131|N|Atal'ai Deathwalker or Anvilrage Guardsman|Sunken Temple or Blackrock Depths|beta
 281259|Q|Memories of Rockard|Blasted Lands|
@@ -9356,11 +9362,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 6791|Q|The Karnitol Shipwreck|Desolace|
 9885|N|Stonevault Rockchewer|Badlands|beta
 9895|N|Twilight Grunt|Krol'dok Stronghold|beta
-8160|N|Krol'dok Brute or Elder Mistvale Gorilla||beta
+8160|N|Krol'dok Brute or Elder Mistvale Gorilla|Krol'dok Stronghold or Stranglethorn Vale|beta
 17688|Q|The Green Hills of Stranglethorn|Stranglethorn Vale|
 3764|Q|Taretha's Gift|Hillsbrad Foothills|
 19969|Q|Rare Fish - Brownell's Blue Striped Racer|Fishing|
-9876|N|Krol'dok Brute or Twilight Grunt||beta
+9876|N|Krol'dok Brute or Twilight Grunt|Krol'dok Stronghold|beta
 9398|B|The Lost Dwarves|Uldaman|
 6412|N|several creatures||beta
 6420|N|Boulderfist Lord or Scarlet Myrmidon|Arathi Highlands or Scarlet Monastery|beta
@@ -9373,9 +9379,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 274916|Q|In Memoriam|Riverglades|
 14762|N|Skeletal Frostweaver|Razorfen Downs|beta
 4139|Q|Report to Doren|Stranglethorn Vale|
-7458|N|Stonevault Cave Lurker or Brinescale Sorceress||beta
+7458|N|Stonevault Cave Lurker or Brinescale Sorceress|Uldaman or The Drowned City|beta
 7444|N|several creatures||beta
-7434|N|Brinescale Explorer||beta
+7434|N|Brinescale Explorer|The Drowned City|beta
 9856|N|several creatures||beta
 10582|N|Death's Head Geomancer|The Barrens|beta
 9519|Q|Hungry!|Dustwallow Marsh|
@@ -9396,7 +9402,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 20102|V|Samuel Hawke|Arathi Highlands|
 20129|V|Samuel Hawke|Arathi Highlands|
 273042|B|Mana Devourer|City of Dalaran|
-286987|N|Fallen Mage||beta
+286987|N|Fallen Mage|City of Dalaran|beta
 9454|B|Viscous Fallout|Gnomeregan|
 270047|Q|Mortality Wanes|Razorfen Kraul|
 15544|N|Razorfen Thornweaver|The Barrens|beta
@@ -9407,7 +9413,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6752|Q|Mortality Wanes|Razorfen Kraul|
 10653|Q|Horde Presence|The Barrens|
 7751|Q|Vorrel's Revenge|Scarlet Monastery|
-6590|N|Foreman Bonds or Mindless Horror||beta
+6590|N|Foreman Bonds or Mindless Horror|Hillsbrad Foothills or City of Dalaran|beta
 6335|Q|The Book of Ur|Shadowfang Keep|
 13099|N|Scarlet Trainee|Scarlet Monastery|beta
 277234|Q|WANTED: Incinerator Gar'im|Redridge Mountains|
@@ -9423,7 +9429,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 6394|N|Thicket Hunter|Excavation Site: Wetlands|beta
 15516|N|Razorfen Defender|Razorfen Kraul|beta
 16977|Q|Warsong Supplies|Ashenvale|
-9802|N|Marsh Skulker||beta
+9802|N|Marsh Skulker|Excavation Site: Wetlands|beta
 14176|N|Blackfathom Sea Witch|Blackfathom Deeps|beta
 2033|Q|Crime and Punishment|The Stockade|
 2232|N|Nightbane Dark Runner|Duskwood|beta
@@ -9515,7 +9521,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 278473|B|Nythus the Dreambound|Hyjal Summit|
 278445|B|Kathris the Haunted|Hyjal Summit|
 278435|B|Gharalis the Abyssal|Hyjal Summit|
-278322|N|Elder Minderel||beta
+278322|N|Elder Minderel|Hyjal Summit|beta
 278545|B|Gharalis the Abyssal|Hyjal Summit|
 278542|B|Elder Minderel|Hyjal Summit|
 278434|B|Gharalis the Abyssal|Hyjal Summit|
@@ -9536,13 +9542,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 12936|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 12966|B|The Beast|Upper Blackrock Spire|
 18525|B|King Gordok|Dire Maul North|
-280010|N|Titanosaur||beta
+280010|N|Titanosaur|The Shaper's Terrace|beta
 18533|B|Gordok Tribute|Dire Maul North|
 18375|B|Prince Tortheldrin|Dire Maul West|
 21184|Q|Stalwart's Battlegear|Silithus|
 18394|B|Immol'thar|Dire Maul West|
 18754|B|Lord Hel'nurath|Dire Maul West|
-10248|N|Jandice Barov|Scholomance|beta
+10248|N|Onyxia or Jandice Barov|Onyxia's Lair or Scholomance|beta
 10265|N|General Drakkisath or Ras Frostwhisper|Blackrock Spire or Scholomance|beta
 21186|Q|Stalwart's Battlegear|Silithus|
 13528|B|Maleki the Pallid|Stratholme|undead side
@@ -9594,8 +9600,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 13400|B|Timmy the Cruel|Stratholme|living side
 10213|N|Risen Bonewarder or Rage Talon Dragonspawn|Scholomance or Blackrock Spire|beta
 14457|N|Wildspawn Trickster|Dire Maul|beta
-8302|N|Splintered Skeleton or Thuzadin Shadowcaster|Scholomance or Stratholme|beta
-15668|N|Ravasaur Stalker||beta
+8302|N|several creatures|Scholomance or Stratholme|beta
+15668|N|Ravasaur Stalker|The Shaper's Terrace|beta
 18700|N|Risen Guard|Scholomance|beta
 10223|N|Rookery Hatcher or Spirestone Warlord|Blackrock Spire|beta
 277222|Q|Wrap Return|Mount Hyjal|
@@ -9666,7 +9672,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14914|N|Zul'Farrak Dead Hero|Zul'Farrak|beta
 15380|N|Sandfury Shadowhunter|Zul'Farrak|beta
 10094|N|Stonevault Mauler|Uldaman|beta
-14778|N|Scarab or Wastewander Rogue|Zul'Farrak or Tanaris|beta
+14778|N|Wastewander Rogue or Scarab|Tanaris or Zul'Farrak|beta
 274750|V|Rettrick|Tanaris|
 10461|Q|Shadoweaver|Tailoring|
 14654|N|Rock Worm|Desolace|beta
@@ -9690,7 +9696,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 7475|N|Twilight Grunt|Krol'dok Stronghold|beta
 270080|Q|WANTED: Otto and Falconcrest|Arathi Highlands|
 6793|Q|Reagents for Reclaimers Inc.|Desolace|
-7493|N|Champion of the Deep||beta
+7493|N|Champion of the Deep|The Drowned City|beta
 8156|N|Elder Mistvale Gorilla|Stranglethorn Vale|beta
 4545|Q|Foul Magics|Arathi Highlands|
 9388|B|Revelosh|Uldaman|
@@ -9706,13 +9712,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 274599|B|Zul'Alai|The Drowned City|
 9879|N|Scarlet Centurion|Scarlet Monastery|beta
 270068|Q|WANTED: Marez Cowl|Arathi Highlands|
-4043|N|several creatures||beta
+4043|N|several creatures|Scarlet Monastery or The Drowned City|beta
 270055|Q|Power Stones|Uldaman|
 274932|Q|Fit for a Princess|Riverglades|
 274931|Q|Fit for a Princess|Riverglades|
 16794|Q|Portals of the Legion|Desolace|
 16791|Q|Book of the Ancients|Desolace|
-6413|N|several creatures||beta
+6413|N|several creatures|The Drowned City or Scarlet Monastery|beta
 4132|Q|Headhunting|Stranglethorn Vale|
 4133|Q|Headhunting|Stranglethorn Vale|
 14226|N|Thorn Eater Ghoul|Razorfen Downs|beta
@@ -9749,9 +9755,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 14197|N|several creatures|Razorfen Kraul or Thousand Needles|beta
 273808|B|Kam Deepfury|The Stockade|
 270032|Q|Blackfathom Villainy|Blackfathom Deeps|
-6387|N|Mana Fiend or Mechanized Sentry||beta
+6387|N|Mana Fiend or Mechanized Sentry|City of Dalaran or Gnomeregan|beta
 14402|N|several creatures|Razorfen Kraul or Mulgore|beta
-9829|N|several creatures||beta
+9829|N|several creatures|Excavation Site: Wetlands or City of Dalaran|beta
 4534|Q|The Book of Ur|Shadowfang Keep|
 15459|Q|Grimtotem Spying|Thousand Needles|
 14187|N|several creatures|Ashenvale or Blackfathom Deeps|beta
@@ -9858,15 +9864,15 @@ FGT.GEARSOURCES_FOREVER = [==[
 279503|N|Cache of the Warden||beta
 278464|B|Nythus the Dreambound|Hyjal Summit|
 278390|B|Tracker Stillwind|Hyjal Summit|
-278537|N|Sylvestris Dusksong||beta
-278277|N|Sylvestris Dusksong||beta
+278537|N|Sylvestris Dusksong|Hyjal Summit|beta
+278277|N|Sylvestris Dusksong|Hyjal Summit|beta
 278941|N|Del'lynar's Effects||beta
 278430|B|Gharalis the Abyssal|Hyjal Summit|
 278438|B|Gharalis the Abyssal|Hyjal Summit|
 278264|B|Time-Lost Battalion|Hyjal Summit|
-278938|N|Khalith the Dreadspinner||beta
+278938|N|Khalith the Dreadspinner|The Barrow Deeps|beta
 278310|B|Anara Chillwind|Hyjal Summit|
-278918|N|Amethrax||beta
+278918|N|Amethrax|The Barrow Deeps|beta
 279485|B|Ancient of Decay|Hyjal Summit|
 278239|B|Ancient of Decay|Hyjal Summit|
 278508|B|Old Gloomlurker|Hyjal Summit|
@@ -9891,7 +9897,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 280028|B|Cinder or Vitrix|The Shaper's Terrace|
 10251|N|several creatures||beta
 10268|N|Blackhand Assassin|Blackrock Spire|beta
-15438|N|Blackthorne Ranger||beta
+15438|N|Blackthorne Ranger|Hyjal Summit|beta
 14525|B|Ras Frostwhisper|Scholomance|
 13525|B|Maleki the Pallid|Stratholme|undead side
 18722|B|Magistrate Barthilas|Stratholme|undead side
@@ -9964,7 +9970,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 18306|B|Zevrim Thornhoof|Dire Maul East|
 21319|Q|Winterfall Activity|Timbermaw Hold|
 14933|N|Wormwing Harpy|Mount Hyjal|beta
-10369|N|Skeletal Guardian or Scholomance Adept|Stratholme or Scholomance|beta
+10369|N|Scholomance Adept or Skeletal Guardian|Scholomance or Stratholme|beta
 12111|Q|The Rise of the Machines|Blackrock Depths|
 11814|B|Ambassador Flamelash|Blackrock Depths|
 277215|Q|Wrap Return|Mount Hyjal|
@@ -9978,7 +9984,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 14302|N|Blackmaw Champion|Azshara|beta
 11745|B|Phalanx|Blackrock Depths|
 12114|Q|Disharmony of Fire;Incendius!|Blackrock Depths|
-10121|N|Mezzir the Howler or Scholomance Necrolyte|Winterspring or Scholomance|beta
+10121|N|several creatures||beta
 260211|Q|Deadliest Catch|Azshara|
 15823|Q|Runecloth|Blackmaw Hold|
 10099|N|Scarshield Acolyte or Shadowforge Senator|Blackrock Spire or Blackrock Depths|beta
@@ -10032,7 +10038,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 19126|Q|Curse These Fat Fingers|Searing Gorge|
 14442|N|Renegade Conjurer|Alcaz Prison|beta
 19123|Q|STOLEN: Smithing Tuyere and Lookout's Spyglass|Searing Gorge|
-15383|N|Theka the Martyr|Zul'Farrak|beta
+15383|N|Gahz'rilla or Theka the Martyr|Zul'Farrak|beta
 9640|B|Antu'sul|Zul'Farrak|
 16738|Q|The Dunemaul Compound|Tanaris|
 14949|N|Thistleshrub Dew Collector|Tanaris|beta
@@ -10049,7 +10055,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 270089|Q|An Ambassador of Evil|Badlands|
 9632|Q|The Mark of Quality|Feralas|
 14782|N|Sandfury Blood Drinker|Zul'Farrak|beta
-287012|N|Shadowhide Bully or Twilight Grunt||beta
+287012|N|Shadowhide Bully or Twilight Grunt|Krol'dok Stronghold|beta
 9631|Q|The Mark of Quality|Feralas|
 277223|Q|No Honor Among Thieves|Desolace|
 4083|N|Solid Chest||beta
@@ -10057,7 +10063,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 8139|N|Mosh'Ogg Spellcrafter|Stranglethorn Vale|beta
 7724|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
 275021|Q|Dunston Checks Out|Riverglades|
-9920|N|several creatures||beta
+9920|N|several creatures|Uldaman or Krol'dok Stronghold|beta
 14431|N|Sandfury Blood Drinker|Zul'Farrak|beta
 10765|B|Amnennar the Coldbringer|Razorfen Downs|
 9967|N|Twilight Mauler or Twilight Champion|Riverglades|beta
@@ -10068,14 +10074,15 @@ FGT.GEARSOURCES_FOREVER = [==[
 270075|Q|Solution to Doom|Uldaman|
 867|N|Gordunni Brute|Feralas|beta
 7471|N|Twilight Lieutenant or Naga Explorer|Krol'dok Stronghold or Stranglethorn Vale|beta
-274610|N|Min'loth the Serpent||beta
+274610|N|Min'loth the Serpent|The Drowned City|beta
+7489|N|Murloc Oracle|Riverglades|beta
 14241|N|Ghostly Marauder or Grimtotem Naturalist|Desolace or Feralas|beta
 9287|N|Mosh'gra|Riverglades|beta
 6727|Q|Safety First|Thousand Needles|
 14606|N|Rock Borer|Desolace|beta
 270072|Q|Crushridge Warmongers|Alterac Mountains|
 270060|Q|Agmond's Fate|Uldaman|
-9892|N|Krol'dok Brute||beta
+9892|N|Krol'dok Brute|Krol'dok Stronghold|beta
 8158|N|Large Solid Chest or Skullsplitter Mystic|Stranglethorn Vale|beta
 270059|Q|Agmond's Fate|Uldaman|
 9390|B|Revelosh|Uldaman|
@@ -10094,11 +10101,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 10331|N|Scarlet Centurion|Scarlet Monastery|beta
 15365|N|Skeletal Summoner|Razorfen Downs|beta
 14222|N|Withered Battle Boar|Razorfen Downs|beta
-7457|N|Brinescale Sorceress or Redridge Trapper||beta
+7457|N|Brinescale Sorceress or Redridge Trapper|The Drowned City or Riverglades|beta
 4980|Q|Agmond's Fate|Uldaman|
 7443|N|Roloch or Risen Sentry|Stranglethorn Vale or The Drowned City|beta
 4107|Q|Tiger Mastery|Stranglethorn Vale|
-7433|N|several creatures||beta
+7433|N|several creatures|The Drowned City or Scarlet Monastery|beta
 6784|Q|Centaur Bounty|Desolace|
 9848|N|Syndicate Prowler|Arathi Highlands|beta
 9518|Q|Hungry!|Dustwallow Marsh|
@@ -10132,14 +10139,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 6974|Q|Klockmort's Creation||
 10654|Q|Horde Presence|The Barrens|
 16741|Q|The Lost Pages|Ashenvale|
-9832|N|Mindless Horror or Highland Spider||beta
+9832|N|Mindless Horror or Highland Spider|City of Dalaran or Wetlands|beta
 9609|Q|Gyrodrillmatic Excavationators|Gnomeregan|
 16740|Q|The Lost Pages|Ashenvale|
 4072|N|Seeking Remnant|City of Dalaran|beta
 273810|N|Hamhock|The Stockade|beta
 270038|Q|Horde Presence|The Barrens|
 15538|N|Death's Head Sage|Razorfen Kraul|beta
-6397|N|Young Riptooth||beta
+6397|N|Young Riptooth|Excavation Site: Wetlands|beta
 6615|N|several creatures||beta
 6906|B|Gelihast|Blackfathom Deeps|
 6595|N|several creatures||beta
@@ -10220,14 +10227,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 281315|Q|Arugal's Folly|Silverpine Forest|
 15016|N|Searing Blade Cultist|Ragefire Chasm|beta
 5337|Q|Stolen Booty|The Barrens|
-6541|N|several creatures||beta
+6541|N|several creatures|Westfall or The Hall of Thanes|beta
 3308|N|several creatures|The Barrens|beta
 12522|Q|Bingles' Missing Supplies|Loch Modan|
 15491|N|Sunscale Lashtail or Searing Blade Cultist|The Barrens or Ragefire Chasm|beta
 10637|Q|Sample for Helbrim|Undercity|
 3314|N|Deviate Slayer or Deepmoss Creeper|The Barrens or Stonetalon Mountains|beta
-2976|N|several creatures||beta
-2980|N|Ghoul or Dark Iron Looter||beta
+2976|N|several creatures|The Hall of Thanes or Silverpine Forest|beta
+2980|N|Ghoul or Dark Iron Looter|Ruins of Lordaeron or The Hall of Thanes|beta
 270004|Q|Deep Ocean, Vast Sea|Darkshore|
 263337|Q|Breaking the Breaker|Zephras Isle|
 273876|Q|Desperate Times|Zephras Isle|
@@ -10256,7 +10263,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 21203|Q|The Path of the Conqueror|Tanaris|
 21208|Q|The Path of the Invoker|Tanaris|
 278269|B|Time-Lost Battalion|Hyjal Summit|
-278927|N|Well of Sorrow||beta
+278927|N|Well of Sorrow|The Barrow Deeps|beta
 21182|Q|Veteran's Battlegear|Silithus|
 22681|Q||Eastern Plaguelands|
 22680|Q||Eastern Plaguelands|
@@ -10270,7 +10277,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 19325|V|Jekyll Flandring|Alterac Mountains|
 21563|V|Jekyll Flandring|Alterac Mountains|
 278426|B|Old Gloomlurker|Hyjal Summit|
-279518|N|Seeping Wretch||beta
+279518|N|Seeping Wretch|Hyjal Summit|beta
 272409|V|Pix Xizzix|Stranglethorn Vale|
 21396|Q|Ring of Eternal Justice|Ahn'Qiraj|
 21411|Q|Ring of Infinite Wisdom|Ahn'Qiraj|
@@ -10343,6 +10350,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12543|Q|The Princess's Surprise|Blackrock Depths|
 12544|Q|The Princess Saved?|Blackrock Depths|
 19065|Q|Praise from the Emerald Circle <NYI> <TXT>|Felwood|
+276396|N|Ezra Grimm|Stratholme|beta
 13283|B|Spirestone Lord Magus|Lower Blackrock Spire|
 11669|B|Golem Lord Argelmach|Blackrock Depths|
 18343|N|Ironbark Protector|Dire Maul|beta
@@ -10409,9 +10417,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 276202|V|Friz Frazzlespark|Riverglades|
 275045|Q|Bloodmaster's Ring|Riverglades|
 274754|V|Rettrick|Tanaris|
+275000|N|Twilight Commander Zarmok|Krol'dok Stronghold|beta
 270081|Q|Bring the End;Bring the Light|Razorfen Downs|
 272070|V|Creeg Bothunk|The Barrens|
-11973|N|Mosh'Ogg Spellcrafter|Stranglethorn Vale|beta
+11973|N|Mosh'Ogg Spellcrafter or Twilight Ritualist|Stranglethorn Vale or Riverglades|beta
 272066|V|Creeg Bothunk|The Barrens|
 271915|V|Bryanna Embreeze|The Barrens|
 271910|V|Bryanna Embreeze|The Barrens|
@@ -10423,6 +10432,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11972|N|Twilight Grunt|Krol'dok Stronghold|beta
 277209|Q|Terror of the Desert Skies|Badlands|
 274961|Q|Preventative Measures|Riverglades|
+11986|N|Jungle Stalker|Stranglethorn Vale|beta
 10710|Q|Extinguishing the Idol|Razorfen Downs|
 11997|N|several creatures||beta
 6757|Q|The Missing Diplomat|Stormwind City|
@@ -10485,7 +10495,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 273820|B|Dextren Ward|The Stockade|
 12008|N|Razorfen Warden or Highland Spider|Razorfen Kraul or Wetlands|beta
 4999|N|Dragonmaw Thaumaturgist or Twilight Acolyte|Excavation Site: Wetlands or Blackfathom Deeps|beta
-5001|N|Mana Fiend or Dun Garok Mountaineer||beta
+5001|N|Mana Fiend or Dun Garok Mountaineer|City of Dalaran or Hillsbrad Foothills|beta
 273839|B|Ghamoo-ra|Blackfathom Deeps|
 11983|N|Thicket Lurker or Fallenroot Shadowstalker|Excavation Site: Wetlands or Blackfathom Deeps|beta
 6463|B|Mutanus the Devourer|Wailing Caverns|
@@ -10493,7 +10503,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 281252|Q|Bloodfury Trinkets|Stonetalon Mountains|
 6321|B|Baron Silverlaine|Shadowfang Keep|
 17694|Q|Allegiance to the Old Gods|Blackfathom Deeps|
-11994|N|Arcane Elemental||beta
+11994|N|Arcane Elemental|City of Dalaran|beta
 1076|N|Defias Insurgent or Defias Captive|The Stockade|beta
 12007|N|Razorfen Quilguard or Defias Inmate|Razorfen Kraul or The Stockade|beta
 277210|Q|The Horn of Xelthos||
@@ -10521,7 +10531,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 23207|Q|The Fall of Kel'Thuzad|Naxxramas|
 18406|Q|Celebrating Good Times;For All To See||
 278476|N|Dreambound Cache||beta
-291869|N|Valdrus Blackthorne||beta
+291869|N|Valdrus Blackthorne|Hyjal Summit|beta
 17064|B|Onyxia|Onyxia's Lair|
 19948|Q|The Heart of Hakkar|Zul'Gurub|
 19950|Q|The Heart of Hakkar|Zul'Gurub|
@@ -10693,13 +10703,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 22378|Q|The Perfect Poison|Silithus|
 19324|V|Jekyll Flandring|Alterac Mountains|
 22377|Q|The Perfect Poison|Silithus|
-15247|N|Frost Elemental||beta
+15247|N|Frost Elemental|The Barrow Deeps|beta
 15240|N|Legion Hulk|Mount Hyjal|beta
 280029|B|Cinder|The Shaper's Terrace|
 13984|Q|The Lich, Ras Frostwhisper|Scholomance|
 12590|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 13360|B|Balnazzar|Stratholme|living side
-280022|N|Direhorn Matriarch||beta
+280022|N|Direhorn Matriarch|The Shaper's Terrace|beta
 13361|B|Baron Rivendare|Stratholme|undead side
 280012|B|Ravasaur Hunters|The Shaper's Terrace|
 280021|B|Direhorn Matriarch|The Shaper's Terrace|
@@ -10753,7 +10763,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11922|B|The Seven|Blackrock Depths|
 274265|Q|Celastrus the Bitter|Mount Hyjal|
 276338|Q|Kits and Cats|Mount Hyjal|
-15218|N|several creatures|Blackrock Depths or Blackrock Spire|beta
+15218|N|several creatures||beta
 274271|Q|Celastrus the Bitter|Mount Hyjal|
 10847|B|Shade of Eranikus|Sunken Temple|
 22266|B|Gorosh the Dervish|Blackrock Depths|
@@ -10782,7 +10792,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 260180|Q|Murloc Thieves|Azshara|
 15216|N|Twilight's Hammer Torturer|Blackrock Depths|beta
 17752|B|Lord Vyletongue|Maraudon|
-15245|N|Slavering Hound or Fireguard||beta
+15245|N|Slavering Hound or Fireguard|Alcaz Prison or Blackrock Depths|beta
 15227|N|Defias Truthfinder or Strashaz Soldier|Alcaz Prison|beta
 9379|B|Antu'sul|Zul'Farrak|
 15235|N|Subterranean Diemetradon|Maraudon|beta
@@ -10801,7 +10811,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4987|Q|An Ambassador of Evil|Badlands|
 10703|Q|Challenge Overlord Mok'Morokk|Dustwallow Marsh|
 274753|V|Rettrick|Tanaris|
-286430|N|Bossman Toof||beta
+286430|N|Bossman Toof|Krol'dok Stronghold|beta
 6831|Q|In the Name of the Light|Scarlet Monastery|
 10761|B|Amnennar the Coldbringer|Razorfen Downs|
 275025|Q|Dunston Checks Out|Riverglades|
@@ -10819,7 +10829,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 271802|Q|Khan Jehn|Desolace|
 279887|Q|A Tale Spun Around the Fire|Stranglethorn Vale|
 274952|Q|Jom-jom's Escape|Riverglades|
-15244|N|Rock Worm or Giant Buzzard|Desolace or Badlands|beta
+15244|N|several creatures||beta
 10772|B|Glutton|Razorfen Downs|
 9520|Q|Call to Arms|Arathi Highlands|
 13034|N|Plains Prowler|Riverglades|beta
@@ -10926,7 +10936,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 263313|Q|Deliver the News|Zephras Isle|
 282284|Q|Twisted Hatred|Teldrassil|
 21269|Q|Imperial Qiraji Armaments|Ahn'Qiraj|
-278658|N|Amethrax||beta
+278658|N|Amethrax|The Barrow Deeps|beta
 272838|V|Captain O'Neal|Stormwind City|
 278468|V|Captain O'Neal|Stormwind City|
 278469|V|Sergeant Thunderhorn|Orgrimmar|
@@ -10937,17 +10947,17 @@ FGT.GEARSOURCES_FOREVER = [==[
 22336|B|Lord Valthalak|Upper Blackrock Spire|
 12602|B|General Drakkisath|Upper Blackrock Spire|
 280014|B|Ravasaur Hunters|The Shaper's Terrace|
-15991|N|Hoarfrost Revenant or Blackthorne Ranger||beta
+15991|N|Hoarfrost Revenant or Blackthorne Ranger|The Barrow Deeps or Hyjal Summit|beta
 13243|Q|The Argent Hold|Eastern Plaguelands|
 18499|B|Gordok Tribute|Dire Maul North|
 18756|B|Lord Hel'nurath|Dire Maul West|
 18696|B|Ras Frostwhisper|Scholomance|
-15675|N|Frostsaber or Blackmaw Ursa||beta
+15675|N|Frostsaber or Blackmaw Ursa|Hyjal Summit or The Barrow Deeps|beta
 14528|B|Rattlegore|Scholomance|
 16998|Q|Order Must Be Restored;The Scarlet Oracle, Demetria|Eastern Plaguelands|
 13529|B|Nerub'enkan|Stratholme|undead side
 15943|N|Rockwing Gargoyle or Ramstein the Gorger|Stratholme|beta
-15667|N|Druid of the Claw||beta
+15667|N|Druid of the Claw|Hyjal Summit|beta
 18485|B|King Gordok|Dire Maul North|
 18352|B|Tendris Warpwood|Dire Maul West|
 13205|B|Gizrul the Slavener|Lower Blackrock Spire|
@@ -10985,7 +10995,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4069|N|Bloodhound|Blackrock Depths|beta
 275049|Q|Bring Me His Head|Riverglades|
 275051|Q|Bring Me His Head|Riverglades|
-9918|N|Stonevault Mauler|Uldaman|beta
+9918|N|Stone Steward or Stonevault Mauler|Uldaman|beta
 277258|Q|Greater Friend of the Library|Special|
 4652|Q|Scrounging|Badlands|
 276204|V|Friz Frazzlespark|Riverglades|
@@ -11005,7 +11015,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 3763|Q|Crushridge Warmongers|Alterac Mountains|
 15865|Q|Ghost-o-plasm Round Up|Desolace|
 4067|N|Scarlet Defender|Scarlet Monastery|beta
-7465|N|Chasm Crawler or Scarlet Centurion||beta
+7465|N|Chasm Crawler or Scarlet Centurion|The Drowned City or Scarlet Monastery|beta
 4975|Q|Malin's Request|Arathi Highlands|
 271798|Q|Proof of Concept|Shen'dralas|
 270065|Q|Gizelton Caravan|Desolace|
@@ -11034,20 +11044,20 @@ FGT.GEARSOURCES_FOREVER = [==[
 15892|N|Razorfen Thornweaver|The Barrens|beta
 281307|Q|Old Habits|Wetlands|
 15530|N|Bleakheart Trickster|Ashenvale|beta
-4064|N|Elder Razormaw or Kirin Tor Necromancer||beta
+4064|N|Elder Razormaw or Kirin Tor Necromancer|Wetlands or City of Dalaran|beta
 273811|B|Hamhock|The Stockade|
 1547|Q|Worgen in the Woods|Duskwood|
 7002|Q|Blackfathom Villainy|Blackfathom Deeps|
-6599|N|Arcane Echo or Highland Strider||beta
+6599|N|Arcane Echo or Highland Strider|City of Dalaran or Arathi Highlands|beta
 277257|Q|The Phylactery|Duskwood|
 15466|Q|Arikara|Thousand Needles|
 6320|B|Commander Springvale|Shadowfang Keep|
-6598|N|Kirin Tor Necromancer or Nightbane Shadow Weaver||beta
+6598|N|Kirin Tor Necromancer or Nightbane Shadow Weaver|City of Dalaran or Duskwood|beta
 3743|Q|Dangerous!|Hillsbrad Foothills|
 6676|Q|Reclaiming the Charred Vale|Stonetalon Mountains|
 16660|Q|Je'neu of the Earthen Ring|Ashenvale|
 1276|Q|Tharil'zun|Redridge Mountains|
-3656|N|Young Riptooth||beta
+3656|N|Young Riptooth|Excavation Site: Wetlands|beta
 5357|Q|Isha Awak|The Barrens|
 9804|N|Bone Chewer|Duskwood|beta
 9607|Q|The Tome of Valor||
@@ -11076,16 +11086,16 @@ FGT.GEARSOURCES_FOREVER = [==[
 6187|Q|In Defense of the King's Lands|Loch Modan|
 15014|N|Lost Barrens Kodo|The Barrens|beta
 6560|N|Defias Digger or Skeleton|Westfall or Ruins of Lordaeron|beta
-6559|N|several creatures||beta
+6559|N|several creatures|The Hall of Thanes or Ruins of Lordaeron|beta
 5325|Q|Samophlange|The Barrens|
 3450|Q|Pyrewood Ambush|Silverpine Forest|
 3160|Q|Filthy Paws|Loch Modan|
-3651|N|Dark Iron Looter||beta
+3651|N|Dark Iron Looter|The Hall of Thanes|beta
 3654|N|several creatures||beta
-3652|N|Dark Iron Looter||beta
+3652|N|Dark Iron Looter|The Hall of Thanes|beta
 246265|Q|Making Repairs||
 275290|Q|The Skybreaker Bulwark||
-9764|N|several creatures||beta
+9764|N|several creatures|Ruins of Lordaeron or The Hall of Thanes|beta
 15298|N|Lightning Hide or Searing Blade Cultist|Durotar or Ragefire Chasm|beta
 15486|N|Burning Blade Apprentice or Al'Aketh Spiritcaller|Durotar or Zephras Isle|beta
 263305|Q|A Firm Response|Zephras Isle|
@@ -11127,7 +11137,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 5817|Q|Answered Questions|Ashenvale|
 3493|Q|Ormer's Revenge|Wetlands|
 6739|Q|The Sacred Flame|Thunder Bluff|
-15284|N|several creatures||beta
+15284|N|several creatures|Razorfen Kraul or City of Dalaran|beta
 3742|Q|Dangerous!|Hillsbrad Foothills|
 273843|N|Lorgus Jett|Blackfathom Deeps|beta
 8183|N|several creatures||beta
@@ -11227,8 +11237,8 @@ FGT.GEARSOURCES_FOREVER = [==[
 10212|N|several creatures||beta
 14459|N|Blackmaw Shaman or Legashi Slayer|Blackmaw Hold|beta
 279891|Q|The Twin Bears|Blackmaw Hold|
-8304|N|Chromatic Whelp or Scholomance Necromancer||beta
-10224|N|Spire Scarab|Blackrock Spire|beta
+8304|N|several creatures||beta
+10224|N|Stratholme Courier or Spire Scarab|Stratholme or Blackrock Spire|beta
 274035|Q|Rites of Respect|Mount Hyjal|
 14813|N|Predatory Hyjal Stag|Mount Hyjal|beta
 279892|Q|The Twin Bears|Blackmaw Hold|
@@ -11260,10 +11270,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 10802|B|Spawn of Hakkar|Sunken Temple|
 19121|Q|WANTED: Vile Priestess Hexx and Her Minions|The Hinterlands|
 8266|N|Skeletal Sorcerer|Western Plaguelands|beta
-14450|N|Antu'sul or Landslide|Zul'Farrak or Maraudon|beta
+14450|N|several creatures||beta
 15652|N|Alcaz Jailer|Alcaz Prison|beta
 8259|N|Nightmare Whelp|Sunken Temple|beta
-10071|N|Anvilrage Warden|Blackrock Depths|beta
+10071|N|Sewer Beast or Anvilrage Warden|Stormwind City or Blackrock Depths|beta
 9648|Q|Rescue OOX-22/FE!|Feralas|
 274645|B|Shadowpriest Sezz'ziz|Zul'Farrak|
 14665|N|Creeping Sludge|Maraudon|beta
@@ -11281,12 +11291,13 @@ FGT.GEARSOURCES_FOREVER = [==[
 15382|N|Theka the Martyr|Zul'Farrak|beta
 274752|V|Rettrick|Tanaris|
 7544|N|Eastsea Raider|Riverglades|beta
-7524|N|Twilight Mauler|Riverglades|beta
+7524|N|Twilight Mauler or Twilight Champion|Riverglades|beta
 14781|N|Putridus Satyr|Maraudon|beta
 14656|N|Decrepit Pylon Protector or Frayfeather Stagwing|Shen'dralas or Feralas|beta
 271810|Q|Corpsefeeder's Carapace|Shen'dralas|
 272077|V|Creeg Bothunk|The Barrens|
 271922|V|Bryanna Embreeze|The Barrens|
+9908|N|Deadly Cleft Scorpid|Uldaman|beta
 9703|Q|Identifying the Brood|Dustwallow Marsh|
 9660|Q|Gordunni Cobalt|Feralas|
 9919|N|Twilight Firecaller|Riverglades|beta
@@ -11299,7 +11310,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15603|N|Shadowshard Smasher|Desolace|beta
 9929|N|Twilight Mauler|Riverglades|beta
 277206|Q|Strahnbrad Mystery|Alterac Mountains|
-4735|N|Farholde Scout or Krol'dok Brute||beta
+4735|N|Farholde Scout or Krol'dok Brute|Riverglades or Krol'dok Stronghold|beta
 14251|N|Skeletal Summoner|Razorfen Downs|beta
 274613|B|Var'Taka|The Drowned City|
 7474|N|several creatures||beta
@@ -11307,12 +11318,12 @@ FGT.GEARSOURCES_FOREVER = [==[
 277207|Q|Terror of the Desert Skies|Badlands|
 7492|N|Skullsplitter Mystic|Stranglethorn Vale|beta
 14602|N|Freezing Spirit|Razorfen Downs|beta
-9890|N|Saltscale Muckdweller or Stonevault Oracle||beta
+9890|N|Saltscale Muckdweller or Stonevault Oracle|The Drowned City or Uldaman|beta
 9898|N|Stromgarde Vindicator or Saltseer Murderer|Arathi Highlands or The Drowned City|beta
 14420|N|Thorn Eater Ghoul|Razorfen Downs|beta
 9877|N|several creatures||beta
-6417|N|several creatures||beta
-4732|N|Bladetooth Frenzy||beta
+6417|N|several creatures|The Drowned City or Arathi Highlands|beta
+4732|N|Bladetooth Frenzy or Shadowforge Ruffian|The Drowned City or Badlands|beta
 15153|N|Kolkar Ambusher or Death's Head Necromancer|Desolace or Razorfen Downs|beta
 15594|N|Undead Ravager|Desolace|beta
 279848|Q|Source of Power|City of Dalaran|
@@ -11335,7 +11346,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4716|N|Mechano-Frostwalker|Gnomeregan|beta
 273045|B|Mana Elemental|City of Dalaran|
 281319|Q|Gleaning Our Future|Wetlands|
-4719|N|Fallen Warrior||beta
+4719|N|Fallen Warrior|City of Dalaran|beta
 16658|Q|The Hunt Completed|Ashenvale|
 4504|Q|The Thandol Span|Wetlands|
 281305|Q|Understanding Our Present|Wetlands|
@@ -11343,7 +11354,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 273825|B|Bazil Thredd|The Stockade|
 14198|N|Screeching Windcaller|Thousand Needles|beta
 2902|Q|Worgen in the Woods|Duskwood|
-7356|N|Kirin Tor Necromancer||beta
+7356|N|Kirin Tor Necromancer|City of Dalaran|beta
 3749|Q|Elixir of Agony|Hillsbrad Foothills|
 6751|Q|Mortality Wanes|Razorfen Kraul|
 7419|N|several creatures||beta
@@ -11416,9 +11427,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 15501|N|Deviate Ravager|Wailing Caverns|beta
 14563|N|several creatures||beta
 14123|N|Witchwing Harpy or Evolving Ectoplasm|The Barrens or Wailing Caverns|beta
-6378|N|Dark Iron Looter||beta
-4701|N|several creatures||beta
-9786|N|several creatures||beta
+6378|N|Dark Iron Looter|The Hall of Thanes|beta
+4701|N|several creatures|The Hall of Thanes or Ruins of Lordaeron|beta
+9786|N|several creatures|The Hall of Thanes or Ruins of Lordaeron|beta
 14724|N|Deviate Slayer|The Barrens|beta
 286427|Q|Exploring the Alliance|Stormwind City|
 3511|Q|Red Leather Bandanas|Westfall|
@@ -11430,7 +11441,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 3449|Q|Pyrewood Ambush|Silverpine Forest|
 14365|N|Echeyakee|The Barrens|beta
 10821|Q|Mura Runetotem|The Barrens|
-6542|N|several creatures||beta
+6542|N|several creatures|Ruins of Lordaeron or The Hall of Thanes|beta
 281289|Q|WANTED: Jai'vhanel|Darkshore|
 286744|Q|Rear Guard Patrol|Tirisfal Glades|
 281250|Q|Teldrassil|Teldrassil|
@@ -11447,7 +11458,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 278228|B|Gharalis the Abyssal|Hyjal Summit|
 278477|B|The Wild King|Hyjal Summit|
 278229|B|Kathris the Haunted|Hyjal Summit|
-278478|N|Valdrus Blackthorne||beta
+278478|N|Valdrus Blackthorne|Hyjal Summit|beta
 278217|B|Ancient of Decay|Hyjal Summit|
 272848|V|Captain O'Neal|Stormwind City|
 272851|V|Captain O'Neal|Stormwind City|
@@ -11470,7 +11481,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 12592|B|General Drakkisath|Upper Blackrock Spire|
 12583|B|Warchief Rend Blackhand|Upper Blackrock Spire|
 18420|Q|The Treasure of the Shen'dralar|Dire Maul|
-15267|N|Fungal Brute||beta
+15267|N|Fungal Brute|The Barrow Deeps|beta
 272079|V|Creeg Bothunk|The Barrens|
 15273|N|several creatures|Blackrock Spire or Stratholme|beta
 13348|B|Balnazzar|Stratholme|living side
@@ -11534,7 +11545,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 274419|V|Dala Fairmaw|Mount Hyjal|
 275701|Q|Drum Up Trouble|Mount Hyjal|
 22208|B|Magmus|Blackrock Depths|
-15276|N|several creatures||beta
+15276|W|||beta
 15265|W|||beta
 18311|B|Lethtendris|Dire Maul East|
 275291|Q|Deeproar Down|Mount Hyjal|
@@ -11553,7 +11564,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 274270|Q|Celastrus the Bitter|Mount Hyjal|
 11816|B|General Angerforge|Blackrock Depths|
 15264|N|several creatures||beta
-15271|N|Bloodaxe Raider|Blackrock Spire|beta
+15271|N|several creatures||beta
 11809|B|Ambassador Flamelash|Blackrock Depths|
 11803|B|Bael'Gar|Blackrock Depths|
 11786|B|Panzor the Invincible|Blackrock Depths|
@@ -11616,7 +11627,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9527|Q|Tiara of the Deep|Zul'Farrak|
 1720|N|Sandfury Shadowcaster|Zul'Farrak|beta
 275011|Q|Death to the Executioner|Riverglades|
-275001|N|War Handler Ashka||beta
+275001|N|War Handler Ashka|Krol'dok Stronghold|beta
 276203|V|Friz Frazzlespark|Riverglades|
 6830|Q|In the Name of the Light|Scarlet Monastery|
 7723|B|Scarlet Commander Mograine and High Inquisitor Whitemane|Scarlet Monastery|Cathedral
@@ -11625,7 +11636,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 274381|N|Amnennar the Coldbringer|Razorfen Downs|beta
 272081|V|Creeg Bothunk|The Barrens|
 272179|Q|Tempered Expectations|Shen'dralas|
-15251|N|Twilight Grunt|Krol'dok Stronghold|beta
+15251|N|Krol'dok Brute or Twilight Grunt|Krol'dok Stronghold|beta
 270085|Q|Big Game Hunter|Stranglethorn Vale|
 271926|V|Bryanna Embreeze|The Barrens|
 277253|Q|WANTED: Ohk'zi|Feralas|
@@ -11641,7 +11652,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 270078|Q|The Hidden Chamber|Uldaman|
 9408|B|Ironaya|Uldaman|
 281308|Q|Sword in the Slime|Dustwallow Marsh|
-866|N|Stromgarde Vindicator or Twilight Corrupter|Arathi Highlands or Riverglades|beta
+866|N|several creatures|Arathi Highlands or Riverglades|beta
 1640|N|Wastewander Rogue|Tanaris|beta
 7717|B|Herod|Scarlet Monastery|Armory
 4983|Q|Murdaloc|Badlands|
@@ -11672,11 +11683,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 937|N|Murloc Oracle|Riverglades|beta
 271794|Q|Test Your Theory|Desolace|
 271797|Q|Proof of Concept|Shen'dralas|
-15260|N|several creatures||beta
+15260|W|||beta
 271795|Q|Test Your Theory|Desolace|
 9459|B|Mekgineer Thermaplugg|Gnomeregan|
 9385|N|several creatures||beta
-1990|N|several creatures||beta
+1990|N|several creatures|The Drowned City or Scarlet Monastery|beta
 279841|Q|Heart of Disruption|City of Dalaran|
 1522|N|Bloodscalp Headhunter|Stranglethorn Vale|beta
 1523|N|Bloodscalp Berserker|Stranglethorn Vale|beta
@@ -11956,11 +11967,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 21395|Q|Blade of Eternal Justice|Ahn'Qiraj|
 21413|Q|Blade of Vaulted Secrets|Ahn'Qiraj|
 278221|B|Anara Chillwind|Hyjal Summit|
-278223|N|Elder Minderel||beta
+278223|N|Elder Minderel|Hyjal Summit|beta
 21410|Q|Gavel of Infinite Wisdom|Ahn'Qiraj|
 21398|Q|Hammer of the Gathering Storm|Ahn'Qiraj|
 21407|Q|Mace of Unending Life|Ahn'Qiraj|
-278668|N|Elder Tangleclaw||beta
+278668|N|Elder Tangleclaw|The Barrow Deeps|beta
 272856|V|Captain O'Neal|Stormwind City|
 272844|V|Captain O'Neal|Stormwind City|
 272857|V|Captain O'Neal|Stormwind City|
@@ -12059,7 +12070,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4977|Q|The Real Threat|Arathi Highlands|
 4511|Q|Deep Sea Salvage|Arathi Highlands|
 274603|B|Captain Dreadrise|The Drowned City|
-15234|N|Krol'dok Shaman||beta
+15234|N|Krol'dok Shaman|Krol'dok Stronghold|beta
 280607|Q|The Tempest's Weapons||
 270070|Q|Colonel Kurzen|Stranglethorn Vale|
 280605|Q|The Tempest's Weapons||
@@ -12216,7 +12227,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15930|N|Spirestone Reaver|Blackrock Spire|beta
 15984|N|Elder Diemetradon|Un'Goro Crater|beta
 11904|Q|It's Dangerous to Go Alone|Un'Goro Crater|
-15936|N|Spire Spiderling|Blackrock Spire|beta
+15936|N|Crimson Guardsman or Spire Spiderling|Stratholme or Blackrock Spire|beta
 260201|Q|Your Final Reward|Azshara|
 221344|Q|A Lesson in Literacy||
 260208|Q|The Head of the Serpent|Azshara|
@@ -12237,7 +12248,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 9914|N|Hammered Patron or Deep Lurker|Blackrock Depths or Sunken Temple|beta
 12471|B|Dustwraith|Zul'Farrak|
 11859|Q|A Grim Discovery|Feralas|
-7555|N|Krol'dok Centurion||beta
+7555|N|Krol'dok Centurion|Krol'dok Stronghold|beta
 277260|Q|Greater Friend of the Library|Special|
 277980|Q|Noise Complaints;The Offense of Grom'gol|Stranglethorn Vale|
 11262|Q|In the Name of the Light|Scarlet Monastery|
@@ -12263,16 +12274,16 @@ FGT.GEARSOURCES_FOREVER = [==[
 276898|Q|Past Due|Scarlet Monastery|
 15929|N|Stranglethorn Tigress or Crystal Spine Basilisk|Stranglethorn Vale|beta
 279838|Q|Starving Arcane|City of Dalaran|
-7609|N|several creatures||beta
+7609|N|several creatures|The Drowned City or Stranglethorn Vale|beta
 273052|B|Shade of the Archmage|City of Dalaran|
 7344|Q|Morbent Fel|Duskwood|
 2943|Q|Cleansing the Eye|Wetlands|
 281306|Q|Old Habits|Wetlands|
 273027|B|Shadetooth|Excavation Site: Wetlands|
-15928|N|Fallen Mage||beta
+15928|N|Fallen Mage|City of Dalaran|beta
 16887|Q|Baron Aquanis|Ashenvale|
 281318|Q|Bloom of the Heavens|Wetlands|
-9800|N|Fallen Warrior||beta
+9800|N|Fallen Warrior|City of Dalaran|beta
 13031|N|Blacksmith Verringtan|Hillsbrad Foothills|beta
 15947|N|Barbed Crustacean|Blackfathom Deeps|beta
 15927|N|Thicket Lurker or Irradiated Pillager|Excavation Site: Wetlands or Gnomeregan|beta
@@ -12349,7 +12360,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 287060|Q|Stormy Potential|Durotar|
 287059|Q|Riverpaw Gnoll Bounty|Elwynn Forest|
 21272|Q|Imperial Qiraji Armaments|Ahn'Qiraj|
-278667|N|Well of Sorrow||beta
+278667|N|Well of Sorrow|The Barrow Deeps|beta
 278226|B|Old Gloomlurker|Hyjal Summit|
 278305|B|Anara Chillwind|Hyjal Summit|
 272846|V|Captain O'Neal|Stormwind City|
@@ -12357,9 +12368,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 272595|V|Sergeant Thunderhorn|Orgrimmar|
 272599|V|Sergeant Thunderhorn|Orgrimmar|
 22347|Q|The Perfect Poison|Silithus|
-15283|N|Blackmaw Ursa||beta
+15283|N|Blackmaw Ursa|The Barrow Deeps|beta
 19107|Q||Alterac Valley|
-280020|N|Thunderhoof||beta
+280020|N|Thunderhoof|The Shaper's Terrace|beta
 22408|B|Baron Rivendare|Stratholme|undead side
 280031|B|Bolt|The Shaper's Terrace|
 19108|Q||Alterac Valley|
@@ -12413,7 +12424,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 11860|Q|Ledger from Tanaris|Searing Gorge|
 10704|Q|Challenge Overlord Mok'Morokk|Dustwallow Marsh|
 277256|Q|Partial Mystical Notes|Stranglethorn Vale|
-5216|N|Southsea Freebooter|Tanaris|beta
+5216|N|Ancient Treasure or Southsea Freebooter|Tanaris|beta
 3430|N|Stonevault Brawler or Sandfury Shadowcaster|Uldaman or Zul'Farrak|beta
 274425|N|Obsidian Sentinel|Uldaman|beta
 17687|Q|Big Game Hunter|Stranglethorn Vale|
@@ -12526,7 +12537,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 272434|V|Pix Xizzix|Stranglethorn Vale|
 272430|V|Pix Xizzix|Stranglethorn Vale|
 272431|V|Pix Xizzix|Stranglethorn Vale|
-278963|N|Elder Tangleclaw||beta
+278963|N|Elder Tangleclaw|The Barrow Deeps|beta
 23200|B|several bosses|Scholomance|
 272432|V|Pix Xizzix|Stranglethorn Vale|
 23199|N|Bile Spewer|Stratholme|beta
@@ -12559,18 +12570,18 @@ FGT.GEARSOURCES_FOREVER = [==[
 2409|N|several creatures|The Hall of Thanes or Ruins of Lordaeron|beta
 2598|N|Battered Chest or Bandit Highwayman|Zephras Isle|beta
 2601|N|Deviate Guardian|Wailing Caverns|beta
-2881|N|Dark Iron Engineer||beta
+2881|N|Dark Iron Engineer|The Hall of Thanes|beta
 2882|N|Stormhide or Druid of the Fang|The Barrens or Wailing Caverns|beta
 2883|N|Kresh or Sunscale Scytheclaw|Wailing Caverns or The Barrens|beta
 3608|N|Hezrul Bloodmark|The Barrens|beta
 3609|Q|Supplying the Front|Blacksmithing|
 3611|N|Fallenroot Hellcaller|Blackfathom Deeps|beta
 3866|N|several creatures||beta
-3867|N|Kirin Tor Necromancer||beta
+3867|N|Kirin Tor Necromancer|City of Dalaran|beta
 3868|N|Caverndeep Burrower or Twilight Neophyte|Gnomeregan or Riverglades|beta
 3872|N|several creatures||beta
 3873|N|several creatures||beta
-3874|N|Suffused Treant||beta
+3874|N|Suffused Treant|City of Dalaran|beta
 4294|N|Evolving Ectoplasm|Wailing Caverns|beta
 4296|N|several creatures||beta
 4299|N|several creatures||beta
@@ -12580,7 +12591,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 4347|N|Galak Scout|Thousand Needles|beta
 4348|N|Wandering Barrens Giraffe or Searing Blade Cultist|The Barrens or Ragefire Chasm|beta
 4349|N|several creatures||beta
-4350|N|Arcane Elemental||beta
+4350|N|Arcane Elemental|City of Dalaran|beta
 4352|N|several creatures||beta
 4355|N|Shadowforge Surveyor|Badlands|beta
 4410|N|Forsaken Seeker or Bleak Worg|Ashenvale or Shadowfang Keep|beta
@@ -12611,14 +12622,14 @@ FGT.GEARSOURCES_FOREVER = [==[
 7087|V|Super-Seller 680|Desolace|
 7088|V|||
 7089|V|||
-7090|N|Fallen Mage||beta
+7090|N|Fallen Mage|City of Dalaran|beta
 7092|N|Bluegill Puddlejumper|Wetlands|beta
 7192|B|Mekgineer Thermaplugg|Gnomeregan|
 7288|N|Young Forest Bear|Elwynn Forest|beta
 7362|V|Zixil|Hillsbrad Foothills|
 7363|N|several creatures|Blackfathom Deeps or The Barrens|beta
 7364|N|Caverndeep Reaver or Hillsbrad Miner|Gnomeregan or Hillsbrad Foothills|beta
-7450|N|Arcane Manaling||beta
+7450|N|Arcane Manaling|City of Dalaran|beta
 7451|V|||
 7560|V|||
 7613|V|Vendor-Tron 1000|Desolace|
@@ -12636,7 +12647,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 7995|V|Gharash|Swamp of Sorrows|
 8030|V|Magnus Frostwake|Western Plaguelands|
 8385|V|Jangdor Swiftstrider|Feralas|
-8386|N|Chasm Crawler||beta
+8386|N|Chasm Crawler|The Drowned City|beta
 8390|N|Lashtail Raptor|Stranglethorn Vale|beta
 8395|N|Wastewander Bandit|Tanaris|beta
 8397|N|Wastewander Shadow Mage|Tanaris|beta
@@ -12658,11 +12669,11 @@ FGT.GEARSOURCES_FOREVER = [==[
 10314|V|||
 10316|N|Antlered Courser or Enraged Apparition|Stonetalon Mountains or The Hall of Thanes|beta
 10317|V|||
-10320|N|Brinescale Explorer||beta
+10320|N|Brinescale Explorer|The Drowned City|beta
 10321|V|Outfitter Eric|Dun Morogh|
 10424|N|Bloodfury Storm Witch|Stonetalon Mountains|beta
 10463|Q|The Undermarket|Tailoring|
-10603|N|Shadowhide Bully||beta
+10603|N|Shadowhide Bully|Krol'dok Stronghold|beta
 10606|N|Scarlet Soldier|Scarlet Monastery|beta
 10607|V|Jubie Gadgetspring|Azshara|
 10728|V|Narkk|Stranglethorn Vale|
@@ -12715,9 +12726,10 @@ FGT.GEARSOURCES_FOREVER = [==[
 14474|N|Shadowshard Smasher|Desolace|beta
 14481|V|Qia|Winterspring|
 14483|V|Lorelae Wintersong|Moonglade|
+14484|N|Stone Keeper|Uldaman|beta
 14491|N|Fireguard or Chromatic Dragonspawn|Blackrock Depths or Blackrock Spire|beta
-14494|N|Druid of the Claw or Mangled Cadaver||beta
-14496|N|Scarshield Legionnaire or Skeletal Guardian|Blackrock Spire or Stratholme|beta
+14494|N|Druid of the Claw or Mangled Cadaver|Hyjal Summit or Stratholme|beta
+14496|N|several creatures||beta
 14498|N|Smolderthorn Mystic or Blackhand Summoner|Blackrock Spire|beta
 14504|N|several creatures||beta
 14506|N|several creatures||beta
@@ -12743,7 +12755,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 15747|N|Winterfall Den Watcher|Winterspring|beta
 15749|N|Firebrand Grunt|Blackrock Spire|beta
 15752|N|Deadwood Shaman|Felwood|beta
-15755|N|Bael'Gar|Blackrock Depths|beta
+15755|N|Bael'Gar or Crimson Initiate|Blackrock Depths or Stratholme|beta
 15756|V|Jase Farlane|Eastern Plaguelands|
 15763|N|Cliff Breaker|Azshara|beta
 15765|W|||beta
@@ -12844,7 +12856,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 251400|N|Theka the Martyr|Zul'Farrak|beta
 251403|N|several creatures|Blackrock Depths or Maraudon|beta
 251404|N|several creatures|Maraudon|beta
-251405|N|several creatures|Maraudon or Zul'Farrak|beta
+251405|N|several creatures|Zul'Farrak or Maraudon|beta
 251406|N|several creatures|Maraudon or Zul'Farrak|beta
 251407|N|several creatures||beta
 251413|V|||
@@ -12989,8 +13001,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 252883|Q|Leather Technique|Desolace|
 252890|N|Winterfall Den Watcher|Winterspring|beta
 252896|N|several creatures||beta
-252897|N|several creatures|Razorfen Downs or Scarlet Monastery|beta
-252898|N|Ancient Stone Keeper or Theka the Martyr|Uldaman or Zul'Farrak|beta
+252897|N|several creatures||beta
+252898|N|several creatures|Uldaman or Zul'Farrak|beta
+252899|N|Baelog|Uldaman|beta
 252900|V|Pawani|The Barrens|
 252901|V|Pawani|The Barrens|
 252902|V|Pawani|The Barrens|
@@ -13101,7 +13114,7 @@ FGT.GEARSOURCES_FOREVER = [==[
 254096|N|several creatures||beta
 254098|W|||beta
 254100|N|several creatures|Maraudon or Zul'Farrak|beta
-254102|N|several creatures|Maraudon or Zul'Farrak|beta
+254102|W|||beta
 254104|N|several creatures|Zul'Farrak or Maraudon|beta
 254106|N|several creatures||beta
 254108|V|||
@@ -13275,9 +13288,9 @@ FGT.GEARSOURCES_FOREVER = [==[
 276990|V|Archmage Alvareaux|Alterac Mountains|
 276991|V|Archmage Alvareaux|Alterac Mountains|
 277673|Q|The Quarry's Smith;This Is Spinal Axe||
-279302|N|Frost Elemental||beta
-279308|N|Druid of the Claw||beta
-279316|N|Druid of the Claw||beta
+279302|N|Frost Elemental|The Barrow Deeps|beta
+279308|N|Druid of the Claw|Hyjal Summit|beta
+279316|N|Druid of the Claw|Hyjal Summit|beta
 280321|V|||
 280322|V|||
 280323|V|||

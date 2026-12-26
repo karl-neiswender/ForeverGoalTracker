@@ -9,7 +9,7 @@
 -- (only equip bonuses read differently). The Forever client uses them in place of blocks.
 local _, FGT = ...
 FGT.GEARDB = {
-    builds = { era = '1.15.9.70003', forever = '1.60.1.71542' },
+    builds = { era = '1.15.9.70003', forever = '1.60.1.71619' },
     sets = {
         [1] = "The Gladiator",
         [41] = "Dal'Rend's Arms",
@@ -2162,6 +2162,7 @@ FGT.GEARDB = {
 280210|4|72|60|0|403|132723|2|0||0|Ritualforged Breastplate||s21,t21,i15,S23,H23,h1|1
 22196|4|72|60|0|404|132639|1|0||0|Thick Obsidian Breastplate||s38,t16|2
 278979|4|72|60|0|404|132751|2|0||0|Warden's Resolve||s20,t29,d10|1
+278973|4|72|60|0|403|132639|2|0||0|Warhide Vest||a29,t20,i22|1
 278452|4|72|60|0|404|132747|2|0||0|Warplate of Burden||a22,s39,c1|1
 19439|4|71|60|0|402|132718|0|0||0|Interlaced Shadow Jerkin||t25,A28|1
 278296|4|70|60|0|404|132749|2|0||0|Aerieguard Breastplate||t18,i32,p10,S17,H51|1
@@ -4022,7 +4023,7 @@ FGT.GEARDB = {
 279902|3|62|1|0|404|134584|2|0||0|Reinforced Muck Protectors||s18,t22,d8|1
 12614|2|62|57|0|404|134584|1|0||0|Runic Plate Leggings|||2
 18378|3|62|57|0|403|134583|1|0||0|Silvermoon Leggings||a6,t16,i16,p10,S18,H18|1
-14867|2|62|57|0|404|134583|0|0||0|Warleader's Leggings||a7,s15,t18|2
+14867|2|62|57|0|404|134583|1|0||0|Warleader's Leggings||a7,s15,t18|2
 14816|2|62|57|0|403|134583|1|0||0|Warstrike Legguards||t10,i3,p22|2
 18690|3|62|57|0|404|134584|1|0||0|Wraithplate Leggings||t20,d25|1
 16678|3|61|56|0|403|134583|1|186||0|Beaststalker's Pants||a26,s6,t6,p12|1
@@ -7812,6 +7813,7 @@ FGT.GEARDB = {
 19959|4|65|60|128|400|133306|1|482||1|Hazza'rah's Charm of Magic|||1
 19979|3|65|0|0|400|136245|1|0||0|Hook of the Master Angler|||1
 278304|4|65|60|0|400|236151|2|0||0|Prism of Duality||h1|1
+286014|4|65|60|0|400|237377|2|0||1|Ravenlock's War Horn|||1
 19953|4|65|60|4|400|133306|1|477||1|Renataki's Charm of Beasts|||1
 19954|4|65|60|8|400|133306|1|478||1|Renataki's Charm of Trickery|||1
 278208|4|65|60|0|400|464030|2|0||0|Seed of Eternity||t10,d10|1
@@ -8934,6 +8936,7 @@ FGT.GEARDB = {
 21701|4|73|60|0|401|133754|0|0||0|Cloak of Concentrated Hatred||a16,s11,t15,h1|1
 17107|4|73|60|0|401|133760|0|0||0|Dragon's Blood Cape||s9,t22|1
 280205|4|72|60|0|401|133755|2|0||0|Cloak of Wild Majesty||t11,i11,p6,S11,H33|1
+278917|4|72|60|0|401|7699043|2|0||0|Drape of the Black March||t8,i6,S9,H26,c1|1
 21456|4|72|60|0|401|133758|0|0||0|Sandstorm Cloak||s12,t12,d31|1
 17078|4|72|60|0|401|133768|1|0||0|Sapphiron Drape||t10,i17,S14,H14|1
 18811|4|71|60|0|401|133770|0|0||0|Fireproof Cloak||t12,i9,p8|1
@@ -9469,7 +9472,7 @@ FGT.GEARDB = {
 266152|4|70|60|1104|210|7957679|2|0||0|Bough of the World Tree||t11,i39,p16|1
 19358|4|70|60|0|205|133480|0|0||0|Draconic Maul||s27,t19,c2|1
 278678|4|70|60|0|206|135126|2|0||0|Drazhuul, Harvester of Empires||s25,t16,h2|1
-278202|4|70|60|0|206|5199689|2|0||0|Dreampiercer||s22,t19,p15|1
+278202|4|70|60|0|206|7957673|2|0||0|Dreampiercer||s22,t19,p15|1
 278664|4|70|60|0|210|7816758|2|0||0|Gallowsbough||t24,i32,c1|1
 278228|4|70|60|0|206|7957673|2|0||0|Halberd of Regret||a10,s17,t31,d11|1
 278661|4|70|60|0|208|7816780|2|0||0|Hexcalibur||s28,t20,i16,L13|1

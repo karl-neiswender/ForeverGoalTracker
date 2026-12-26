@@ -399,6 +399,8 @@ classic,2735,Badlands
 classic,2736,Badlands
 classic,2740,Badlands
 classic,2748,Uldaman
+classic,2761,Arathi Highlands
+classic,2762,Arathi Highlands
 classic,2779,Arathi Highlands
 classic,2780,Arathi Highlands
 classic,2781,Arathi Highlands
@@ -814,6 +816,7 @@ classic,7101,Felwood
 classic,7106,Felwood
 classic,7107,Felwood
 classic,7112,Felwood
+classic,7113,Felwood
 classic,7115,Felwood
 classic,7153,Felwood
 classic,7154,Felwood
@@ -902,8 +905,11 @@ classic,8440,The Temple of Atal'Hakkar
 classic,8503,Dun Morogh
 classic,8526,Eastern Plaguelands
 classic,8538,Eastern Plaguelands
+classic,8541,Eastern Plaguelands
 classic,8551,Eastern Plaguelands
 classic,8561,Eastern Plaguelands
+classic,8563,Eastern Plaguelands
+classic,8564,Eastern Plaguelands
 classic,8567,Razorfen Downs
 classic,8596,Eastern Plaguelands
 classic,8597,Eastern Plaguelands
@@ -978,6 +984,7 @@ classic,9262,Blackrock Spire
 classic,9264,Blackrock Spire
 classic,9267,Blackrock Spire
 classic,9268,Blackrock Spire
+classic,9269,Blackrock Spire
 classic,9319,Blackrock Depths
 classic,9416,Blackrock Spire
 classic,9448,Eastern Plaguelands
@@ -1025,6 +1032,7 @@ classic,10375,Blackrock Spire
 classic,10381,Stratholme
 classic,10382,Stratholme
 classic,10384,Stratholme
+classic,10385,Stratholme
 classic,10390,Stratholme
 classic,10391,Stratholme
 classic,10394,Stratholme
@@ -1085,6 +1093,7 @@ classic,10505,Scholomance
 classic,10506,Scholomance
 classic,10507,Scholomance
 classic,10508,Scholomance
+classic,10516,Stratholme
 classic,10678,Scholomance
 classic,10683,Blackrock Spire
 classic,10737,Winterspring
@@ -1100,6 +1109,8 @@ classic,10901,Scholomance
 classic,10997,Stratholme
 classic,11043,Stratholme
 classic,11053,Western Plaguelands
+classic,11058,Stratholme
+classic,11082,Stratholme
 classic,11120,Stratholme
 classic,11121,Stratholme
 classic,11257,Scholomance
@@ -1539,6 +1550,8 @@ forever,2731,Badlands
 forever,2735,Badlands
 forever,2736,Badlands
 forever,2748,Uldaman
+forever,2761,Arathi Highlands
+forever,2762,Arathi Highlands
 forever,2831,Badlands
 forever,2849,Stranglethorn Vale
 forever,2850,Badlands
@@ -1903,6 +1916,7 @@ forever,7079,Gnomeregan
 forever,7101,Felwood
 forever,7106,Felwood
 forever,7112,Felwood
+forever,7113,Felwood
 forever,7115,Felwood
 forever,7153,Felwood
 forever,7154,Felwood
@@ -1980,6 +1994,9 @@ forever,8311,The Temple of Atal'Hakkar
 forever,8319,The Temple of Atal'Hakkar
 forever,8384,The Temple of Atal'Hakkar
 forever,8440,The Temple of Atal'Hakkar
+forever,8541,Eastern Plaguelands
+forever,8563,Eastern Plaguelands
+forever,8564,Eastern Plaguelands
 forever,8567,Razorfen Downs
 forever,8596,Eastern Plaguelands
 forever,8597,Eastern Plaguelands
@@ -2047,6 +2064,7 @@ forever,9262,Blackrock Spire
 forever,9264,Blackrock Spire
 forever,9267,Blackrock Spire
 forever,9268,Blackrock Spire
+forever,9269,Blackrock Spire
 forever,9319,Blackrock Depths
 forever,9416,Blackrock Spire
 forever,9448,Eastern Plaguelands
@@ -2092,6 +2110,8 @@ forever,10374,Blackrock Spire
 forever,10375,Blackrock Spire
 forever,10381,Stratholme
 forever,10382,Stratholme
+forever,10384,Stratholme
+forever,10385,Stratholme
 forever,10390,Stratholme
 forever,10391,Stratholme
 forever,10394,Stratholme
@@ -2151,6 +2171,7 @@ forever,10505,Scholomance
 forever,10506,Scholomance
 forever,10507,Scholomance
 forever,10508,Scholomance
+forever,10516,Stratholme
 forever,10678,Scholomance
 forever,10683,Blackrock Spire
 forever,10737,Winterspring
@@ -2162,6 +2183,9 @@ forever,10814,Blackrock Spire
 forever,10828,Eastern Plaguelands
 forever,10901,Scholomance
 forever,10997,Stratholme
+forever,11043,Stratholme
+forever,11058,Stratholme
+forever,11082,Stratholme
 forever,11120,Stratholme
 forever,11121,Stratholme
 forever,11257,Scholomance
@@ -2258,15 +2282,22 @@ forever,14519,Scholomance
 forever,14520,Scholomance
 forever,14521,Scholomance
 forever,203138,Searing Gorge
+forever,222525,Blackrock Depths
 forever,236867,Azshara
 forever,236874,Azshara
 forever,236876,Azshara
 forever,237733,Azshara
 forever,244525,Mount Hyjal
 forever,246600,City of Dalaran
+forever,246602,City of Dalaran
 forever,246664,City of Dalaran
+forever,246683,City of Dalaran
+forever,246888,City of Dalaran
+forever,246890,City of Dalaran
+forever,246992,City of Dalaran
 forever,247001,City of Dalaran
 forever,247003,City of Dalaran
+forever,247016,City of Dalaran
 forever,247198,Blackmaw Hold
 forever,247206,Blackmaw Hold
 forever,247207,Blackmaw Hold
@@ -2283,15 +2314,28 @@ forever,249222,Mount Hyjal
 forever,249229,Mount Hyjal
 forever,249238,Mount Hyjal
 forever,249247,Mount Hyjal
+forever,249787,Hyjal Summit
 forever,250023,Blackmaw Hold
 forever,250027,Blackmaw Hold
+forever,250074,Hyjal Summit
+forever,250077,Hyjal Summit
+forever,250079,Hyjal Summit
+forever,250081,Hyjal Summit
+forever,250085,Hyjal Summit
+forever,250187,The Drowned City
+forever,250484,Ruins of Lordaeron
 forever,250618,Ruins of Lordaeron
+forever,250620,Ruins of Lordaeron
 forever,250622,Ruins of Lordaeron
 forever,250624,Ruins of Lordaeron
+forever,250625,Ruins of Lordaeron
 forever,250626,Ruins of Lordaeron
 forever,250627,Ruins of Lordaeron
+forever,250629,Ruins of Lordaeron
 forever,250630,Ruins of Lordaeron
+forever,250654,Ruins of Lordaeron
 forever,250656,Ruins of Lordaeron
+forever,250735,Ruins of Lordaeron
 forever,251676,Zephras Isle
 forever,251707,Zephras Isle
 forever,252068,Zephras Isle
@@ -2302,13 +2346,23 @@ forever,252763,Zephras Isle
 forever,252765,Zephras Isle
 forever,252767,Zephras Isle
 forever,252820,Zephras Isle
+forever,253201,The Shaper's Terrace
 forever,253214,The Shaper's Terrace
 forever,253282,Zephras Isle
+forever,253861,Hyjal Summit
 forever,254560,Riverglades
 forever,254566,Shen'dralas
 forever,254588,Zephras Isle
 forever,254596,Zephras Isle
 forever,254626,Zephras Isle
+forever,255065,City of Dalaran
+forever,255066,City of Dalaran
+forever,255068,City of Dalaran
+forever,255069,City of Dalaran
+forever,255070,City of Dalaran
+forever,255071,City of Dalaran
+forever,255072,City of Dalaran
+forever,255267,Alcaz Prison
 forever,255271,Alcaz Prison
 forever,255276,Alcaz Prison
 forever,255309,Alcaz Prison
@@ -2326,8 +2380,13 @@ forever,255851,Riverglades
 forever,255898,Riverglades
 forever,255995,Alcaz Prison
 forever,255997,Alcaz Prison
+forever,256040,Ruins of Lordaeron
 forever,256092,Zephras Isle
 forever,256433,Riverglades
+forever,256478,Hyjal Summit
+forever,256481,Hyjal Summit
+forever,256502,Hyjal Summit
+forever,256506,Hyjal Summit
 forever,256795,Riverglades
 forever,256797,Riverglades
 forever,256798,Riverglades
@@ -2335,9 +2394,14 @@ forever,256799,Riverglades
 forever,256801,Riverglades
 forever,256809,Mount Hyjal
 forever,256952,Riverglades
+forever,257638,Hyjal Summit
+forever,257885,Krol'dok Stronghold
+forever,257888,Krol'dok Stronghold
 forever,257901,Riverglades
+forever,257910,Riverglades
 forever,257915,Riverglades
 forever,257926,Riverglades
+forever,258038,Krol'dok Stronghold
 forever,258042,Krol'dok Stronghold
 forever,258100,Krol'dok Stronghold
 forever,258102,Krol'dok Stronghold
@@ -2347,53 +2411,106 @@ forever,258508,Blackmaw Hold
 forever,258573,Riverglades
 forever,258574,Riverglades
 forever,258588,Riverglades
+forever,258687,Krol'dok Stronghold
 forever,258792,The Drowned City
+forever,258797,The Drowned City
+forever,258799,The Drowned City
+forever,258804,The Drowned City
+forever,258818,The Drowned City
+forever,258849,The Drowned City
+forever,258897,The Drowned City
 forever,258964,Krol'dok Stronghold
 forever,258968,Krol'dok Stronghold
+forever,258972,Krol'dok Stronghold
 forever,259052,Riverglades
 forever,259054,Riverglades
 forever,259055,Riverglades
 forever,259267,Riverglades
 forever,259269,Riverglades
+forever,259281,Krol'dok Stronghold
 forever,259801,Riverglades
+forever,259866,The Barrow Deeps
+forever,259867,The Barrow Deeps
+forever,259902,The Barrow Deeps
+forever,259904,The Barrow Deeps
+forever,259907,The Barrow Deeps
 forever,259979,The Drowned City
 forever,259981,The Drowned City
 forever,259987,The Drowned City
 forever,260148,Mount Hyjal
+forever,260151,The Barrow Deeps
+forever,260152,The Barrow Deeps
+forever,260243,The Drowned City
 forever,260353,The Drowned City
-forever,260797,Wetlands
+forever,260433,The Barrow Deeps
+forever,260574,The Barrow Deeps
+forever,260786,Hyjal Summit
+forever,260797,Excavation Site: Wetlands
+forever,260798,Excavation Site: Wetlands
+forever,260799,Excavation Site: Wetlands
 forever,260800,Excavation Site: Wetlands
 forever,260801,Excavation Site: Wetlands
 forever,260803,Wetlands
-forever,260804,Wetlands
+forever,260804,Excavation Site: Wetlands
 forever,260808,Excavation Site: Wetlands
 forever,260968,Riverglades
+forever,260996,Riverglades
 forever,261497,Riverglades
 forever,261711,Riverglades
+forever,261749,The Shaper's Terrace
+forever,261811,The Shaper's Terrace
+forever,261812,The Shaper's Terrace
 forever,261813,The Shaper's Terrace
+forever,261934,The Shaper's Terrace
+forever,262065,Krol'dok Stronghold
+forever,262067,Krol'dok Stronghold
+forever,262117,The Shaper's Terrace
+forever,262127,The Shaper's Terrace
 forever,262169,Riverglades
+forever,262299,The Shaper's Terrace
 forever,263196,The Drowned City
-forever,263307,Riverglades
+forever,263338,Hyjal Summit
 forever,263343,Riverglades
 forever,263380,Riverglades
 forever,263389,The Hall of Thanes
 forever,263390,The Hall of Thanes
+forever,263396,The Hall of Thanes
+forever,263397,The Hall of Thanes
+forever,263438,The Hall of Thanes
+forever,263466,The Hall of Thanes
+forever,263470,The Hall of Thanes
 forever,263899,The Drowned City
 forever,263935,Mount Hyjal
 forever,264081,Mulgore
 forever,264083,Mulgore
+forever,264172,The Drowned City
+forever,264773,Krol'dok Stronghold
+forever,265016,Hyjal Summit
+forever,265272,Hyjal Summit
+forever,265713,The Barrow Deeps
+forever,266598,The Barrow Deeps
+forever,266749,The Barrow Deeps
 forever,267314,The Barrens
+forever,267528,The Barrow Deeps
+forever,267535,The Barrow Deeps
+forever,267968,The Barrow Deeps
+forever,268300,The Drowned City
+forever,268321,The Drowned City
 forever,268423,Krol'dok Stronghold
 forever,268624,The Barrens
 forever,268831,Riverglades
 forever,269104,Blackmaw Hold
+forever,269134,City of Dalaran
 forever,269175,Stranglethorn Vale
 forever,270201,Zephras Isle
 forever,271348,Wetlands
+forever,271411,The Barrow Deeps
+forever,271413,The Barrow Deeps
 forever,271732,Excavation Site: Wetlands
+forever,274715,Excavation Site: Wetlands
 forever,275044,Excavation Site: Wetlands
 forever,275045,Excavation Site: Wetlands
 forever,275046,Excavation Site: Wetlands
 forever,276198,Durotar
 forever,280422,Azshara
-forever,280426,Blackmaw Hold
+forever,280426,Azshara
