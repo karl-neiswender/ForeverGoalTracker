@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.25.1
+
+- Changed Gear Planner items and sources to Forever's latest patch.
+- Added places to more than 90 item sources on Forever in the Gear Planner, so you can see where the creature is.
+
 ## 2.25.0
 
 - Added gear sources to ready-made sets: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item.

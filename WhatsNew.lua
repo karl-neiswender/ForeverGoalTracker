@@ -12,6 +12,10 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.25.1", date = "Dec 26, 2026", items = {
+        "Changed Gear Planner items and sources to Forever's latest patch",
+        "Added places to more than 90 item sources on Forever in the Gear Planner, so you can see where the creature is",
+    } },
     { version = "2.25.0", date = "Dec 22, 2026", items = {
         "Added gear sources to ready-made sets: untick PvP, Dungeons, Questing and open world or Crafting, and the set refills with the next best item",
         "Added Raiding to level 60 ready-made sets on Forever: Hyjal Summit, the Barrow Deeps and Onyxia's Lair. Untick it for pre-raid gear",
