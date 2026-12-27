@@ -196,6 +196,7 @@ classic,1051,Wetlands
 classic,1053,Wetlands
 classic,1054,Wetlands
 classic,1069,Wetlands
+classic,1084,Swamp of Sorrows
 classic,1094,Stranglethorn Vale
 classic,1096,Stranglethorn Vale
 classic,1097,Stranglethorn Vale
@@ -262,6 +263,7 @@ classic,1706,The Stockade
 classic,1707,The Stockade
 classic,1708,The Stockade
 classic,1711,The Stockade
+classic,1713,Stranglethorn Vale
 classic,1715,The Stockade
 classic,1717,The Stockade
 classic,1725,Westfall
@@ -683,13 +685,17 @@ classic,5226,The Temple of Atal'Hakkar
 classic,5229,Feralas
 classic,5232,Feralas
 classic,5234,Feralas
+classic,5236,Feralas
+classic,5237,Feralas
 classic,5239,Feralas
 classic,5241,Feralas
 classic,5246,Feralas
+classic,5247,Feralas
 classic,5249,Feralas
 classic,5253,Feralas
 classic,5256,The Temple of Atal'Hakkar
 classic,5259,The Temple of Atal'Hakkar
+classic,5260,Feralas
 classic,5267,The Temple of Atal'Hakkar
 classic,5271,The Temple of Atal'Hakkar
 classic,5273,The Temple of Atal'Hakkar
@@ -701,10 +707,12 @@ classic,5293,Feralas
 classic,5304,Feralas
 classic,5305,Feralas
 classic,5306,Feralas
+classic,5347,Feralas
 classic,5359,Feralas
 classic,5364,Feralas
 classic,5366,Feralas
 classic,5422,Tanaris
+classic,5423,Tanaris
 classic,5481,Tanaris
 classic,5615,Tanaris
 classic,5616,Tanaris
@@ -737,6 +745,7 @@ classic,5846,Searing Gorge
 classic,5847,The Barrens
 classic,5849,The Barrens
 classic,5852,Searing Gorge
+classic,5858,Searing Gorge
 classic,5861,Searing Gorge
 classic,5863,The Barrens
 classic,5912,Wailing Caverns
@@ -875,6 +884,7 @@ classic,7460,Winterspring
 classic,7461,Winterspring
 classic,7463,Winterspring
 classic,7524,Winterspring
+classic,7584,Feralas
 classic,7603,Gnomeregan
 classic,7604,Zul'Farrak
 classic,7606,Zul'Farrak
@@ -1240,6 +1250,7 @@ classic,14457,Winterspring
 classic,14461,Un'Goro Crater
 classic,14464,Azshara
 classic,14488,Stranglethorn Vale
+classic,14492,Stranglethorn Vale
 classic,14519,Scholomance
 classic,14520,Scholomance
 classic,14521,Scholomance
@@ -1415,6 +1426,7 @@ forever,1035,Wetlands
 forever,1040,Wetlands
 forever,1051,Wetlands
 forever,1053,Wetlands
+forever,1084,Swamp of Sorrows
 forever,1096,Stranglethorn Vale
 forever,1097,Stranglethorn Vale
 forever,1108,Stranglethorn Vale
@@ -1440,6 +1452,7 @@ forever,1532,Tirisfal Glades
 forever,1552,Stranglethorn Vale
 forever,1557,Stranglethorn Vale
 forever,1562,Stranglethorn Vale
+forever,1563,Stranglethorn Vale
 forever,1564,Stranglethorn Vale
 forever,1663,The Stockade
 forever,1666,The Stockade
@@ -1447,6 +1460,7 @@ forever,1706,The Stockade
 forever,1707,The Stockade
 forever,1708,The Stockade
 forever,1711,The Stockade
+forever,1713,Stranglethorn Vale
 forever,1715,The Stockade
 forever,1717,The Stockade
 forever,1729,The Deadmines
@@ -1463,6 +1477,7 @@ forever,1787,Western Plaguelands
 forever,1789,Western Plaguelands
 forever,1791,Western Plaguelands
 forever,1802,Western Plaguelands
+forever,1844,Western Plaguelands
 forever,1853,Scholomance
 forever,1888,Silverpine Forest
 forever,1907,Stranglethorn Vale
@@ -1808,13 +1823,17 @@ forever,5226,The Temple of Atal'Hakkar
 forever,5229,Feralas
 forever,5232,Feralas
 forever,5234,Feralas
+forever,5236,Feralas
+forever,5237,Feralas
 forever,5239,Feralas
 forever,5241,Feralas
 forever,5246,Feralas
+forever,5247,Feralas
 forever,5249,Feralas
 forever,5253,Feralas
 forever,5256,The Temple of Atal'Hakkar
 forever,5259,The Temple of Atal'Hakkar
+forever,5260,Feralas
 forever,5267,The Temple of Atal'Hakkar
 forever,5271,The Temple of Atal'Hakkar
 forever,5273,The Temple of Atal'Hakkar
@@ -1826,10 +1845,12 @@ forever,5293,Feralas
 forever,5304,Feralas
 forever,5305,Feralas
 forever,5306,Feralas
+forever,5347,Feralas
 forever,5359,Feralas
 forever,5364,Feralas
 forever,5366,Feralas
 forever,5422,Tanaris
+forever,5423,Tanaris
 forever,5481,Tanaris
 forever,5615,Tanaris
 forever,5616,Tanaris
@@ -1856,6 +1877,7 @@ forever,5840,Searing Gorge
 forever,5844,Searing Gorge
 forever,5846,Searing Gorge
 forever,5852,Searing Gorge
+forever,5858,Searing Gorge
 forever,5863,The Barrens
 forever,5912,Wailing Caverns
 forever,6035,Razorfen Kraul
@@ -1971,6 +1993,7 @@ forever,7458,Winterspring
 forever,7459,Winterspring
 forever,7460,Winterspring
 forever,7524,Winterspring
+forever,7584,Feralas
 forever,7603,Gnomeregan
 forever,7604,Zul'Farrak
 forever,7606,Zul'Farrak
@@ -2278,6 +2301,7 @@ forever,14344,Felwood
 forever,14354,Dire Maul
 forever,14399,Dire Maul
 forever,14488,Stranglethorn Vale
+forever,14492,Stranglethorn Vale
 forever,14519,Scholomance
 forever,14520,Scholomance
 forever,14521,Scholomance
