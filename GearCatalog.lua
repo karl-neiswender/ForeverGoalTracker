@@ -987,6 +987,10 @@ BOSS_PLACE["Legashi Slayer"] = "Blackmaw Hold"
 -- Raven, which wowtbc.gg's and Method's loot tables list under Sonya Darkhallow in the Barrow Deeps.
 BOSS_PLACE["Dreambound Cache"] = "Hyjal Summit"
 BOSS_PLACE["Cache of the Warden"] = "The Barrow Deeps"
+-- Placed by hand (2026-12-29): Barrow Deeps trash (NPCs 267968 and 260575), zoned there by the Forever
+-- QuestieDB (tools/npc-zones.csv). Listed here so their drops get the raid's map pin.
+BOSS_PLACE["Vor'danaar Sentinel"] = "The Barrow Deeps"
+BOSS_PLACE["Deathvenom Spider"] = "The Barrow Deeps"
 -- Placed by hand (2026-12-16) where GearSources.lua already puts them, so their drops get the
 -- dungeon's map pin. Keys match the drop text exactly, "or" pairs included.
 BOSS_PLACE["Sandarr Dunereaver"] = "Zul'Farrak"

@@ -713,6 +713,9 @@ classic,5364,Feralas
 classic,5366,Feralas
 classic,5422,Tanaris
 classic,5423,Tanaris
+classic,5471,Tanaris
+classic,5472,Tanaris
+classic,5475,Tanaris
 classic,5481,Tanaris
 classic,5615,Tanaris
 classic,5616,Tanaris
@@ -906,6 +909,7 @@ classic,7883,Tanaris
 classic,8095,Zul'Farrak
 classic,8127,Zul'Farrak
 classic,8201,Tanaris
+classic,8205,Tanaris
 classic,8207,Tanaris
 classic,8217,The Hinterlands
 classic,8311,The Temple of Atal'Hakkar
@@ -1134,6 +1138,7 @@ classic,11322,Ragefire Chasm
 classic,11323,Ragefire Chasm
 classic,11324,Ragefire Chasm
 classic,11441,Dire Maul
+classic,11444,Dire Maul
 classic,11448,Dire Maul
 classic,11450,Dire Maul
 classic,11451,Dire Maul
@@ -1181,6 +1186,7 @@ classic,11787,Desolace
 classic,11788,Desolace
 classic,11789,Maraudon
 classic,11790,Maraudon
+classic,11791,Maraudon
 classic,11792,Maraudon
 classic,11794,Maraudon
 classic,11858,Stonetalon Mountains
@@ -1195,6 +1201,7 @@ classic,12179,Silithus
 classic,12201,Maraudon
 classic,12203,Maraudon
 classic,12207,Maraudon
+classic,12216,Maraudon
 classic,12220,Maraudon
 classic,12221,Maraudon
 classic,12222,Maraudon
@@ -1229,6 +1236,7 @@ classic,13323,Maraudon
 classic,13358,Alterac Valley
 classic,13596,Maraudon
 classic,13601,Maraudon
+classic,13718,Desolace
 classic,14236,Dustwallow Marsh
 classic,14267,Loch Modan
 classic,14270,Redridge Mountains
@@ -1851,6 +1859,9 @@ forever,5364,Feralas
 forever,5366,Feralas
 forever,5422,Tanaris
 forever,5423,Tanaris
+forever,5471,Tanaris
+forever,5472,Tanaris
+forever,5475,Tanaris
 forever,5481,Tanaris
 forever,5615,Tanaris
 forever,5616,Tanaris
@@ -2012,6 +2023,7 @@ forever,7873,The Barrens
 forever,7874,The Barrens
 forever,8095,Zul'Farrak
 forever,8127,Zul'Farrak
+forever,8205,Tanaris
 forever,8207,Tanaris
 forever,8311,The Temple of Atal'Hakkar
 forever,8319,The Temple of Atal'Hakkar
@@ -2222,6 +2234,7 @@ forever,11322,Ragefire Chasm
 forever,11323,Ragefire Chasm
 forever,11324,Ragefire Chasm
 forever,11441,Dire Maul
+forever,11444,Dire Maul
 forever,11448,Dire Maul
 forever,11450,Dire Maul
 forever,11453,Dire Maul
@@ -2256,6 +2269,7 @@ forever,11787,Desolace
 forever,11788,Desolace
 forever,11789,Maraudon
 forever,11790,Maraudon
+forever,11791,Maraudon
 forever,11792,Maraudon
 forever,11794,Maraudon
 forever,11858,Stonetalon Mountains
@@ -2268,6 +2282,7 @@ forever,12179,Silithus
 forever,12201,Maraudon
 forever,12203,Maraudon
 forever,12207,Maraudon
+forever,12216,Maraudon
 forever,12220,Maraudon
 forever,12221,Maraudon
 forever,12222,Maraudon
@@ -2291,6 +2306,7 @@ forever,13323,Maraudon
 forever,13358,Alterac Valley
 forever,13596,Maraudon
 forever,13601,Maraudon
+forever,13718,Desolace
 forever,14236,Dustwallow Marsh
 forever,14267,Loch Modan
 forever,14271,Redridge Mountains
@@ -2338,6 +2354,7 @@ forever,249222,Mount Hyjal
 forever,249229,Mount Hyjal
 forever,249238,Mount Hyjal
 forever,249247,Mount Hyjal
+forever,249490,Mount Hyjal
 forever,249787,Hyjal Summit
 forever,250023,Blackmaw Hold
 forever,250027,Blackmaw Hold
@@ -2418,6 +2435,7 @@ forever,256799,Riverglades
 forever,256801,Riverglades
 forever,256809,Mount Hyjal
 forever,256952,Riverglades
+forever,257016,Alcaz Prison
 forever,257638,Hyjal Summit
 forever,257885,Krol'dok Stronghold
 forever,257888,Krol'dok Stronghold
@@ -2468,6 +2486,7 @@ forever,260243,The Drowned City
 forever,260353,The Drowned City
 forever,260433,The Barrow Deeps
 forever,260574,The Barrow Deeps
+forever,260575,The Barrow Deeps
 forever,260786,Hyjal Summit
 forever,260797,Excavation Site: Wetlands
 forever,260798,Excavation Site: Wetlands
@@ -2511,6 +2530,7 @@ forever,264172,The Drowned City
 forever,264773,Krol'dok Stronghold
 forever,265016,Hyjal Summit
 forever,265272,Hyjal Summit
+forever,265694,The Barrow Deeps
 forever,265713,The Barrow Deeps
 forever,266598,The Barrow Deeps
 forever,266749,The Barrow Deeps
