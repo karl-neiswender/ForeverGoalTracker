@@ -991,6 +991,9 @@ BOSS_PLACE["Cache of the Warden"] = "The Barrow Deeps"
 -- QuestieDB (tools/npc-zones.csv). Listed here so their drops get the raid's map pin.
 BOSS_PLACE["Vor'danaar Sentinel"] = "The Barrow Deeps"
 BOSS_PLACE["Deathvenom Spider"] = "The Barrow Deeps"
+-- Placed by hand (2026-12-30): more Barrow Deeps trash (NPCs 267967 and 260152), zoned there by the same table.
+BOSS_PLACE["Vor'danaar Huntress"] = "The Barrow Deeps"
+BOSS_PLACE["Frost Elemental"] = "The Barrow Deeps"
 -- Placed by hand (2026-12-16) where GearSources.lua already puts them, so their drops get the
 -- dungeon's map pin. Keys match the drop text exactly, "or" pairs included.
 BOSS_PLACE["Sandarr Dunereaver"] = "Zul'Farrak"

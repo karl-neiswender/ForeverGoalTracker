@@ -386,12 +386,16 @@ classic,2600,Arathi Highlands
 classic,2602,Arathi Highlands
 classic,2603,Arathi Highlands
 classic,2606,Arathi Highlands
+classic,2641,The Hinterlands
 classic,2644,The Hinterlands
+classic,2646,The Hinterlands
+classic,2648,The Hinterlands
 classic,2651,The Hinterlands
 classic,2653,The Hinterlands
 classic,2655,The Hinterlands
 classic,2680,The Hinterlands
 classic,2681,The Hinterlands
+classic,2693,The Hinterlands
 classic,2715,Badlands
 classic,2718,Badlands
 classic,2719,Badlands
@@ -1561,12 +1565,16 @@ forever,2595,Arathi Highlands
 forever,2596,Arathi Highlands
 forever,2602,Arathi Highlands
 forever,2603,Arathi Highlands
+forever,2641,The Hinterlands
 forever,2644,The Hinterlands
+forever,2646,The Hinterlands
+forever,2648,The Hinterlands
 forever,2651,The Hinterlands
 forever,2653,The Hinterlands
 forever,2655,The Hinterlands
 forever,2680,The Hinterlands
 forever,2681,The Hinterlands
+forever,2693,The Hinterlands
 forever,2715,Badlands
 forever,2727,Badlands
 forever,2731,Badlands
@@ -2475,6 +2483,7 @@ forever,259866,The Barrow Deeps
 forever,259867,The Barrow Deeps
 forever,259902,The Barrow Deeps
 forever,259904,The Barrow Deeps
+forever,259906,The Barrow Deeps
 forever,259907,The Barrow Deeps
 forever,259979,The Drowned City
 forever,259981,The Drowned City
@@ -2485,6 +2494,7 @@ forever,260152,The Barrow Deeps
 forever,260243,The Drowned City
 forever,260353,The Drowned City
 forever,260433,The Barrow Deeps
+forever,260455,The Barrow Deeps
 forever,260574,The Barrow Deeps
 forever,260575,The Barrow Deeps
 forever,260786,Hyjal Summit
@@ -2533,10 +2543,12 @@ forever,265272,Hyjal Summit
 forever,265694,The Barrow Deeps
 forever,265713,The Barrow Deeps
 forever,266598,The Barrow Deeps
+forever,266607,The Barrow Deeps
 forever,266749,The Barrow Deeps
 forever,267314,The Barrens
 forever,267528,The Barrow Deeps
 forever,267535,The Barrow Deeps
+forever,267967,The Barrow Deeps
 forever,267968,The Barrow Deeps
 forever,268300,The Drowned City
 forever,268321,The Drowned City
@@ -2548,6 +2560,7 @@ forever,269134,City of Dalaran
 forever,269175,Stranglethorn Vale
 forever,270201,Zephras Isle
 forever,271348,Wetlands
+forever,271405,The Barrow Deeps
 forever,271411,The Barrow Deeps
 forever,271413,The Barrow Deeps
 forever,271732,Excavation Site: Wetlands
