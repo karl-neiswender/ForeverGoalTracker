@@ -69,6 +69,7 @@ FGT.GOAL_CLASSES = {
     aegis_of_the_blood_god = SHIELD,
     wraith_scythe = { "WARRIOR", "PALADIN", "HUNTER", "SHAMAN" }, -- one-handed axe users
     thrash_blade = ONE_HAND_SWORD,
+    linkens_sword = ONE_HAND_SWORD,
     viskag = ONE_HAND_SWORD,
     lobotomizer = { "WARRIOR", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" },
     unstoppable_force = { "WARRIOR", "PALADIN", "SHAMAN", "DRUID" },

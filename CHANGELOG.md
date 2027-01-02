@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Added Linken's Sword of Mastery to the Goal Library, with every quest in Linken's chain.
+
 ## 2.25.1
 
 - Changed Gear Planner items and sources to Forever's latest patch.

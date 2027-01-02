@@ -17,6 +17,12 @@ do not accumulate history here.
   [build plan](Gear-Planner-build-plan.md)).
 - Use the TOC for current modules/load order, not historical Core-only maps.
 
+## Linken's Sword of Mastery (2026-12-29, PC, Claude, unreleased, native review pending)
+
+- New goal `linkens_sword` on both clients: 17 steps, UPDATED on Forever (rare there, uncommon on Era; the category follows the
+  client). Unconfirmed: whether Linken's vendor listing (about 20 gold on Forever) needs the chain. No banner yet (fallback art).
+  Map spots come from a player guide, not checked in game. Tests: `tools/linken-tests.lua`.
+
 ## Faction mounts (2026-12-17, PC, unreleased, native review pending)
 
 - `frostsaber` is now `faction = "Alliance"` (it showed for Horde characters). New Forever goal `mount_venomhide` (Horde), suggested

@@ -157,5 +157,17 @@ FGT.QUESTS = {
     { "The Name of the Beast", { 3509, 3510 } },
     { "Elven Legends", { 7481, 7482 }, startName = "Sage Korolusk at Camp Mojache (Horde) or Scholar Runethorn at Feathermoon Stronghold (Alliance)" },
     { "Libram of Binding", { 98685 }, start = 14368, startName = "Lorekeeper Lydros" },
+    -- Linken's chain (ids from the Questie database in research_notes, 2026-12-29). Its first name covers three quests.
+    { "It's a Secret to Everybody", { 3844, 3845, 3908 }, startName = "A Wrecked Raft in Un'Goro Crater" },
+    { "The Videre Elixir", { 3909 }, start = 9298, startName = "Donova Snowden" },
+    { "Meet at the Grave", { 3912 }, start = 9298, startName = "Donova Snowden" },
+    { "A Grave Situation", { 3913 }, start = 9299, startName = "Gaeriyan" },
+    { "Linken's Sword", { 3914 }, startName = "A Conspicuous Gravestone in Tanaris" },
+    { "A Gnome's Assistance", { 3941 }, start = 8737, startName = "Linken" },
+    { "Linken's Memory", { 3942 }, start = 9117, startName = "J.D. Collie" },
+    { "Silver Heart", { 4084 }, start = 9116, startName = "Eridan Bluewind" },
+    { "Aquementas", { 4005 }, start = 9116, startName = "Eridan Bluewind" },
+    { "Linken's Adventure", { 3961 }, start = 9117, startName = "J.D. Collie" },
+    { "It's Dangerous to Go Alone", { 3962 }, start = 8737, startName = "Linken" },
 
 }

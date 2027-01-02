@@ -1803,6 +1803,60 @@ local library = {
     },
 
     {
+        -- Item 11902: Bind on Pickup one-hand sword, item level 56, no level requirement, chance on hit deals Nature
+        -- damage. A choice reward from quest 3962, the end of a 13 quest chain (ids and order from the Questie
+        -- database in research_notes; Wowhead's Forever page lists the same series, read 2026-12-29). Uncommon on
+        -- Classic Era; Forever made it rare with more damage (GearData). Spots and hints: wowhandbook.com's Forever
+        -- guide and player comments, 2026-12-29. ForeverChanges and Wowhead list Linken selling it on Forever;
+        -- whether that needs the chain is unknown. Steps are saved by position.
+        id = "linkens_sword", library = true, forever = "updated", itemQuality = (select(4, GetBuildInfo()) or 0) >= 16000 and 3 or 2,
+        icon = "inv_sword_39",
+        name = "Linken's Sword of Mastery",
+        short = "Linken's Sword",
+        category = (select(4, GetBuildInfo()) or 0) >= 16000 and "Rare Weapon" or "Uncommon Weapon", difficulty = "Hard",
+        timeEstimate = "Days",
+        note = "A one-handed sword from Linken's quest chain in Un'Goro Crater, which visits Winterspring, Feralas, Tanaris and Felwood.",
+        foreverNote = "Now a rare sword in Forever, with more damage (uncommon on Classic Era).",
+        steps = {
+            { text = "Reach level 47.", auto = { level = 47 } },
+            { text = "Accept 'It's a Secret to Everybody' at A Wrecked Raft in Un'Goro Crater and find A Small Pack underwater.",
+              auto = { quest = 3844 } },
+            { text = "Bring the pack's contents to Linken at Marshal's Refuge.", auto = { quest = 3845 } },
+            { text = "Take Linken's sword to Donova Snowden in Winterspring.", auto = { quest = 3908 } },
+            { text = "Collect Evoroot in northern Feralas and trade it to Gregan Brewspewer for {item:11243:Videre Elixir}.",
+              auto = { item = 11243, quest = 3909 } },
+            { text = "Complete 'The Videre Elixir' with Donova Snowden.", auto = { quest = 3909 } },
+            { text = "Drink a Videre Elixir at the graveyard outside Gadgetzan and complete 'Meet at the Grave' with Gaeriyan.",
+              auto = { quest = 3912 } },
+            { text = "Return to life and complete 'A Grave Situation' at A Conspicuous Gravestone.", auto = { quest = 3913 } },
+            { text = "Complete 'Linken's Sword' with Linken.", auto = { quest = 3914 } },
+            { text = "Complete 'A Gnome's Assistance' with J.D. Collie.", auto = { quest = 3941 } },
+            { text = "Complete 'Linken's Memory' with Eridan Bluewind in Felwood.", auto = { quest = 3942 } },
+            { text = "Complete 'Silver Heart' with 11 Silvery Claws and 1 Irontree Heart.", auto = { quest = 4084 } },
+            { text = "Summon Aquementas at the stone circle past Lost Rigger Cove in Tanaris to get {item:11522:Silver Totem of Aquementas}.",
+              auto = { item = 11522, quest = 4005 } },
+            { text = "Complete 'Aquementas' with J.D. Collie.", auto = { quest = 4005 } },
+            { text = "Complete 'Linken's Adventure' with Linken.", auto = { quest = 3961 } },
+            { text = "Defeat Blazerunner on Fire Plume Ridge and take {item:11179:Golden Flame} from the chest in his cave.",
+              auto = { item = 11179, quest = 3962 } },
+            { text = "Complete 'It's Dangerous to Go Alone' and choose Linken's Sword of Mastery.",
+              auto = { item = 11902, owned = { "Linken's Sword of Mastery" } } },
+        },
+        completeWith = { item = 11902, owned = { "Linken's Sword of Mastery" } },
+        tips = {
+            "You choose one reward: the sword or {item:11904:Spirit of Aquementas}, a caster off-hand. {item:11905:Linken's Boomerang} comes with either.",
+            "Evoroot grows in the Ruins of Ravenwind (44.5, 10.2). Buy Bait from Gregan Brewspewer and use it near Miblon Snarltooth to clear the way.",
+            "Drinking the elixir kills you. Speak with Gaeriyan as a ghost before you return to life.",
+            "Silvery Claws drop from wolves and bears in Felwood. The Irontree Heart drops from Irontree Wanderers and Stompers in Irontree Woods.",
+            "The stone circle is on the eastern peninsula (70.3, 49.9). Stay inside it until Aquementas attacks. Leave early and you may miss the totem.",
+            "The totem goes in your off hand and removes Blazerunner's protective aura. You can swap your weapons back during the fight.",
+            "Blazerunner is a level 56 elite. Bring a friend or two, or be level 55 or higher to try him alone.",
+            "Unconfirmed: in Forever, Linken may also sell the sword for about 20 gold.",
+            "Warriors, Paladins, Rogues, Hunters, Mages and Warlocks can use it. Learn One-Handed Swords before equipping it.",
+        },
+    },
+
+    {
         -- Item 19861: epic Bind on Pickup wand, item level 68, requires level 60, equip: +18 spell power.
         -- Dropped by Hakkar in Zul'Gurub (no drop chance listed).
         id = "touch_of_chaos", library = true, itemQuality = 4, instance = { 309, "Zul'Gurub" },

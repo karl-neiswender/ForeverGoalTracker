@@ -193,6 +193,18 @@ FGT.NPCS = {
     { id = 259908, name = "Naia Moonsong", forever = true, map = 1452, zone = "Winterspring", x = 65.4, y = 19.4, where = "In the Hidden Grove" },
     { id = 249235, name = "Kaylaena Springwhisper", forever = true, map = 2482, zone = "Mount Hyjal", x = 60.2, y = 61.4 },
     { id = 259909, name = "Or'kug", forever = true, map = 1428, zone = "Burning Steppes", x = 29.6, y = 43.6 },
+    -- Linken's quest chain (both clients): ids from the Questie database in research_notes, spots from
+    -- wowhandbook.com's Forever guide, 2026-12-29. Not checked in game.
+    { id = 161505, name = "A Wrecked Raft", object = true, tag = "Quest", map = 1449, zone = "Un'Goro Crater", x = 63.0, y = 68.6, where = "In the water" },
+    { id = 161504, name = "A Small Pack", object = true, map = 1449, zone = "Un'Goro Crater", x = 63.1, y = 69.1, where = "Underwater, beneath the raft" },
+    { id = 8737, name = "Linken", map = 1449, zone = "Un'Goro Crater", x = 44.7, y = 8.1, where = "At Marshal's Refuge" },
+    { id = 9298, name = "Donova Snowden", map = 1452, zone = "Winterspring", x = 31.3, y = 45.1, where = "At the hot springs in the west" },
+    { id = 7775, name = "Gregan Brewspewer", map = 1444, zone = "Feralas", x = 45.1, y = 25.6, where = "North of the Twin Colossals" },
+    { id = 9299, name = "Gaeriyan", map = 1446, zone = "Tanaris", x = 53.9, y = 23.3, where = "In the mountains north of the graveyard. Visible only while you are a ghost." },
+    { id = 148504, name = "A Conspicuous Gravestone", object = true, map = 1446, zone = "Tanaris", x = 53.8, y = 29.1, where = "In the graveyard outside Gadgetzan" },
+    { id = 9117, name = "J.D. Collie", map = 1449, zone = "Un'Goro Crater", x = 41.9, y = 2.7, where = "In the cave at Marshal's Refuge" },
+    { id = 9116, name = "Eridan Bluewind", tag = "Emerald Circle", map = 1448, zone = "Felwood", x = 51.3, y = 81.5, where = "At the Emerald Sanctuary" },
+    { id = 9376, name = "Blazerunner", tag = "Elite", map = 1449, zone = "Un'Goro Crater", x = 49.4, y = 49.3, where = "On Fire Plume Ridge" },
 }
 
 -- Where a reputation's goal page points its "Show on map" link: the faction's main hub, for the
