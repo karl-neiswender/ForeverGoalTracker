@@ -29,3 +29,11 @@ Karl authorized publishing in chat on 2027-01-01 ("Good, release it").
 - Only data and one goal were added; no code paths changed. Not measured in game.
 - Gallery: nothing to update, no layout changed.
 - Description: ready in `reports/CurseForge-description-2.26.0.md`, not posted.
+
+## Publication
+
+- Tag `v2.26.0` is on 7c72ee3. Release workflow run #42: success.
+- GitHub release v2.26.0 has `ForeverGoalTracker-v2.26.0.zip` (64.2 MB, 675 files, intact) and `release.json`
+  (Classic Era 11509, Forever 16001). Every file matches the tag, all 31 TOC files are there, and nothing from tools or
+  reports is in it.
+- CurseForge: the packager step succeeded; public availability not confirmed. Karl to confirm the file there.
