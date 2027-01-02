@@ -1,8 +1,9 @@
 # Changelog
 
-## Unreleased
+## 2.26.0
 
 - Added Linken's Sword of Mastery to the Goal Library, with every quest in Linken's chain.
+- Added sources for more than 140 items and recipes on Forever in the Gear Planner.
 
 ## 2.25.1
 

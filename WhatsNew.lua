@@ -12,6 +12,10 @@ local C = U.colors
 -- the closing "UI improvements and bug fixes" when small tweaks went in.
 -- tools/copycheck.py enforces the verbs.
 FGT.WHATS_NEW = {
+    { version = "2.26.0", date = "Jan 1, 2027", items = {
+        "Added Linken's Sword of Mastery to the Goal Library, with every quest in Linken's chain",
+        "Added sources for more than 140 items and recipes on Forever in the Gear Planner",
+    } },
     { version = "2.25.1", date = "Dec 26, 2026", items = {
         "Changed Gear Planner items and sources to Forever's latest patch",
         "Added places to more than 90 item sources on Forever in the Gear Planner, so you can see where the creature is",
